@@ -20,12 +20,16 @@ package org.connectbot.ui.screens.hostlist
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -45,7 +49,9 @@ import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.LinkOff
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Badge
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -291,6 +297,7 @@ fun HostListScreen(
         onExportHosts = viewModel::exportHosts,
         // Some document providers label JSON exports as text/plain or application/octet-stream.
         onImportHosts = { importLauncher.launch(arrayOf("*/*")) },
+        onOpenNewSession = viewModel::connectToHost,
         modifier = modifier,
     )
 }
@@ -317,6 +324,7 @@ fun HostListScreenContent(
     onSelectShortcut: (Host) -> Unit = {},
     onExportHosts: () -> Unit = {},
     onImportHosts: () -> Unit = {},
+    onOpenNewSession: (Host) -> Unit = {},
 ) {
     var showMenu by remember { mutableStateOf(false) }
     var showDisconnectAllDialog by remember { mutableStateOf(false) }
@@ -453,12 +461,14 @@ fun HostListScreenContent(
                     onNavigateToConsole(host)
                 }
             },
+            sessionCount = uiState.sessionCounts[host.id] ?: 0,
             onEdit = { onNavigateToEditHost(host) },
             onPortForwards = { onNavigateToPortForwards(host) },
             onDuplicate = { onDuplicateHost(host) },
             onForgetHostKeys = { onForgetHostKeys(host) },
             onDisconnect = { onDisconnectHost(host) },
             onDelete = { onDeleteHost(host) },
+            onOpenNewSession = { onOpenNewSession(host) },
             makingShortcut = makingShortcut,
         )
     }
@@ -474,10 +484,13 @@ fun HostListScreenContent(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun HostListItem(
     host: Host,
     connectionState: ConnectionState,
+    sessionCount: Int = 0,
+    makingShortcut: Boolean = false,
     onClick: () -> Unit,
     onEdit: () -> Unit,
     onPortForwards: () -> Unit,
@@ -485,6 +498,7 @@ private fun HostListItem(
     onForgetHostKeys: () -> Unit,
     onDisconnect: () -> Unit,
     onDelete: () -> Unit,
+    onOpenNewSession: () -> Unit = {},
     modifier: Modifier = Modifier,
     makingShortcut: Boolean = false,
     disconnectReason: DisconnectReason? = null,
@@ -493,6 +507,9 @@ private fun HostListItem(
     var showDeleteDialog by remember { mutableStateOf(false) }
     var showDisconnectDialog by remember { mutableStateOf(false) }
     var showForgetHostKeysDialog by remember { mutableStateOf(false) }
+    var showLongPressMenu by remember { mutableStateOf(false) }
+
+    val isConnected = connectionState == ConnectionState.CONNECTED
 
     var showStatusDialog by remember { mutableStateOf(false) }
     val statusColor = when (connectionState) {
@@ -534,7 +551,7 @@ private fun HostListItem(
         )
     }
 
-    Column(modifier = modifier) {
+    Box {
         ListItem(
             supportingContent = {
                 Text("${host.protocol}://${host.hostname}:${host.port}")
@@ -604,6 +621,17 @@ private fun HostListItem(
                             )
                         }
                     }
+
+                    // Session count badge (top right corner) when multiple sessions
+                    if (sessionCount > 1) {
+                        Badge(
+                            modifier = Modifier
+                                .align(Alignment.TopEnd)
+                                .offset(x = 4.dp, y = (-4).dp),
+                        ) {
+                            Text(sessionCount.toString())
+                        }
+                    }
                 }
             },
             trailingContent = {
@@ -619,6 +647,19 @@ private fun HostListItem(
                             expanded = showMenu,
                             onDismissRequest = { showMenu = false },
                         ) {
+                            // Show "Open new session" option for connected hosts
+                            if (isConnected) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.list_host_new_session)) },
+                                    onClick = {
+                                        showMenu = false
+                                        onOpenNewSession()
+                                    },
+                                    leadingIcon = {
+                                        Icon(Icons.Default.OpenInNew, null)
+                                    },
+                                )
+                            }
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.list_host_edit)) },
                                 onClick = {
@@ -688,8 +729,16 @@ private fun HostListItem(
                     }
                 }
             },
-            modifier = Modifier
-                .clickable(onClick = onClick)
+            modifier = modifier
+                .combinedClickable(
+                    onClick = onClick,
+                    onLongClick = {
+                        // Show context menu on long press for connected hosts (when not making shortcut)
+                        if (isConnected && !makingShortcut) {
+                            showLongPressMenu = true
+                        }
+                    },
+                )
                 .testTag(HostListTestTags.itemRow(host.id)),
         ) {
             Text(
@@ -697,40 +746,57 @@ private fun HostListItem(
                 fontWeight = FontWeight.Bold,
             )
         }
-        HorizontalDivider()
 
-        if (showDeleteDialog) {
-            HostDeleteDialog(
-                host = host,
-                onDismiss = { showDeleteDialog = false },
-                onConfirm = {
-                    showDeleteDialog = false
-                    onDelete()
+        // Long-press context menu
+        DropdownMenu(
+            expanded = showLongPressMenu,
+            onDismissRequest = { showLongPressMenu = false },
+        ) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.list_host_new_session)) },
+                onClick = {
+                    showLongPressMenu = false
+                    onOpenNewSession()
+                },
+                leadingIcon = {
+                    Icon(Icons.Default.OpenInNew, null)
                 },
             )
         }
+    }
+    HorizontalDivider()
 
-        if (showDisconnectDialog) {
-            HostDisconnectDialog(
-                host = host,
-                onDismiss = { showDisconnectDialog = false },
-                onConfirm = {
-                    showDisconnectDialog = false
-                    onDisconnect()
-                },
-            )
-        }
+    if (showDeleteDialog) {
+        HostDeleteDialog(
+            host = host,
+            onDismiss = { showDeleteDialog = false },
+            onConfirm = {
+                showDeleteDialog = false
+                onDelete()
+            },
+        )
+    }
 
-        if (showForgetHostKeysDialog) {
-            ForgetHostKeysDialog(
-                host = host,
-                onDismiss = { showForgetHostKeysDialog = false },
-                onConfirm = {
-                    showForgetHostKeysDialog = false
-                    onForgetHostKeys()
-                },
-            )
-        }
+    if (showDisconnectDialog) {
+        HostDisconnectDialog(
+            host = host,
+            onDismiss = { showDisconnectDialog = false },
+            onConfirm = {
+                showDisconnectDialog = false
+                onDisconnect()
+            },
+        )
+    }
+
+    if (showForgetHostKeysDialog) {
+        ForgetHostKeysDialog(
+            host = host,
+            onDismiss = { showForgetHostKeysDialog = false },
+            onConfirm = {
+                showForgetHostKeysDialog = false
+                onForgetHostKeys()
+            },
+        )
     }
 }
 
