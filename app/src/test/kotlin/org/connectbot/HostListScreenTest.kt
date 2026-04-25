@@ -106,7 +106,7 @@ class HostListScreenTest {
                     onNavigateToPortForwards = {},
                     onNavigateToProfiles = {},
                     onNavigateToHelp = {},
-                    onNavigateToSftp = {}
+                    onNavigateToSftp = {},
                 )
             }
         }
@@ -130,7 +130,7 @@ class HostListScreenTest {
                     onNavigateToPortForwards = {},
                     onNavigateToProfiles = {},
                     onNavigateToHelp = {},
-                    onNavigateToSftp = {}
+                    onNavigateToSftp = {},
                 )
             }
         }
@@ -155,7 +155,7 @@ class HostListScreenTest {
                     onNavigateToPortForwards = {},
                     onNavigateToProfiles = {},
                     onNavigateToHelp = {},
-                    onNavigateToSftp = {}
+                    onNavigateToSftp = {},
                 )
             }
         }
@@ -184,7 +184,7 @@ class HostListScreenTest {
                     onNavigateToPortForwards = {},
                     onNavigateToProfiles = {},
                     onNavigateToHelp = {},
-                    onNavigateToSftp = {}
+                    onNavigateToSftp = {},
                 )
             }
         }
@@ -208,6 +208,7 @@ class HostListScreenTest {
                     onNavigateToSettings = {},
                     onNavigateToPubkeys = {},
                     onNavigateToPortForwards = {},
+                    onNavigateToSftp = {},
                     onNavigateToProfiles = {},
                     onNavigateToHelp = {},
                 )
