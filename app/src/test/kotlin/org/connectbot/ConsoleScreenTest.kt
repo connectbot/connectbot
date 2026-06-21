@@ -200,6 +200,27 @@ class ConsoleScreenTest {
         }
     }
 
+    private fun mockConsoleBridge(
+        id: Long = 1L,
+        hostname: String = "test-host",
+        isDisconnected: Boolean = false,
+    ): TerminalBridge {
+        val bridge = mock(TerminalBridge::class.java)
+        val host = Host(
+            id = id,
+            hostname = hostname,
+            nickname = hostname,
+            protocol = "ssh",
+            port = 22,
+            username = "test",
+        )
+        `when`(bridge.host).thenReturn(host)
+        `when`(bridge.sessionId).thenReturn(id)
+        `when`(bridge.isDisconnected).thenReturn(isDisconnected)
+        `when`(bridge.isSessionOpen).thenReturn(!isDisconnected)
+        return bridge
+    }
+
     @Test
     fun volumeBindingsFollowPreferenceChangesInTheOpenConsole() {
         val prefs = PreferenceManager.getDefaultSharedPreferences(ApplicationProvider.getApplicationContext())
@@ -919,8 +940,7 @@ class ConsoleScreenTest {
             .commit()
 
         val mockViewModel = mock(ConsoleViewModel::class.java)
-        val mockBridge = mockTerminalBridge()
-        `when`(mockBridge.isDisconnected).thenReturn(false)
+        val mockBridge = mockConsoleBridge(isDisconnected = false)
 
         val uiStateFlow = MutableStateFlow(
             ConsoleUiState(
@@ -951,8 +971,7 @@ class ConsoleScreenTest {
             .commit()
 
         val mockViewModel = mock(ConsoleViewModel::class.java)
-        val mockBridge = mockTerminalBridge()
-        `when`(mockBridge.isDisconnected).thenReturn(false)
+        val mockBridge = mockConsoleBridge(isDisconnected = false)
 
         val uiStateFlow = MutableStateFlow(
             ConsoleUiState(
@@ -983,8 +1002,7 @@ class ConsoleScreenTest {
             .commit()
 
         val mockViewModel = mock(ConsoleViewModel::class.java)
-        val mockBridge = mockTerminalBridge()
-        `when`(mockBridge.isDisconnected).thenReturn(true)
+        val mockBridge = mockConsoleBridge(isDisconnected = true)
 
         val uiStateFlow = MutableStateFlow(
             ConsoleUiState(
