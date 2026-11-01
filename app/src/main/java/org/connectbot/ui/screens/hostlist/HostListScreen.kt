@@ -493,8 +493,6 @@ fun HostListScreenContent(
 private fun HostListItem(
     host: Host,
     connectionState: ConnectionState,
-    sessionCount: Int = 0,
-    makingShortcut: Boolean = false,
     onClick: () -> Unit,
     onEdit: () -> Unit,
     onPortForwards: () -> Unit,
@@ -502,8 +500,9 @@ private fun HostListItem(
     onForgetHostKeys: () -> Unit,
     onDisconnect: () -> Unit,
     onDelete: () -> Unit,
-    onOpenNewSession: () -> Unit = {},
     modifier: Modifier = Modifier,
+    sessionCount: Int = 0,
+    onOpenNewSession: () -> Unit = {},
     makingShortcut: Boolean = false,
     disconnectReason: DisconnectReason? = null,
 ) {
