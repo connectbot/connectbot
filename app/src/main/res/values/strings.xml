@@ -2651,4 +2651,6 @@
 	<string name="pref_terminal_accessibility_controls_title">Show terminal accessibility controls</string>
 	<!-- Description of the switch. Output means text printed in a terminal session. -->
 	<string name="pref_terminal_accessibility_controls_summary">Show buttons below the terminal to review output, search, and compose commands.</string>
+	<!-- Shown in the alert dialog when a user chooses the 'disconnect' item to disconnect from a SSH or Telnet host. -->
+	<string name="disconnect_host_alert">Are you sure you want to disconnect from \'%1$s\'?</string>
 </resources>
