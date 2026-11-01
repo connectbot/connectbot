@@ -2717,4 +2717,6 @@
     <string name="crypto_suggestion_dh">Warning: This also lowers the minimum DH group size from %1$d to %2$d bits for this host.</string>
     <!-- Apply to the editor draft only. The user still needs to save the host. -->
     <string name="crypto_apply_suggestion">Apply suggestion</string>
+	<!-- Shown in the alert dialog when a user chooses the 'disconnect' item to disconnect from a SSH or Telnet host. -->
+	<string name="disconnect_host_alert">Are you sure you want to disconnect from \'%1$s\'?</string>
 </resources>
