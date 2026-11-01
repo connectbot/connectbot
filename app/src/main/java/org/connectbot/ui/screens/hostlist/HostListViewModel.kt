@@ -314,12 +314,7 @@ class HostListViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 withContext(dispatchers.io) {
-                    // Build URI from host
-                    val uri = android.net.Uri.Builder()
-                        .scheme(host.protocol)
-                        .encodedAuthority("${host.username}@${host.hostname}:${host.port}")
-                        .build()
-                    terminalManager?.openConnection(uri)
+                    terminalManager?.openConnectionForHostId(host.id)
                 }
             } catch (e: Exception) {
                 _uiState.update {
