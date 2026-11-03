@@ -2713,4 +2713,14 @@
 	<string name="pref_terminal_accessibility_controls_title">Show terminal accessibility controls</string>
 	<!-- Description of the switch. Output means text printed in a terminal session. -->
 	<string name="pref_terminal_accessibility_controls_summary">Show buttons below the terminal to review output, search, and compose commands.</string>
+    <!-- SFTP download dialog title when the destination folder already contains the file name. -->
+    <string name="sftp_download_conflict_title">File already exists</string>
+    <!-- SFTP download dialog explaining that the user can overwrite or choose another name. -->
+    <string name="sftp_download_conflict_message">“%1$s” already exists. Replace it or download with another name.</string>
+    <!-- SFTP download conflict dialog label for the editable destination filename. -->
+    <string name="sftp_download_name">File name</string>
+    <!-- SFTP download conflict dialog action to save with the edited filename. -->
+    <string name="sftp_download_rename">Save with new name</string>
+    <!-- SFTP download conflict dialog action to replace the existing file contents. -->
+    <string name="sftp_download_overwrite">Overwrite</string>
 </resources>
