@@ -7,6 +7,11 @@
       "matchPackageNames": ["connectbot/*", "kruton/*"],
       "minimumReleaseAge": null
     },
+    {
+      "description": "Keep SDK JARs pinned to the exact versions Robolectric expects for each Android API level",
+      "matchPackageNames": ["org.robolectric:android-all-instrumented"],
+      "enabled": false
+    },
   ],
   "customManagers": [
     {
