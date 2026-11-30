@@ -106,6 +106,51 @@ class SSHCloseTest {
         assertFalse(ssh.enablePortForward(forward))
     }
 
+    @Test
+    fun disableForwardClearsStateAndRejectsInvalidRequests() = runTest {
+        val ssh = object : SSH() {
+            fun markAuthenticated() {
+                authenticated = true
+            }
+        }
+        val forward = PortForward(hostId = UUID.randomUUID(), nickname = "socks", type = HostConstants.PORTFORWARD_DYNAMIC5, sourcePort = 1080, destAddr = null, destPort = 0)
+        val client = mock(SshClient::class.java)
+        val forwarder = mock(PortForwarder::class.java)
+        SSH::class.java.getDeclaredField("client").apply { isAccessible = true }.set(ssh, client)
+        `when`(client.dynamicPortForward(1080)).thenReturn(forwarder)
+
+        assertFalse(ssh.enablePortForward(forward))
+        assertFalse(ssh.disablePortForward(forward))
+        ssh.addPortForward(forward)
+        assertFalse(ssh.disablePortForward(forward))
+        ssh.markAuthenticated()
+        assertFalse(ssh.disablePortForward(forward))
+        assertTrue(ssh.enablePortForward(forward))
+        assertTrue(ssh.disablePortForward(forward))
+        verify(forwarder).stop()
+        assertFalse(forward.isEnabled())
+        assertNull(forward.getIdentifier())
+    }
+
+    @Test
+    fun closeContinuesWhenForwarderStopFails() = runTest {
+        val ssh = SSH()
+        val client = mock(SshClient::class.java)
+        val forwarder = mock(PortForwarder::class.java)
+        val forward = PortForward(hostId = UUID.randomUUID(), nickname = "socks", type = HostConstants.PORTFORWARD_DYNAMIC5, sourcePort = 1080, destAddr = null, destPort = 0)
+        forward.setIdentifier(forwarder)
+        forward.setEnabled(true)
+        ssh.addPortForward(forward)
+        SSH::class.java.getDeclaredField("client").apply { isAccessible = true }.set(ssh, client)
+        doAnswer { throw IllegalStateException("stop failed") }.`when`(forwarder).stop()
+
+        ssh.close()
+
+        verify(client).disconnect()
+        assertFalse(forward.isEnabled())
+        assertNull(forward.getIdentifier())
+    }
+
     @Suppress("UNCHECKED_CAST")
     private fun jumps(ssh: SSH): MutableList<SshClient> = SSH::class.java.getDeclaredField("jumpClients").apply {
         isAccessible = true
