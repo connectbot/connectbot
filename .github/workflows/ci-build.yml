@@ -213,7 +213,7 @@ jobs:
 
       - name: Record release metadata
         if: ${{ github.event_name == 'push' }}
-        uses: kruton/bathysign/bathysign@v0.2.3
+        uses: kruton/bathysign/bathysign@v0.2.4
         with:
           command: build-info
           out: support
@@ -236,7 +236,7 @@ jobs:
     strategy:
       matrix:
         flavor: [oss, google]
-    uses: kruton/bathysign/.github/workflows/bathysign-attest.yml@v0.2.3
+    uses: kruton/bathysign/.github/workflows/bathysign-attest.yml@v0.2.4
     permissions:
       contents: read
       actions: read
