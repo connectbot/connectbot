@@ -15,7 +15,7 @@ jobs:
     name: Validate Renovate config
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/renovatebot/renovate:45.9.0@sha256:d540dbce2d40d3e417607782a50d19b4adc29e99567d8a2e75f177b67dc696f7
+      image: ghcr.io/renovatebot/renovate:45.11.2@sha256:29a7d71b6a5c5263919aa6e8bee740bbdfde7bb58d1dd16f9d1098edbc12628e
       options: --user root
     permissions:
       contents: read
