@@ -313,7 +313,12 @@ open class SSH : AbsTransport {
             }
 
             return if (matchingKey != null) {
-                bridge?.outputLine(manager?.res?.getString(R.string.terminal_sucess, algorithmName, fingerprint))
+                val message = manager?.res?.getString(R.string.terminal_sucess, algorithmName, fingerprint)
+                // Host keys are verified again during rekeys; only initial verification belongs in the terminal.
+                Timber.i(message)
+                if (!connected) {
+                    bridge?.outputLine(message)
+                }
                 true
             } else if (knownHostsList.none { it.hostKeyAlgo == serverHostKeyAlgorithm }) {
                 // New key
