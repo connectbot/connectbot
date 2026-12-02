@@ -9,7 +9,7 @@ on:
 jobs:
   verify:
     name: Checks and unit tests
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     permissions:
       contents: write
       pull-requests: write
@@ -101,7 +101,7 @@ jobs:
 
   release:
     name: Release ${{ matrix.flavor }}
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     permissions:
       contents: read
     strategy:
@@ -247,7 +247,7 @@ jobs:
 
   instrumentation:
     name: Instrumentation ${{ matrix.flavor }}
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     permissions:
       contents: read
     strategy:
@@ -372,7 +372,7 @@ jobs:
 
   analysis-inputs:
     name: Assemble isolated analysis inputs
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     needs: [verify, instrumentation]
     permissions:
       actions: read
@@ -424,7 +424,7 @@ jobs:
 
   uuid-migration-min-sdk:
     name: UUID migration API 24
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     permissions:
       contents: read
     steps:
