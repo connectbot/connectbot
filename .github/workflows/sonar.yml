@@ -18,7 +18,7 @@ jobs:
       (github.event.workflow_run.event == 'pull_request' ||
        github.event.workflow_run.event == 'push' ||
        github.event.workflow_run.event == 'schedule')
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     outputs:
       available: ${{ steps.artifact.outputs.available }}
     steps:
