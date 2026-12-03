@@ -122,4 +122,6 @@ permissions; production promotion stays manual. Push main and the annotated
 alpha anchor together after the publisher is ready. When both main and a tag
 build the same commit, the exact version tag owns publication.
 
-<a href="https://blacksmith.sh/"><img src=".github/blacksmith-powered-wob.png" alt="CI powered by Blacksmith" width="300"></a>
+## Sponsors
+
+<a href="https://blacksmith.sh/"><img src=".github/blacksmith-powered-wob.png" alt="CI powered by Blacksmith" width="400"></a>
