@@ -17,6 +17,7 @@
 
 package org.connectbot.ui.components
 
+import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,6 +30,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -114,6 +116,18 @@ fun ConnectionInfoDialog(details: ConnectionDetails, onDismiss: () -> Unit) {
                         if (ssh == null) {
                             item { Text(stringResource(R.string.connection_info_unavailable)) }
                         } else {
+                            details.lastRekeyAtEpochMillis?.let { time ->
+                                item {
+                                    ConnectionInfoField(
+                                        stringResource(R.string.connection_info_last_rekey),
+                                        DateUtils.formatDateTime(
+                                            LocalContext.current,
+                                            time,
+                                            DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_YEAR or DateUtils.FORMAT_SHOW_TIME,
+                                        ),
+                                    )
+                                }
+                            }
                             item { ConnectionInfoField(stringResource(R.string.connection_info_key_exchange), ssh.kexAlgorithm) }
                             item { ConnectionInfoField(stringResource(R.string.connection_info_host_key), ssh.serverHostKeyAlgorithm) }
                             item { ConnectionInfoField(stringResource(R.string.connection_info_cipher_outbound), ssh.encryptionAlgorithmC2S) }
