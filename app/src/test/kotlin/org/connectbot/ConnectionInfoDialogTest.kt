@@ -20,6 +20,7 @@ package org.connectbot
 import android.content.Context
 import androidx.activity.ComponentActivity
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -128,6 +129,17 @@ class ConnectionInfoDialogTest {
         show(details.copy(status = ConnectionStatus.DISCONNECTED, hostFingerprints = fingerprints))
         scrollTo("Server host key fingerprints")
         scrollTo(fingerprints)
+        compose.onNodeWithText("Last rekey").assertDoesNotExist()
+    }
+
+    @Test
+    fun lastRekeyAppearsWhenConnectionDetailsRefresh() {
+        val current = mutableStateOf(details)
+        compose.setContent { MaterialTheme { ConnectionInfoDialog(current.value) {} } }
+        scrollTo("Key exchange")
+        compose.onNodeWithText("Last rekey").assertDoesNotExist()
+        compose.runOnIdle { current.value = details.copy(lastRekeyAtEpochMillis = 1_700_000_000_000L) }
+        scrollTo("Last rekey")
     }
 
     @Test

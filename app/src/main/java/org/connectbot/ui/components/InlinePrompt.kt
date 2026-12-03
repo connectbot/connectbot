@@ -201,21 +201,25 @@ private fun BooleanPromptContent(
             .background(terminalColors.overlayBackground)
             .padding(16.dp),
     ) {
-        if (!instructions.isNullOrEmpty()) {
+        Column(
+            modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
+        ) {
+            if (!instructions.isNullOrEmpty()) {
+                Text(
+                    text = instructions,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = terminalColors.overlayText,
+                    modifier = Modifier.padding(bottom = 8.dp),
+                )
+            }
+
             Text(
-                text = instructions,
-                style = MaterialTheme.typography.bodyMedium,
+                text = message,
+                style = MaterialTheme.typography.bodyLarge,
                 color = terminalColors.overlayText,
-                modifier = Modifier.padding(bottom = 8.dp),
+                modifier = Modifier.padding(bottom = 16.dp),
             )
         }
-
-        Text(
-            text = message,
-            style = MaterialTheme.typography.bodyLarge,
-            color = terminalColors.overlayText,
-            modifier = Modifier.padding(bottom = 16.dp),
-        )
 
         Row(
             modifier = Modifier.fillMaxWidth(),

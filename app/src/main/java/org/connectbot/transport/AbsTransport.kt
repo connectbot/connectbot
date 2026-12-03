@@ -265,6 +265,8 @@ abstract class AbsTransport {
 
     open fun getSshHostFingerprints(): String? = null
 
+    open fun getSshLastRekeyAtEpochMillis(): Long? = null
+
     open fun getSshPolicyDetails(): List<SshPolicyDetails> = emptyList()
 
     /**

@@ -25,18 +25,22 @@ import org.connectbot.data.HostRepository
 import org.connectbot.data.entity.Host
 import org.connectbot.data.entity.KnownHost
 import org.connectbot.logging.LocalTree
+import org.connectbot.service.PromptManager
 import org.connectbot.service.TerminalBridge
 import org.connectbot.service.TerminalManager
 import org.connectbot.sshlib.KeyFingerprint
 import org.connectbot.sshlib.PublicKey
 import org.junit.After
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.Mockito.clearInvocations
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
+import org.mockito.Mockito.verifyNoMoreInteractions
 import org.mockito.Mockito.`when`
 import org.robolectric.RobolectricTestRunner
 import timber.log.Timber
@@ -81,19 +85,11 @@ class SSHRekeyOutputTest {
         )
     }
 
-    private inner class TestSSH(initiallyConnected: Boolean) : SSH(host, bridge, manager) {
-        init {
-            connected = initiallyConnected
-        }
-
-        fun verifier() = ConnectBotHostKeyVerifier()
-    }
-
     @Test
     fun initialHostKeyVerificationWritesSuccessToTerminal() = runTest {
-        val ssh = TestSSH(initiallyConnected = false)
+        val verifier = SSH(host, bridge, manager).ConnectBotHostKeyVerifier()
 
-        assertTrue(ssh.verifier().verify(key))
+        assertTrue(verifier.verify(key))
 
         verify(bridge).outputLine(expectedVerificationMessage())
         synchronized(LocalTree.logBuffer) {
@@ -103,14 +99,108 @@ class SSHRekeyOutputTest {
 
     @Test
     fun rekeyHostKeyVerificationDoesNotWriteSuccessToTerminal() = runTest {
-        val ssh = TestSSH(initiallyConnected = true)
+        val verifier = SSH(host, bridge, manager).ConnectBotHostKeyVerifier()
+        assertTrue(verifier.verify(key))
+        clearInvocations(bridge)
+        synchronized(LocalTree.logBuffer) { LocalTree.logBuffer.clear() }
 
-        assertTrue(ssh.verifier().verify(key))
+        assertTrue(verifier.verify(key))
 
         verify(bridge, never()).outputLine(expectedVerificationMessage())
         synchronized(LocalTree.logBuffer) {
             assertTrue(LocalTree.logBuffer.any { it.contains(expectedVerificationMessage()) })
         }
+    }
+
+    @Test
+    fun firstUseShowsFingerprintAndSavesApprovedKey() = runTest {
+        `when`(repository.getKnownHostsForHostBlocking(host.id)).thenReturn(emptyList())
+        answerFingerprintPrompt(true)
+
+        assertTrue(SSH(host, bridge, manager).ConnectBotHostKeyVerifier().verify(key))
+
+        verify(bridge).outputLine(context.getString(R.string.host_authenticity_warning, host.hostname))
+        verify(bridge).outputLine(expectedFingerprintMessage())
+        verify(repository).saveKnownHostBlocking(host, host.hostname, host.port, key.type, keyBytes)
+    }
+
+    @Test
+    fun removingKnownKeyDuringSessionPromptsAgainAndLogsWarning() = runTest {
+        val verifier = SSH(host, bridge, manager).ConnectBotHostKeyVerifier()
+        assertTrue(verifier.verify(key))
+        `when`(repository.getKnownHostsForHostBlocking(host.id)).thenReturn(emptyList())
+        val prompts = answerFingerprintPrompt(false)
+        clearInvocations(bridge)
+
+        assertFalse(verifier.verify(key))
+
+        verify(bridge).promptManager
+        verifyNoMoreInteractions(bridge)
+        verify(prompts).requestHostKeyFingerprintPrompt(
+            host.hostname,
+            "Ed25519",
+            256,
+            keyBytes,
+            KeyFingerprint.randomArt(keyBytes, "Ed25519", 256),
+            KeyFingerprint.bubblebabble(keyBytes),
+            KeyFingerprint.sha256(keyBytes),
+            KeyFingerprint.md5(keyBytes),
+        )
+        verify(repository, never()).saveKnownHostBlocking(host, host.hostname, host.port, key.type, keyBytes)
+        synchronized(LocalTree.logBuffer) {
+            assertTrue(LocalTree.logBuffer.any { it.contains(expectedFingerprintMessage()) })
+        }
+    }
+
+    @Test
+    fun changedKeyAtLoginShowsWarningAndRequiresApproval() = runTest {
+        val oldKey = KnownHost(hostId = host.id, hostname = host.hostname, port = host.port, hostKeyAlgo = key.type, hostKey = byteArrayOf(9))
+        `when`(repository.getKnownHostsForHostBlocking(host.id)).thenReturn(listOf(oldKey))
+        val prompts = mock(PromptManager::class.java)
+        `when`(bridge.promptManager).thenReturn(prompts)
+        val question = context.getString(R.string.prompt_continue_connecting)
+        `when`(prompts.requestBooleanPrompt(null, question)).thenReturn(true)
+
+        assertTrue(SSH(host, bridge, manager).ConnectBotHostKeyVerifier().verify(key))
+
+        verify(bridge).outputLine(context.getString(R.string.host_verification_failure_warning))
+        verify(bridge).outputLine(expectedFingerprintMessage())
+        verify(prompts).requestBooleanPrompt(null, question)
+        verify(repository).saveKnownHostBlocking(host, host.hostname, host.port, key.type, keyBytes)
+    }
+
+    @Test
+    fun unavailablePromptCannotApproveUnknownOrChangedKey() = runTest {
+        val oldKey = KnownHost(hostId = host.id, hostname = host.hostname, port = host.port, hostKeyAlgo = key.type, hostKey = byteArrayOf(9))
+        `when`(repository.getKnownHostsForHostBlocking(host.id)).thenReturn(emptyList(), listOf(oldKey))
+        val verifier = SSH(host, null, manager).ConnectBotHostKeyVerifier()
+
+        assertFalse(verifier.verify(key))
+        assertFalse(verifier.verify(key))
+        verify(repository, never()).saveKnownHostBlocking(host, host.hostname, host.port, key.type, keyBytes)
+    }
+
+    private suspend fun answerFingerprintPrompt(approved: Boolean): PromptManager {
+        val prompts = mock(PromptManager::class.java)
+        `when`(bridge.promptManager).thenReturn(prompts)
+        `when`(
+            prompts.requestHostKeyFingerprintPrompt(
+                host.hostname,
+                "Ed25519",
+                256,
+                keyBytes,
+                KeyFingerprint.randomArt(keyBytes, "Ed25519", 256),
+                KeyFingerprint.bubblebabble(keyBytes),
+                KeyFingerprint.sha256(keyBytes),
+                KeyFingerprint.md5(keyBytes),
+            ),
+        ).thenReturn(approved)
+        return prompts
+    }
+
+    private fun expectedFingerprintMessage(): String {
+        val fingerprint = "\nMD5:" + KeyFingerprint.md5(keyBytes) + "\n" + KeyFingerprint.sha256(keyBytes)
+        return context.getString(R.string.host_fingerprint, "Ed25519", fingerprint)
     }
 
     private fun expectedVerificationMessage(): String {

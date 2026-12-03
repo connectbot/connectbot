@@ -72,6 +72,11 @@ class TelnetTest {
     private val dispatchers = CoroutineDispatchers(Dispatchers.Default, Dispatchers.IO, Dispatchers.Default)
 
     @Test
+    fun telnetHasNoSshRekeyTimestamp() {
+        assertNull(Telnet().getSshLastRekeyAtEpochMillis())
+    }
+
+    @Test
     fun closingUnstartedLocalTransportDoesNotKillAProcess() = runTest {
         val killer = Mockito.mock(Local.Killer::class.java)
         val transport = Local(killer)
