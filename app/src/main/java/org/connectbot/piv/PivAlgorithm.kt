@@ -29,18 +29,38 @@ import java.security.Signature
 import java.security.interfaces.ECPublicKey
 import java.security.interfaces.RSAPublicKey
 
-// SHA-1 ("ssh-rsa") is deliberately not offered: current servers reject it by default.
-private val RSA_SHA2_NAMES = listOf("rsa-sha2-512", "rsa-sha2-256")
+internal enum class PivSignatureAlgorithm(
+    val sshName: String,
+    val jcaSignatureName: String,
+    val digestName: String? = null,
+    val digestInfoPrefix: ByteArray? = null,
+) {
+    ECDSA_SHA256("ecdsa-sha2-nistp256", "SHA256withECDSA", "SHA-256"),
+    ECDSA_SHA384("ecdsa-sha2-nistp384", "SHA384withECDSA", "SHA-384"),
+    ED25519("ssh-ed25519", "Ed25519"),
+    RSA_SHA512("rsa-sha2-512", "SHA512withRSA", "SHA-512", PivSignature.SHA512_DIGEST_INFO),
+    RSA_SHA256("rsa-sha2-256", "SHA256withRSA", "SHA-256", PivSignature.SHA256_DIGEST_INFO),
+}
 
-/** Key types ConnectBot can use from a PIV slot for SSH, and the SSH algorithm names each one is offered as. */
-internal enum class PivAlgorithm(val keyType: KeyType, val label: String, val sshNames: List<String>) {
-    EC_P256(KeyType.ECCP256, "EC P-256", listOf("ecdsa-sha2-nistp256")),
-    EC_P384(KeyType.ECCP384, "EC P-384", listOf("ecdsa-sha2-nistp384")),
-    ED25519(KeyType.ED25519, "Ed25519", listOf("ssh-ed25519")),
-    RSA_2048(KeyType.RSA2048, "RSA 2048", RSA_SHA2_NAMES),
-    RSA_3072(KeyType.RSA3072, "RSA 3072", RSA_SHA2_NAMES),
-    RSA_4096(KeyType.RSA4096, "RSA 4096", RSA_SHA2_NAMES),
+// SHA-1 ("ssh-rsa") is deliberately not offered: current servers reject it by default.
+private val RSA_SHA2 = listOf(PivSignatureAlgorithm.RSA_SHA512, PivSignatureAlgorithm.RSA_SHA256)
+
+/** Key types ConnectBot can use from a PIV slot for SSH. */
+internal enum class PivAlgorithm(
+    val keyType: KeyType,
+    val label: String,
+    val signatureAlgorithms: List<PivSignatureAlgorithm>,
+) {
+    EC_P256(KeyType.ECCP256, "EC P-256", listOf(PivSignatureAlgorithm.ECDSA_SHA256)),
+    EC_P384(KeyType.ECCP384, "EC P-384", listOf(PivSignatureAlgorithm.ECDSA_SHA384)),
+    ED25519(KeyType.ED25519, "Ed25519", listOf(PivSignatureAlgorithm.ED25519)),
+    RSA_2048(KeyType.RSA2048, "RSA 2048", RSA_SHA2),
+    RSA_3072(KeyType.RSA3072, "RSA 3072", RSA_SHA2),
+    RSA_4096(KeyType.RSA4096, "RSA 4096", RSA_SHA2),
     ;
+
+    val bitSize: Int = keyType.params.bitLength
+    val sshNames: List<String> = signatureAlgorithms.map { it.sshName }
 
     /** The key type name saved with the key, as [org.connectbot.util.SshKeyType.storedName]. */
     val storedType: String get() = when (this) {
@@ -121,34 +141,26 @@ internal object PivSignature {
         data: ByteArray,
         rawSign: (ByteArray) -> ByteArray,
     ): ByteArray {
-        require(sshName in algorithm.sshNames) { "$sshName cannot be signed with ${algorithm.label}" }
-        return when (algorithm) {
-            PivAlgorithm.EC_P256, PivAlgorithm.EC_P384 -> {
-                val bits = if (algorithm == PivAlgorithm.EC_P384) 384 else 256
-                val der = rawSign(MessageDigest.getInstance("SHA-$bits").digest(data))
-                verify("SHA${bits}withECDSA", publicKey, data, der)
-                SshSigning.encodeEcdsaSignature(sshName, der)
-            }
+        val signatureAlgorithm = requireNotNull(algorithm.signatureAlgorithms.firstOrNull { it.sshName == sshName }) {
+            "$sshName cannot be signed with ${algorithm.label}"
+        }
+        val digestOrMessage = signatureAlgorithm.digestName?.let { MessageDigest.getInstance(it).digest(data) } ?: data
+        val input = signatureAlgorithm.digestInfoPrefix?.let { pkcs1Block(it, digestOrMessage, algorithm.bitSize / 8) }
+            ?: digestOrMessage
+        val signature = rawSign(input)
 
-            PivAlgorithm.RSA_2048, PivAlgorithm.RSA_3072, PivAlgorithm.RSA_4096 -> {
-                val sha512 = sshName == "rsa-sha2-512"
-                val digest = MessageDigest.getInstance(if (sha512) "SHA-512" else "SHA-256").digest(data)
-                val block = pkcs1Block(if (sha512) SHA512_DIGEST_INFO else SHA256_DIGEST_INFO, digest, (publicKey as RSAPublicKey).modulus.bitLength() / 8)
-                val signature = rawSign(block)
-                verify(if (sha512) "SHA512withRSA" else "SHA256withRSA", publicKey, data, signature)
-                sshSignatureBlob(sshName, signature)
-            }
+        try {
+            verify(signatureAlgorithm.jcaSignatureName, publicKey, data, signature)
+        } catch (e: NoSuchAlgorithmException) {
+            // Some devices lack an Ed25519 verifier. The server still verifies the signature.
+            if (signatureAlgorithm != PivSignatureAlgorithm.ED25519) throw e
+        }
 
-            PivAlgorithm.ED25519 -> {
-                // The card hashes the message itself.
-                val signature = rawSign(data)
-                try {
-                    verify("Ed25519", publicKey, data, signature)
-                } catch (_: NoSuchAlgorithmException) {
-                    // No Ed25519 verifier on this device; the server verifies the signature anyway.
-                }
-                sshSignatureBlob(sshName, signature)
-            }
+        return when (signatureAlgorithm) {
+            PivSignatureAlgorithm.ECDSA_SHA256, PivSignatureAlgorithm.ECDSA_SHA384 ->
+                SshSigning.encodeEcdsaSignature(sshName, signature)
+
+            else -> sshSignatureBlob(sshName, signature)
         }
     }
 

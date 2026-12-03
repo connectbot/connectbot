@@ -26,7 +26,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.math.BigInteger
 import java.security.KeyPairGenerator
-import java.security.MessageDigest
 import java.security.Signature
 import java.security.interfaces.RSAPrivateKey
 import java.security.spec.ECGenParameterSpec
@@ -73,24 +72,33 @@ class PivAlgorithmTest {
     }
 
     @Test
-    fun pkcs1BlockIsWhatAJcaRsaSignatureSigns() {
-        val pair = rsa(2048)
-        val private = pair.private as RSAPrivateKey
+    fun rsaSigningUsesTheExpectedPkcs1BlockForEverySupportedSize() {
         val message = "message to sign".toByteArray()
-        for ((hash, prefix, jca) in listOf(
-            Triple("SHA-256", PivSignature.SHA256_DIGEST_INFO, "SHA256withRSA"),
-            Triple("SHA-512", PivSignature.SHA512_DIGEST_INFO, "SHA512withRSA"),
+        val variants = listOf("rsa-sha2-256" to "SHA256withRSA", "rsa-sha2-512" to "SHA512withRSA")
+        for ((bits, algorithm) in listOf(
+            2048 to PivAlgorithm.RSA_2048,
+            3072 to PivAlgorithm.RSA_3072,
+            4096 to PivAlgorithm.RSA_4096,
         )) {
-            val block = PivSignature.pkcs1Block(prefix, MessageDigest.getInstance(hash).digest(message), 256)
-            val raw = BigInteger(1, block).modPow(private.privateExponent, private.modulus).toByteArray().takeLast(256).toByteArray()
-            val expected = Signature.getInstance(jca).run {
-                initSign(private)
-                update(message)
-                sign()
+            val pair = rsa(bits)
+            val privateKey = pair.private as RSAPrivateKey
+            val length = bits / 8
+            for ((sshName, jcaName) in variants) {
+                val expected = Signature.getInstance(jcaName).run {
+                    initSign(privateKey)
+                    update(message)
+                    sign()
+                }
+                val blob = PivSignature.sign(algorithm, sshName, pair.public, message) { block ->
+                    assertEquals(length, block.size)
+                    assertEquals(0, block[0].toInt())
+                    assertEquals(1, block[1].toInt())
+                    val raw = BigInteger(1, block).modPow(privateKey.privateExponent, privateKey.modulus)
+                        .toByteArray().takeLast(length).toByteArray()
+                    ByteArray(length).also { raw.copyInto(it, length - raw.size) }
+                }
+                assertArrayEquals("$bits-bit $jcaName", PivSignature.sshSignatureBlob(sshName, expected), blob)
             }
-            assertArrayEquals(jca, expected, if (raw.size < 256) ByteArray(256 - raw.size) + raw else raw)
-            assertEquals(0, block[0].toInt())
-            assertEquals(1, block[1].toInt())
         }
     }
 
