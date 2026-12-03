@@ -50,7 +50,7 @@ jobs:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
   required:
-    name: Publish combined PR check
+    name: Publish combined PR status
     needs: [inputs, sonar]
     if: >-
       !cancelled() &&
@@ -61,7 +61,8 @@ jobs:
     timeout-minutes: 5
     permissions:
       actions: read
-      checks: write
+      checks: read
+      statuses: write
       pull-requests: read
     env:
       GH_TOKEN: ${{ github.token }}
@@ -75,7 +76,7 @@ jobs:
       ARTIFACT_AVAILABLE: ${{ needs.inputs.outputs.available }}
       SONAR_RESULT: ${{ needs.sonar.result }}
     steps:
-      - name: Evaluate and publish the PR check
+      - name: Evaluate and publish the PR status
         run: |
           repo="repos/$GITHUB_REPOSITORY"
           producer="$repo/actions/runs/$PRODUCER_ID"
@@ -142,11 +143,12 @@ jobs:
             exit 0
           fi
 
-          jq -n --arg sha "$HEAD_SHA" --arg conclusion "$conclusion" --arg summary "$summary" \
-            --arg details "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" '
-              {name: "Required (conditional Sonar)", head_sha: $sha, status: "completed",
-               conclusion: $conclusion, details_url: $details,
-               output: {title: "Required PR checks", summary: $summary}}
-            ' | gh api --method POST "$repo/check-runs" --input - --jq .html_url
+          # Commit statuses are independent of GitHub Actions check suites.
+          gh api --method POST "$repo/statuses/$HEAD_SHA" \
+            -f 'context=Required PR policy' \
+            -f "state=$conclusion" \
+            -f "description=$summary" \
+            -f "target_url=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --jq .state
           echo "$summary"
           [[ "$conclusion" == success ]]
