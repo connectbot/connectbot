@@ -2,6 +2,11 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Add ML-DSA-44/Ed25519 composite key generation and public-key authentication. Android exposes no ML-DSA JCA provider, so Bouncy Castle 1.87 is bundled and its provider replaces the obsolete process-local `BC` provider.
+
 ## [1.11.1][1.11.1]
 
 ### Added

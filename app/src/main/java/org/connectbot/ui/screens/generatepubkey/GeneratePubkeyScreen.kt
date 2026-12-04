@@ -175,6 +175,12 @@ fun GeneratePubkeyScreenContent(
                 selected = uiState.keyType == KeyType.ED25519,
                 onClick = { onKeyTypeChange(KeyType.ED25519) },
             )
+            KeyTypeOption(
+                label = stringResource(R.string.pubkey_type_mldsa),
+                selected = uiState.keyType == KeyType.MLDSA44_ED25519,
+                onClick = { onKeyTypeChange(KeyType.MLDSA44_ED25519) },
+                enabled = uiState.mldsaAvailable,
+            )
 
             Spacer(modifier = Modifier.height(16.dp))
 

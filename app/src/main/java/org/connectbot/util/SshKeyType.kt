@@ -25,6 +25,7 @@ enum class SshKeyType(
     DSA("DSA", "DSA"),
     EC("EC", "EC"),
     ED25519("Ed25519", "Ed25519"),
+    MLDSA44_ED25519("MLDSA44-Ed25519", "MLDSA44-Ed25519-SHA512"),
     LEGACY_IMPORTED("IMPORTED", null),
     ;
 
@@ -41,6 +42,8 @@ enum class SshKeyType(
             // Keys imported before the OID was mapped were stored under it.
             "ed25519", "eddsa", "ssh-ed25519", ED25519_OID -> ED25519
 
+            "mldsa44-ed25519", "mldsa44-ed25519-sha512", "ssh-mldsa44-ed25519" -> MLDSA44_ED25519
+
             "imported" -> LEGACY_IMPORTED
 
             else -> if (normalizedValue?.startsWith("ecdsa-sha2-") == true) EC else null
@@ -50,6 +53,7 @@ enum class SshKeyType(
             "ssh-rsa", "rsa-sha2-256", "rsa-sha2-512" -> RSA
             "ssh-dss" -> DSA
             "ssh-ed25519" -> ED25519
+            "ssh-mldsa44-ed25519" -> MLDSA44_ED25519
             else -> if (value.startsWith("ecdsa-sha2-")) EC else null
         }
 
@@ -62,6 +66,8 @@ enum class SshKeyType(
 
             // Some providers name Ed25519 keys by their OID.
             "ed25519", "eddsa", ED25519_OID -> ED25519
+
+            "mldsa44-ed25519-sha512", "ssh-mldsa44-ed25519" -> MLDSA44_ED25519
 
             else -> null
         }
