@@ -63,6 +63,29 @@ class CryptoPolicyPersistenceTest {
     }
 
     @Test
+    fun exportPreservesPinnedDefaultAndOldImportsInherit() = runTest {
+        val database = Room.inMemoryDatabaseBuilder(context, ConnectBotDatabase::class.java).allowMainThreadQueries().build()
+        val imported = Room.inMemoryDatabaseBuilder(context, ConnectBotDatabase::class.java).allowMainThreadQueries().build()
+        try {
+            database.hostDao().insert(Host(nickname = "Pinned", hostname = "pinned.example.com", crypto = HostCryptoConfig(overrideDefault = true)))
+            database.hostDao().insert(Host(nickname = "Inherited", hostname = "inherited.example.com"))
+            val json = JSONObject(HostConfigJson.exportToJson(context, database).first)
+            val hosts = json.getJSONArray("hosts")
+            for (index in 0 until hosts.length()) {
+                val row = hosts.getJSONObject(index)
+                if (row.getString("nickname") == "Inherited") row.remove("crypto.overrideDefault")
+            }
+            HostConfigJson.importFromJson(context, imported, json.toString())
+            val restored = imported.hostDao().getAll().associateBy(Host::nickname)
+            assertFalse(restored.getValue("Pinned").crypto.usesGlobalPolicy)
+            assertTrue(restored.getValue("Inherited").crypto.usesGlobalPolicy)
+        } finally {
+            imported.close()
+            database.close()
+        }
+    }
+
+    @Test
     fun version15MigrationInheritsDefaultAndRefreshesExistingSyncTrigger() = runTest {
         val name = "crypto-policy-migration-test"
         context.deleteDatabase(name)

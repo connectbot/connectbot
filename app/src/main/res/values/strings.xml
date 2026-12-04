@@ -1858,6 +1858,20 @@
 
     <!-- Cryptographic policy editor: policy title. -->
     <string name="crypto_policy_title">Cryptographic policy</string>
+    <!-- Title of the notice shown when a Custom SSH policy excludes new algorithms. -->
+    <string name="crypto_policy_notice_title">New SSH algorithms</string>
+    <!-- Explanation shown above the affected Custom policies in the notice. -->
+    <string name="crypto_policy_notice_summary">Your Custom policies exclude these new algorithms that Default enables.</string>
+    <!-- Opens the global or host policy named in the argument. -->
+    <string name="crypto_policy_notice_review">Review %1$s</string>
+    <!-- Global SSH policy row and editor title in Security settings. -->
+    <string name="pref_ssh_crypto_policy_title">SSH cryptographic policy</string>
+    <!-- Host policy picker choice that follows the policy in Settings. -->
+    <string name="crypto_policy_use_global">Use global setting</string>
+    <!-- Host policy summary. The argument is the current policy name from Settings. -->
+    <string name="crypto_policy_inherited_summary">Follows the global policy (%1$s).</string>
+    <!-- Error when a global policy cannot be saved. -->
+    <string name="crypto_policy_save_failed">Could not save this cryptographic policy. Check the algorithm selections and minimum key sizes.</string>
     <!-- Name of the standard SSH cryptographic policy in the host editor and connection details. -->
     <string name="crypto_policy_default">Default</string>
     <!-- Name of the stronger SSH cryptographic policy in the host editor and connection details. -->

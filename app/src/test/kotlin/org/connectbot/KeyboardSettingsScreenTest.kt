@@ -151,6 +151,8 @@ class KeyboardSettingsScreenTest {
 
     private fun click(resource: Int) {
         val nodes = rule.onAllNodes(hasText(rule.activity.getString(resource)) or hasContentDescription(rule.activity.getString(resource)))
+        // The database write can finish before Compose exposes the corresponding action.
+        rule.waitUntil(5000) { nodes.fetchSemanticsNodes().isNotEmpty() }
         val node = nodes[nodes.fetchSemanticsNodes().lastIndex]
         if (runCatching { node.assertIsDisplayed() }.isFailure) node.performScrollTo()
         // Room-backed usage checks can keep actions disabled after Compose becomes idle.

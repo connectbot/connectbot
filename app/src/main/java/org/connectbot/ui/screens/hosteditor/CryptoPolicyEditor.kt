@@ -109,14 +109,19 @@ internal fun CryptoPolicyEditor(
     onResolve: suspend (HostCryptoConfig) -> SshCryptoPolicy?,
     defaultMinimumRsaBits: Int? = null,
     defaultMinimumDhBits: Int? = null,
+    globalPolicy: HostCryptoConfig? = null,
+    enabled: Boolean = true,
 ) {
     var editing by rememberSaveable { mutableStateOf<String?>(null) }
-    val policies = listOf("DEFAULT", "FUTURE", "FIPS", "LEGACY", "CUSTOM")
+    val presets = listOf("DEFAULT", "FUTURE", "FIPS", "LEGACY", "CUSTOM")
+    val policies = if (globalPolicy == null) presets else listOf("INHERIT") + presets
+    val selected = if (globalPolicy != null && config.usesGlobalPolicy) "INHERIT" else config.preset
+    val effective = globalPolicy?.let(config::effectivePolicy) ?: config
     val resolve by rememberUpdatedState(onResolve)
     var selectedPolicy by remember { mutableStateOf<SshCryptoPolicy?>(null) }
-    LaunchedEffect(config, catalog) {
+    LaunchedEffect(effective, catalog) {
         selectedPolicy = try {
-            resolve(config)
+            resolve(effective)
         } catch (e: Exception) {
             currentCoroutineContext().ensureActive()
             null
@@ -124,23 +129,32 @@ internal fun CryptoPolicyEditor(
     }
     Column {
         PolicyChoice(
-            value = config.preset,
+            value = selected,
+            enabled = enabled,
             options = policies,
             label = stringResource(R.string.crypto_policy_title),
             display = { policyLabel(it) },
-            subtitle = { policySubtitle(it) },
-            onSelect = { onChange(config.copy(preset = it)) },
+            subtitle = {
+                if (it == "INHERIT" && globalPolicy != null) policyLabel(globalPolicy.preset) else policySubtitle(it)
+            },
+            onSelect = {
+                onChange(config.copy(preset = if (it == "INHERIT") "DEFAULT" else it, overrideDefault = globalPolicy != null && it == "DEFAULT"))
+            },
         )
         Text(
-            stringResource(
-                when (config.preset) {
-                    "FUTURE" -> R.string.crypto_policy_future_summary
-                    "FIPS" -> R.string.crypto_policy_fips_summary
-                    "LEGACY" -> R.string.crypto_policy_legacy_summary
-                    "CUSTOM" -> R.string.crypto_policy_custom_summary
-                    else -> R.string.crypto_policy_default_summary
-                },
-            ),
+            if (selected == "INHERIT" && globalPolicy != null) {
+                stringResource(R.string.crypto_policy_inherited_summary, policyLabel(globalPolicy.preset))
+            } else {
+                stringResource(
+                    when (config.preset) {
+                        "FUTURE" -> R.string.crypto_policy_future_summary
+                        "FIPS" -> R.string.crypto_policy_fips_summary
+                        "LEGACY" -> R.string.crypto_policy_legacy_summary
+                        "CUSTOM" -> R.string.crypto_policy_custom_summary
+                        else -> R.string.crypto_policy_default_summary
+                    },
+                )
+            },
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(vertical = 8.dp),
         )
@@ -151,10 +165,10 @@ internal fun CryptoPolicyEditor(
             minLines = 1,
         )
         if (config.preset == "CUSTOM") {
-            CryptoMinimumField(config.minimumRsaBits, R.string.crypto_minimum_rsa, false, defaultMinimumRsaBits) { onChange(config.copy(minimumRsaBits = it)) }
-            CryptoMinimumField(config.minimumDhBits, R.string.crypto_minimum_dh, true, defaultMinimumDhBits) { onChange(config.copy(minimumDhBits = it)) }
+            CryptoMinimumField(config.minimumRsaBits, R.string.crypto_minimum_rsa, false, defaultMinimumRsaBits, enabled) { onChange(config.copy(minimumRsaBits = it)) }
+            CryptoMinimumField(config.minimumDhBits, R.string.crypto_minimum_dh, true, defaultMinimumDhBits, enabled) { onChange(config.copy(minimumDhBits = it)) }
             AlgorithmCategory.entries.forEach { category ->
-                TextButton(onClick = { editing = category.name }, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.small) {
+                TextButton(enabled = enabled, onClick = { editing = category.name }, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.small) {
                     Column(Modifier.fillMaxWidth()) {
                         Text(stringResource(category.titleRes()))
                         Text(config.expression(category) ?: stringResource(R.string.crypto_mode_default), style = MaterialTheme.typography.bodySmall)
@@ -181,7 +195,7 @@ internal fun CryptoPolicyEditor(
 }
 
 @Composable
-private fun policyLabel(policy: String): String = cryptoPolicyTitleRes(policy)?.let { stringResource(it) } ?: policy
+internal fun policyLabel(policy: String): String = cryptoPolicyTitleRes(policy)?.let { stringResource(it) } ?: policy
 
 @Composable
 private fun policySubtitle(policy: String): String = stringResource(
@@ -195,12 +209,13 @@ private fun policySubtitle(policy: String): String = stringResource(
 )
 
 @Composable
-private fun CryptoMinimumField(value: Int?, label: Int, dh: Boolean, inheritedMinimum: Int?, onChange: (Int?) -> Unit) {
+private fun CryptoMinimumField(value: Int?, label: Int, dh: Boolean, inheritedMinimum: Int?, enabled: Boolean, onChange: (Int?) -> Unit) {
     var text by rememberSaveable { mutableStateOf(value?.toString().orEmpty()) }
     val parsed = text.toIntOrNull()
     val invalid = text.isNotEmpty() && (parsed == null || parsed < 1024 || (dh && parsed > 8192))
     OutlinedTextField(
         value = text,
+        enabled = enabled,
         onValueChange = {
             text = it
             onChange(if (it.isEmpty()) null else it.toIntOrNull() ?: -1)
@@ -217,16 +232,17 @@ private fun CryptoMinimumField(value: Int?, label: Int, dh: Boolean, inheritedMi
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PolicyChoice(value: String, options: List<String>, label: String, display: @Composable (String) -> String, subtitle: (@Composable (String) -> String)? = null, onSelect: (String) -> Unit) {
+private fun PolicyChoice(value: String, options: List<String>, label: String, display: @Composable (String) -> String, subtitle: (@Composable (String) -> String)? = null, enabled: Boolean = true, onSelect: (String) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
         OutlinedTextField(
             value = display(value),
+            enabled = enabled,
             onValueChange = {},
             readOnly = true,
             label = { Text(label) },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) },
-            modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth(),
+            modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled = enabled).fillMaxWidth(),
         )
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             options.forEach { option ->

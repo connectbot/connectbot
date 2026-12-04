@@ -80,6 +80,25 @@ class SshCryptoPolicyTransportTest {
     }
 
     @Test
+    fun inheritedCustomIsUsedInDiagnosticsAndHostKeyOrdering() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        val dispatchers = CoroutineDispatchers(dispatcher, dispatcher, dispatcher)
+        val inherited = Host(hostname = "jump")
+        val pinned = Host(hostname = "destination", crypto = HostCryptoConfig(overrideDefault = true))
+        val global = HostCryptoConfig(preset = "CUSTOM", hostKey = "ssh-ed25519", minimumRsaBits = 4096)
+        val ssh = SSH(pinned, null, null)
+        val effective = inherited.crypto.effectivePolicy(global)
+        val policy = checkNotNull(ssh.resolveCryptoPolicy(inherited, dispatchers, effective))
+        ssh.resolveCryptoPolicy(pinned, dispatchers, pinned.crypto.effectivePolicy(global))
+
+        val details = ssh.getSshPolicyDetails().associateBy { it.host }
+        assertEquals("CUSTOM", details.getValue("jump").preset)
+        assertEquals(4096, details.getValue("jump").minimumRsaBits)
+        assertEquals("ssh-ed25519", ssh.policyHostKeyOrder(inherited, policy, effective))
+        assertEquals("DEFAULT", details.getValue("destination").preset)
+    }
+
+    @Test
     fun invalidPresetRetainsFailureAndReportsItToTheTerminal() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val context = ApplicationProvider.getApplicationContext<Context>()

@@ -33,7 +33,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CheckCircle
@@ -86,6 +88,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.toColorInt
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -104,6 +107,7 @@ import org.connectbot.ui.components.ShortcutCustomizationDialog
 import org.connectbot.ui.components.TextInputAlertDialog
 import org.connectbot.ui.theme.ConnectBotTheme
 import org.connectbot.util.IconStyle
+import org.connectbot.util.titleRes
 import java.io.IOException
 import java.util.UUID
 
@@ -126,6 +130,7 @@ fun HostListScreen(
     makingShortcut: Boolean = false,
     onSelectShortcut: (Host, String?, IconStyle) -> Unit = { _, _, _ -> },
     viewModel: HostListViewModel = hiltViewModel(),
+    onReviewCryptoPolicy: (Host?) -> Unit = {},
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -137,6 +142,13 @@ fun HostListScreen(
 
     val uiState by viewModel.uiState.collectAsState()
     val scope = rememberCoroutineScope()
+    val cryptoNotice by viewModel.cryptoPolicyNotice.collectAsState()
+    if (!makingShortcut) {
+        LifecycleResumeEffect(viewModel) {
+            val job = scope.launch { viewModel.checkCryptoPolicyNotice() }
+            onPauseOrDispose { job.cancel() }
+        }
+    }
 
     // File picker for export
     val exportLauncher = rememberLauncherForActivityResult(
@@ -252,6 +264,19 @@ fun HostListScreen(
             onDismiss = viewModel::dismissStartupKeyPrompt,
             onProvidePassword = viewModel::submitStartupKeyPassword,
         )
+    }
+
+    if (!makingShortcut && uiState.startupKeyPrompt == null) {
+        cryptoNotice?.let { notice ->
+            CryptoPolicyNoticeDialog(
+                notice,
+                onDismiss = viewModel::dismissCryptoPolicyNotice,
+                onReview = { host ->
+                    viewModel.reviewCryptoPolicy()
+                    onReviewCryptoPolicy(host)
+                },
+            )
+        }
     }
 
     HostListScreenContent(
@@ -1014,5 +1039,31 @@ private fun StartupKeyPasswordDialog(
         },
         isError = wrongPassword,
         isPassword = true,
+    )
+}
+
+@Composable
+private fun CryptoPolicyNoticeDialog(notice: CryptoPolicyNotice, onDismiss: () -> Unit, onReview: (Host?) -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.crypto_policy_notice_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(stringResource(R.string.crypto_policy_notice_summary))
+                notice.exclusions.forEach { exclusion ->
+                    val name = exclusion.host?.let { it.nickname.ifBlank { it.hostname } }
+                        ?: stringResource(R.string.pref_ssh_crypto_policy_title)
+                    Text(name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 16.dp))
+                    exclusion.algorithms.forEach { (category, algorithms) ->
+                        Text(stringResource(category.titleRes()), style = MaterialTheme.typography.labelMedium)
+                        Text(algorithms.joinToString(", "))
+                    }
+                    TextButton(onClick = { onReview(exclusion.host) }) {
+                        Text(stringResource(R.string.crypto_policy_notice_review, name))
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.button_ok)) } },
     )
 }

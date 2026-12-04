@@ -59,11 +59,13 @@ import org.connectbot.util.CryptoProviderState
 import org.connectbot.util.HostConstants
 import org.connectbot.util.InstallMosh
 import org.connectbot.util.SecurePasswordStorage
+import org.connectbot.util.readGlobalCryptoPolicy
 import java.util.UUID
 import javax.inject.Inject
 
 data class HostEditorUiState(
     val crypto: HostCryptoConfig = HostCryptoConfig(),
+    val globalCrypto: HostCryptoConfig = HostCryptoConfig(),
     val algorithmCatalog: Map<AlgorithmCategory, List<SshAlgorithm>> = emptyMap(),
     val algorithmDefaults: Map<AlgorithmCategory, List<String>> = emptyMap(),
     val defaultMinimumRsaBits: Int? = null,
@@ -299,6 +301,7 @@ class HostEditorViewModel @Inject constructor(
     }
 
     fun refreshAlgorithms() {
+        _uiState.update { it.copy(globalCrypto = prefs.readGlobalCryptoPolicy()) }
         viewModelScope.launch {
             try {
                 CryptoProviderState.ensureLoaded(context, dispatchers)
