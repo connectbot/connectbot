@@ -40,7 +40,14 @@ data class HostCryptoConfig(
     val minimumRsaBits: Int? = null,
     @ColumnInfo(name = "minimum_dh_bits")
     val minimumDhBits: Int? = null,
+    @ColumnInfo(name = "crypto_override_default", defaultValue = "0")
+    val overrideDefault: Boolean = false,
 ) : java.io.Serializable {
+    val usesGlobalPolicy: Boolean
+        get() = preset == "DEFAULT" && !overrideDefault
+
+    fun effectivePolicy(globalPolicy: HostCryptoConfig): HostCryptoConfig = if (usesGlobalPolicy) globalPolicy else this
+
     fun expression(category: AlgorithmCategory): String? = when (category) {
         AlgorithmCategory.KEX -> kex
         AlgorithmCategory.CIPHER -> cipher

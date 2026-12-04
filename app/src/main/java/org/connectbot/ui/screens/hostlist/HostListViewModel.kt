@@ -24,6 +24,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -37,13 +38,20 @@ import org.connectbot.R
 import org.connectbot.data.EntityIds
 import org.connectbot.data.HostRepository
 import org.connectbot.data.entity.Host
+import org.connectbot.data.entity.HostCryptoConfig
 import org.connectbot.data.entity.Pubkey
 import org.connectbot.di.CoroutineDispatchers
 import org.connectbot.service.DisconnectReason
 import org.connectbot.service.ServiceError
 import org.connectbot.service.SessionAttentionState
 import org.connectbot.service.TerminalManager
+import org.connectbot.sshlib.AlgorithmCategory
+import org.connectbot.sshlib.SshCryptoPolicy
+import org.connectbot.sshlib.SshException
+import org.connectbot.util.CryptoProviderState
 import org.connectbot.util.PreferenceConstants
+import org.connectbot.util.readGlobalCryptoPolicy
+import timber.log.Timber
 import java.util.UUID
 import javax.inject.Inject
 
@@ -88,6 +96,71 @@ class HostListViewModel @Inject constructor(
     private val dispatchers: CoroutineDispatchers,
     private val sharedPreferences: SharedPreferences,
 ) : ViewModel() {
+
+    private val _cryptoPolicyNotice = MutableStateFlow<CryptoPolicyNotice?>(null)
+    internal val cryptoPolicyNotice = _cryptoPolicyNotice.asStateFlow()
+
+    internal suspend fun checkCryptoPolicyNotice() {
+        try {
+            CryptoProviderState.ensureLoaded(context, dispatchers)
+            withContext(dispatchers.default) {
+                updateCryptoPolicyNotice(SshCryptoPolicy.resolve().algorithms)
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Timber.w(e, "Could not check for SSH algorithm additions")
+        }
+    }
+
+    internal suspend fun updateCryptoPolicyNotice(defaults: Map<AlgorithmCategory, List<String>>) {
+        val current = defaultAlgorithmIds(defaults)
+        val saved = sharedPreferences.getStringSet(CRYPTO_DEFAULTS_PREF, null)
+        val seen = saved ?: current.intersect(originalDefaultAlgorithms)
+        val added = current - seen
+        val exclusions = if (added.isEmpty()) {
+            emptyList()
+        } else {
+            val hosts = withContext(dispatchers.io) { repository.getHosts() }
+            val global = sharedPreferences.readGlobalCryptoPolicy()
+            buildList<CryptoPolicyExclusions> {
+                fun checkCustom(host: Host?, config: HostCryptoConfig) {
+                    if (config.preset != "CUSTOM") return
+                    val custom = try {
+                        config.resolve()
+                    } catch (e: SshException) {
+                        Timber.w(e, "Could not resolve saved Custom policy for upgrade notice")
+                        return
+                    }
+                    val excluded = newlyExcludedAlgorithms(added, defaults, custom.algorithms)
+                    if (excluded.isNotEmpty()) add(CryptoPolicyExclusions(host, excluded))
+                }
+                checkCustom(null, global)
+                hosts.filter { !it.isTemporary && (it.protocol == "ssh" || it.protocol == "mosh") }
+                    .forEach { checkCustom(it, it.crypto) }
+            }
+        }
+        val notice = if (exclusions.isEmpty()) null else CryptoPolicyNotice(exclusions, seen + current)
+        val acknowledged = if (notice == null) seen + current else seen
+        if (acknowledged != saved) {
+            sharedPreferences.edit {
+                putStringSet(CRYPTO_DEFAULTS_PREF, acknowledged)
+                // The old catalog included opt-in and unavailable algorithms.
+                remove("acknowledgedSshAlgorithmCatalog")
+            }
+        }
+        _cryptoPolicyNotice.value = notice
+    }
+
+    internal fun reviewCryptoPolicy() {
+        _cryptoPolicyNotice.value = null
+    }
+
+    internal fun dismissCryptoPolicyNotice() {
+        val notice = _cryptoPolicyNotice.value ?: return
+        sharedPreferences.edit { putStringSet(CRYPTO_DEFAULTS_PREF, notice.defaultsToAcknowledge) }
+        _cryptoPolicyNotice.value = null
+    }
 
     private var terminalManager: TerminalManager? = null
     private val _uiState = MutableStateFlow(
@@ -371,6 +444,8 @@ class HostListViewModel @Inject constructor(
         manager.dismissPendingStartupKey(pubkey)
     }
 }
+
+private const val CRYPTO_DEFAULTS_PREF = "acknowledgedSshDefaultAlgorithms"
 
 internal fun SessionAttentionState.connectionState(): ConnectionState = when {
     reason == DisconnectReason.AUTH_FAIL -> ConnectionState.ERROR

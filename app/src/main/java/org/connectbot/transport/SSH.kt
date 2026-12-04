@@ -44,6 +44,7 @@ import org.connectbot.R
 import org.connectbot.ctap2.Fido2Algorithm
 import org.connectbot.data.entity.Fido2Transport
 import org.connectbot.data.entity.Host
+import org.connectbot.data.entity.HostCryptoConfig
 import org.connectbot.data.entity.KeyStorageType
 import org.connectbot.data.entity.PortForward
 import org.connectbot.data.entity.Pubkey
@@ -93,6 +94,7 @@ import org.connectbot.util.PubkeyConstants
 import org.connectbot.util.PubkeyUtils
 import org.connectbot.util.SshKeyType
 import org.connectbot.util.UrlUtils
+import org.connectbot.util.readGlobalCryptoPolicy
 import org.connectbot.util.titleRes
 import timber.log.Timber
 import java.io.IOException
@@ -157,11 +159,15 @@ open class SSH : AbsTransport {
         outputPolicyWarnings(currentHost, additional)
     }
 
-    internal suspend fun resolveCryptoPolicy(currentHost: Host, dispatchers: CoroutineDispatchers): SshCryptoPolicy? = try {
-        val policy = withContext(dispatchers.default) { currentHost.crypto.resolve() }
+    internal suspend fun resolveCryptoPolicy(
+        currentHost: Host,
+        dispatchers: CoroutineDispatchers,
+        crypto: HostCryptoConfig = currentHost.crypto,
+    ): SshCryptoPolicy? = try {
+        val policy = withContext(dispatchers.default) { crypto.resolve() }
         val emptyCategory = policy.algorithms.entries.firstOrNull { it.value.isEmpty() }?.key
         val error = emptyCategory?.let { manager?.res?.getString(R.string.crypto_no_algorithms, manager?.res?.getString(it.titleRes())) ?: "No usable algorithms: $it" }
-        policyDetails[currentHost.id] = SshPolicyDetails(currentHost.nickname.ifBlank { currentHost.hostname }, currentHost.crypto.preset, policy.minimumRsaBits, policy.minimumDhBits, policy.warnings, error)
+        policyDetails[currentHost.id] = SshPolicyDetails(currentHost.nickname.ifBlank { currentHost.hostname }, crypto.preset, policy.minimumRsaBits, policy.minimumDhBits, policy.warnings, error)
         outputPolicyWarnings(currentHost, policy.warnings)
         if (error != null) {
             bridge?.outputLine(error)
@@ -172,14 +178,14 @@ open class SSH : AbsTransport {
     } catch (e: Exception) {
         currentCoroutineContext().ensureActive()
         val error = manager?.res?.getString(R.string.crypto_policy_failed, currentHost.nickname.ifBlank { currentHost.hostname }, e.message.orEmpty()) ?: e.message.orEmpty()
-        policyDetails[currentHost.id] = SshPolicyDetails(currentHost.hostname, currentHost.crypto.preset, error = error)
+        policyDetails[currentHost.id] = SshPolicyDetails(currentHost.hostname, crypto.preset, error = error)
         bridge?.outputLine(error)
         null
     }
 
-    private fun policyHostKeyOrder(currentHost: Host, policy: SshCryptoPolicy): String {
+    internal fun policyHostKeyOrder(currentHost: Host, policy: SshCryptoPolicy, crypto: HostCryptoConfig = currentHost.crypto): String {
         val names = policy.algorithms.getValue(AlgorithmCategory.HOST_KEY)
-        val expression = currentHost.crypto.takeIf { it.preset == "CUSTOM" }?.hostKey
+        val expression = crypto.takeIf { it.preset == "CUSTOM" }?.hostKey
         if (expression.isNullOrBlank()) return preferredHostKeyAlgorithms(currentHost, names.joinToString(","))
         val rules = expression.split(',').map { it.trim() }
         if (rules.first().first() !in "^+-") return names.joinToString(",")
@@ -975,10 +981,11 @@ open class SSH : AbsTransport {
         }
     }
 
-    private suspend fun connectToJumpHost(jumpHost: Host, destination: Host, jumpTransportFactory: TransportFactory?, dispatchers: CoroutineDispatchers): TransportFactory? {
+    private suspend fun connectToJumpHost(jumpHost: Host, destination: Host, jumpTransportFactory: TransportFactory?, dispatchers: CoroutineDispatchers, globalCrypto: HostCryptoConfig): TransportFactory? {
         bridge?.outputLine(manager?.res?.getString(R.string.terminal_connecting_via_jump, jumpHost.nickname))
 
-        val policy = resolveCryptoPolicy(jumpHost, dispatchers) ?: return null
+        val crypto = jumpHost.crypto.effectivePolicy(globalCrypto)
+        val policy = resolveCryptoPolicy(jumpHost, dispatchers, crypto) ?: return null
         val config = SshClientConfig {
             // Interactive host-key approval and slow servers must not have a fixed deadline.
             handshakeTimeoutMs = 0L
@@ -990,7 +997,7 @@ open class SSH : AbsTransport {
                 this.host = jumpHost.hostname
                 this.port = jumpHost.port
             }
-            this.hostKeyAlgorithms = policyHostKeyOrder(jumpHost, policy)
+            this.hostKeyAlgorithms = policyHostKeyOrder(jumpHost, policy, crypto)
             this.hostKeyVerifier = ConnectBotHostKeyVerifier(jumpHost)
             this.enableCompression = jumpHost.compression
             this.ipVersion = parseIpVersion(jumpHost.ipVersion, jumpHost.hostname)
@@ -1183,6 +1190,7 @@ open class SSH : AbsTransport {
         jumpFailureReason = DisconnectReason.IO_ERROR
         val currentHost = host ?: return
 
+        val globalCrypto = manager?.prefs?.readGlobalCryptoPolicy() ?: HostCryptoConfig()
         val jumpHosts = try {
             resolveJumpHostChain(currentHost) { manager?.hostRepository?.findHostByIdBlocking(it) }
         } catch (e: JumpHostChainException) {
@@ -1193,14 +1201,15 @@ open class SSH : AbsTransport {
         var transportFactory: TransportFactory? = null
         for (index in jumpHosts.indices.reversed()) {
             val destination = if (index == 0) currentHost else jumpHosts[index - 1]
-            transportFactory = connectToJumpHost(jumpHosts[index], destination, transportFactory, dispatchers) ?: run {
+            transportFactory = connectToJumpHost(jumpHosts[index], destination, transportFactory, dispatchers, globalCrypto) ?: run {
                 close()
                 if (bridge?.isDisconnected != true) onDisconnect(jumpFailureReason)
                 return
             }
         }
 
-        val policy = resolveCryptoPolicy(currentHost, dispatchers) ?: run {
+        val crypto = currentHost.crypto.effectivePolicy(globalCrypto)
+        val policy = resolveCryptoPolicy(currentHost, dispatchers, crypto) ?: run {
             close()
             onDisconnect()
             return
@@ -1216,7 +1225,7 @@ open class SSH : AbsTransport {
                 this.host = currentHost.hostname
                 this.port = currentHost.port
             }
-            this.hostKeyAlgorithms = policyHostKeyOrder(currentHost, policy)
+            this.hostKeyAlgorithms = policyHostKeyOrder(currentHost, policy, crypto)
             this.hostKeyVerifier = ConnectBotHostKeyVerifier(currentHost)
             this.enableCompression = compressionEnabled
             this.ipVersion = parseIpVersion(currentHost.ipVersion, currentHost.hostname)

@@ -84,6 +84,7 @@ import java.util.UUID
  * - Version 19: Added FIDO2 credential fields to pubkeys (AutoMigration)
  * - Version 20: Added PIV slot to pubkeys, accepting both shipped version-19 layouts (manual migration)
  * - Version 21: Store automatic Mosh locale selection as an empty string (AutoMigration)
+ * - Version 22: Distinguish an explicit Default cryptographic policy from inheritance (AutoMigration)
  * - Future versions: Use Room AutoMigration when possible for simple schema changes
  *
  * Security Considerations:
@@ -105,7 +106,7 @@ import java.util.UUID
         KeyboardMacro::class,
         KeyboardSettings::class,
     ],
-    version = 21,
+    version = 22,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
@@ -124,6 +125,7 @@ import java.util.UUID
         AutoMigration(from = 17, to = 18),
         AutoMigration(from = 18, to = 19),
         AutoMigration(from = 20, to = 21, spec = ConnectBotDatabase.LocaleMigration::class),
+        AutoMigration(from = 21, to = 22),
     ],
 )
 @TypeConverters(Converters::class)

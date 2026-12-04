@@ -43,12 +43,16 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.connectbot.BuildConfig
+import org.connectbot.R
 import org.connectbot.data.EntityIds
 import org.connectbot.data.ProfileRepository
+import org.connectbot.data.entity.HostCryptoConfig
 import org.connectbot.data.entity.Profile
 import org.connectbot.di.CoroutineDispatchers
 import org.connectbot.service.ConnectionNotifier
+import org.connectbot.sshlib.SshCryptoPolicy
 import org.connectbot.terminal.ImeShortcutInputMode
+import org.connectbot.util.CryptoProviderState
 import org.connectbot.util.LanguageDownloadState
 import org.connectbot.util.LanguagePackManager
 import org.connectbot.util.LocalFontProvider
@@ -56,11 +60,15 @@ import org.connectbot.util.PreferenceConstants
 import org.connectbot.util.TerminalFontProvider
 import org.connectbot.util.ThemeMode
 import org.connectbot.util.isNotificationPermissionGranted
+import org.connectbot.util.readGlobalCryptoPolicy
+import org.connectbot.util.titleRes
+import org.connectbot.util.writeGlobalCryptoPolicy
 import timber.log.Timber
 import java.util.UUID
 import javax.inject.Inject
 
 data class SettingsUiState(
+    val globalCrypto: HostCryptoConfig = HostCryptoConfig(),
     val zmodem: Boolean = true,
     val authOnLaunch: Boolean = false,
     val canAuthenticate: Boolean = false,
@@ -209,6 +217,7 @@ class SettingsViewModel @Inject constructor(
             BiometricManager.BIOMETRIC_SUCCESS
 
         return SettingsUiState(
+            globalCrypto = prefs.readGlobalCryptoPolicy(),
             zmodem = prefs.getBoolean(PreferenceConstants.ZMODEM, true),
             authOnLaunch = prefs.getBoolean(PreferenceConstants.AUTH_ON_LAUNCH, false),
             canAuthenticate = canAuthenticate,
@@ -248,6 +257,25 @@ class SettingsViewModel @Inject constructor(
             language = currentLanguage,
             defaultProfileId = EntityIds.parse(prefs.getString("defaultProfileId", null)),
         )
+    }
+
+    internal suspend fun loadCryptoOptions() = withContext(dispatchers.default) {
+        CryptoProviderState.ensureLoaded(context, dispatchers)
+        SshCryptoPolicy.catalog() to SshCryptoPolicy.resolve()
+    }
+
+    internal suspend fun resolveCrypto(policy: HostCryptoConfig) = withContext(dispatchers.default) {
+        CryptoProviderState.ensureLoaded(context, dispatchers)
+        policy.resolve()
+    }
+
+    internal suspend fun saveGlobalCrypto(policy: HostCryptoConfig): String? {
+        val resolved = resolveCrypto(policy)
+        val empty = resolved.algorithms.entries.firstOrNull { it.value.isEmpty() }
+        if (empty != null) return context.getString(R.string.crypto_no_algorithms, context.getString(empty.key.titleRes()))
+        prefs.writeGlobalCryptoPolicy(policy)
+        _uiState.update { it.copy(globalCrypto = policy) }
+        return null
     }
 
     fun updateAuthOnLaunch(value: Boolean) {

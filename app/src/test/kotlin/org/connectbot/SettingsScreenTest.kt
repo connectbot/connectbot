@@ -20,6 +20,8 @@ package org.connectbot
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
@@ -38,9 +40,13 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
+import kotlinx.coroutines.CompletableDeferred
 import org.connectbot.data.EntityIds
+import org.connectbot.data.entity.HostCryptoConfig
 import org.connectbot.data.entity.Profile
+import org.connectbot.sshlib.SshCryptoPolicy
 import org.connectbot.terminal.ImeShortcutInputMode
+import org.connectbot.ui.screens.settings.GlobalCryptoEditorDialog
 import org.connectbot.ui.screens.settings.SettingsScreen
 import org.connectbot.ui.screens.settings.SettingsScreenContent
 import org.connectbot.ui.screens.settings.SettingsUiState
@@ -69,6 +75,61 @@ class SettingsScreenTest {
     @Before
     fun setUp() {
         hiltRule.inject()
+    }
+
+    @Test
+    fun globalCryptoFieldsStayDisabledUntilSaveFinishes() {
+        val result = CompletableDeferred<String?>()
+        val defaults = SshCryptoPolicy.resolve()
+        val activity = composeTestRule.activity
+        composeTestRule.setContent {
+            ConnectBotTheme {
+                GlobalCryptoEditorDialog(
+                    initial = HostCryptoConfig(preset = "CUSTOM"),
+                    loadOptions = { SshCryptoPolicy.catalog() to defaults },
+                    resolvePolicy = { defaults },
+                    savePolicy = { result.await() },
+                    onDismiss = {},
+                )
+            }
+        }
+
+        composeTestRule.onNodeWithText(activity.getString(R.string.editor_save)).performClick()
+        val rsa = composeTestRule.onNodeWithText(activity.getString(R.string.crypto_minimum_rsa))
+        val dh = composeTestRule.onNodeWithText(activity.getString(R.string.crypto_minimum_dh))
+        val preset = composeTestRule.onNodeWithText(activity.getString(R.string.crypto_policy_title))
+        val algorithms = composeTestRule.onNodeWithText(activity.getString(R.string.crypto_category_kex))
+        rsa.assertIsNotEnabled()
+        dh.assertIsNotEnabled()
+        preset.assertIsNotEnabled()
+        algorithms.assertIsNotEnabled()
+
+        composeTestRule.runOnIdle { result.complete("Try again") }
+        rsa.assertIsEnabled()
+        preset.assertIsEnabled()
+        algorithms.assertIsEnabled()
+    }
+
+    @Test
+    fun unavailablePolicyOptionsShowAnErrorAndAllowCancel() {
+        var dismissed = false
+        val activity = composeTestRule.activity
+        composeTestRule.setContent {
+            ConnectBotTheme {
+                GlobalCryptoEditorDialog(
+                    initial = HostCryptoConfig(),
+                    loadOptions = { error("Provider unavailable") },
+                    resolvePolicy = { error("No options to preview") },
+                    savePolicy = { error("No options to save") },
+                    onDismiss = { dismissed = true },
+                )
+            }
+        }
+
+        composeTestRule.onNodeWithText(activity.getString(R.string.crypto_policy_save_failed)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(activity.getString(R.string.editor_save)).assertIsNotEnabled()
+        composeTestRule.onNodeWithText(activity.getString(R.string.button_cancel)).performClick()
+        composeTestRule.runOnIdle { assertTrue(dismissed) }
     }
 
     @Test
@@ -275,6 +336,21 @@ class SettingsScreenTest {
     }
 
     @Test
+    fun sshCryptoPolicyShowsTheCurrentPresetAndOpensTheEditor() {
+        var opened = false
+        val title = composeTestRule.activity.getString(R.string.pref_ssh_crypto_policy_title)
+        val current = composeTestRule.activity.getString(R.string.crypto_policy_future)
+        setSettingsContent(
+            uiState = SettingsUiState(globalCrypto = HostCryptoConfig(preset = "FUTURE")),
+            onEditGlobalCrypto = { opened = true },
+        )
+
+        composeTestRule.onNodeWithText(current).assertIsDisplayed()
+        composeTestRule.onNodeWithText(title).performClick()
+        assertTrue(opened)
+    }
+
+    @Test
     fun settingsScreenContent_pivSessionIdleShowsCurrentChoiceAndReturnsSelectedValue() {
         var selected: String? = null
         val title = composeTestRule.activity.getString(R.string.pref_piv_session_idle_title)
@@ -418,6 +494,7 @@ class SettingsScreenTest {
     }
 
     private fun setSettingsContent(
+        onEditGlobalCrypto: () -> Unit = {},
         uiState: SettingsUiState = SettingsUiState(),
         onAuthOnLaunchChange: (Boolean) -> Unit = {},
         onMemkeysChange: (Boolean) -> Unit = {},
@@ -439,6 +516,7 @@ class SettingsScreenTest {
                 SettingsScreenContent(
                     uiState = uiState,
                     onNavigateBack = {},
+                    onEditGlobalCrypto = onEditGlobalCrypto,
                     onAuthOnLaunchChange = onAuthOnLaunchChange,
                     onMemkeysChange = onMemkeysChange,
                     onPivSessionIdleChange = onPivSessionIdleChange,

@@ -22,7 +22,6 @@ import org.connectbot.data.HostRepository
 import org.connectbot.data.entity.Host
 import org.connectbot.data.entity.HostCryptoConfig
 import org.connectbot.service.TerminalManager
-import org.connectbot.sshlib.SshCryptoPolicy
 import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.`when`
@@ -68,7 +67,7 @@ class SSHHostKeyPreferenceTest {
         assertThat(ssh.preferredHostKeyAlgorithms(host, supported)).isEqualTo(supported)
     }
 
-    private fun policyOrder(host: Host): String = SSH::class.java.getDeclaredMethod("policyHostKeyOrder", Host::class.java, SshCryptoPolicy::class.java).apply { isAccessible = true }.invoke(ssh, host, host.crypto.resolve()) as String
+    private fun policyOrder(host: Host): String = ssh.policyHostKeyOrder(host, host.crypto.resolve())
 
     @Test
     fun exactPolicyOrderTakesPrecedenceOverKnownKeys() {

@@ -37,6 +37,7 @@ fun AlgorithmPolicyWarningReason.titleRes(): Int = when (this) {
 }
 
 fun cryptoPolicyTitleRes(policy: String): Int? = when (policy) {
+    "INHERIT" -> R.string.crypto_policy_use_global
     "DEFAULT" -> R.string.crypto_policy_default
     "FUTURE" -> R.string.crypto_policy_future
     "FIPS" -> R.string.crypto_policy_fips
