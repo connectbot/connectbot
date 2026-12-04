@@ -101,7 +101,7 @@ data class HostEditorUiState(
     val moshPort: String = "0",
     val moshServer: String = "",
     val moshNetworkTimeout: String = "",
-    val locale: String = "en_US.UTF-8",
+    val locale: String = "",
     val isMoshInstalling: Boolean = false,
     val isLoading: Boolean = false,
     val error: String? = null,
@@ -527,7 +527,7 @@ class HostEditorViewModel @Inject constructor(
                 moshPort = state.moshPort.toIntOrNull() ?: 0,
                 moshServer = state.moshServer.ifBlank { null },
                 moshNetworkTimeout = state.moshNetworkTimeout.toIntOrNull(),
-                locale = state.locale.ifBlank { "en_US.UTF-8" },
+                locale = state.locale.ifBlank { "" },
             )
 
             val savedHost = withContext(dispatchers.io) {
