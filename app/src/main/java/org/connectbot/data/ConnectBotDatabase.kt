@@ -83,6 +83,7 @@ import java.util.UUID
  * - Version 18: Added base font weight to profiles, defaulting to normal (AutoMigration)
  * - Version 19: Added FIDO2 credential fields to pubkeys (AutoMigration)
  * - Version 20: Added PIV slot to pubkeys, accepting both shipped version-19 layouts (manual migration)
+ * - Version 21: Store automatic Mosh locale selection as an empty string (AutoMigration)
  * - Future versions: Use Room AutoMigration when possible for simple schema changes
  *
  * Security Considerations:
@@ -104,7 +105,7 @@ import java.util.UUID
         KeyboardMacro::class,
         KeyboardSettings::class,
     ],
-    version = 20,
+    version = 21,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
@@ -118,18 +119,19 @@ import java.util.UUID
         AutoMigration(from = 11, to = 12),
         AutoMigration(from = 12, to = 13),
         AutoMigration(from = 13, to = 14),
-        AutoMigration(from = 15, to = 16, spec = CryptoPolicyMigration::class),
+        AutoMigration(from = 15, to = 16),
         AutoMigration(from = 16, to = 17, spec = ConnectBotDatabase.KeyboardMigration::class),
-        AutoMigration(from = 17, to = 18, spec = ConnectBotDatabase.FontWeightMigration::class),
+        AutoMigration(from = 17, to = 18),
         AutoMigration(from = 18, to = 19),
+        AutoMigration(from = 20, to = 21, spec = ConnectBotDatabase.LocaleMigration::class),
     ],
 )
 @TypeConverters(Converters::class)
 abstract class ConnectBotDatabase : RoomDatabase() {
-    class FontWeightMigration : AutoMigrationSpec {
+    class LocaleMigration : AutoMigrationSpec {
         override fun onPostMigrate(db: SupportSQLiteDatabase) {
-            // Recreated on open so font weight edits participate in profile sync.
-            db.execSQL("DROP TRIGGER IF EXISTS sync_profiles_update")
+            // Normalize the automatic locale setting to an empty string.
+            db.execSQL("UPDATE hosts SET locale = '' WHERE locale = 'en_US.UTF-8'")
         }
     }
 
@@ -163,8 +165,6 @@ abstract class ConnectBotDatabase : RoomDatabase() {
                 if (!hasPivSlot) {
                     db.execSQL("ALTER TABLE pubkeys ADD COLUMN piv_slot INTEGER")
                 }
-                // Recreated on open so changes to the slot participate in key sync.
-                db.execSQL("DROP TRIGGER IF EXISTS sync_pubkeys_update")
             }
         }
 
@@ -339,12 +339,5 @@ abstract class ConnectBotDatabase : RoomDatabase() {
                 db.execSQL("CREATE INDEX IF NOT EXISTS `index_hosts_protocol_username_hostname_port` ON `hosts` (`protocol`, `username`, `hostname`, `port`)")
             }
         }
-    }
-}
-
-/** Rebuild the portable-column update predicate after adding host configuration columns. */
-class CryptoPolicyMigration : AutoMigrationSpec {
-    override fun onPostMigrate(db: SupportSQLiteDatabase) {
-        db.execSQL("DROP TRIGGER IF EXISTS sync_hosts_update")
     }
 }

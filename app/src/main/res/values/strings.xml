@@ -883,6 +883,8 @@
 	<string name="terminal_mosh_launching_server">"Launching mosh-server on remote host…"</string>
 	<!-- Message shown in terminal when mosh-server fails to start -->
 	<string name="terminal_mosh_server_failed">"Failed to start mosh-server on remote host"</string>
+	<!-- Numeric exit code reported by the remote mosh-server command -->
+	<string name="terminal_mosh_server_exit_code">Mosh server exit code %1$d</string>
 	<!-- Message shown in terminal when mosh-client fails to start -->
 	<string name="terminal_mosh_client_failed">"Failed to start mosh-client"</string>
 	<!-- Message shown in terminal when Mosh connection is established -->
@@ -908,7 +910,7 @@
 	<!-- Title for the Mosh locale setting -->
 	<string name="hostpref_locale_title">"Locale"</string>
 	<!-- Summary for the Mosh locale setting -->
-	<string name="hostpref_locale_summary">"Locale for mosh session (e.g., en_US.UTF-8)"</string>
+	<string name="hostpref_locale_summary">"Leave blank to use the server locale, or enter a locale (e.g., en_US.UTF-8)"</string>
 
 	<!-- Title of the dynamic feature module delivering Mosh support -->
 	<string name="mosh_feature_title">"Mosh"</string>

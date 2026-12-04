@@ -55,19 +55,27 @@ class MoshTimeoutMigrationTest {
                     "pubkey_id, want_session, compression, stay_connected, quick_disconnect, scrollback_lines, " +
                     "use_ctrl_alt_as_meta_key) VALUES ('Existing', 'mosh', 'example.com', 'alice', 22, 0, 1, -1, 1, 0, 0, 0, 140, 0)",
             )
+            db.execSQL(
+                "INSERT INTO hosts (nickname, protocol, hostname, username, port, last_connect, use_keys, " +
+                    "pubkey_id, want_session, compression, stay_connected, quick_disconnect, scrollback_lines, " +
+                    "use_ctrl_alt_as_meta_key, locale) VALUES ('Custom', 'mosh', 'example.org', 'alice', 22, 0, 1, -1, 1, 0, 0, 0, 140, 0, 'de_DE.UTF-8')",
+            )
             db.version = 11
         }
         val database = Room.databaseBuilder(context, ConnectBotDatabase::class.java, name)
             .addMigrations(ConnectBotDatabase.MIGRATION_10_11, ConnectBotDatabase.MIGRATION_14_15, ConnectBotDatabase.MIGRATION_19_20).build()
         try {
-            val host = database.hostDao().getAll().single()
+            val hosts = database.hostDao().getAll().associateBy { it.nickname }
+            assertEquals("de_DE.UTF-8", hosts.getValue("Custom").locale)
+            val host = hosts.getValue("Existing")
+            assertEquals("", host.locale)
             assertEquals("Existing", host.nickname)
             assertEquals("example.com", host.hostname)
             assertEquals("alice", host.username)
             assertNull(host.moshNetworkTimeout)
             for (timeout in listOf(0, 86400, null)) {
                 database.hostDao().update(host.copy(moshNetworkTimeout = timeout))
-                assertEquals(timeout, database.hostDao().getAll().single().moshNetworkTimeout)
+                assertEquals(timeout, database.hostDao().getAll().single { it.id == host.id }.moshNetworkTimeout)
             }
         } finally {
             database.close()

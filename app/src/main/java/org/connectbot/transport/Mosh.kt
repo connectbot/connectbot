@@ -34,10 +34,12 @@ import org.connectbot.di.CoroutineDispatchers
 import org.connectbot.service.DisconnectReason
 import org.connectbot.service.TerminalBridge
 import org.connectbot.service.TerminalManager
+import org.connectbot.sshlib.SessionExit
 import org.connectbot.util.HostConstants
 import org.connectbot.util.InstallMosh
 import org.mosh.MoshClient
 import timber.log.Timber
+import java.io.ByteArrayOutputStream
 import java.io.FileDescriptor
 import java.io.FileInputStream
 import java.io.FileOutputStream
@@ -173,7 +175,10 @@ class Mosh : SSH {
             val moshSession = client?.openSession() ?: return null
 
             // Wait for mosh-server to output connection info.
-            val outputBuilder = StringBuilder()
+            val stdout = ByteArrayOutputStream()
+            val stderr = ByteArrayOutputStream()
+            val protocol = BootstrapProtocol()
+            var exit: SessionExit? = null
             try {
                 if (!moshSession.requestExec(moshServerCmd)) {
                     Timber.e("Server rejected mosh-server exec request")
@@ -182,53 +187,52 @@ class Mosh : SSH {
                 withTimeoutOrNull(5_000L) {
                     coroutineScope {
                         val stderrReader = launch(start = CoroutineStart.UNDISPATCHED) {
-                            for (data in moshSession.stderr) {
-                                bridge?.outputLine(String(data, Charsets.UTF_8))
+                            for (data in moshSession.stderr) stderr.retainDiagnostic(data)
+                        }
+                        while (true) {
+                            val data = moshSession.read() ?: break
+                            stdout.retainDiagnostic(data)
+                            protocol.read(data)
+                            if (protocol.connect != null) {
+                                break
                             }
                         }
-                        try {
-                            while (true) {
-                                val data = moshSession.read() ?: break
-                                outputBuilder.append(String(data, Charsets.UTF_8))
-                                if (MOSH_CONNECT_PATTERN.matcher(outputBuilder).find()) break
-                            }
-                        } finally {
+                        if (protocol.connect != null) {
                             stderrReader.cancel()
+                        } else {
+                            exit = moshSession.exitInfo.await()
                         }
                     }
                 }
+                if (protocol.connect == null && exit == null && moshSession.exitInfo.isCompleted) {
+                    exit = moshSession.exitInfo.await()
+                }
             } finally {
                 moshSession.close()
+                currentCoroutineContext().ensureActive()
+                if (protocol.connect == null) outputMoshDiagnostics(stdout)
+                outputMoshDiagnostics(stderr)
+                (exit as? SessionExit.Status)?.let {
+                    bridge?.outputLine(manager?.res?.getString(R.string.terminal_mosh_server_exit_code, it.code))
+                }
             }
 
-            val output = outputBuilder.toString()
-            Timber.d("Mosh-server output: $output")
-
-            val explicitIp = parseExplicitIp(output)
-            val sshConnectionIp = parseSshConnectionServerIp(output)
+            val connect = protocol.connect ?: return null
+            val explicitIp = protocol.explicitIp
+            val sshConnectionIp = protocol.sshConnectionIp
             val clientIp = chooseMoshClientIp(currentHost, explicitIp, sshConnectionIp)
             if (clientIp == null) {
-                Timber.e("Failed to determine mosh client IP from host ${currentHost.hostname} and output: $output")
+                Timber.e("Failed to determine mosh client IP from host ${currentHost.hostname}")
                 return null
             }
             Timber.d(
                 "Using mosh client IP: $clientIp (explicitIp=$explicitIp, sshConnectionIp=$sshConnectionIp)",
             )
 
-            // Parse MOSH CONNECT line. Format: MOSH CONNECT <port> <key>
-            val connectMatcher = MOSH_CONNECT_PATTERN.matcher(output)
-            if (!connectMatcher.find()) {
-                Timber.e("Failed to parse MOSH CONNECT from output: $output")
-                return null
-            }
-
-            val port = connectMatcher.group(1) ?: return null
-            val key = connectMatcher.group(2) ?: return null
-
             return MoshCredentials(
                 ip = clientIp,
-                port = port,
-                key = key,
+                port = connect.first,
+                key = connect.second,
             )
         } catch (e: Exception) {
             currentCoroutineContext().ensureActive()
@@ -236,6 +240,27 @@ class Mosh : SSH {
             return null
         }
     }
+
+    private fun ByteArrayOutputStream.retainDiagnostic(data: ByteArray) {
+        write(data, 0, minOf(data.size, MAX_DIAGNOSTIC_BYTES - size()))
+    }
+
+    private fun outputMoshDiagnostics(output: ByteArrayOutputStream) {
+        val text = output.toString(Charsets.UTF_8.name()).lineSequence()
+            .filterNot { line -> MOSH_PROTOCOL_PREFIXES.any { line == it || line.startsWith("$it ") } }
+            .map { line ->
+                buildString {
+                    for (ch in line) {
+                        append(if (ch.isISOControl() || ch.category == CharCategory.FORMAT) '\uFFFD' else ch)
+                    }
+                }
+            }
+            .joinToString("\n")
+            .trimEnd('\r', '\n')
+        if (text.isNotBlank()) bridge?.outputLine(text)
+    }
+
+    private fun quoteShellWord(value: String): String = "'" + value.replace("'", "'\\''") + "'"
 
     /**
      * Build the mosh-server command based on host configuration.
@@ -249,34 +274,56 @@ class Mosh : SSH {
             ""
         }
 
-        val locale = currentHost.locale.takeIf { it.isNotBlank() } ?: "en_US.UTF-8"
+        val locale = currentHost.locale
+        val localeEnvironment = if (locale.isBlank()) "" else "LANG=${quoteShellWord(locale)} LC_ALL=${quoteShellWord(locale)} "
+        val localeFallback = if (locale.isBlank()) " -l LANG=en_US.UTF-8" else ""
         val networkTimeout = currentHost.moshNetworkTimeout?.also { require(it >= 0) }?.toString()
-            ?: "\${MOSH_SERVER_NETWORK_TMOUT:-604800}"
+            ?: "\"\${MOSH_SERVER_NETWORK_TMOUT:-604800}\""
 
         // Ask for SSH_CONNECTION as a fallback. We do not pass mosh-server -s,
         // so the server keeps its default bind behavior instead of being pinned
         // to the SSH-facing interface.
-        return "sh -c '[ -n \"\$SSH_CONNECTION\" ] && printf \"\\nMOSH SSH_CONNECTION %s\\n\" \"\$SSH_CONNECTION\"; " +
-            // Match the xterm-256color environment used by the native client.
-            "exec env LANG=$locale LC_ALL=$locale MOSH_SERVER_NETWORK_TMOUT=$networkTimeout $serverCmd new -c 256$portArg'"
+        val script = "[ -n \"\$SSH_CONNECTION\" ] && printf \"\\nMOSH SSH_CONNECTION %s\\n\" \"\$SSH_CONNECTION\"; " +
+            "exec env ${localeEnvironment}MOSH_SERVER_NETWORK_TMOUT=$networkTimeout $serverCmd new -c 256$portArg$localeFallback"
+        return "sh -c ${quoteShellWord(script)}"
     }
 
-    private fun parseExplicitIp(output: String): String? {
-        val ipMatcher = MOSH_IP_PATTERN.matcher(output)
-        if (ipMatcher.find()) {
-            return ipMatcher.group(1)
+    private class BootstrapProtocol {
+        private val line = ByteArrayOutputStream()
+        private var oversized = false
+        var connect: Pair<String, String>? = null
+            private set
+        var explicitIp: String? = null
+            private set
+        var sshConnectionIp: String? = null
+            private set
+
+        fun read(data: ByteArray) {
+            for (byte in data) {
+                when {
+                    byte == '\n'.code.toByte() -> {
+                        if (!oversized) parse(line.toString(Charsets.UTF_8.name()).removeSuffix("\r"))
+                        line.reset()
+                        oversized = false
+                    }
+
+                    line.size() < MAX_PROTOCOL_LINE_BYTES -> line.write(byte.toInt())
+
+                    else -> oversized = true
+                }
+            }
         }
 
-        return null
-    }
-
-    private fun parseSshConnectionServerIp(output: String): String? {
-        val sshConnectionMatcher = MOSH_SSH_CONNECTION_PATTERN.matcher(output)
-        if (sshConnectionMatcher.find()) {
-            return sshConnectionMatcher.group(1)
+        private fun parse(record: String) {
+            val credentials = MOSH_CONNECT_PATTERN.matcher(record)
+            val ip = MOSH_IP_PATTERN.matcher(record)
+            val connection = MOSH_SSH_CONNECTION_PATTERN.matcher(record)
+            when {
+                connect == null && credentials.matches() -> connect = credentials.group(1) to credentials.group(2)
+                explicitIp == null && ip.matches() -> explicitIp = ip.group(1)
+                sshConnectionIp == null && connection.matches() -> sshConnectionIp = connection.group(1)
+            }
         }
-
-        return null
     }
 
     private fun chooseMoshClientIp(currentHost: Host, explicitIp: String?, sshConnectionIp: String?): String? {
@@ -565,10 +612,15 @@ class Mosh : SSH {
         private const val PROTOCOL = "mosh"
         private const val DEFAULT_PORT = 22 // SSH port for initial connection
 
+        private const val MAX_DIAGNOSTIC_BYTES = 8192
+        private const val MAX_PROTOCOL_LINE_BYTES = 4096
+
+        private val MOSH_PROTOCOL_PREFIXES = listOf("MOSH CONNECT", "MOSH IP", "MOSH SSH_CONNECTION")
+
         // Pattern to match MOSH CONNECT output
         // Format: MOSH CONNECT <port> <key>
         private val MOSH_CONNECT_PATTERN = Pattern.compile(
-            "^MOSH CONNECT (\\d+) (\\S+)\\r?\\n",
+            "^MOSH CONNECT (\\d+) (\\S+)",
             Pattern.MULTILINE,
         )
         private val MOSH_IP_PATTERN = Pattern.compile(

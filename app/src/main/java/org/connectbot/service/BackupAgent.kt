@@ -30,6 +30,7 @@ import org.connectbot.data.ColorSchemeRepository
 import org.connectbot.data.ConnectBotDatabase
 import org.connectbot.data.HostRepository
 import org.connectbot.data.PubkeyRepository
+import org.connectbot.data.sync.SyncDatabase
 import org.connectbot.di.CoroutineDispatchers
 import org.connectbot.util.PreferenceConstants
 import org.connectbot.util.SecurePasswordStorage
@@ -113,7 +114,7 @@ class BackupAgent : BackupAgentHelper() {
             applicationContext,
             ConnectBotDatabase::class.java,
             DATABASE_NAME,
-        ).addMigrations(ConnectBotDatabase.MIGRATION_4_5, ConnectBotDatabase.MIGRATION_10_11, ConnectBotDatabase.MIGRATION_14_15, ConnectBotDatabase.MIGRATION_19_20).build()
+        ).openHelperFactory(SyncDatabase.openHelperFactory).addMigrations(ConnectBotDatabase.MIGRATION_4_5, ConnectBotDatabase.MIGRATION_10_11, ConnectBotDatabase.MIGRATION_14_15, ConnectBotDatabase.MIGRATION_19_20).build()
         val dispatchers = CoroutineDispatchers(default = Dispatchers.Default, io = Dispatchers.IO, main = Dispatchers.Main)
         val securePasswordStorage = SecurePasswordStorage(applicationContext)
         val hostRepository = HostRepository(applicationContext, database, database.hostDao(), database.portForwardDao(), database.knownHostDao(), securePasswordStorage, dispatchers)

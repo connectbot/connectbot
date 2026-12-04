@@ -37,7 +37,7 @@ import java.util.UUID
 @RunWith(RobolectricTestRunner::class)
 class PivSlotMigrationTest {
     @Test
-    fun version18KeysSurviveAndPivMetadataRoundTripsInVersion20() = runTest {
+    fun version18KeysSurviveAndPivMetadataRoundTrips() = runTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val name = "piv-slot-migration"
         context.deleteDatabase(name)
@@ -67,7 +67,7 @@ class PivSlotMigrationTest {
         try {
             val dao = database.pubkeyDao()
             val existing = requireNotNull(dao.getById(existingId))
-            assertEquals(20, database.openHelper.writableDatabase.version)
+            assertEquals(21, database.openHelper.writableDatabase.version)
             assertEquals("EC", existing.type)
             assertEquals(KeyStorageType.EXPORTABLE, existing.storageType)
             assertTrue(existing.privateKey!!.contentEquals(byteArrayOf(1)))

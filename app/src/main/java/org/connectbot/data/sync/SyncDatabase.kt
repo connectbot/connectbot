@@ -18,12 +18,53 @@
 package org.connectbot.data.sync
 
 import androidx.sqlite.db.SupportSQLiteDatabase
+import androidx.sqlite.db.SupportSQLiteOpenHelper
+import androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory
 import org.connectbot.data.EntityIds
 import org.connectbot.util.HostConstants
 
 /** Durable protocol state. These tables contain no passwords or access tokens. */
 object SyncDatabase {
     val tables = listOf("hosts", "profiles", "color_schemes", "color_palette", "port_forwards", "known_hosts", "settings")
+
+    val openHelperFactory = SupportSQLiteOpenHelper.Factory { configuration ->
+        val delegate = configuration.callback
+        val callback = object : SupportSQLiteOpenHelper.Callback(delegate.version) {
+            override fun onConfigure(db: SupportSQLiteDatabase) = delegate.onConfigure(db)
+            override fun onCreate(db: SupportSQLiteDatabase) = delegate.onCreate(db)
+            override fun onOpen(db: SupportSQLiteDatabase) = delegate.onOpen(db)
+            override fun onCorruption(db: SupportSQLiteDatabase) = delegate.onCorruption(db)
+
+            override fun onUpgrade(db: SupportSQLiteDatabase, oldVersion: Int, newVersion: Int) {
+                val hasSync = db.query("SELECT 1 FROM sqlite_master WHERE type='table' AND name='sync_control'").use { it.moveToFirst() }
+                // SQLite runs this callback in the upgrade transaction.
+                dropTriggers(db)
+                delegate.onUpgrade(db, oldVersion, newVersion)
+                if (hasSync) install(db)
+            }
+
+            override fun onDowngrade(db: SupportSQLiteDatabase, oldVersion: Int, newVersion: Int) = delegate.onDowngrade(db, oldVersion, newVersion)
+        }
+        FrameworkSQLiteOpenHelperFactory().create(
+            SupportSQLiteOpenHelper.Configuration.builder(configuration.context)
+                .name(configuration.name)
+                .callback(callback)
+                .noBackupDirectory(configuration.useNoBackupDirectory)
+                .allowDataLossOnRecovery(configuration.allowDataLossOnRecovery)
+                .build(),
+        )
+    }
+
+    private fun dropTriggers(db: SupportSQLiteDatabase) {
+        for (table in tables + "pubkeys") {
+            for (suffix in listOf("owner", "insert", "update", "delete")) {
+                db.execSQL("DROP TRIGGER IF EXISTS sync_${table}_$suffix")
+            }
+        }
+        for (entity in listOf("host", "profile", "scheme", "key")) {
+            db.execSQL("DROP TRIGGER IF EXISTS sync_${entity}_references")
+        }
+    }
 
     fun install(db: SupportSQLiteDatabase) {
         db.execSQL("CREATE TABLE IF NOT EXISTS sync_control (id INTEGER PRIMARY KEY CHECK(id=1), applying INTEGER NOT NULL)")

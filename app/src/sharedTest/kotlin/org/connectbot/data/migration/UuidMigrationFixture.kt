@@ -246,7 +246,11 @@ class UuidMigrationFixture(base: Context, private val readSchema: (Int) -> Strin
                 val column = field.getString("columnName")
                 if (column !in oldColumns && field.has("defaultValue")) {
                     val raw = field.getString("defaultValue")
-                    val expected = if (field.getString("affinity") == "INTEGER") raw.toLong() else raw.removeSurrounding("'")
+                    val expected = when {
+                        table == "hosts" && column == "locale" -> ""
+                        field.getString("affinity") == "INTEGER" -> raw.toLong()
+                        else -> raw.removeSurrounding("'")
+                    }
                     after.getValue(table).forEach { assertEquals("default $table.$column", expected, it[column]) }
                 }
             }
