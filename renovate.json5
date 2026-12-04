@@ -1,13 +1,4 @@
 {
-  "extends": [
-    "config:best-practices",
-  ],
-  "packageRules": [
-    {
-      "matchPackageNames": ["connectbot/*", "kruton/*"],
-      "minimumReleaseAge": null
-    },
-  ],
   "customManagers": [
     {
       "customType": "regex",

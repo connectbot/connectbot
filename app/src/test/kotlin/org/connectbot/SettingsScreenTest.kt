@@ -17,7 +17,6 @@
 
 package org.connectbot
 
-import android.annotation.TargetApi
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.assertIsDisplayed
@@ -36,6 +35,7 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.filters.SdkSuppress
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.connectbot.data.EntityIds
@@ -74,7 +74,7 @@ class SettingsScreenTest {
     @Test
     @Config(sdk = [34], qualifiers = "w411dp-h891dp")
     @GraphicsMode(GraphicsMode.Mode.NATIVE)
-    @TargetApi(26)
+    @SdkSuppress(minSdkVersion = 26)
     fun captureTerminalKeyboardSettingsRow() {
         setSettingsContent()
         composeTestRule.onNode(hasScrollAction()).performScrollToNode(hasText(composeTestRule.activity.getString(R.string.pref_keyboard_category)))
@@ -122,7 +122,7 @@ class SettingsScreenTest {
     @Test
     @Config(sdk = [34], qualifiers = "w411dp-h891dp")
     @GraphicsMode(GraphicsMode.Mode.NATIVE)
-    @TargetApi(26)
+    @SdkSuppress(minSdkVersion = 26)
     fun blockedNotificationsExplainBackgroundSupportAndOpenSettings() {
         var settingsOpened = false
         setSettingsContent(
@@ -275,6 +275,31 @@ class SettingsScreenTest {
     }
 
     @Test
+    fun settingsScreenContent_pivSessionIdleShowsCurrentChoiceAndReturnsSelectedValue() {
+        var selected: String? = null
+        val title = composeTestRule.activity.getString(R.string.pref_piv_session_idle_title)
+        val current = composeTestRule.activity.getString(R.string.pref_piv_session_idle_15_minutes)
+        val never = composeTestRule.activity.getString(R.string.pref_piv_session_idle_never)
+
+        setSettingsContent(
+            uiState = SettingsUiState(pivSessionIdleSeconds = "900"),
+            onPivSessionIdleChange = { selected = it },
+        )
+
+        composeTestRule
+            .onNodeWithText(current)
+            .assertIsDisplayed()
+        composeTestRule
+            .onNodeWithText(title)
+            .performClick()
+        composeTestRule
+            .onNodeWithText(never)
+            .performClick()
+
+        assertTrue(selected == "0")
+    }
+
+    @Test
     fun settingsScreenContent_imeShortcutModeReturnsSelectedValue() {
         var selectedMode: ImeShortcutInputMode? = null
         val title = composeTestRule.activity.getString(R.string.pref_ime_shortcut_mode_title)
@@ -396,6 +421,7 @@ class SettingsScreenTest {
         uiState: SettingsUiState = SettingsUiState(),
         onAuthOnLaunchChange: (Boolean) -> Unit = {},
         onMemkeysChange: (Boolean) -> Unit = {},
+        onPivSessionIdleChange: (String) -> Unit = {},
         onConnectionAlertsChange: (Boolean) -> Unit = {},
         onWifilockChange: (Boolean) -> Unit = {},
         onBackupkeysChange: (Boolean) -> Unit = {},
@@ -415,6 +441,7 @@ class SettingsScreenTest {
                     onNavigateBack = {},
                     onAuthOnLaunchChange = onAuthOnLaunchChange,
                     onMemkeysChange = onMemkeysChange,
+                    onPivSessionIdleChange = onPivSessionIdleChange,
                     onConnectionAlertsChange = onConnectionAlertsChange,
                     onWifilockChange = onWifilockChange,
                     onBackupkeysChange = onBackupkeysChange,

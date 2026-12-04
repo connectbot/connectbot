@@ -18,7 +18,7 @@ jobs:
       (github.event.workflow_run.event == 'pull_request' ||
        github.event.workflow_run.event == 'push' ||
        github.event.workflow_run.event == 'schedule')
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     outputs:
       available: ${{ steps.artifact.outputs.available }}
     steps:
@@ -48,3 +48,107 @@ jobs:
       config_path: .github/sonar.json
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+  required:
+    name: Publish combined PR status
+    needs: [inputs, sonar]
+    if: >-
+      !cancelled() &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.path == '.github/workflows/pr-checks.yml' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: blacksmith-4vcpu-ubuntu-2604
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      checks: read
+      statuses: write
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PRODUCER_ID: ${{ github.event.workflow_run.id }}
+      PRODUCER_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      HEAD_REPO_ID: ${{ github.event.workflow_run.head_repository.id }}
+      HEAD_REF: ${{ github.event.workflow_run.head_branch }}
+      HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+      INPUTS_RESULT: ${{ needs.inputs.result }}
+      ARTIFACT_AVAILABLE: ${{ needs.inputs.outputs.available }}
+      SONAR_RESULT: ${{ needs.sonar.result }}
+    steps:
+      - name: Evaluate and publish the PR status
+        run: |
+          repo="repos/$GITHUB_REPOSITORY"
+          producer="$repo/actions/runs/$PRODUCER_ID"
+          pr_number=$(gh api --method GET --paginate --slurp "$repo/pulls" \
+            -f state=open -f base=main -f "head=$HEAD_OWNER:$HEAD_REF" -F per_page=100 |
+            jq -r --arg sha "$HEAD_SHA" --argjson repo "$HEAD_REPO_ID" '
+              [ .[][] | select(.head.sha == $sha and .head.repo.id == $repo) | .number ]
+              | if length == 1 then .[0] else empty end')
+          if [[ -z "$pr_number" ]]; then
+            echo "No unique open PR matches this build."
+            exit 0
+          fi
+
+          jobs=$(gh api --paginate --slurp "$producer/jobs?per_page=100")
+          pr=$(gh api "$repo/pulls/$pr_number")
+          files=$(gh api --paginate --slurp "$repo/pulls/$pr_number/files?per_page=100")
+
+          # Keep the documentation-only paths in sync with pr-checks.yml.
+          # Check both names for renames and reject truncated PR file listings.
+          docs_only=$(jq -r --argjson count "$(jq -r '.changed_files' <<<"$pr")" '
+            def docs:
+              endswith(".md") or startswith("icons/") or
+              IN(".gitignore", ".gitattributes", "LICENSE", ".java-version");
+            [ .[][] ] | length == $count and
+              all(.[]; (.filename | docs) and ((.previous_filename // .filename) | docs))
+          ' <<<"$files")
+
+          conclusion=failure
+          if ! jq -e 'any(.[].jobs[]; .name == "Required" and .conclusion == "success")' <<<"$jobs" >/dev/null; then
+            summary="The PR Checks workflow did not report a passing Required job."
+          elif [[ "$INPUTS_RESULT" != success ]]; then
+            summary="SonarCloud input detection did not succeed."
+          elif [[ "$docs_only" == true && "$ARTIFACT_AVAILABLE" != true ]]; then
+            conclusion=success
+            summary="PR checks passed. This documentation-only PR does not require SonarCloud."
+          elif [[ "$ARTIFACT_AVAILABLE" != true || "$SONAR_RESULT" != success ]]; then
+            summary="SonarCloud analysis was required but did not complete successfully."
+          else
+            # SonarCloud can publish its GitHub check shortly after the scanner exits.
+            for attempt in {1..12}; do
+              sonar_check=$(gh api --method GET "$repo/commits/$HEAD_SHA/check-runs" \
+                -f 'check_name=SonarCloud Code Analysis' -F app_id=12526 \
+                --jq '.check_runs[0].conclusion // ""')
+              if [[ -n "$sonar_check" ]]; then
+                break
+              fi
+              if [[ "$attempt" != 12 ]]; then
+                sleep 10
+              fi
+            done
+            summary="SonarCloud did not report a passing quality gate for this revision."
+            if [[ "$sonar_check" == success ]]; then
+              conclusion=success
+              summary="PR checks and the SonarCloud quality gate passed."
+            fi
+          fi
+
+          # A newer attempt or a retargeted PR must not receive this result.
+          if [[ "$(gh api "$producer" --jq .run_attempt)" != "$PRODUCER_ATTEMPT" ]] ||
+             ! gh api "$repo/pulls/$pr_number" | jq -e --arg sha "$HEAD_SHA" '
+               .state == "open" and .base.ref == "main" and .head.sha == $sha
+             ' >/dev/null; then
+            echo "The producer attempt or pull request has changed."
+            exit 0
+          fi
+
+          # Commit statuses are independent of GitHub Actions check suites.
+          gh api --method POST "$repo/statuses/$HEAD_SHA" \
+            -f 'context=Required PR policy' \
+            -f "state=$conclusion" \
+            -f "description=$summary" \
+            -f "target_url=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --jq .state
+          echo "$summary"
+          [[ "$conclusion" == success ]]
