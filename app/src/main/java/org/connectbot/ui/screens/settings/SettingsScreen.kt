@@ -223,6 +223,7 @@ fun SettingsScreen(
         onRotationChange = viewModel::updateRotation,
         onFullscreenChange = viewModel::updateFullscreen,
         onTitleBarHideChange = viewModel::updateTitleBarHide,
+        onTerminalAccessibilityControlsChange = viewModel::updateTerminalAccessibilityControls,
         onPgUpDnGestureChange = viewModel::updatePgUpDnGesture,
         onSwipeSessionsChange = viewModel::updateSwipeSessions,
         onVolumeFontChange = viewModel::updateVolumeFont,
@@ -272,6 +273,7 @@ fun SettingsScreenContent(
     onRotationChange: (String) -> Unit,
     onFullscreenChange: (Boolean) -> Unit,
     onTitleBarHideChange: (Boolean) -> Unit,
+    onTerminalAccessibilityControlsChange: (Boolean) -> Unit,
     onPgUpDnGestureChange: (Boolean) -> Unit,
     onSwipeSessionsChange: (Boolean) -> Unit,
     onVolumeFontChange: (Boolean) -> Unit,
@@ -621,6 +623,15 @@ fun SettingsScreenContent(
                     summary = stringResource(R.string.pref_titlebarhide_summary),
                     checked = uiState.titlebarhide,
                     onCheckedChange = onTitleBarHideChange,
+                )
+            }
+
+            item {
+                SwitchPreference(
+                    title = stringResource(R.string.pref_terminal_accessibility_controls_title),
+                    summary = stringResource(R.string.pref_terminal_accessibility_controls_summary),
+                    checked = uiState.showTerminalAccessibilityControls,
+                    onCheckedChange = onTerminalAccessibilityControlsChange,
                 )
             }
 
@@ -1622,6 +1633,7 @@ private fun SettingsScreenPreview() {
             onRotationChange = {},
             onFullscreenChange = {},
             onTitleBarHideChange = {},
+            onTerminalAccessibilityControlsChange = {},
             onPgUpDnGestureChange = {},
             onSwipeSessionsChange = {},
             onVolumeFontChange = {},

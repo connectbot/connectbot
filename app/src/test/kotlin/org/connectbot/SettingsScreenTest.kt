@@ -538,6 +538,7 @@ class SettingsScreenTest {
                     onRotationChange = {},
                     onFullscreenChange = {},
                     onTitleBarHideChange = {},
+                    onTerminalAccessibilityControlsChange = {},
                     onPgUpDnGestureChange = {},
                     onVolumeFontChange = {},
                     onKeepAliveChange = {},
