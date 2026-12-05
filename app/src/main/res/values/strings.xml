@@ -2635,4 +2635,8 @@
     <string name="pubkey_piv_wrong_key">This PIV slot does not match the saved SSH key. Connect the registered YubiKey.</string>
     <!-- Error when the reader cannot use the PIV slot or hardware touch is not confirmed. -->
     <string name="pubkey_piv_failed">Could not use the PIV slot. Check that PIV is enabled, the slot contains a key, and any required touch was confirmed.</string>
+	<!-- Settings switch for the optional panel below the terminal. Screen readers can also use these actions with the panel hidden. -->
+	<string name="pref_terminal_accessibility_controls_title">Show terminal accessibility controls</string>
+	<!-- Description of the switch. Output means text printed in a terminal session. -->
+	<string name="pref_terminal_accessibility_controls_summary">Show buttons below the terminal to review output, search, and compose commands.</string>
 </resources>
