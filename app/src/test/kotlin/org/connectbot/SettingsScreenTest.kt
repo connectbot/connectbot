@@ -17,13 +17,27 @@
 
 package org.connectbot
 
+import android.app.Activity
+import android.content.ContentProvider
+import android.content.ContentValues
+import android.content.Intent
+import android.content.pm.ProviderInfo
+import android.database.MatrixCursor
 import android.graphics.Bitmap
+import android.net.Uri
+import android.provider.OpenableColumns
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.result.ActivityResultRegistry
+import androidx.activity.result.ActivityResultRegistryOwner
+import androidx.activity.result.contract.ActivityResultContract
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -36,6 +50,8 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
+import androidx.core.app.ActivityOptionsCompat
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import dagger.hilt.android.testing.HiltAndroidRule
@@ -47,9 +63,11 @@ import org.connectbot.data.entity.Profile
 import org.connectbot.sshlib.SshCryptoPolicy
 import org.connectbot.terminal.ImeShortcutInputMode
 import org.connectbot.ui.screens.settings.GlobalCryptoEditorDialog
+import org.connectbot.ui.screens.settings.LocalFontPreference
 import org.connectbot.ui.screens.settings.SettingsScreen
 import org.connectbot.ui.screens.settings.SettingsScreenContent
 import org.connectbot.ui.screens.settings.SettingsUiState
+import org.connectbot.ui.screens.settings.SettingsViewModel
 import org.connectbot.ui.theme.ConnectBotTheme
 import org.connectbot.util.HostConstants
 import org.junit.Assert.assertEquals
@@ -60,6 +78,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowContentResolver
 import java.io.File
 import java.util.UUID
 
@@ -155,6 +174,74 @@ class SettingsScreenTest {
         composeTestRule.onNode(hasScrollAction()).performScrollToNode(hasText(guidance))
         composeTestRule.onNodeWithText(guidance).assertIsDisplayed()
         composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pref_fontfamily_title)).assertDoesNotExist()
+    }
+
+    @Test
+    fun localFontImportSuggestsFileNameAndUsesTheEditedName() {
+        verifyLocalFontImport("Iosevka.Term.OTF", "Iosevka.Term", "Iosevka Custom")
+    }
+
+    @Test
+    fun localFontImportAllowsManualNamingWhenDisplayNameIsMissing() {
+        verifyLocalFontImport(null, "", "My Font")
+    }
+
+    private fun verifyLocalFontImport(fileName: String?, expectedName: String, editedName: String) {
+        val activity = composeTestRule.activity
+        val authority = "org.connectbot.test.fonts"
+        val uri = Uri.parse("content://$authority/document/42")
+        val provider = object : ContentProvider() {
+            override fun onCreate() = true
+            override fun getType(uri: Uri) = "font/otf"
+            override fun query(uri: Uri, projection: Array<out String>?, selection: String?, selectionArgs: Array<out String>?, sortOrder: String?) = MatrixCursor(arrayOf(OpenableColumns.DISPLAY_NAME)).apply {
+                fileName?.let { addRow(arrayOf(it)) }
+            }
+            override fun insert(uri: Uri, values: ContentValues?) = error("Unexpected insert")
+            override fun update(uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<out String>?) = error("Unexpected update")
+            override fun delete(uri: Uri, selection: String?, selectionArgs: Array<out String>?) = error("Unexpected delete")
+        }
+        provider.attachInfo(activity, ProviderInfo().apply { this.authority = authority })
+        ShadowContentResolver.registerProviderInternal(authority, provider)
+        val owner = object : ActivityResultRegistryOwner {
+            override val activityResultRegistry = object : ActivityResultRegistry() {
+                override fun <I, O> onLaunch(requestCode: Int, contract: ActivityResultContract<I, O>, input: I, options: ActivityOptionsCompat?) {
+                    dispatchResult(requestCode, Activity.RESULT_OK, Intent().setData(uri))
+                }
+            }
+        }
+        var imported: Pair<Uri, String>? = null
+        composeTestRule.setContent {
+            val viewModel: SettingsViewModel = hiltViewModel()
+            CompositionLocalProvider(LocalActivityResultRegistryOwner provides owner) {
+                ConnectBotTheme {
+                    LocalFontPreference(
+                        localFonts = emptyList(),
+                        importInProgress = false,
+                        importError = null,
+                        onImportFont = { selectedUri, name -> imported = selectedUri to name },
+                        suggestLocalFontName = viewModel::suggestLocalFontName,
+                        onDeleteFont = {},
+                        onClearError = {},
+                    )
+                }
+            }
+        }
+
+        composeTestRule.onNodeWithText(activity.getString(R.string.pref_localfont_title)).performClick()
+        val nameField = hasSetTextAction()
+        composeTestRule.waitUntil(timeoutMillis = 5_000) {
+            composeTestRule.onAllNodes(nameField).fetchSemanticsNodes().isNotEmpty()
+        }
+        val confirm = composeTestRule.onNodeWithText(activity.getString(R.string.button_import))
+        if (expectedName.isEmpty()) {
+            confirm.assertIsNotEnabled()
+        } else {
+            composeTestRule.onNode(nameField and hasText(expectedName)).assertIsDisplayed()
+            confirm.assertIsEnabled()
+        }
+        composeTestRule.onNode(nameField).performTextReplacement(editedName)
+        confirm.performClick()
+        composeTestRule.runOnIdle { assertEquals(uri to editedName, imported) }
     }
 
     @Test
@@ -530,6 +617,7 @@ class SettingsScreenTest {
                     onRemoveCustomFont = {},
                     onClearFontError = {},
                     onImportLocalFont = { _, _ -> },
+                    suggestLocalFontName = { "" },
                     onDeleteLocalFont = {},
                     onClearImportError = {},
                     onDefaultProfileChange = onDefaultProfileChange,

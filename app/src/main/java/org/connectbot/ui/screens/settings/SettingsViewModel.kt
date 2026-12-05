@@ -23,6 +23,7 @@ import android.content.SharedPreferences
 import android.graphics.Typeface
 import android.net.Uri
 import android.os.Build
+import android.provider.OpenableColumns
 import android.provider.Settings
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.biometric.BiometricManager
@@ -34,6 +35,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -572,6 +574,25 @@ class SettingsViewModel @Inject constructor(
                     updateFontFamily("SYSTEM_DEFAULT")
                 }
             }
+        }
+    }
+
+    internal suspend fun suggestLocalFontName(uri: Uri): String = withContext(dispatchers.io) {
+        val fileName = try {
+            context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
+                val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                if (nameIndex >= 0 && cursor.moveToFirst()) cursor.getString(nameIndex) else null
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: RuntimeException) {
+            Timber.d(e, "Could not read local font filename")
+            null
+        }.orEmpty().trim()
+
+        when (fileName.substringAfterLast('.', "").lowercase()) {
+            "ttf", "otf", "ttc" -> fileName.substringBeforeLast('.').trimEnd()
+            else -> fileName
         }
     }
 
