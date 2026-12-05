@@ -215,6 +215,7 @@ fun SettingsScreen(
         onRemoveCustomFont = viewModel::removeCustomFont,
         onClearFontError = viewModel::clearFontValidationError,
         onImportLocalFont = viewModel::importLocalFont,
+        suggestLocalFontName = viewModel::suggestLocalFontName,
         onDeleteLocalFont = viewModel::deleteLocalFont,
         onClearImportError = viewModel::clearFontImportError,
         onDefaultProfileChange = viewModel::updateDefaultProfile,
@@ -264,6 +265,7 @@ fun SettingsScreenContent(
     onRemoveCustomFont: (String) -> Unit,
     onClearFontError: () -> Unit,
     onImportLocalFont: (Uri, String) -> Unit,
+    suggestLocalFontName: suspend (Uri) -> String,
     onDeleteLocalFont: (String) -> Unit,
     onClearImportError: () -> Unit,
     onDefaultProfileChange: (UUID) -> Unit,
@@ -504,6 +506,7 @@ fun SettingsScreenContent(
                     importInProgress = uiState.fontImportInProgress,
                     importError = uiState.fontImportError,
                     onImportFont = onImportLocalFont,
+                    suggestLocalFontName = suggestLocalFontName,
                     onDeleteFont = onDeleteLocalFont,
                     onClearError = onClearImportError,
                 )
@@ -1445,11 +1448,12 @@ private fun AddCustomFontPreference(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun LocalFontPreference(
+internal fun LocalFontPreference(
     localFonts: List<Pair<String, String>>,
     importInProgress: Boolean,
     importError: String?,
     onImportFont: (Uri, String) -> Unit,
+    suggestLocalFontName: suspend (Uri) -> String,
     onDeleteFont: (String) -> Unit,
     onClearError: () -> Unit,
     modifier: Modifier = Modifier,
@@ -1457,14 +1461,23 @@ private fun LocalFontPreference(
     var pendingUri by remember { mutableStateOf<Uri?>(null) }
     var showNameDialog by remember { mutableStateOf(false) }
     var fontDisplayName by remember { mutableStateOf("") }
+    var lookingUpName by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
 
     val fontPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
     ) { uri ->
         if (uri != null) {
-            pendingUri = uri
-            fontDisplayName = ""
-            showNameDialog = true
+            lookingUpName = true
+            scope.launch {
+                try {
+                    fontDisplayName = suggestLocalFontName(uri)
+                    pendingUri = uri
+                    showNameDialog = true
+                } finally {
+                    lookingUpName = false
+                }
+            }
         }
     }
 
@@ -1479,7 +1492,7 @@ private fun LocalFontPreference(
                     },
                 )
             },
-            modifier = Modifier.clickable(enabled = !importInProgress) {
+            modifier = Modifier.clickable(enabled = !importInProgress && !lookingUpName) {
                 fontPickerLauncher.launch(arrayOf("font/*", "application/x-font-ttf", "application/x-font-otf"))
             },
         ) { Text(stringResource(R.string.pref_localfont_title)) }
@@ -1614,6 +1627,7 @@ private fun SettingsScreenPreview() {
             onRemoveCustomFont = {},
             onClearFontError = {},
             onImportLocalFont = { _, _ -> },
+            suggestLocalFontName = { "" },
             onDeleteLocalFont = {},
             onClearImportError = {},
             onDefaultProfileChange = {},
