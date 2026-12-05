@@ -84,6 +84,7 @@ data class SettingsUiState(
     val rotation: String = "Default",
     val titlebarhide: Boolean = false,
     val fullscreen: Boolean = false,
+    val showTerminalAccessibilityControls: Boolean = false,
     val pgupdngesture: Boolean = false,
     val swipeSessions: Boolean = false,
     val volumefont: Boolean = true,
@@ -233,6 +234,7 @@ class SettingsViewModel @Inject constructor(
             rotation = prefs.getString(PreferenceConstants.ROTATION, "Default") ?: "Default",
             titlebarhide = prefs.getBoolean(PreferenceConstants.TITLEBARHIDE, false),
             fullscreen = prefs.getBoolean(PreferenceConstants.FULLSCREEN, false),
+            showTerminalAccessibilityControls = prefs.getBoolean(PreferenceConstants.SHOW_TERMINAL_ACCESSIBILITY_CONTROLS, false),
             pgupdngesture = prefs.getBoolean(PreferenceConstants.PG_UPDN_GESTURE, false),
             swipeSessions = prefs.getBoolean(PreferenceConstants.SWIPE_SESSIONS, false),
             volumefont = prefs.getBoolean(PreferenceConstants.VOLUME_FONT, true),
@@ -392,6 +394,10 @@ class SettingsViewModel @Inject constructor(
 
     fun updateTitleBarHide(value: Boolean) {
         updateBooleanPref(PreferenceConstants.TITLEBARHIDE, value) { copy(titlebarhide = value) }
+    }
+
+    fun updateTerminalAccessibilityControls(value: Boolean) {
+        updateBooleanPref(PreferenceConstants.SHOW_TERMINAL_ACCESSIBILITY_CONTROLS, value) { copy(showTerminalAccessibilityControls = value) }
     }
 
     fun updatePgUpDnGesture(value: Boolean) {

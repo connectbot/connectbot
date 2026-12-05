@@ -41,6 +41,7 @@ object PreferenceConstants {
 
     const val FULLSCREEN: String = "fullscreen"
     const val TITLEBARHIDE: String = "titlebarhide"
+    const val SHOW_TERMINAL_ACCESSIBILITY_CONTROLS = "show_terminal_accessibility_controls"
     const val PG_UPDN_GESTURE: String = "pgupdngesture"
     const val SWIPE_SESSIONS: String = "swipeSessions"
 
