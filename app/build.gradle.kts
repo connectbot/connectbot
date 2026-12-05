@@ -529,6 +529,11 @@ tasks
         dependsOn("ksp${componentName}Kotlin")
     }
 
+// Keep Hilt's Kotlin metadata reader in sync with the compiler.
+configurations.configureEach {
+    resolutionStrategy.force("org.jetbrains.kotlin:kotlin-metadata-jvm:${libs.versions.kotlin.get()}")
+}
+
 dependencies {
     implementation(libs.zmodemlib)
     coreLibraryDesugaring(libs.desugar)
