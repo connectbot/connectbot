@@ -36,6 +36,7 @@ import kotlinx.coroutines.withContext
 import org.connectbot.R
 import org.connectbot.data.EntityIds
 import org.connectbot.data.HostRepository
+import org.connectbot.data.SshProfileJson
 import org.connectbot.data.entity.Host
 import org.connectbot.data.entity.Pubkey
 import org.connectbot.di.CoroutineDispatchers
@@ -310,6 +311,26 @@ class HostListViewModel @Inject constructor(
     fun importHosts(jsonString: String) {
         viewModelScope.launch {
             try {
+                // Portable, hand-authorable profiles ("connectbot-ssh-profiles") are
+                // detected here so the existing Import Hosts action accepts both them
+                // and full database exports.
+                if (SshProfileJson.isProfileDocument(jsonString)) {
+                    val profileCounts = withContext(dispatchers.io) {
+                        repository.importSshProfiles(jsonString)
+                    }
+                    _uiState.update {
+                        it.copy(
+                            importResult = ImportResult(
+                                hostsImported = profileCounts.imported,
+                                hostsSkipped = profileCounts.skipped,
+                                profilesImported = 0,
+                                profilesSkipped = 0,
+                            ),
+                        )
+                    }
+                    return@launch
+                }
+
                 val importCounts = withContext(dispatchers.io) {
                     repository.importHostsFromJson(jsonString)
                 }
