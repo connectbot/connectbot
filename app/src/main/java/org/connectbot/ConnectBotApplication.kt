@@ -20,6 +20,7 @@ package org.connectbot
 import android.app.Application
 import android.content.Context
 import dagger.hilt.android.HiltAndroidApp
+import org.connectbot.crypto.MldsaProvider
 import org.connectbot.logging.TimberInitializer
 import org.connectbot.util.SplitCompatLoader
 import javax.inject.Inject
@@ -37,6 +38,7 @@ class ConnectBotApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        MldsaProvider.install()
         timberInitializer.initialize()
     }
 }

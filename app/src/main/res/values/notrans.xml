@@ -32,6 +32,8 @@
 	<string name="pubkey_type_ecdsa">ECDSA</string>
 	<!-- Label for selecting Ed25519 key type -->
 	<string name="pubkey_type_ed25519">Ed25519</string>
+	<!-- Label for selecting ML-DSA-44/Ed25519 composite key type -->
+	<string name="pubkey_type_mldsa">ML-DSA-44/Ed25519</string>
 
 	<!-- Label for the OpenSSH RandomArt fingerprint format (ASCII art visualization of the host key) -->
 	<string name="fingerprint_format_randomart">OpenSSH RandomArt</string>
