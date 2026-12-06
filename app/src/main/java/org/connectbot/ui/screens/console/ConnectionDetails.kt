@@ -29,6 +29,7 @@ data class ConnectionDetails(
     val ssh: ConnectionInfo?,
     val portForwards: List<PortForwardDetails> = emptyList(),
     val cryptoPolicies: List<SshPolicyDetails> = emptyList(),
+    val lastRekeyAtEpochMillis: Long? = null,
 )
 
 enum class ConnectionStatus {

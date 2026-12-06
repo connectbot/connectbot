@@ -19,12 +19,18 @@ package org.connectbot.ui.components
 
 import android.content.ClipboardManager
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.unit.dp
 import org.connectbot.R
 import org.connectbot.service.PromptRequest
+import org.connectbot.service.PromptResponse
 import org.connectbot.ui.theme.ConnectBotTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -65,6 +71,27 @@ class InlinePromptTest {
         rule.onNodeWithText(md5).performClick()
         copy.performClick()
         assertClipboard(md5, prompt.md5)
+    }
+
+    @Test
+    fun longWarningScrollsWithBothDecisionsVisible() {
+        val question = "Continue connecting?"
+        val prompt = PromptRequest.BooleanPrompt("Host key warning\n".repeat(40), question)
+        val responses = mutableListOf<PromptResponse>()
+        rule.setContent {
+            ConnectBotTheme {
+                InlinePrompt(prompt, onResponse = { responses.add(it) }, onCancel = {}, modifier = Modifier.heightIn(max = 180.dp))
+            }
+        }
+
+        val no = rule.onNodeWithText(rule.activity.getString(R.string.button_no))
+        val yes = rule.onNodeWithText(rule.activity.getString(R.string.button_yes))
+        no.assertIsDisplayed()
+        yes.assertIsDisplayed()
+        rule.onNodeWithText(question).performScrollTo().assertIsDisplayed()
+        no.performClick()
+        yes.performClick()
+        assertEquals(listOf(PromptResponse.BooleanResponse(false), PromptResponse.BooleanResponse(true)), responses)
     }
 
     private fun assertClipboard(label: String, value: String) {

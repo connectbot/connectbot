@@ -1821,6 +1821,8 @@
 	<string name="connection_info_unavailable">SSH negotiation details are not available.</string>
 	<!-- Connection information field showing the negotiated SSH key exchange algorithm. -->
 	<string name="connection_info_key_exchange">Key exchange</string>
+	<!-- Label for the date and time of the most recent successful SSH rekey. -->
+	<string name="connection_info_last_rekey">Last rekey</string>
 	<!-- Connection information field showing the SSH server host key algorithm. -->
 	<string name="connection_info_host_key">Server host key</string>
 	<!-- Connection information field showing the outbound SSH cipher. -->

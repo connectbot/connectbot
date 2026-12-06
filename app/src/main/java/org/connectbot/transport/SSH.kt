@@ -134,6 +134,9 @@ open class SSH : AbsTransport {
 
     @Volatile
     private var lastConnectionInfo: ConnectionInfo? = null
+
+    @Volatile
+    private var lastRekeyAtEpochMillis: Long? = null
     private val policyDetails = ConcurrentHashMap<UUID, SshPolicyDetails>()
     private val policyClients = ConcurrentHashMap<SshClient, Host>()
 
@@ -289,7 +292,16 @@ open class SSH : AbsTransport {
     }
 
     inner class ConnectBotHostKeyVerifier(private val verifyHost: Host? = host) : HostKeyVerifier {
+        @Volatile
+        private var hasAcceptedHostKey = false
+
         override suspend fun verify(key: org.connectbot.sshlib.PublicKey): Boolean {
+            val accepted = verifyHostKey(key)
+            if (accepted) hasAcceptedHostKey = true
+            return accepted
+        }
+
+        private fun verifyHostKey(key: org.connectbot.sshlib.PublicKey): Boolean {
             val hostId = verifyHost?.id ?: return false
             val knownHostsList = manager?.hostRepository?.getKnownHostsForHostBlocking(hostId) ?: emptyList()
 
@@ -312,13 +324,24 @@ open class SSH : AbsTransport {
                 it.hostKeyAlgo == serverHostKeyAlgorithm && it.hostKey.contentEquals(serverHostKey)
             }
 
+            val res = manager?.res
             return if (matchingKey != null) {
-                bridge?.outputLine(manager?.res?.getString(R.string.terminal_sucess, algorithmName, fingerprint))
+                val message = res?.getString(R.string.terminal_sucess, algorithmName, fingerprint)
+                // Host keys are verified again during rekeys; only initial verification belongs in the terminal.
+                if (message != null) Timber.i("%s", message)
+                if (!hasAcceptedHostKey) {
+                    bridge?.outputLine(message)
+                }
                 true
             } else if (knownHostsList.none { it.hostKeyAlgo == serverHostKeyAlgorithm }) {
                 // New key
-                bridge?.outputLine(manager?.res?.getString(R.string.host_authenticity_warning, hostname))
-                bridge?.outputLine(manager?.res?.getString(R.string.host_fingerprint, algorithmName, fingerprint))
+                val warning = res?.getString(R.string.host_authenticity_warning, hostname)
+                val fingerprintMessage = res?.getString(R.string.host_fingerprint, algorithmName, fingerprint)
+                Timber.w("%s\n%s", warning, fingerprintMessage)
+                if (!hasAcceptedHostKey) {
+                    bridge?.outputLine(warning)
+                    bridge?.outputLine(fingerprintMessage)
+                }
 
                 val keySize = getKeySizeFromAlgorithm(serverHostKeyAlgorithm, serverHostKey)
                 val randomArt = KeyFingerprint.randomArt(
@@ -352,26 +375,27 @@ open class SSH : AbsTransport {
                 // Key has changed
                 val header = String.format(
                     "@   %s   @",
-                    manager?.res?.getString(R.string.host_verification_failure_warning_header),
+                    res?.getString(R.string.host_verification_failure_warning_header),
                 )
-                val atsigns = CharArray(header.length) { '@' }
-                val border = String(atsigns)
-
-                bridge?.outputLine(border)
-                bridge?.outputLine(header)
-                bridge?.outputLine(border)
-                bridge?.outputLine(manager?.res?.getString(R.string.host_verification_failure_warning))
-                bridge?.outputLine(
-                    String.format(
-                        manager?.res?.getString(R.string.host_fingerprint) ?: "",
-                        algorithmName,
-                        fingerprint,
-                    ),
-                )
+                val warning = res?.getString(R.string.host_verification_failure_warning)
+                val fingerprintMessage = res?.getString(R.string.host_fingerprint, algorithmName, fingerprint)
+                val warningMessage = listOfNotNull(header, warning, fingerprintMessage).joinToString("\n")
+                Timber.w("%s", warningMessage)
+                val instructions = if (hasAcceptedHostKey) {
+                    warningMessage
+                } else {
+                    val border = "@".repeat(header.length)
+                    bridge?.outputLine(border)
+                    bridge?.outputLine(header)
+                    bridge?.outputLine(border)
+                    bridge?.outputLine(warning)
+                    bridge?.outputLine(fingerprintMessage)
+                    null
+                }
 
                 val result = bridge?.requestBooleanPrompt(
-                    null,
-                    manager?.res?.getString(R.string.prompt_continue_connecting) ?: "",
+                    instructions,
+                    res?.getString(R.string.prompt_continue_connecting) ?: "",
                 )
                 if (result != null && result) {
                     verifyHost.let {
@@ -1182,6 +1206,7 @@ open class SSH : AbsTransport {
         policyClients.clear()
         manager?.let { CryptoProviderState.ensureLoaded(it, dispatchers) }
         lastConnectionInfo = null
+        lastRekeyAtEpochMillis = null
         connectionLossCause = null
         outputDrained = null
         savedPasswordsTried.clear()
@@ -1358,6 +1383,7 @@ open class SSH : AbsTransport {
         }
 
         getSshConnectionInfo()
+        lastRekeyAtEpochMillis = getSshLastRekeyAtEpochMillis()
         policyClients.forEach { (sshClient, currentHost) -> capturePolicyWarnings(sshClient, currentHost) }
         policyClients.clear()
         locallyClosed = true
@@ -1464,6 +1490,8 @@ open class SSH : AbsTransport {
         client?.connectionInfo?.let { lastConnectionInfo = it }
         return lastConnectionInfo
     }
+
+    override fun getSshLastRekeyAtEpochMillis(): Long? = client?.lastRekeyAtEpochMillis ?: lastRekeyAtEpochMillis
 
     override val supportsZmodem: Boolean get() = this !is Mosh
 
