@@ -133,6 +133,8 @@ class Fido2ManagerTest {
     }
 
     private val signedClientDataHashes = mutableListOf<ByteArray>()
+    private val assertionOptions = mutableListOf<Any?>()
+    private val assertionPinAuth = mutableListOf<Any?>()
 
     private val sessionAnswer = Answer<Any?> { call ->
         when (call.method.name) {
@@ -144,6 +146,8 @@ class Fido2ManagerTest {
             "getAssertions" -> {
                 signedRpIds.add(call.getArgument(0))
                 signedClientDataHashes.add(call.getArgument(1))
+                assertionOptions.add(call.getArgument(4))
+                assertionPinAuth.add(call.getArgument(5))
                 assertions
             }
 
@@ -827,5 +831,45 @@ class Fido2ManagerTest {
             MessageDigest.getInstance("SHA-256").digest(challenge),
             signedClientDataHashes.single(),
         )
+    }
+
+    @Test
+    fun touchOnlyUsbSigningSkipsPinAndForwardsUserPresence() = runTest(dispatcher) {
+        connected()
+        assertions = listOf(assertion())
+        pinError = IOException("PIN must not be used")
+        var result: Fido2Result<Fido2SignatureResult>? = null
+        manager.prepareSshSigning(byteArrayOf(1), byteArrayOf(2), userPresence = false) { result = it }
+        manager.connectAndSignUsb(null)
+        advanceUntilIdle()
+        assertTrue(result is Fido2Result.Success)
+        assertEquals(mapOf("up" to false), assertionOptions.single())
+        assertEquals(null, assertionPinAuth.single())
+    }
+
+    @Test
+    fun touchOnlyNfcSigningSkipsPin() = runTest(dispatcher) {
+        assertions = listOf(assertion())
+        pinError = IOException("PIN must not be used")
+        val results = mutableListOf<Fido2Result<Fido2SignatureResult>>()
+        manager.prepareSshSigning(byteArrayOf(1), byteArrayOf(2)) { results.add(it) }
+        manager.requestNfcSigning(null)
+        assertTrue(manager.waitingForNfcSigning.value)
+        manager.handleNfcTagForSigning(mock(Tag::class.java))
+        advanceUntilIdle()
+        assertTrue(results.single() is Fido2Result.Success)
+        assertEquals(null, assertionOptions.single())
+        assertEquals(null, assertionPinAuth.single())
+        assertFalse(manager.waitingForNfcSigning.value)
+    }
+
+    @Test
+    fun nfcTagWithoutSigningRequestIsIgnored() = runTest(dispatcher) {
+        val results = mutableListOf<Fido2Result<Fido2SignatureResult>>()
+        manager.prepareSshSigning(byteArrayOf(1), byteArrayOf(2)) { results.add(it) }
+        manager.handleNfcTagForSigning(mock(Tag::class.java))
+        advanceUntilIdle()
+        assertTrue(results.isEmpty())
+        assertTrue(assertionOptions.isEmpty())
     }
 }

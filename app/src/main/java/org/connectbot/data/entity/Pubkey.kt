@@ -30,7 +30,8 @@ import java.util.UUID
  * This entity supports four storage types:
  * - EXPORTABLE: Traditional encrypted keys stored in database (current implementation)
  * - ANDROID_KEYSTORE: Keys stored in Android Keystore (future Phase 2)
- * - FIDO2_RESIDENT_KEY: Keys stored on external FIDO2 security keys (YubiKey, SoloKey, etc.)
+ * - FIDO2_RESIDENT_KEY: Keys on external FIDO2 security keys (YubiKey, SoloKey, etc.), whether
+ *   discoverable on the key or imported from an OpenSSH `id_*_sk` key handle file
  * - PIV: Keys held in PIV token slots
  *
  * The allowBackup field gives users granular control over which keys are included
@@ -95,6 +96,14 @@ data class Pubkey(
     /** Numeric PIV slot identifier, such as 0x9A; null for other storage types. */
     @ColumnInfo(name = "piv_slot")
     val pivSlot: Int? = null,
+
+    /**
+     * OpenSSH `SSH_SK_*` flags for FIDO2 keys imported from an `id_*_sk` file, or null when
+     * unknown (credentials enumerated from the security key). Bit 0x01 requires touch and
+     * bit 0x04 requires the authenticator PIN.
+     */
+    @ColumnInfo(name = "fido2_flags")
+    val fido2Flags: Int? = null,
 ) {
     /** Whether this key is stored in Android Keystore with biometric protection */
     val isBiometric: Boolean
@@ -148,6 +157,7 @@ data class Pubkey(
         if (fido2RpId != other.fido2RpId) return false
         if (fido2Transport != other.fido2Transport) return false
         if (pivSlot != other.pivSlot) return false
+        if (fido2Flags != other.fido2Flags) return false
 
         return true
     }
@@ -169,6 +179,7 @@ data class Pubkey(
         result = 31 * result + (fido2RpId?.hashCode() ?: 0)
         result = 31 * result + (fido2Transport?.hashCode() ?: 0)
         result = 31 * result + (pivSlot?.hashCode() ?: 0)
+        result = 31 * result + (fido2Flags ?: 0)
         return result
     }
 }

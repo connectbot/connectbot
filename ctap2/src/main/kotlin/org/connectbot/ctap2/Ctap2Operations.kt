@@ -165,21 +165,29 @@ internal class Ctap2Operations(private val rpFilter: (String) -> Boolean = { tru
 
     fun getAssertion(
         session: Ctap2Session,
-        pin: String,
+        pin: String?,
         credentialId: ByteArray,
         challenge: ByteArray,
         rpId: String,
+        userPresence: Boolean = true,
     ): Fido2Result<Fido2SignatureResult> = try {
         require(challenge.size == 32) { "clientDataHash must be 32 bytes" }
-        val protocol = selectPinProtocol(session)
-        val clientPin = ClientPin(session, protocol)
-        val token = clientPin.getPinToken(
-            normalizePin(pin),
-            ClientPin.PIN_PERMISSION_GA,
-            rpId,
-        )
         val clientDataHash = challenge
-        val pinUvAuth = protocol.authenticate(token, clientDataHash)
+        // Without a PIN, the authenticator only checks user presence. This is how OpenSSH
+        // signs with keys that were not generated with "verify-required".
+        val protocol = pin?.let { selectPinProtocol(session) }
+        val pinUvAuth = if (pin != null && protocol != null) {
+            val token = ClientPin(session, protocol).getPinToken(
+                normalizePin(pin),
+                ClientPin.PIN_PERMISSION_GA,
+                rpId,
+            )
+            protocol.authenticate(token, clientDataHash)
+        } else {
+            null
+        }
+        // "up" defaults to true; only send it for keys made with "no-touch-required".
+        val options = if (userPresence) null else mapOf(OPTION_USER_PRESENCE to false)
         val allowList = listOf(
             mapOf(
                 "type" to PUBLIC_KEY_TYPE,
@@ -191,9 +199,9 @@ internal class Ctap2Operations(private val rpFilter: (String) -> Boolean = { tru
             clientDataHash,
             allowList,
             null,
-            null,
+            options,
             pinUvAuth,
-            protocol.version,
+            protocol?.version,
             null,
         )
         if (assertions.isEmpty()) {
@@ -218,6 +226,10 @@ internal class Ctap2Operations(private val rpFilter: (String) -> Boolean = { tru
         matchesCtapError(e, CtapException.ERR_NO_CREDENTIALS, "NO_CREDENTIALS") ->
             Fido2Result.Error("Credential not found on security key")
 
+        // CTAP 2.0 calls this PIN_REQUIRED: the credential needs user verification.
+        matchesCtapError(e, CtapException.ERR_PUAT_REQUIRED, "PUAT_REQUIRED") ->
+            Fido2Result.PinRequired(attemptsRemaining = null)
+
         else -> Fido2Result.Error(e.message ?: defaultMessage, e)
     }
 
@@ -232,6 +244,7 @@ internal class Ctap2Operations(private val rpFilter: (String) -> Boolean = { tru
 
     companion object {
         private const val PUBLIC_KEY_TYPE = "public-key"
+        private const val OPTION_USER_PRESENCE = "up"
         private const val ERR_NO_ASSERTION_RETURNED = "No assertion returned"
         private const val ERR_PIN_AUTH_BLOCKED = "PIN is temporarily blocked. Reinsert the security key and try again."
         private const val ERR_PIN_BLOCKED = "PIN is locked. Please reset your security key."

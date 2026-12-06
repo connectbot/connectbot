@@ -50,6 +50,7 @@ import org.connectbot.data.entity.PortForward
 import org.connectbot.data.entity.Pubkey
 import org.connectbot.di.CoroutineDispatchers
 import org.connectbot.fido2.ssh.Fido2SignatureProxy
+import org.connectbot.fido2.ssh.OpenSshSkKey
 import org.connectbot.fido2.ssh.SkEcdsaVerify
 import org.connectbot.fido2.ssh.SkEd25519Verify
 import org.connectbot.piv.YubiKeyPiv
@@ -745,11 +746,21 @@ open class SSH : AbsTransport {
         // Get the preferred transport (default to USB for legacy keys)
         val transport = pubkey.fido2Transport ?: Fido2Transport.USB
 
-        // Always ask for the PIN first, regardless of transport or previous use.
-        val pin = bridge?.requestFido2Pin(pubkey.nickname)
-        if (pin == null) {
-            bridge?.outputLine("FIDO2 PIN entry cancelled")
-            return null
+        // Keys imported from an OpenSSH id_*_sk file carry the options chosen by ssh-keygen.
+        // Like OpenSSH, sign with a touch alone unless the key was made with verify-required;
+        // the proxy asks for the PIN if the security key turns out to need it. Keys read from
+        // the security key have no recorded flags and keep asking for the PIN first.
+        val flags = pubkey.fido2Flags
+        val pinRequired = flags == null || flags and OpenSshSkKey.FLAG_USER_VERIFICATION_REQUIRED != 0
+        val userPresence = flags == null || flags and OpenSshSkKey.FLAG_USER_PRESENCE_REQUIRED != 0
+
+        val pin = if (pinRequired) {
+            bridge?.requestFido2Pin(pubkey.nickname) ?: run {
+                bridge?.outputLine("FIDO2 PIN entry cancelled")
+                return null
+            }
+        } else {
+            null
         }
         if (transport == Fido2Transport.USB) {
             val connected = bridge?.requestFido2Connect(pubkey.nickname, credentialId, transport) ?: false
@@ -759,6 +770,9 @@ open class SSH : AbsTransport {
             }
         }
         // NFC connects transiently during signing, after the tap prompt.
+        if (transport == Fido2Transport.USB && userPresence) {
+            bridge?.outputLine(manager?.res?.getString(R.string.terminal_auth_fido2_touch))
+        }
 
         // Create the public key from stored data
         val publicKeyBytes = pubkey.publicKey
@@ -786,6 +800,8 @@ open class SSH : AbsTransport {
             transport = transport,
             fido2Manager = fido2Manager,
             owner = bridge,
+            userPresence = userPresence,
+            requestPin = { bridge?.requestFido2Pin(pubkey.nickname) },
         )
 
         Timber.d("Created FIDO2 SignatureProxy for '${pubkey.nickname}'")

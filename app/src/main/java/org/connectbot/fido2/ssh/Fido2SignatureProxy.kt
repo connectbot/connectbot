@@ -35,18 +35,23 @@ import java.io.IOException
  * @param credentialId The credential ID on the security key
  * @param rpId The relying party ID (typically "ssh:")
  * @param algorithm The cryptographic algorithm used by this credential
- * @param pin The PIN for the security key
+ * @param pin The PIN for the security key, or null to try signing with a touch only
  * @param transport The preferred transport (USB or NFC)
  * @param fido2Manager The FIDO2 manager for device communication
+ * @param userPresence Whether the key requires a touch (false for "no-touch-required" keys)
+ * @param requestPin Asks the user for the PIN when the security key reports that the
+ *   credential needs it; returns null if the user cancels
  */
 class Fido2SignatureProxy(
     private val credentialId: ByteArray,
     private val rpId: String,
     private val algorithm: Fido2Algorithm,
-    private val pin: String,
+    private var pin: String?,
     private val transport: Fido2Transport,
     private val fido2Manager: Fido2Manager,
     private val owner: Any? = null,
+    private val userPresence: Boolean = true,
+    private val requestPin: (suspend () -> String?)? = null,
 ) {
 
     /**
@@ -66,7 +71,14 @@ class Fido2SignatureProxy(
 
         // For FIDO2, we need to sign using the hardware device
         // Suspend until the device returns a signature
-        val result = performFido2Signing(message)
+        var result = performFido2Signing(message)
+
+        // Like OpenSSH, ask for the PIN only once the security key says it needs one.
+        if (result is Fido2Result.PinRequired && pin == null && requestPin != null) {
+            Timber.d("Security key requires user verification, requesting PIN")
+            pin = requestPin.invoke() ?: throw IOException("FIDO2 PIN entry cancelled")
+            result = performFido2Signing(message)
+        }
 
         return when (result) {
             is Fido2Result.Success -> {
@@ -83,12 +95,12 @@ class Fido2SignatureProxy(
                 throw IOException("FIDO2 ${result.message}")
             }
 
-            is Fido2Result.Error -> {
-                throw IOException("FIDO2 signing failed: ${result.message}")
+            is Fido2Result.PinRequired -> {
+                throw IOException("FIDO2 security key requires a PIN")
             }
 
-            else -> {
-                throw IOException("FIDO2 signing failed with unexpected result")
+            is Fido2Result.Error -> {
+                throw IOException("FIDO2 signing failed: ${result.message}")
             }
         }
     }
@@ -98,7 +110,7 @@ class Fido2SignatureProxy(
      *
      * Uses the configured transport preference (USB or NFC).
      */
-    private suspend fun performFido2Signing(challenge: ByteArray): Fido2Result<Fido2SignatureResult> = fido2Manager.signSshChallenge(credentialId, challenge, rpId, pin, transport, owner)
+    private suspend fun performFido2Signing(challenge: ByteArray): Fido2Result<Fido2SignatureResult> = fido2Manager.signSshChallenge(credentialId, challenge, rpId, pin, transport, owner, userPresence)
 
     /**
      * Encode the FIDO2 signature result to SSH SK signature format.

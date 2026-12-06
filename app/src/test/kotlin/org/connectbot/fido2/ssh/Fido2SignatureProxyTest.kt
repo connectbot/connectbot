@@ -25,6 +25,7 @@ import org.connectbot.ctap2.Fido2SignatureResult
 import org.connectbot.data.entity.Fido2Transport
 import org.connectbot.fido2.Fido2Manager
 import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
@@ -65,5 +66,89 @@ class Fido2SignatureProxyTest {
                 }
             }
         }
+    }
+
+    private fun recordingManager(
+        calls: MutableList<Pair<String?, Boolean>>,
+        responses: ArrayDeque<Fido2Result<Fido2SignatureResult>>,
+    ): Fido2Manager = mock(
+        Fido2Manager::class.java,
+        Answer { call ->
+            when (call.method.name) {
+                "signSshChallenge" -> {
+                    calls.add(call.getArgument<String?>(3) to call.getArgument<Boolean>(6))
+                    responses.removeFirst()
+                }
+
+                else -> Answers.RETURNS_DEFAULTS.answer(call)
+            }
+        },
+    )
+
+    private val signature = Fido2SignatureResult(ByteArray(37).apply { this[32] = 1 }, ByteArray(64), 1)
+
+    @Test
+    fun touchOnlyKeyAsksForPinWhenSecurityKeyRequiresIt() = runTest {
+        val calls = mutableListOf<Pair<String?, Boolean>>()
+        val manager = recordingManager(calls, ArrayDeque(listOf(Fido2Result.PinRequired(null), Fido2Result.Success(signature))))
+        var prompts = 0
+        val proxy = Fido2SignatureProxy(
+            byteArrayOf(1),
+            "ssh:",
+            Fido2Algorithm.EDDSA,
+            pin = null,
+            transport = Fido2Transport.USB,
+            fido2Manager = manager,
+            userPresence = false,
+            requestPin = {
+                prompts++
+                "4321"
+            },
+        )
+
+        assertArrayEquals(SkEd25519Verify.encodeSignature(signature), proxy.sign(byteArrayOf(2), "SHA-256"))
+        assertEquals(1, prompts)
+        assertEquals(listOf<Pair<String?, Boolean>>(null to false, "4321" to false), calls)
+    }
+
+    @Test
+    fun touchOnlyKeySignsWithoutPromptingWhenNoPinIsNeeded() = runTest {
+        val calls = mutableListOf<Pair<String?, Boolean>>()
+        val manager = recordingManager(calls, ArrayDeque(listOf(Fido2Result.Success(signature))))
+        val proxy = Fido2SignatureProxy(
+            byteArrayOf(1),
+            "ssh:",
+            Fido2Algorithm.EDDSA,
+            pin = null,
+            transport = Fido2Transport.NFC,
+            fido2Manager = manager,
+            requestPin = { throw AssertionError("PIN must not be requested") },
+        )
+
+        proxy.sign(byteArrayOf(2), "SHA-256")
+        assertEquals(listOf<Pair<String?, Boolean>>(null to true), calls)
+    }
+
+    @Test
+    fun cancellingLatePinPromptFailsWithoutRetrying() = runTest {
+        val calls = mutableListOf<Pair<String?, Boolean>>()
+        val manager = recordingManager(calls, ArrayDeque(listOf(Fido2Result.PinRequired(null))))
+        val proxy = Fido2SignatureProxy(
+            byteArrayOf(1),
+            "ssh:",
+            Fido2Algorithm.ES256,
+            pin = null,
+            transport = Fido2Transport.USB,
+            fido2Manager = manager,
+            requestPin = { null },
+        )
+
+        try {
+            proxy.sign(byteArrayOf(2), "SHA-256")
+            fail("Cancelled PIN entry must fail")
+        } catch (e: IOException) {
+            assertEquals("FIDO2 PIN entry cancelled", e.message)
+        }
+        assertEquals(1, calls.size)
     }
 }

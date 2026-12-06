@@ -113,6 +113,7 @@ import org.connectbot.ui.components.TextInputAlertDialog
 import org.connectbot.ui.components.YubiKeyPivDialog
 import org.connectbot.ui.components.rememberBiometricPromptState
 import org.connectbot.ui.theme.ConnectBotTheme
+import org.connectbot.util.PubkeyConstants
 import java.util.UUID
 
 internal object PubkeyListTestTags {
@@ -948,9 +949,12 @@ private fun ImportPasswordDialog(
     var reusePassword by remember { mutableStateOf(true) }
     var newPassword by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }
+    // Security key files hold only a key handle, so there is nothing to re-encrypt.
+    val canReEncrypt = keyType != PubkeyConstants.KEY_TYPE_SK_ED25519 && keyType != PubkeyConstants.KEY_TYPE_SK_ECDSA
 
     val canImport = nickname.isNotBlank() && password.isNotEmpty() && (
-        !encryptKey ||
+        !canReEncrypt ||
+            !encryptKey ||
             reusePassword ||
             (newPassword.isNotEmpty() && newPassword == confirmPassword)
         )
@@ -961,11 +965,11 @@ private fun ImportPasswordDialog(
             TextButton(
                 onClick = {
                     val encryptPassword = when {
-                        !encryptKey -> null
+                        !canReEncrypt || !encryptKey -> null
                         reusePassword -> password
                         else -> newPassword
                     }
-                    onImport(nickname, password, encryptKey, encryptPassword)
+                    onImport(nickname, password, canReEncrypt && encryptKey, encryptPassword)
                 },
                 enabled = canImport,
             ) {
@@ -1005,58 +1009,60 @@ private fun ImportPasswordDialog(
                 singleLine = true,
             )
 
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 16.dp)
-                    .clickable { encryptKey = !encryptKey },
-            ) {
-                Checkbox(
-                    checked = encryptKey,
-                    onCheckedChange = { encryptKey = it },
-                )
-                Text(stringResource(R.string.pubkey_import_encrypt_key))
-            }
-
-            if (encryptKey) {
+            if (canReEncrypt) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable { reusePassword = !reusePassword },
+                        .padding(top = 16.dp)
+                        .clickable { encryptKey = !encryptKey },
                 ) {
                     Checkbox(
-                        checked = reusePassword,
-                        onCheckedChange = { reusePassword = it },
+                        checked = encryptKey,
+                        onCheckedChange = { encryptKey = it },
                     )
-                    Text(stringResource(R.string.pubkey_import_reuse_password))
+                    Text(stringResource(R.string.pubkey_import_encrypt_key))
                 }
 
-                if (!reusePassword) {
-                    OutlinedTextField(
-                        value = newPassword,
-                        onValueChange = { newPassword = it },
-                        label = { Text(stringResource(R.string.pubkey_import_new_password)) },
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                if (encryptKey) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = 8.dp),
-                        singleLine = true,
-                    )
-                    OutlinedTextField(
-                        value = confirmPassword,
-                        onValueChange = { confirmPassword = it },
-                        label = { Text(stringResource(R.string.pubkey_import_confirm_password)) },
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 8.dp),
-                        singleLine = true,
-                        isError = confirmPassword.isNotEmpty() && newPassword != confirmPassword,
-                    )
+                            .clickable { reusePassword = !reusePassword },
+                    ) {
+                        Checkbox(
+                            checked = reusePassword,
+                            onCheckedChange = { reusePassword = it },
+                        )
+                        Text(stringResource(R.string.pubkey_import_reuse_password))
+                    }
+
+                    if (!reusePassword) {
+                        OutlinedTextField(
+                            value = newPassword,
+                            onValueChange = { newPassword = it },
+                            label = { Text(stringResource(R.string.pubkey_import_new_password)) },
+                            visualTransformation = PasswordVisualTransformation(),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 8.dp),
+                            singleLine = true,
+                        )
+                        OutlinedTextField(
+                            value = confirmPassword,
+                            onValueChange = { confirmPassword = it },
+                            label = { Text(stringResource(R.string.pubkey_import_confirm_password)) },
+                            visualTransformation = PasswordVisualTransformation(),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 8.dp),
+                            singleLine = true,
+                            isError = confirmPassword.isNotEmpty() && newPassword != confirmPassword,
+                        )
+                    }
                 }
             }
         }
