@@ -12,7 +12,7 @@ appVersioning = "1.6.0"
 room = "2.8.5"
 asm = "9.11.1"
 ksp = "2.3.14"
-hilt = "2.60.1"
+hilt = "2.61"
 hiltNavigationCompose = "1.4.0"
 sonarqube = "7.6.0.18749"
 
