@@ -92,9 +92,7 @@ class SSHRekeyOutputTest {
         assertTrue(verifier.verify(key))
 
         verify(bridge).outputLine(expectedVerificationMessage())
-        synchronized(LocalTree.logBuffer) {
-            assertTrue(LocalTree.logBuffer.any { it.contains(expectedVerificationMessage()) })
-        }
+        assertLogContains("${host.hostname}: ${expectedVerificationMessage()}")
     }
 
     @Test
@@ -106,10 +104,22 @@ class SSHRekeyOutputTest {
 
         assertTrue(verifier.verify(key))
 
-        verify(bridge, never()).outputLine(expectedVerificationMessage())
-        synchronized(LocalTree.logBuffer) {
-            assertTrue(LocalTree.logBuffer.any { it.contains(expectedVerificationMessage()) })
-        }
+        verifyNoMoreInteractions(bridge)
+        assertLogContains("${host.hostname}: ${expectedVerificationMessage()}")
+    }
+
+    @Test
+    fun bastionRekeyLogsTheVerifiedHost() = runTest {
+        val destination = Host(id = UUID(0, 8), hostname = "destination", jumpHostId = host.id)
+        val verifier = SSH(destination, bridge, manager).ConnectBotHostKeyVerifier(host)
+        assertTrue(verifier.verify(key))
+        clearInvocations(bridge)
+        synchronized(LocalTree.logBuffer) { LocalTree.logBuffer.clear() }
+
+        assertTrue(verifier.verify(key))
+
+        verifyNoMoreInteractions(bridge)
+        assertLogContains("${host.hostname}: ${expectedVerificationMessage()}")
     }
 
     @Test
@@ -122,6 +132,7 @@ class SSHRekeyOutputTest {
         verify(bridge).outputLine(context.getString(R.string.host_authenticity_warning, host.hostname))
         verify(bridge).outputLine(expectedFingerprintMessage())
         verify(repository).saveKnownHostBlocking(host, host.hostname, host.port, key.type, keyBytes)
+        assertLogContains(expectedNewKeyWarningMessage())
     }
 
     @Test
@@ -167,6 +178,28 @@ class SSHRekeyOutputTest {
         verify(bridge).outputLine(expectedFingerprintMessage())
         verify(prompts).requestBooleanPrompt(null, question)
         verify(repository).saveKnownHostBlocking(host, host.hostname, host.port, key.type, keyBytes)
+        assertLogContains(expectedChangedKeyWarningMessage())
+    }
+
+    @Test
+    fun changedKeyDuringSessionLogsWarningWithoutTerminalOutput() = runTest {
+        val verifier = SSH(host, bridge, manager).ConnectBotHostKeyVerifier()
+        assertTrue(verifier.verify(key))
+        val oldKey = KnownHost(hostId = host.id, hostname = host.hostname, port = host.port, hostKeyAlgo = key.type, hostKey = byteArrayOf(9))
+        `when`(repository.getKnownHostsForHostBlocking(host.id)).thenReturn(listOf(oldKey))
+        val prompts = mock(PromptManager::class.java)
+        `when`(bridge.promptManager).thenReturn(prompts)
+        val question = context.getString(R.string.prompt_continue_connecting)
+        `when`(prompts.requestBooleanPrompt(expectedChangedKeyWarningMessage(), question)).thenReturn(true)
+        clearInvocations(bridge)
+        synchronized(LocalTree.logBuffer) { LocalTree.logBuffer.clear() }
+
+        assertTrue(verifier.verify(key))
+
+        verify(bridge).promptManager
+        verifyNoMoreInteractions(bridge)
+        verify(prompts).requestBooleanPrompt(expectedChangedKeyWarningMessage(), question)
+        assertLogContains(expectedChangedKeyWarningMessage())
     }
 
     @Test
@@ -196,6 +229,27 @@ class SSHRekeyOutputTest {
             ),
         ).thenReturn(approved)
         return prompts
+    }
+
+    private fun expectedNewKeyWarningMessage(): String = context.getString(R.string.host_authenticity_warning, host.hostname) + "\n" + expectedFingerprintMessage()
+
+    private fun expectedChangedKeyWarningMessage(): String {
+        val header = String.format(
+            "@   %s   @",
+            context.getString(R.string.host_verification_failure_warning_header),
+        )
+        return listOf(
+            header,
+            host.hostname,
+            context.getString(R.string.host_verification_failure_warning),
+            expectedFingerprintMessage(),
+        ).joinToString("\n")
+    }
+
+    private fun assertLogContains(message: String) {
+        synchronized(LocalTree.logBuffer) {
+            assertTrue(LocalTree.logBuffer.any { it.contains(message) })
+        }
     }
 
     private fun expectedFingerprintMessage(): String {
