@@ -22,6 +22,7 @@ import android.content.ContentProvider
 import android.content.ContentValues
 import android.content.Intent
 import android.content.pm.ProviderInfo
+import android.database.Cursor
 import android.database.MatrixCursor
 import android.graphics.Bitmap
 import android.net.Uri
@@ -178,24 +179,53 @@ class SettingsScreenTest {
 
     @Test
     fun localFontImportSuggestsFileNameAndUsesTheEditedName() {
-        verifyLocalFontImport("Iosevka.Term.OTF", "Iosevka.Term", "Iosevka Custom")
+        verifyLocalFontImport("Iosevka.Term", "Iosevka Custom") { fontMetadata("Iosevka.Term.OTF") }
+    }
+
+    @Test
+    fun localFontImportSuggestsNameForTrueTypeFont() {
+        verifyLocalFontImport("Iosevka") { fontMetadata("  Iosevka.ttf  ") }
+    }
+
+    @Test
+    fun localFontImportSuggestsNameForTrueTypeCollection() {
+        verifyLocalFontImport("Iosevka Collection") { fontMetadata("Iosevka Collection.ttc") }
     }
 
     @Test
     fun localFontImportAllowsManualNamingWhenDisplayNameIsMissing() {
-        verifyLocalFontImport(null, "", "My Font")
+        verifyLocalFontImport("", "My Font") { fontMetadata(null) }
     }
 
-    private fun verifyLocalFontImport(fileName: String?, expectedName: String, editedName: String) {
+    @Test
+    fun localFontImportAllowsManualNamingWhenMetadataQueryReturnsNoCursor() {
+        verifyLocalFontImport("", "My Font") { null }
+    }
+
+    @Test
+    fun localFontImportAllowsManualNamingWhenDisplayNameColumnIsMissing() {
+        verifyLocalFontImport("", "My Font") {
+            MatrixCursor(arrayOf(OpenableColumns.SIZE)).apply { addRow(arrayOf(1024)) }
+        }
+    }
+
+    @Test
+    fun localFontImportAllowsManualNamingWhenMetadataIsUnreadable() {
+        verifyLocalFontImport("", "My Font") { throw SecurityException("Metadata unavailable") }
+    }
+
+    private fun fontMetadata(fileName: String?): Cursor = MatrixCursor(arrayOf(OpenableColumns.DISPLAY_NAME)).apply {
+        fileName?.let { addRow(arrayOf(it)) }
+    }
+
+    private fun verifyLocalFontImport(expectedName: String, editedName: String? = null, queryFontMetadata: () -> Cursor?) {
         val activity = composeTestRule.activity
         val authority = "org.connectbot.test.fonts"
         val uri = Uri.parse("content://$authority/document/42")
         val provider = object : ContentProvider() {
             override fun onCreate() = true
             override fun getType(uri: Uri) = "font/otf"
-            override fun query(uri: Uri, projection: Array<out String>?, selection: String?, selectionArgs: Array<out String>?, sortOrder: String?) = MatrixCursor(arrayOf(OpenableColumns.DISPLAY_NAME)).apply {
-                fileName?.let { addRow(arrayOf(it)) }
-            }
+            override fun query(uri: Uri, projection: Array<out String>?, selection: String?, selectionArgs: Array<out String>?, sortOrder: String?) = queryFontMetadata()
             override fun insert(uri: Uri, values: ContentValues?) = error("Unexpected insert")
             override fun update(uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<out String>?) = error("Unexpected update")
             override fun delete(uri: Uri, selection: String?, selectionArgs: Array<out String>?) = error("Unexpected delete")
@@ -239,9 +269,9 @@ class SettingsScreenTest {
             composeTestRule.onNode(nameField and hasText(expectedName)).assertIsDisplayed()
             confirm.assertIsEnabled()
         }
-        composeTestRule.onNode(nameField).performTextReplacement(editedName)
+        editedName?.let { composeTestRule.onNode(nameField).performTextReplacement(it) }
         confirm.performClick()
-        composeTestRule.runOnIdle { assertEquals(uri to editedName, imported) }
+        composeTestRule.runOnIdle { assertEquals(uri to (editedName ?: expectedName), imported) }
     }
 
     @Test
