@@ -337,9 +337,8 @@ open class SSH : AbsTransport {
                 // New key
                 val warning = res?.getString(R.string.host_authenticity_warning, hostname)
                 val fingerprintMessage = res?.getString(R.string.host_fingerprint, algorithmName, fingerprint)
-                if (hasAcceptedHostKey) {
-                    Timber.w("%s\n%s", warning, fingerprintMessage)
-                } else {
+                Timber.w("%s\n%s", warning, fingerprintMessage)
+                if (!hasAcceptedHostKey) {
                     bridge?.outputLine(warning)
                     bridge?.outputLine(fingerprintMessage)
                 }
@@ -380,10 +379,10 @@ open class SSH : AbsTransport {
                 )
                 val warning = res?.getString(R.string.host_verification_failure_warning)
                 val fingerprintMessage = res?.getString(R.string.host_fingerprint, algorithmName, fingerprint)
+                val warningMessage = listOfNotNull(header, warning, fingerprintMessage).joinToString("\n")
+                Timber.w("%s", warningMessage)
                 val instructions = if (hasAcceptedHostKey) {
-                    listOfNotNull(header, warning, fingerprintMessage).joinToString("\n").also {
-                        Timber.w("%s", it)
-                    }
+                    warningMessage
                 } else {
                     val border = "@".repeat(header.length)
                     bridge?.outputLine(border)
