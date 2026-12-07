@@ -105,10 +105,7 @@ class MainActivity : AppCompatActivity() {
 
     // NFC foreground dispatch for FIDO2 security keys
     private var nfcAdapter: NfcAdapter? = null
-    private var nfcPendingIntent: PendingIntent? = null
-    private var nfcIntentFilters: Array<IntentFilter>? = null
-    private var nfcTechLists: Array<Array<String>>? = null
-    private var nfcForegroundDispatchEnabled by mutableStateOf(false)
+    private var nfcReaderModeEnabled by mutableStateOf(false)
 
     private val requestNotificationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission(),
@@ -175,7 +172,7 @@ class MainActivity : AppCompatActivity() {
         bindService(serviceIntent, connection, BIND_AUTO_CREATE)
 
         // Set up NFC foreground dispatch for FIDO2 security keys
-        setupNfcForegroundDispatch()
+        setupNfcReaderMode()
         observeNfcSigning()
         setContent {
             val appUiState by appViewModel.uiState.collectAsState()
@@ -352,13 +349,13 @@ class MainActivity : AppCompatActivity() {
                 try {
                     fido2Manager.waitingForNfcSigning.collect { waiting ->
                         if (waiting && !discoveryStarted) {
-                            disableNfcForegroundDispatch()
+                            disableNfcReaderMode()
                             fido2Manager.startNfcDiscovery(this@MainActivity)
                             discoveryStarted = true
                         } else if (!waiting && discoveryStarted) {
                             fido2Manager.stopNfcDiscovery(this@MainActivity)
                             discoveryStarted = false
-                            enableNfcForegroundDispatch()
+                            enableNfcReaderMode()
                         }
                     }
                 } finally {
@@ -370,22 +367,17 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        enableNfcForegroundDispatch()
+        enableNfcReaderMode()
     }
 
     override fun onPause() {
         super.onPause()
-        disableNfcForegroundDispatch()
+        disableNfcReaderMode()
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-
-        // Check for NFC tag
-        if (handleNfcIntent(intent)) {
-            return
-        }
 
         handleIntent(intent)
 
@@ -394,14 +386,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun handleNfcIntent(intent: Intent): Boolean {
-        // Foreground dispatch registers IsoDep technology discovery for FIDO2.
-        if (intent.action != NfcAdapter.ACTION_TECH_DISCOVERED) {
-            return false
-        }
-
-        val tag = IntentCompat.getParcelableExtra(intent, NfcAdapter.EXTRA_TAG, Tag::class.java)
-
+    private fun handleNfcTag(tag: Tag?): Boolean {
         if (tag != null) {
             // Check if we're waiting for NFC signing (SSH authentication)
             if (fido2Manager.waitingForNfcSigning.value) {
@@ -429,58 +414,44 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun setupNfcForegroundDispatch() {
+    private fun setupNfcReaderMode() {
         nfcAdapter = NfcAdapter.getDefaultAdapter(this)
         if (nfcAdapter == null) {
             Timber.d("NFC not available on this device")
             return
         }
-
-        // Create pending intent for foreground dispatch
-        val intent = Intent(this, javaClass).apply {
-            addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
-        }
-        nfcPendingIntent = PendingIntent.getActivity(
-            this,
-            0,
-            intent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE,
-        )
-
-        // Filter for IsoDep (ISO 14443-4) which is used by FIDO2 NFC
-        val techFilter = IntentFilter(NfcAdapter.ACTION_TECH_DISCOVERED)
-        nfcIntentFilters = arrayOf(techFilter)
-        nfcTechLists = arrayOf(arrayOf(IsoDep::class.java.name))
     }
 
-    private fun enableNfcForegroundDispatch() {
+    private fun enableNfcReaderMode() {
         val adapter = nfcAdapter ?: return
-        val pendingIntent = nfcPendingIntent ?: return
 
         try {
-            adapter.enableForegroundDispatch(
+            val options = Bundle()
+            options.putInt(NfcAdapter.EXTRA_READER_PRESENCE_CHECK_DELAY, 250)
+
+            adapter.enableReaderMode(
                 this,
-                pendingIntent,
-                nfcIntentFilters,
-                nfcTechLists,
+                { tag -> handleNfcTag(tag) },
+                NfcAdapter.FLAG_READER_NFC_A,
+                options,
             )
-            nfcForegroundDispatchEnabled = true
-            Timber.d("NFC foreground dispatch enabled")
+            nfcReaderModeEnabled = true
+            Timber.d("NFC reader mode enabled")
         } catch (e: Exception) {
-            Timber.e(e, "Failed to enable NFC foreground dispatch")
+            Timber.e(e, "Failed to enable NFC reader mode")
         }
     }
 
-    private fun disableNfcForegroundDispatch() {
-        if (!nfcForegroundDispatchEnabled) return
+    private fun disableNfcReaderMode() {
+        if (!nfcReaderModeEnabled) return
         val adapter = nfcAdapter ?: return
 
         try {
-            adapter.disableForegroundDispatch(this)
-            nfcForegroundDispatchEnabled = false
-            Timber.d("NFC foreground dispatch disabled")
+            adapter.disableReaderMode(this)
+            nfcReaderModeEnabled = false
+            Timber.d("NFC reader mode disabled")
         } catch (e: Exception) {
-            Timber.e(e, "Failed to disable NFC foreground dispatch")
+            Timber.e(e, "Failed to disable NFC reader mode")
         }
     }
 
