@@ -155,8 +155,12 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.connectbot.R
 import org.connectbot.data.entity.Host
+import org.connectbot.data.keyboard.VolumeButton
+import org.connectbot.data.keyboard.VolumeKeyAction
+import org.connectbot.data.keyboard.volumeKeyAction
 import org.connectbot.service.AuthBanner
 import org.connectbot.service.DisconnectReason
+import org.connectbot.service.KeyboardActions
 import org.connectbot.service.PromptRequest
 import org.connectbot.service.PromptResponse
 import org.connectbot.service.TerminalBridge
@@ -275,7 +279,6 @@ internal fun FontSizeNotice(
 
 internal fun handleConsoleShortcut(
     keyEvent: KeyEvent,
-    volumeKeysChangeFontSize: Boolean,
     copySelection: () -> Unit,
     pasteClipboardContents: () -> Unit,
     increaseFontSize: () -> Unit,
@@ -308,16 +311,29 @@ internal fun handleConsoleShortcut(
             true
         }
 
-        // Volume keys: change font size
-        volumeKeysChangeFontSize && keyEvent.key == Key.VolumeUp -> {
-            increaseFontSize()
+        else -> false
+    }
+}
+
+internal fun handleVolumeKey(
+    event: KeyEvent,
+    actionFor: (VolumeButton) -> VolumeKeyAction,
+    performAction: (VolumeKeyAction) -> Unit,
+): Boolean {
+    val button = when (event.key) {
+        Key.VolumeUp -> VolumeButton.UP
+        Key.VolumeDown -> VolumeButton.DOWN
+        else -> return false
+    }
+    val action = actionFor(button)
+    if (action == VolumeKeyAction.Preset.SYSTEM_VOLUME) return false
+    return when (event.type) {
+        KeyEventType.KeyDown -> {
+            if (event.nativeKeyEvent.repeatCount == 0 || action.repeatsOnHold) performAction(action)
             true
         }
 
-        volumeKeysChangeFontSize && keyEvent.key == Key.VolumeDown -> {
-            decreaseFontSize()
-            true
-        }
+        KeyEventType.KeyUp -> true
 
         else -> false
     }
@@ -734,9 +750,17 @@ fun ConsoleScreen(
     val prefs = remember { PreferenceManager.getDefaultSharedPreferences(context) }
     val controlsKey = PreferenceConstants.SHOW_TERMINAL_ACCESSIBILITY_CONTROLS
     var showTerminalAccessibilityControls by remember(prefs) { mutableStateOf(prefs.getBoolean(controlsKey, false)) }
+    var volumeUpAction by remember(prefs) { mutableStateOf(prefs.volumeKeyAction(VolumeButton.UP)) }
+    var volumeDownAction by remember(prefs) { mutableStateOf(prefs.volumeKeyAction(VolumeButton.DOWN)) }
     DisposableEffect(prefs) {
         val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { preferences, key ->
             if (key == controlsKey || key == null) showTerminalAccessibilityControls = preferences.getBoolean(controlsKey, false)
+            if (key == VolumeButton.UP.preferenceKey || key == PreferenceConstants.VOLUME_FONT || key == null) {
+                volumeUpAction = preferences.volumeKeyAction(VolumeButton.UP)
+            }
+            if (key == VolumeButton.DOWN.preferenceKey || key == PreferenceConstants.VOLUME_FONT || key == null) {
+                volumeDownAction = preferences.volumeKeyAction(VolumeButton.DOWN)
+            }
         }
         prefs.registerOnSharedPreferenceChangeListener(listener)
         onDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
@@ -759,7 +783,6 @@ fun ConsoleScreen(
     }
     var fullscreen by remember { mutableStateOf(prefs.getBoolean(PreferenceConstants.FULLSCREEN, false)) }
     var titleBarHide by remember { mutableStateOf(prefs.getBoolean(PreferenceConstants.TITLEBARHIDE, false)) }
-    val volumeKeysChangeFontSize = remember { prefs.getBoolean(PreferenceConstants.VOLUME_FONT, true) }
     val keepScreenAwake = remember { prefs.getBoolean(PreferenceConstants.KEEP_ALIVE, true) }
 
     // Keyboard state
@@ -1192,6 +1215,41 @@ fun ConsoleScreen(
         }
     }
 
+    fun handleVolumeShortcut(event: KeyEvent): Boolean {
+        val bridge = currentBridge ?: return false
+        if (anyModalActive || promptState != null) return false
+        return handleVolumeKey(
+            event = event,
+            actionFor = { button ->
+                val action = if (button == VolumeButton.UP) volumeUpAction else volumeDownAction
+                if (sessionOpen || action == VolumeKeyAction.Preset.INCREASE_FONT_SIZE || action == VolumeKeyAction.Preset.DECREASE_FONT_SIZE) {
+                    action
+                } else {
+                    VolumeKeyAction.Preset.SYSTEM_VOLUME
+                }
+            },
+            performAction = { action ->
+                when (action) {
+                    VolumeKeyAction.Preset.SYSTEM_VOLUME -> Unit
+
+                    VolumeKeyAction.Preset.INCREASE_FONT_SIZE -> adjustFontSize(increase = true)
+
+                    VolumeKeyAction.Preset.DECREASE_FONT_SIZE -> adjustFontSize(increase = false)
+
+                    is VolumeKeyAction.Preset -> {
+                        bridge.keyHandler.metaPress(KeyboardActions.modifier(action.id), forceSticky = true)
+                        composeController?.syncImeShortcutInputMode(imeShortcutInputMode)
+                    }
+
+                    is VolumeKeyAction.Key -> {
+                        bridge.sendConfiguredKey(action.target, action.encode())
+                        composeController?.syncImeShortcutInputMode(imeShortcutInputMode)
+                    }
+                }
+            },
+        )
+    }
+
     val fontSizeSaveError = stringResource(R.string.console_font_size_save_error)
 
     Scaffold(
@@ -1203,9 +1261,8 @@ fun ConsoleScreen(
             .union(WindowInsets.imeAnimationTarget),
     ) { innerPadding ->
         val handleShortcut: (KeyEvent) -> Boolean = { keyEvent ->
-            handleConsoleShortcut(
+            handleVolumeShortcut(keyEvent) || handleConsoleShortcut(
                 keyEvent = keyEvent,
-                volumeKeysChangeFontSize = volumeKeysChangeFontSize,
                 copySelection = { selectionController?.copySelection() },
                 pasteClipboardContents = { pasteClipboardContents() },
                 increaseFontSize = { adjustFontSize(increase = true) },

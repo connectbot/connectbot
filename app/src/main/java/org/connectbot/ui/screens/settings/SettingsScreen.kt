@@ -88,6 +88,8 @@ import org.connectbot.BuildConfig
 import org.connectbot.R
 import org.connectbot.data.EntityIds
 import org.connectbot.data.entity.HostCryptoConfig
+import org.connectbot.data.keyboard.VolumeButton
+import org.connectbot.data.keyboard.VolumeKeyAction
 import org.connectbot.sshlib.AlgorithmCategory
 import org.connectbot.sshlib.SshAlgorithm
 import org.connectbot.sshlib.SshCryptoPolicy
@@ -227,7 +229,7 @@ fun SettingsScreen(
         onTerminalAccessibilityControlsChange = viewModel::updateTerminalAccessibilityControls,
         onPgUpDnGestureChange = viewModel::updatePgUpDnGesture,
         onSwipeSessionsChange = viewModel::updateSwipeSessions,
-        onVolumeFontChange = viewModel::updateVolumeFont,
+        onVolumeKeyActionChange = viewModel::updateVolumeKeyAction,
         onKeepAliveChange = viewModel::updateKeepAlive,
         onZmodemChange = viewModel::updateZmodem,
         onAlwaysVisibleChange = viewModel::updateAlwaysVisible,
@@ -278,7 +280,7 @@ fun SettingsScreenContent(
     onTerminalAccessibilityControlsChange: (Boolean) -> Unit,
     onPgUpDnGestureChange: (Boolean) -> Unit,
     onSwipeSessionsChange: (Boolean) -> Unit,
-    onVolumeFontChange: (Boolean) -> Unit,
+    onVolumeKeyActionChange: (VolumeButton, VolumeKeyAction) -> Unit,
     onKeepAliveChange: (Boolean) -> Unit,
     onAlwaysVisibleChange: (Boolean) -> Unit,
     onImeToggleKeyChange: (Boolean) -> Unit,
@@ -658,15 +660,6 @@ fun SettingsScreenContent(
 
             item {
                 SwitchPreference(
-                    title = stringResource(R.string.pref_volumefont_title),
-                    summary = stringResource(R.string.pref_volumefont_summary),
-                    checked = uiState.volumefont,
-                    onCheckedChange = onVolumeFontChange,
-                )
-            }
-
-            item {
-                SwitchPreference(
                     title = stringResource(R.string.pref_keepalive_title),
                     summary = stringResource(R.string.pref_keepalive_summary),
                     checked = uiState.keepalive,
@@ -682,6 +675,18 @@ fun SettingsScreenContent(
                     modifier = Modifier.clickable(onClick = onNavigateToKeyboard),
                 ) { Text(stringResource(R.string.keyboard_settings_title)) }
                 HorizontalDivider()
+            }
+
+            item {
+                VolumeKeyPreference(stringResource(R.string.pref_volume_up_action), uiState.volumeUpAction) {
+                    onVolumeKeyActionChange(VolumeButton.UP, it)
+                }
+            }
+
+            item {
+                VolumeKeyPreference(stringResource(R.string.pref_volume_down_action), uiState.volumeDownAction) {
+                    onVolumeKeyActionChange(VolumeButton.DOWN, it)
+                }
             }
 
             item {
@@ -1601,7 +1606,6 @@ private fun SettingsScreenPreview() {
                 fullscreen = true,
                 pgupdngesture = true,
                 swipeSessions = false,
-                volumefont = true,
                 keepalive = true,
                 alwaysvisible = true,
                 imeTogglekey = true,
@@ -1650,7 +1654,7 @@ private fun SettingsScreenPreview() {
             onTerminalAccessibilityControlsChange = {},
             onPgUpDnGestureChange = {},
             onSwipeSessionsChange = {},
-            onVolumeFontChange = {},
+            onVolumeKeyActionChange = { _, _ -> },
             onKeepAliveChange = {},
             onAlwaysVisibleChange = {},
             onImeToggleKeyChange = {},

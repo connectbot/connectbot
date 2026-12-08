@@ -41,6 +41,12 @@ object KeyboardActions {
         }
     }
 
+    fun modifierNames(mask: Int): List<String> = buildList {
+        if (mask and TerminalKeyModifiers.CTRL != 0) add("ctrl")
+        if (mask and TerminalKeyModifiers.ALT != 0) add("alt")
+        if (mask and TerminalKeyModifiers.SHIFT != 0) add("shift")
+    }
+
     fun modifier(target: String): Int = when (target) {
         "ctrl" -> TerminalKeyListener.CTRL_ON
         "alt" -> TerminalKeyListener.ALT_ON

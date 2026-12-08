@@ -32,6 +32,10 @@ import androidx.activity.result.ActivityResultRegistry
 import androidx.activity.result.ActivityResultRegistryOwner
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
@@ -41,6 +45,8 @@ import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -61,6 +67,7 @@ import kotlinx.coroutines.CompletableDeferred
 import org.connectbot.data.EntityIds
 import org.connectbot.data.entity.HostCryptoConfig
 import org.connectbot.data.entity.Profile
+import org.connectbot.data.keyboard.VolumeKeyAction
 import org.connectbot.sshlib.SshCryptoPolicy
 import org.connectbot.terminal.ImeShortcutInputMode
 import org.connectbot.ui.screens.settings.GlobalCryptoEditorDialog
@@ -69,6 +76,7 @@ import org.connectbot.ui.screens.settings.SettingsScreen
 import org.connectbot.ui.screens.settings.SettingsScreenContent
 import org.connectbot.ui.screens.settings.SettingsUiState
 import org.connectbot.ui.screens.settings.SettingsViewModel
+import org.connectbot.ui.screens.settings.VolumeKeyPreference
 import org.connectbot.ui.theme.ConnectBotTheme
 import org.connectbot.util.HostConstants
 import org.junit.Assert.assertEquals
@@ -610,6 +618,35 @@ class SettingsScreenTest {
         assertTrue(selectedProfileId == UUID(0, 1))
     }
 
+    @Test
+    fun volumeKeyEditorSavesTerminalKeyAndDiscardsCanceledChanges() {
+        val activity = composeTestRule.activity
+        val title = activity.getString(R.string.pref_volume_down_action)
+        var saved: VolumeKeyAction? = null
+        composeTestRule.setContent {
+            ConnectBotTheme {
+                var action by remember { mutableStateOf<VolumeKeyAction>(VolumeKeyAction.Preset.DECREASE_FONT_SIZE) }
+                VolumeKeyPreference(title, action) {
+                    action = it
+                    saved = it
+                }
+            }
+        }
+
+        composeTestRule.onNodeWithText(title).performClick()
+        composeTestRule.onNodeWithText(activity.getString(R.string.keyboard_key_type)).performScrollTo().performClick()
+        composeTestRule.onAllNodesWithText(activity.getString(R.string.automation_key_shift)).onLast().performScrollTo().performClick()
+        composeTestRule.onNodeWithText(activity.getString(R.string.keyboard_save)).performClick()
+        assertEquals(VolumeKeyAction.Key("tab", listOf("shift")), saved)
+        composeTestRule.onNodeWithText("Shift+Tab").assertIsDisplayed()
+
+        composeTestRule.onNodeWithText(title).performClick()
+        composeTestRule.onNodeWithText(activity.getString(R.string.pref_volume_system_action)).performScrollTo().performClick()
+        composeTestRule.onNodeWithText(activity.getString(R.string.keyboard_cancel)).performClick()
+        composeTestRule.onNodeWithText("Shift+Tab").assertIsDisplayed()
+        assertEquals(VolumeKeyAction.Key("tab", listOf("shift")), saved)
+    }
+
     private fun setSettingsContent(
         onEditGlobalCrypto: () -> Unit = {},
         uiState: SettingsUiState = SettingsUiState(),
@@ -658,7 +695,7 @@ class SettingsScreenTest {
                     onTitleBarHideChange = {},
                     onTerminalAccessibilityControlsChange = {},
                     onPgUpDnGestureChange = {},
-                    onVolumeFontChange = {},
+                    onVolumeKeyActionChange = { _, _ -> },
                     onKeepAliveChange = {},
                     onAlwaysVisibleChange = {},
                     onSwipeSessionsChange = {},

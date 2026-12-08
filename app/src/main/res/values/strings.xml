@@ -53,11 +53,11 @@
 	<!-- Title for the help dialog showing keyboard shortcuts. -->
 	<string name="keyboard_shortcuts">"Keyboard Shortcuts"</string>
 	<!-- Text in a keyboard shortcuts list lined up to keys which increase the terminal font-size. -->
-	<string name="increase_font_size">"Increase Font Size"</string>
+	<string name="increase_font_size">"Increase font size"</string>
 	<!-- Keyboard shortcut for increasing the font size. -->
 	<string name="increase_font_shortcut">Ctrl and +</string>
 	<!-- Text in a keyboard shortcuts list lined up to keys which decrease the terminal font-size. -->
-	<string name="decrease_font_size">"Decrease Font Size"</string>
+	<string name="decrease_font_size">"Decrease font size"</string>
 	<!-- Keyboard shortcut for decreasing the font size. -->
 	<string name="decrease_font_shortcut">Ctrl and -</string>
 	<!-- Keyboard shortcut for pasting into the terminal. -->
@@ -353,6 +353,16 @@
 	<string name="pref_volumefont_title">"Volume keys change font size"</string>
 	<!-- Summary for the volume keys control font size preference -->
 	<string name="pref_volumefont_summary">"Font size can also be changed in profile settings"</string>
+	<!-- Keyboard settings row for assigning the device's volume-up button. -->
+	<string name="pref_volume_up_action">Volume up</string>
+	<!-- Keyboard settings row for assigning the device's volume-down button. -->
+	<string name="pref_volume_down_action">Volume down</string>
+	<!-- Volume button action that leaves volume adjustment to Android. -->
+	<string name="pref_volume_system_action">Android volume</string>
+	<!-- Title of the volume button tip on the Hints screen. -->
+	<string name="hint_volume_keys_title">Volume buttons</string>
+	<!-- Tip explaining where users can choose terminal actions for the physical volume buttons. -->
+	<string name="hint_volume_keys_description">In Settings under Keyboard, assign terminal actions to the volume buttons. For example, set Volume up to Ctrl and Volume down to Tab.</string>
 
 	<!-- Name for the preference of how long a USB-connected YubiKey is kept connected after it was used. While it is connected, the YubiKey remembers the PIN and other apps cannot use it. -->
 	<string name="pref_piv_session_idle_title">Keep YubiKey PIV connected after use</string>

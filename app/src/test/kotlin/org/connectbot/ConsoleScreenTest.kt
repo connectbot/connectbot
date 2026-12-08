@@ -67,6 +67,8 @@ import org.connectbot.data.entity.Host
 import org.connectbot.data.keyboard.KeyboardItem
 import org.connectbot.data.keyboard.KeyboardLayout
 import org.connectbot.data.keyboard.KeyboardRepository
+import org.connectbot.data.keyboard.VolumeButton
+import org.connectbot.data.keyboard.VolumeKeyAction
 import org.connectbot.fido2.Fido2Manager
 import org.connectbot.service.DisconnectReason
 import org.connectbot.service.ModifierLevel
@@ -196,6 +198,59 @@ class ConsoleScreenTest {
         composeTestRule.runOnUiThread {
             navController.navigate("console/$hostId")
         }
+    }
+
+    @Test
+    fun volumeBindingsFollowPreferenceChangesInTheOpenConsole() {
+        val prefs = PreferenceManager.getDefaultSharedPreferences(ApplicationProvider.getApplicationContext())
+        val ctrl = VolumeKeyAction.Preset.CTRL
+        val tab = VolumeKeyAction.Key("tab", listOf("shift"))
+        prefs.edit().putString(VolumeButton.UP.preferenceKey, ctrl.encode()).putString(VolumeButton.DOWN.preferenceKey, tab.encode()).commit()
+
+        val emulator = TerminalEmulatorFactory.create()
+        val keyHandler = TerminalKeyListener(TerminalEmulatorKeyDispatcher(emulator))
+        val bridge = mockTerminalBridge()
+        val host = Host(id = UUID(0, 1), nickname = "Volume bindings")
+        `when`(bridge.host).thenReturn(host)
+        `when`(bridge.isSessionOpen).thenReturn(true)
+        `when`(bridge.terminalEmulator).thenReturn(emulator)
+        `when`(bridge.fontSizeFlow).thenReturn(MutableStateFlow(14f))
+        `when`(bridge.fontWeightFlow).thenReturn(MutableStateFlow(TerminalFontWeight.NORMAL))
+        `when`(bridge.activeProfile).thenReturn(MutableStateFlow(null))
+        `when`(bridge.delKeyModeFlow).thenReturn(MutableStateFlow(DelKeyMode.Delete))
+        `when`(bridge.transportMessages).thenReturn(MutableSharedFlow())
+        `when`(bridge.keyboardErrors).thenReturn(MutableSharedFlow())
+        `when`(bridge.promptManager).thenReturn(PromptManager())
+        `when`(bridge.keyHandler).thenReturn(keyHandler)
+        val viewModel = mock(ConsoleViewModel::class.java)
+        `when`(viewModel.uiState).thenReturn(MutableStateFlow(ConsoleUiState(bridges = listOf(bridge), isLoading = false)))
+        `when`(viewModel.networkStatusMessages).thenReturn(MutableSharedFlow())
+        setContent(mockConsoleViewModel = viewModel)
+        navigateToConsoleScreen(host.id)
+
+        composeTestRule.onNodeWithTag("terminal").performKeyInput {
+            keyDown(Key.VolumeUp)
+            keyUp(Key.VolumeUp)
+            keyDown(Key.VolumeDown)
+            keyUp(Key.VolumeDown)
+        }
+        assertTrue(keyHandler.isCtrlActive())
+        org.mockito.Mockito.verify(bridge).sendConfiguredKey("tab", tab.encode())
+
+        composeTestRule.runOnIdle {
+            prefs.edit()
+                .putString(VolumeButton.UP.preferenceKey, VolumeKeyAction.Preset.SYSTEM_VOLUME.encode())
+                .putString(VolumeButton.DOWN.preferenceKey, VolumeKeyAction.Preset.DECREASE_FONT_SIZE.encode())
+                .apply()
+        }
+        composeTestRule.onNodeWithTag("terminal").performKeyInput {
+            keyDown(Key.VolumeUp)
+            keyUp(Key.VolumeUp)
+            keyDown(Key.VolumeDown)
+            keyUp(Key.VolumeDown)
+        }
+        org.mockito.Mockito.verify(bridge, org.mockito.Mockito.never()).increaseFontSize()
+        org.mockito.Mockito.verify(bridge).decreaseFontSize()
     }
 
     @Test

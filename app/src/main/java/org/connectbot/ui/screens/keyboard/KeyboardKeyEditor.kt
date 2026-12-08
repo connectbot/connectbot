@@ -63,6 +63,7 @@ import org.connectbot.data.keyboard.KeyboardLayers
 import org.connectbot.data.keyboard.KeyboardMacro
 import org.connectbot.data.keyboard.MacroAction
 import org.connectbot.data.keyboard.MacroFormat
+import org.connectbot.service.KeyboardActions
 import org.connectbot.terminal.TerminalKeyCatalog
 import org.connectbot.ui.components.EditorScaffold
 import org.connectbot.ui.components.KeyboardGridButton
@@ -245,11 +246,7 @@ internal fun KeyboardKeyEditor(
             initialLabel = keyboardLabel(item, macros),
             onDismiss = { choosingKey = false },
             onConfirm = { key, mask, label ->
-                val names = buildList {
-                    if (mask and TerminalKeyModifiers.CTRL != 0) add("ctrl")
-                    if (mask and TerminalKeyModifiers.ALT != 0) add("alt")
-                    if (mask and TerminalKeyModifiers.SHIFT != 0) add("shift")
-                }
+                val names = KeyboardActions.modifierNames(mask)
                 val macro = KeyboardMacro(name = label, document = MacroFormat.encode(listOf(MacroAction.Key(key = key.target, modifiers = names))))
                 draft = draft.copy(macros = draft.macros + macro)
                 update(item.copy(kind = "key", target = key.target, macroId = macro.id))
