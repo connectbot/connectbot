@@ -220,8 +220,8 @@ class BiometricKeyManagerImpl(
     }
 
     override fun generateKey(alias: String, keyType: String, keySize: Int): PublicKey = when (keyType) {
-        "RSA" -> generateRsaKey(alias, keySize)
-        "EC" -> generateEcKey(alias, keySize)
+        SshKeyType.RSA.storedName -> generateRsaKey(alias, keySize)
+        SshKeyType.EC.storedName -> generateEcKey(alias, keySize)
         else -> throw IllegalArgumentException("Unsupported key type for biometric protection: $keyType")
     }
 
@@ -233,9 +233,9 @@ class BiometricKeyManagerImpl(
     }
 
     override fun getSignatureAlgorithm(keyType: String, keySize: Int): String = when (keyType) {
-        "RSA" -> "SHA256withRSA"
+        SshKeyType.RSA.storedName -> "SHA256withRSA"
 
-        "EC" -> when (keySize) {
+        SshKeyType.EC.storedName -> when (keySize) {
             521 -> "SHA512withECDSA"
             384 -> "SHA384withECDSA"
             else -> "SHA256withECDSA"

@@ -30,6 +30,8 @@
 	<string name="pubkey_type_dsa">DSA</string>
 	<!-- Label for selecting ECDSA key type -->
 	<string name="pubkey_type_ecdsa">ECDSA</string>
+	<!-- Standard NIST curve name. The number is the curve size, such as 384 in NIST P-384. -->
+	<string name="pubkey_curve_nist">NIST P-%1$d</string>
 	<!-- Label for selecting Ed25519 key type -->
 	<string name="pubkey_type_ed25519">Ed25519</string>
 

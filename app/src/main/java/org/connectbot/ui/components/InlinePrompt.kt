@@ -350,7 +350,11 @@ private fun HostKeyFingerprintPromptContent(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = stringResource(R.string.host_key_type_and_size, prompt.keyType, prompt.keySize),
+            text = if (prompt.keySize > 0) {
+                stringResource(R.string.host_key_type_and_size, prompt.keyType, prompt.keySize)
+            } else {
+                prompt.keyType
+            },
             style = MaterialTheme.typography.bodyMedium,
             color = terminalColors.overlayText,
         )

@@ -19,6 +19,7 @@ package org.connectbot.ui.components
 
 import android.content.ClipboardManager
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -65,6 +66,28 @@ class InlinePromptTest {
         rule.onNodeWithText(md5).performClick()
         copy.performClick()
         assertClipboard(md5, prompt.md5)
+    }
+
+    @Test
+    fun hybridHostKeyDisplaysAlgorithmWithoutAnUnknownBitSize() {
+        val prompt = PromptRequest.HostKeyFingerprintPrompt(
+            hostname = "example.org",
+            keyType = "ML-DSA-44/Ed25519",
+            keySize = 0,
+            serverHostKey = byteArrayOf(1),
+            randomArt = "random art",
+            bubblebabble = "bubble babble",
+            sha256 = "SHA256:fingerprint",
+            md5 = "MD5:aa:bb",
+        )
+        rule.setContent {
+            ConnectBotTheme {
+                InlinePrompt(prompt, onResponse = {}, onCancel = {})
+            }
+        }
+
+        rule.onNodeWithText(prompt.keyType).assertIsDisplayed()
+        rule.onNodeWithText("0 bits", substring = true).assertDoesNotExist()
     }
 
     private fun assertClipboard(label: String, value: String) {

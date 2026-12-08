@@ -25,23 +25,33 @@ enum class SshKeyType(
     DSA("DSA", "DSA"),
     EC("EC", "EC"),
     ED25519("Ed25519", "Ed25519"),
+    MLDSA44_ED25519("ML-DSA-44/Ed25519", "MLDSA44-Ed25519-SHA512"),
     LEGACY_IMPORTED("IMPORTED", null),
     ;
 
     companion object {
+        const val MLDSA44_ED25519_SSH_NAME = "ssh-mldsa44-ed25519"
+        private const val MLDSA44_ED25519_OID = "1.3.6.1.5.5.7.6.39"
         private const val ED25519_OID = "1.3.101.112"
 
         fun fromStoredType(value: String?): SshKeyType? = when (val normalizedValue = value?.lowercase()) {
-            "rsa", "ssh-rsa", "rsa-sha2-256", "rsa-sha2-512" -> RSA
+            RSA.storedName.lowercase(), "ssh-rsa", "rsa-sha2-256", "rsa-sha2-512" -> RSA
 
-            "dsa", "ssh-dss" -> DSA
+            DSA.storedName.lowercase(), "ssh-dss" -> DSA
 
-            "ec", "ecdsa" -> EC
+            EC.storedName.lowercase(), "ecdsa" -> EC
 
             // Keys imported before the OID was mapped were stored under it.
-            "ed25519", "eddsa", "ssh-ed25519", ED25519_OID -> ED25519
+            ED25519.storedName.lowercase(), "eddsa", "ssh-ed25519", ED25519_OID -> ED25519
 
-            "imported" -> LEGACY_IMPORTED
+            MLDSA44_ED25519.storedName.lowercase(),
+            MLDSA44_ED25519.keyFactoryAlgorithm?.lowercase(),
+            "mldsa44-ed25519",
+            MLDSA44_ED25519_SSH_NAME,
+            MLDSA44_ED25519_OID,
+            -> MLDSA44_ED25519
+
+            LEGACY_IMPORTED.storedName.lowercase() -> LEGACY_IMPORTED
 
             else -> if (normalizedValue?.startsWith("ecdsa-sha2-") == true) EC else null
         }
@@ -50,18 +60,21 @@ enum class SshKeyType(
             "ssh-rsa", "rsa-sha2-256", "rsa-sha2-512" -> RSA
             "ssh-dss" -> DSA
             "ssh-ed25519" -> ED25519
+            MLDSA44_ED25519_SSH_NAME -> MLDSA44_ED25519
             else -> if (value.startsWith("ecdsa-sha2-")) EC else null
         }
 
         fun fromJavaAlgorithm(value: String): SshKeyType? = when (value.lowercase()) {
-            "rsa" -> RSA
+            RSA.keyFactoryAlgorithm?.lowercase() -> RSA
 
-            "dsa" -> DSA
+            DSA.keyFactoryAlgorithm?.lowercase() -> DSA
 
-            "ec", "ecdsa" -> EC
+            EC.keyFactoryAlgorithm?.lowercase(), "ecdsa" -> EC
 
             // Some providers name Ed25519 keys by their OID.
-            "ed25519", "eddsa", ED25519_OID -> ED25519
+            ED25519.keyFactoryAlgorithm?.lowercase(), "eddsa", ED25519_OID -> ED25519
+
+            MLDSA44_ED25519.keyFactoryAlgorithm?.lowercase(), MLDSA44_ED25519_OID -> MLDSA44_ED25519
 
             else -> null
         }
