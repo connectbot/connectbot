@@ -11,6 +11,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 - Security key sign-in listens for a USB key and an NFC tap at the same time and uses whichever arrives first, instead of asking for the key's configured connection method
+- Importing keys from a security key no longer asks whether it is connected over USB or NFC: after the PIN, plug in or tap the key
 
 ## [1.11.1][1.11.1]
 

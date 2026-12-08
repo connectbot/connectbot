@@ -2600,14 +2600,10 @@
 	<string name="fido2_credential_user">User: %s</string>
 	<!-- Button to import selected FIDO2 credential -->
 	<string name="fido2_import_credential">Import</string>
-	<!-- Title shown when waiting for NFC tap after PIN entry -->
-	<string name="fido2_tap_and_hold">Tap and hold your security key</string>
-	<!-- NFC hint after PIN entry. The key is the physical security token held against the phone. -->
-	<string name="fido2_tap_and_hold_hint">Hold your phone against the key until the operation completes</string>
-	<!-- Title of the overlay shown during SSH sign-in while waiting for a USB or NFC security key -->
+	<!-- Title shown during SSH sign-in and key import while waiting for a USB or NFC security key -->
 	<string name="fido2_security_key_title">Use Your Security Key</string>
-	<!-- Message of the sign-in overlay: the app listens for USB and NFC at the same time -->
-	<string name="fido2_security_key_usb_or_nfc">Plug in your USB security key, or tap and hold an NFC key against the phone until signing completes</string>
+	<!-- Message shown during SSH sign-in and key import: the app listens for USB and NFC at the same time -->
+	<string name="fido2_security_key_usb_or_nfc">Plug in your USB security key, or tap and hold an NFC key against the phone until it finishes</string>
 	<!-- Title of the sign-in overlay once a USB security key is found and waits for a touch -->
 	<string name="fido2_usb_touch_title">Touch Your Security Key</string>
 	<!-- Label for transport selection -->
@@ -2616,15 +2612,9 @@
 	<string name="fido2_transport_usb">USB</string>
 	<!-- NFC transport option -->
 	<string name="fido2_transport_nfc">NFC</string>
-	<!-- Title for transport selection screen -->
-	<string name="fido2_select_transport_title">Select Connection Method</string>
-	<!-- Hint for transport selection screen -->
-	<string name="fido2_select_transport_hint">Choose how you\'ll connect your security key</string>
 	<!-- Instruction to connect USB security key -->
 	<string name="fido2_connect_usb">Connect your USB security key</string>
-	<!-- Continue button -->
-	<string name="fido2_continue">Continue</string>
-    <!-- NFC signing overlay: move the physical security key away from the phone, then bring it back into NFC range and keep it there until the digital signature is complete. -->
+    <!-- NFC signing overlay: asks the user to retry after the security key connection drops. -->
     <string name="fido2_nfc_tag_lost_retry">Connection to the security key was lost. Remove the key, then tap and hold it against the phone again until signing completes.</string>
     <!-- Prominent heading above the persistent authentication failure details in the terminal. -->
     <string name="console_authentication_failed_title">Authentication failed</string>
