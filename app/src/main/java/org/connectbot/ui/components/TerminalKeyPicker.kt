@@ -123,7 +123,7 @@ fun TerminalKeyPicker(
 }
 
 @Composable
-private fun defaultKeyLabel(key: TerminalKey, modifiers: Int): String {
+internal fun defaultKeyLabel(key: TerminalKey, modifiers: Int): String {
     val character = key.character?.uppercaseChar()
     if (modifiers == TerminalKeyModifiers.CTRL && character != null && (character in '@'..'_' || character == '?')) {
         return "^$character"

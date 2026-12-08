@@ -50,6 +50,9 @@ import org.connectbot.data.EntityIds
 import org.connectbot.data.ProfileRepository
 import org.connectbot.data.entity.HostCryptoConfig
 import org.connectbot.data.entity.Profile
+import org.connectbot.data.keyboard.VolumeButton
+import org.connectbot.data.keyboard.VolumeKeyAction
+import org.connectbot.data.keyboard.volumeKeyAction
 import org.connectbot.di.CoroutineDispatchers
 import org.connectbot.service.ConnectionNotifier
 import org.connectbot.sshlib.SshCryptoPolicy
@@ -87,7 +90,8 @@ data class SettingsUiState(
     val showTerminalAccessibilityControls: Boolean = false,
     val pgupdngesture: Boolean = false,
     val swipeSessions: Boolean = false,
-    val volumefont: Boolean = true,
+    val volumeUpAction: VolumeKeyAction = VolumeButton.UP.fontSizeAction,
+    val volumeDownAction: VolumeKeyAction = VolumeButton.DOWN.fontSizeAction,
     val keepalive: Boolean = true,
     val alwaysvisible: Boolean = true,
     val imeTogglekey: Boolean = true,
@@ -237,7 +241,8 @@ class SettingsViewModel @Inject constructor(
             showTerminalAccessibilityControls = prefs.getBoolean(PreferenceConstants.SHOW_TERMINAL_ACCESSIBILITY_CONTROLS, false),
             pgupdngesture = prefs.getBoolean(PreferenceConstants.PG_UPDN_GESTURE, false),
             swipeSessions = prefs.getBoolean(PreferenceConstants.SWIPE_SESSIONS, false),
-            volumefont = prefs.getBoolean(PreferenceConstants.VOLUME_FONT, true),
+            volumeUpAction = prefs.volumeKeyAction(VolumeButton.UP),
+            volumeDownAction = prefs.volumeKeyAction(VolumeButton.DOWN),
             keepalive = prefs.getBoolean(PreferenceConstants.KEEP_ALIVE, true),
             alwaysvisible = prefs.getBoolean(PreferenceConstants.KEY_ALWAYS_VISIBLE, true),
             imeTogglekey = prefs.getBoolean(PreferenceConstants.IME_TOGGLE_KEY, true),
@@ -408,8 +413,13 @@ class SettingsViewModel @Inject constructor(
         updateBooleanPref(PreferenceConstants.SWIPE_SESSIONS, value) { copy(swipeSessions = value) }
     }
 
-    fun updateVolumeFont(value: Boolean) {
-        updateBooleanPref(PreferenceConstants.VOLUME_FONT, value) { copy(volumefont = value) }
+    fun updateVolumeKeyAction(button: VolumeButton, action: VolumeKeyAction) {
+        updateStringPref(button.preferenceKey, action.encode()) {
+            when (button) {
+                VolumeButton.UP -> copy(volumeUpAction = action)
+                VolumeButton.DOWN -> copy(volumeDownAction = action)
+            }
+        }
     }
 
     fun updateAlwaysVisible(value: Boolean) {
