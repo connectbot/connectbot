@@ -29,7 +29,6 @@ import com.yubico.yubikit.android.transport.nfc.NfcYubiKeyDevice
 import com.yubico.yubikit.android.transport.usb.UsbYubiKeyDevice
 import com.yubico.yubikit.core.YubiKeyConnection
 import com.yubico.yubikit.core.YubiKeyDevice
-import com.yubico.yubikit.core.fido.FidoConnection
 import com.yubico.yubikit.core.util.Callback
 import com.yubico.yubikit.fido.ctap.ClientPin
 import com.yubico.yubikit.fido.ctap.CredentialManagement
@@ -51,7 +50,6 @@ import org.connectbot.R
 import org.connectbot.ctap2.Fido2Credential
 import org.connectbot.ctap2.Fido2Result
 import org.connectbot.ctap2.Fido2SignatureResult
-import org.connectbot.ctap2.YubiKitCtap2Client
 import org.connectbot.ctap2.android.Ctap2Device
 import org.connectbot.ctap2.android.Fido2ConnectionState
 import org.connectbot.data.entity.Fido2Transport
@@ -302,7 +300,6 @@ class Fido2ManagerTest {
     }
 
     private fun connected() {
-        attach("currentSession", YubiKitCtap2Client.open(mock(FidoConnection::class.java)))
         attach("currentDevice", Ctap2Device::class.java.getDeclaredConstructor(YubiKeyDevice::class.java).apply { isAccessible = true }.newInstance(usbDevice))
     }
 
@@ -391,12 +388,15 @@ class Fido2ManagerTest {
 
     @Test
     fun cancelledUsbSignerCannotClearOrCompleteItsNfcSuccessor() = runTest(dispatcher) {
-        connected()
         assertions = listOf(assertion())
         delayNfcConnection = true
         val first = async { manager.signSshChallenge(byteArrayOf(1), byteArrayOf(2), "ssh:a", "1234", Fido2Transport.USB) }
         runCurrent()
         val requestA = manager.signingRequest.value
+        // A USB key arrives and starts signing; its connection is still pending.
+        usbCallback!!.invoke(usbDevice)
+        runCurrent()
+        assertTrue(manager.usbSigningActive.value)
         val second = async { manager.signSshChallenge(byteArrayOf(3), byteArrayOf(4), "ssh:b", "1234", Fido2Transport.NFC) }
         runCurrent()
         first.cancel()
@@ -861,6 +861,80 @@ class Fido2ManagerTest {
         assertEquals(null, assertionOptions.single())
         assertEquals(null, assertionPinAuth.single())
         assertFalse(manager.waitingForNfcSigning.value)
+    }
+
+    @Test
+    fun signingWaitsForEitherTransportAndUsesUsbKeyPluggedInFirst() = runTest(dispatcher) {
+        connected()
+        assertions = listOf(assertion())
+        // The stored preference is NFC, but a USB key plugged in while waiting is used.
+        val signing = async { manager.signSshChallenge(byteArrayOf(1), byteArrayOf(2), "ssh:a", "1234", Fido2Transport.NFC) }
+        runCurrent()
+        assertTrue(manager.waitingForNfcSigning.value)
+        // A key left over from before the request is not reused; discovery has to find it again.
+        assertFalse(deviceConnected())
+        assertTrue(signedRpIds.isEmpty())
+
+        usbCallback!!.invoke(usbDevice)
+        advanceUntilIdle()
+        assertTrue(signing.await() is Fido2Result.Success)
+        assertEquals(listOf("ssh:a"), signedRpIds)
+        assertFalse(manager.waitingForNfcSigning.value)
+        assertFalse(manager.usbSigningActive.value)
+    }
+
+    @Test
+    fun signingUsesNfcTapAndIgnoresUsbKeyPluggedInDuringIt() = runTest(dispatcher) {
+        assertions = listOf(assertion())
+        // The stored preference is USB, but an NFC tap while waiting is used.
+        val signing = async { manager.signSshChallenge(byteArrayOf(1), byteArrayOf(2), "ssh:a", "1234", Fido2Transport.USB) }
+        runCurrent()
+        assertTrue(manager.waitingForNfcSigning.value)
+
+        delayNfcConnection = true
+        val tap = async { manager.handleNfcTagForSigning(mock(Tag::class.java)) }
+        runCurrent()
+        usbCallback!!.invoke(usbDevice)
+        runCurrent()
+        assertFalse(manager.usbSigningActive.value)
+
+        delayNfcConnection = false
+        pendingNfcConnections.removeAt(0).invoke()
+        advanceUntilIdle()
+        tap.await()
+        assertTrue(signing.await() is Fido2Result.Success)
+        assertEquals(listOf("ssh:a"), signedRpIds)
+        assertTrue(pendingNfcConnections.isEmpty())
+    }
+
+    @Test
+    fun usbKeyCanStillBeUsedAfterNfcTagIsLost() = runTest(dispatcher) {
+        assertions = listOf(assertion())
+        val signing = async { manager.signSshChallenge(byteArrayOf(1), byteArrayOf(2), "ssh:a", "1234", Fido2Transport.NFC) }
+        runCurrent()
+        pinError = TagLostException("lost")
+        manager.handleNfcTagForSigning(mock(Tag::class.java))
+        assertTrue(manager.nfcSigningTagLost.value)
+        pinError = null
+
+        usbCallback!!.invoke(usbDevice)
+        advanceUntilIdle()
+        assertTrue(signing.await() is Fido2Result.Success)
+        assertFalse(manager.nfcSigningTagLost.value)
+    }
+
+    @Test
+    fun cancellingWhileWaitingForEitherKeyIgnoresLaterUsbKey() = runTest(dispatcher) {
+        assertions = listOf(assertion())
+        val signing = async { manager.signSshChallenge(byteArrayOf(1), byteArrayOf(2), "ssh:a", "1234", Fido2Transport.NFC) }
+        runCurrent()
+        manager.cancelNfcSigning()
+        assertEquals("Security key signing cancelled", (signing.await() as Fido2Result.Error).message)
+
+        usbCallback!!.invoke(usbDevice)
+        advanceUntilIdle()
+        assertTrue(signedRpIds.isEmpty())
+        assertFalse(manager.usbSigningActive.value)
     }
 
     @Test

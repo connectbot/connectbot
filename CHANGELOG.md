@@ -9,6 +9,9 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Sign in with imported security keys using only a touch, asking for the PIN only when the key was created with `verify-required` or the security key requests it, and honor `no-touch-required`
 - Recognize the Google Titan Security Key over USB when it is already plugged in
 
+### Changed
+- Security key sign-in listens for a USB key and an NFC tap at the same time and uses whichever arrives first, instead of asking for the key's configured connection method
+
 ## [1.11.1][1.11.1]
 
 ### Added

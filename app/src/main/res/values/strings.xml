@@ -889,7 +889,7 @@
 	<string name="terminal_auth_biometric_invalidated">"Biometric key '%1$s' has been invalidated. This can happen when new fingerprints are enrolled on the device. Please generate a new key."</string>
 	<!-- Message shown in terminal when requesting FIDO2 security key authentication. Parameter is the key nickname. -->
 	<string name="terminal_auth_fido2">"Requesting FIDO2 security key authentication for key '%1$s'"</string>
-	<!-- Terminal message shown while waiting for the user to touch a USB FIDO2 security key to sign in -->
+	<!-- Sign-in overlay message while waiting for the user to touch a USB FIDO2 security key -->
 	<string name="terminal_auth_fido2_touch">"Touch your security key to continue"</string>
 	<!-- Message shown in terminal when public key authentication fails. Parameter is the key nickname. -->
 	<string name="terminal_auth_pubkey_fail">"Authentication method 'publickey' with key '%1$s' failed"</string>
@@ -2604,10 +2604,12 @@
 	<string name="fido2_tap_and_hold">Tap and hold your security key</string>
 	<!-- NFC hint after PIN entry. The key is the physical security token held against the phone. -->
 	<string name="fido2_tap_and_hold_hint">Hold your phone against the key until the operation completes</string>
-	<!-- Title for NFC tap prompt during SSH signing -->
-	<string name="fido2_nfc_tap_title">Tap and Hold Security Key</string>
-	<!-- Message for NFC tap prompt during SSH signing -->
-	<string name="fido2_nfc_tap_message">Tap your NFC security key and hold until signing completes</string>
+	<!-- Title of the overlay shown during SSH sign-in while waiting for a USB or NFC security key -->
+	<string name="fido2_security_key_title">Use Your Security Key</string>
+	<!-- Message of the sign-in overlay: the app listens for USB and NFC at the same time -->
+	<string name="fido2_security_key_usb_or_nfc">Plug in your USB security key, or tap and hold an NFC key against the phone until signing completes</string>
+	<!-- Title of the sign-in overlay once a USB security key is found and waits for a touch -->
+	<string name="fido2_usb_touch_title">Touch Your Security Key</string>
 	<!-- Label for transport selection -->
 	<string name="fido2_transport_label">Connection method</string>
 	<!-- USB transport option -->

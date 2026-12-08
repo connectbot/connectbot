@@ -60,7 +60,6 @@ import org.connectbot.service.TerminalBridge
 import org.connectbot.service.TerminalManager
 import org.connectbot.service.requestBiometricAuth
 import org.connectbot.service.requestBooleanPrompt
-import org.connectbot.service.requestFido2Connect
 import org.connectbot.service.requestFido2Pin
 import org.connectbot.service.requestHostKeyFingerprintPrompt
 import org.connectbot.service.requestStringPrompt
@@ -743,7 +742,7 @@ open class SSH : AbsTransport {
 
         bridge?.outputLine(manager?.res?.getString(R.string.terminal_auth_fido2, pubkey.nickname))
 
-        // Get the preferred transport (default to USB for legacy keys)
+        // Signing listens for USB and NFC at once; the stored transport is only a preference.
         val transport = pubkey.fido2Transport ?: Fido2Transport.USB
 
         // Keys imported from an OpenSSH id_*_sk file carry the options chosen by ssh-keygen.
@@ -762,17 +761,7 @@ open class SSH : AbsTransport {
         } else {
             null
         }
-        if (transport == Fido2Transport.USB) {
-            val connected = bridge?.requestFido2Connect(pubkey.nickname, credentialId, transport) ?: false
-            if (!connected) {
-                bridge?.outputLine("FIDO2 security key connection cancelled or failed")
-                return null
-            }
-        }
-        // NFC connects transiently during signing, after the tap prompt.
-        if (transport == Fido2Transport.USB && userPresence) {
-            bridge?.outputLine(manager?.res?.getString(R.string.terminal_auth_fido2_touch))
-        }
+        // The signing overlay asks the user to plug in or tap the key, whichever they prefer.
 
         // Create the public key from stored data
         val publicKeyBytes = pubkey.publicKey

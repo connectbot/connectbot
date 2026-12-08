@@ -46,7 +46,7 @@ import org.connectbot.ctap2.android.Fido2ConnectionState
 import org.connectbot.data.entity.Fido2Transport
 import org.connectbot.service.PromptRequest
 import org.connectbot.service.PromptResponse
-import org.connectbot.ui.components.Fido2NfcTapOverlay
+import org.connectbot.ui.components.Fido2SigningOverlay
 import org.connectbot.ui.components.InlinePrompt
 import org.connectbot.ui.theme.ConnectBotTheme
 import org.junit.Assert.assertEquals
@@ -217,13 +217,33 @@ class Fido2FlowScreenTest {
     }
 
     @Test
-    fun nfcSigningOverlayExplainsTapAndOffersCancellation() {
+    fun signingOverlayOffersUsbAndNfcThenTouchAndCancellation() {
         var cancelled = false
         val tagLost = mutableStateOf(false)
-        rule.setContent { ConnectBotTheme { Fido2NfcTapOverlay(onCancel = { cancelled = true }, tagLost = tagLost.value) } }
-        rule.onNodeWithText(text(R.string.fido2_nfc_tap_title)).assertIsDisplayed()
+        val usbSigning = mutableStateOf(false)
+        val nfcAvailable = mutableStateOf(true)
+        rule.setContent {
+            ConnectBotTheme {
+                Fido2SigningOverlay(
+                    onCancel = { cancelled = true },
+                    nfcAvailable = nfcAvailable.value,
+                    tagLost = tagLost.value,
+                    usbSigning = usbSigning.value,
+                )
+            }
+        }
+        rule.onNodeWithText(text(R.string.fido2_security_key_title)).assertIsDisplayed()
+        rule.onNodeWithText(text(R.string.fido2_security_key_usb_or_nfc)).assertIsDisplayed()
+        rule.runOnIdle { nfcAvailable.value = false }
+        rule.onNodeWithText(text(R.string.fido2_connect_usb)).assertIsDisplayed()
         rule.runOnIdle { tagLost.value = true }
         rule.onNodeWithText(text(R.string.fido2_nfc_tag_lost_retry)).assertIsDisplayed()
+        rule.runOnIdle {
+            tagLost.value = false
+            usbSigning.value = true
+        }
+        rule.onNodeWithText(text(R.string.fido2_usb_touch_title)).assertIsDisplayed()
+        rule.onNodeWithText(text(R.string.terminal_auth_fido2_touch)).assertIsDisplayed()
         click(R.string.fido2_cancel)
         assertTrue(cancelled)
     }

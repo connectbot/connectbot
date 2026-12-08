@@ -22,6 +22,7 @@ import android.content.ActivityNotFoundException
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.res.Configuration
+import android.nfc.NfcAdapter
 import androidx.annotation.VisibleForTesting
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -176,7 +177,7 @@ import org.connectbot.ui.LoadingScreen
 import org.connectbot.ui.LocalTerminalManager
 import org.connectbot.ui.components.AuthBannerDialog
 import org.connectbot.ui.components.ConnectionInfoDialog
-import org.connectbot.ui.components.Fido2NfcTapOverlay
+import org.connectbot.ui.components.Fido2SigningOverlay
 import org.connectbot.ui.components.FloatingTextInputDialog
 import org.connectbot.ui.components.InlinePrompt
 import org.connectbot.ui.components.ResizeDialog
@@ -646,13 +647,19 @@ private fun BoxScope.ConsoleAuthenticationOverlay(
         }
     }
 
+    // Signing waits for a USB key and an NFC tap at once; show one overlay for both.
     val waitingForNfc by bridge.fido2Manager.waitingForNfcSigning.collectAsState()
+    val usbSigning by bridge.fido2Manager.usbSigningActive.collectAsState()
     val nfcTagLost by bridge.fido2Manager.nfcSigningTagLost.collectAsState()
     val signingRequest by bridge.fido2Manager.signingRequest.collectAsState()
     val request = signingRequest
-    if (waitingForNfc && request?.owner === bridge) {
-        Fido2NfcTapOverlay(
+    if ((waitingForNfc || usbSigning) && request?.owner === bridge) {
+        val context = LocalContext.current
+        val nfcAvailable = remember(context) { NfcAdapter.getDefaultAdapter(context)?.isEnabled == true }
+        Fido2SigningOverlay(
+            nfcAvailable = nfcAvailable,
             tagLost = nfcTagLost,
+            usbSigning = usbSigning,
             onCancel = { bridge.fido2Manager.cancelNfcSigning(request) },
             modifier = Modifier.align(Alignment.BottomCenter),
         )

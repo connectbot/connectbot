@@ -144,7 +144,8 @@ class SSHFido2AuthenticationTest {
                         promptOrder.clear()
                         assertNotNull(runBlocking { handler.onSignatureRequest(offered.single(), byteArrayOf(9)) })
                         org.junit.Assert.assertSame(bridge, signingOwner)
-                        assertEquals(if (transport == Fido2Transport.USB) listOf("pin", "connect") else listOf("pin"), promptOrder)
+                        // Signing waits for USB and NFC at once, so no transport needs a connect prompt.
+                        assertEquals(listOf("pin"), promptOrder)
                         invalidPin = true
                         try {
                             val error = assertThrows(java.io.IOException::class.java) {
@@ -195,8 +196,7 @@ class SSHFido2AuthenticationTest {
             assertNull(runBlocking { handler.onSignatureRequest(offered.single(), byteArrayOf(9)) })
             AuthResult.Success
         }
-        for (variant in listOf("noCredential", "noRp", "unknown", "cancelConnect", "cancelPin", "noHardware")) {
-            allowConnection = variant != "cancelConnect"
+        for (variant in listOf("noCredential", "noRp", "unknown", "cancelPin", "noHardware")) {
             pin = if (variant == "cancelPin") null else "1234"
             hardwareAvailable = variant != "noHardware"
             current = when (variant) {
@@ -255,14 +255,14 @@ class SSHFido2AuthenticationTest {
         val verify = OpenSshSkKey.FLAG_USER_VERIFICATION_REQUIRED
         data class Case(val flags: Int, val needsPin: Boolean, val prompts: List<String>, val calls: List<Pair<String?, Boolean>>)
         val cases = listOf(
-            // Default ssh-keygen key: a touch is enough.
-            Case(touch, false, listOf("connect"), listOf(null to true)),
+            // Default ssh-keygen key: a touch is enough, so nothing is asked.
+            Case(touch, false, emptyList(), listOf(null to true)),
             // The security key asks for user verification anyway: prompt late and retry.
-            Case(touch, true, listOf("connect", "pin"), listOf(null to true, "1234" to true)),
-            // verify-required: ask for the PIN before connecting.
-            Case(touch or verify, false, listOf("pin", "connect"), listOf("1234" to true)),
+            Case(touch, true, listOf("pin"), listOf(null to true, "1234" to true)),
+            // verify-required: ask for the PIN before signing.
+            Case(touch or verify, false, listOf("pin"), listOf("1234" to true)),
             // no-touch-required: the authenticator is told not to wait for a touch.
-            Case(0, false, listOf("connect"), listOf(null to false)),
+            Case(0, false, emptyList(), listOf(null to false)),
         )
         for (case in cases) {
             val stored = key().copy(fido2Flags = case.flags)
