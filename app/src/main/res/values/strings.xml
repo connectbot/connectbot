@@ -41,6 +41,20 @@
 	<string name="title_color_picker">"Pick a color"</string>
 	<!-- Window title for the global applications settings activity. -->
 	<string name="title_settings">Settings</string>
+	<!-- Label for the Settings toolbar search button and search field. -->
+	<string name="settings_search">Search settings</string>
+	<!-- Accessibility label for collapsing the Settings search bar. -->
+	<string name="settings_search_close">Close search</string>
+	<!-- Accessibility label for clearing the Settings search query. -->
+	<string name="settings_search_clear">Clear search</string>
+	<!-- Accessibility label for jumping to the previous matching setting. -->
+	<string name="settings_search_previous">Previous match</string>
+	<!-- Accessibility label for jumping to the next matching setting. -->
+	<string name="settings_search_next">Next match</string>
+	<!-- Status shown when the Settings search query has no matches. -->
+	<string name="settings_search_no_matches">No matches</string>
+	<!-- Settings search status. The first number is the current match and the second is the total. -->
+	<string name="settings_search_position">Match %1$d of %2$d</string>
 	<!-- Window title when generating a new pubkey. -->
 	<string name="title_pubkey_generate">Generate</string>
 
