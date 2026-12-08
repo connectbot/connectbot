@@ -123,6 +123,24 @@
 	<string name="pubkey_unlock">"Unlock key"</string>
 	<!-- Dialog message prompting the user to enter password to unlock an encrypted key. -->
 	<string name="pubkey_unlock_message">"Enter password to unlock key '%1$s'"</string>
+	<!-- Label for the post-quantum hybrid SSH key type -->
+	<string name="pubkey_type_mldsa44_ed25519">ML-DSA-44/Ed25519</string>
+	<!-- Short badge identifying a post-quantum hybrid SSH key. PQ stands for post-quantum. -->
+	<string name="pubkey_badge_pq_hybrid">PQ Hybrid</string>
+	<!-- Short badge identifying a deprecated SSH key type. -->
+	<string name="pubkey_badge_deprecated">Deprecated</string>
+	<!-- Temporary message while the app checks support for generating SSH keys -->
+	<string name="pubkey_checking_key_support">Checking key support…</string>
+	<!-- Shown when the device cannot generate a post-quantum hybrid SSH key -->
+	<string name="pubkey_hybrid_unavailable">Hybrid keys are unavailable on this device.</string>
+	<!-- Advice shown when a traditional SSH key type is selected -->
+	<string name="pubkey_recommend_hybrid">Post-quantum hybrid keys are recommended when available.</string>
+	<!-- Advice shown when the ECDSA P-256 curve is selected -->
+	<string name="pubkey_warn_ecdsa_p256">ECDSA P-256 is discouraged. Choose P-384 or higher if you need ECDSA.</string>
+	<!-- Advice shown when an RSA key size under the recommended minimum is selected. %1$d is the recommended minimum number of bits. -->
+	<string name="pubkey_warn_rsa_size">RSA keys shorter than %1$d bits are discouraged.</string>
+	<!-- Error shown when SSH key generation fails -->
+	<string name="pubkey_generation_failed">Could not generate the key.</string>
 	<!-- Error message shown when user tries to use a nickname that already exists for another key. -->
 	<string name="pubkey_nickname_exists">"A key with this nickname already exists"</string>
 	<!-- Context menu checkbox that indicates that this pubkey entry should attempt to be loaded upon starting the app. -->

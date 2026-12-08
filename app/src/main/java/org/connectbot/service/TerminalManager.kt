@@ -270,6 +270,7 @@ class TerminalManager :
         updateSavingKeys()
         scope.launch(dispatchers.io) {
             try {
+                CryptoProviderState.ensureLoaded(this@TerminalManager, dispatchers)
                 val pubkeys = pubkeyRepository.getStartupKeys()
                 val encryptedPending = mutableListOf<Pubkey>()
                 for (pubkey in pubkeys) {
@@ -323,8 +324,6 @@ class TerminalManager :
 
         connectivityMonitor = ConnectivityMonitor(this, lockingWifi)
         connectivityMonitor.init()
-
-        scope.launch(dispatchers.main) { CryptoProviderState.ensureLoaded(this@TerminalManager, dispatchers) }
     }
 
     private fun updateSavingKeys() {

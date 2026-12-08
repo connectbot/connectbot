@@ -55,6 +55,14 @@ class BiometricKeyManagerTest {
         assertAuthenticationParameters(KeyProperties.KEY_ALGORITHM_EC, 256)
     }
 
+    @Test
+    fun signingAlgorithmMatchesTheStoredKeyTypeAndCurve() {
+        assertEquals("SHA256withRSA", manager.getSignatureAlgorithm("RSA", 2048))
+        assertEquals("SHA256withECDSA", manager.getSignatureAlgorithm("EC", 256))
+        assertEquals("SHA384withECDSA", manager.getSignatureAlgorithm("EC", 384))
+        assertEquals("SHA512withECDSA", manager.getSignatureAlgorithm("EC", 521))
+    }
+
     private fun assertAuthenticationParameters(algorithm: String, keySize: Int) {
         val generator = mock(KeyPairGenerator::class.java)
         val publicKey = mock(PublicKey::class.java)
