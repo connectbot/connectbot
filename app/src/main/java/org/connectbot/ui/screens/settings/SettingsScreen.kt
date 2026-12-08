@@ -32,8 +32,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -56,12 +54,10 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -82,7 +78,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.connectbot.BuildConfig
 import org.connectbot.R
@@ -102,7 +97,6 @@ import org.connectbot.ui.screens.hosteditor.CryptoPolicyEditor
 import org.connectbot.ui.screens.hosteditor.policyLabel
 import org.connectbot.ui.theme.ConnectBotTheme
 import org.connectbot.util.LanguageDownloadState
-import org.connectbot.util.PreferenceConstants
 import org.connectbot.util.ThemeMode
 import org.connectbot.util.isNotificationPermissionGranted
 import org.xmlpull.v1.XmlPullParser
@@ -304,546 +298,485 @@ fun SettingsScreenContent(
     onPivSessionIdleChange: (String) -> Unit = {},
     onEditGlobalCrypto: () -> Unit = {},
 ) {
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.title_settings)) },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.button_navigate_up))
-                    }
+    var highlightConnectionAlerts by remember { mutableStateOf(false) }
+    val connectionAlertsHighlightColor by animateColorAsState(
+        targetValue = if (highlightConnectionAlerts) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
+        animationSpec = tween(durationMillis = 500),
+        label = "connectionAlertsHighlight",
+    )
+    val rows = buildList {
+        category(R.string.pref_security_category)
+
+        if (uiState.canAuthenticate) {
+            row(R.string.pref_auth_on_launch_title, R.string.pref_auth_on_launch_summary) { label, description ->
+                SwitchPreference(
+                    title = label,
+                    summary = description,
+                    checked = uiState.authOnLaunch,
+                    onCheckedChange = onAuthOnLaunchChange,
+                )
+            }
+        }
+
+        row(R.string.pref_memkeys_title, R.string.pref_memkeys_summary) { label, description ->
+            SwitchPreference(
+                title = label,
+                summary = description,
+                checked = uiState.memkeys,
+                onCheckedChange = onMemkeysChange,
+            )
+        }
+
+        row(R.string.pref_piv_session_idle_title) { label, _ ->
+            val pivIdleEntries = listOf(
+                stringResource(R.string.pref_piv_session_idle_never) to "0",
+                stringResource(R.string.pref_piv_session_idle_1_minute) to "60",
+                stringResource(R.string.pref_piv_session_idle_5_minutes) to "300",
+                stringResource(R.string.pref_piv_session_idle_15_minutes) to "900",
+                stringResource(R.string.pref_piv_session_idle_1_hour) to "3600",
+            )
+            ListPreference(
+                title = label,
+                summary = pivIdleEntries.firstOrNull { it.second == uiState.pivSessionIdleSeconds }?.first
+                    ?: stringResource(R.string.pref_piv_session_idle_5_minutes),
+                value = uiState.pivSessionIdleSeconds,
+                entries = pivIdleEntries,
+                onValueChange = onPivSessionIdleChange,
+            )
+        }
+
+        row(R.string.pref_ssh_crypto_policy_title) { label, _ ->
+            ListItem(
+                modifier = Modifier.clickable(onClick = onEditGlobalCrypto),
+                supportingContent = { Text(policyLabel(uiState.globalCrypto.preset)) },
+            ) { Text(label) }
+            HorizontalDivider()
+        }
+
+        row(R.string.pref_connection_alerts_title, if (uiState.connectionAlerts) R.string.pref_connection_alerts_summary else R.string.pref_connection_alerts_disabled_summary) { label, description ->
+            SwitchPreference(
+                title = label,
+                summary = description,
+                checked = uiState.connectionAlerts,
+                onCheckedChange = onConnectionAlertsChange,
+                highlightColor = connectionAlertsHighlightColor,
+            )
+        }
+
+        row(R.string.pref_service_notification_visibility) { label, _ ->
+            ListItem {
+                Text(label)
+            }
+        }
+        if (!uiState.notificationsAvailable) {
+            row(R.string.pref_notifications_blocked) { label, _ ->
+                ListItem(
+                    trailingContent = { Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null) },
+                    modifier = Modifier.clickable(onClick = onNotificationSettingsClick),
+                ) {
+                    Text(label)
+                }
+            }
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            row(R.string.pref_notification_channels_title) { _, _ ->
+                NotificationChannelsPreference(onClick = onNotificationSettingsClick)
+            }
+        } else if (uiState.connectionAlerts) {
+            row(R.string.pref_bell_notification_title, R.string.pref_bell_notification_summary) { label, description ->
+                SwitchPreference(
+                    title = label,
+                    summary = description,
+                    checked = uiState.bellNotification,
+                    onCheckedChange = onBellNotificationChange,
+                )
+            }
+            row(R.string.pref_connection_lost_notification_title, R.string.pref_connection_lost_notification_summary) { label, description ->
+                SwitchPreference(
+                    title = label,
+                    summary = description,
+                    checked = uiState.connectionLostNotification,
+                    onCheckedChange = onConnectionLostNotificationChange,
+                )
+            }
+        }
+
+        row(R.string.pref_wifilock_title, R.string.pref_wifilock_summary) { label, description ->
+            SwitchPreference(
+                title = label,
+                summary = description,
+                checked = uiState.wifilock,
+                onCheckedChange = onWifilockChange,
+            )
+        }
+
+        row(R.string.pref_backupkeys_title, R.string.pref_backupkeys_summary) { label, description ->
+            SwitchPreference(
+                title = label,
+                summary = description,
+                checked = uiState.backupkeys,
+                onCheckedChange = onBackupkeysChange,
+            )
+        }
+
+        category(R.string.pref_emulation_category)
+
+        row(R.string.pref_scrollback_title, R.string.pref_scrollback_summary) { label, description ->
+            TextPreference(
+                title = label,
+                summary = description,
+                value = uiState.scrollback,
+                onValueChange = onScrollbackChange,
+            )
+        }
+
+        row(R.string.pref_customterminal_title, R.string.pref_customterminal_summary) { _, _ ->
+            AddCustomTerminalTypePreference(
+                customTerminalTypes = uiState.customTerminalTypes,
+                onAddTerminalType = onAddCustomTerminalType,
+                onRemoveTerminalType = onRemoveCustomTerminalType,
+            )
+        }
+
+        category(R.string.pref_fonts_category)
+
+        row(R.string.pref_fonts_profile_guidance) { label, _ ->
+            ListItem { Text(label) }
+        }
+
+        // Only show downloadable fonts UI if Google Play Services is available
+        if (BuildConfig.HAS_DOWNLOADABLE_FONTS) {
+            row(R.string.pref_customfont_title, R.string.pref_customfont_summary) { _, _ ->
+                AddCustomFontPreference(
+                    customFonts = uiState.customFonts,
+                    validationInProgress = uiState.fontValidationInProgress,
+                    validationError = uiState.fontValidationError,
+                    onAddFont = onAddCustomFont,
+                    onRemoveFont = onRemoveCustomFont,
+                    onClearError = onClearFontError,
+                )
+            }
+        }
+
+        row(R.string.pref_localfont_title, R.string.pref_localfont_summary) { _, _ ->
+            LocalFontPreference(
+                localFonts = uiState.localFonts,
+                importInProgress = uiState.fontImportInProgress,
+                importError = uiState.fontImportError,
+                onImportFont = onImportLocalFont,
+                suggestLocalFontName = suggestLocalFontName,
+                onDeleteFont = onDeleteLocalFont,
+                onClearError = onClearImportError,
+            )
+        }
+
+        category(R.string.pref_profiles_category)
+
+        row(R.string.pref_default_profile_title) { label, _ ->
+            val selectedProfile = if (uiState.defaultProfileId == EntityIds.NONE) {
+                null
+            } else {
+                uiState.availableProfiles.find { it.id == uiState.defaultProfileId }
+            }
+            val noneLabel = stringResource(R.string.pref_default_profile_none)
+            val profileEntries = listOf(noneLabel to EntityIds.NONE.toString()) +
+                uiState.availableProfiles.map { it.name to it.id.toString() }
+            ListPreference(
+                title = label,
+                summary = selectedProfile?.name ?: noneLabel,
+                value = uiState.defaultProfileId.toString(),
+                entries = profileEntries,
+                onValueChange = { onDefaultProfileChange(EntityIds.parse(it)) },
+            )
+        }
+
+        category(R.string.pref_ui_category)
+
+        row(R.string.pref_language_title) { label, _ ->
+            val context = LocalContext.current
+            val systemDefaultLabel = stringResource(R.string.pref_language_system_default)
+            val languageEntries = remember {
+                listOf("" to systemDefaultLabel) + buildAvailableLanguageList(context)
+            }
+            val currentLabel = if (uiState.language.isEmpty()) {
+                systemDefaultLabel
+            } else {
+                languageEntries.find { it.first == uiState.language }?.second
+                    ?: uiState.language
+            }
+            LanguageListPreference(
+                title = label,
+                summary = currentLabel,
+                value = uiState.language,
+                entries = languageEntries.map { (tag, label) -> label to tag },
+                downloadStates = uiState.languageDownloadStates,
+                installedLanguages = uiState.installedLanguages,
+                onEntryClick = onLanguageChange,
+            )
+        }
+
+        row(R.string.pref_theme_title) { label, _ ->
+            ListPreference(
+                title = label,
+                summary = when (uiState.themeMode) {
+                    ThemeMode.SYSTEM -> stringResource(R.string.pref_theme_system)
+                    ThemeMode.LIGHT -> stringResource(R.string.pref_theme_light)
+                    ThemeMode.DARK -> stringResource(R.string.pref_theme_dark)
+                },
+                value = uiState.themeMode.name,
+                entries = listOf(
+                    stringResource(R.string.pref_theme_system) to ThemeMode.SYSTEM.name,
+                    stringResource(R.string.pref_theme_light) to ThemeMode.LIGHT.name,
+                    stringResource(R.string.pref_theme_dark) to ThemeMode.DARK.name,
+                ),
+                onValueChange = { onThemeModeChange(ThemeMode.fromString(it)) },
+            )
+        }
+
+        row(R.string.pref_zmodem_title, R.string.pref_zmodem_summary) { label, description ->
+            SwitchPreference(
+                title = label,
+                summary = description,
+                checked = uiState.zmodem,
+                onCheckedChange = onZmodemChange,
+            )
+        }
+
+        row(R.string.pref_fullscreen_title, R.string.pref_fullscreen_summary) { label, description ->
+            SwitchPreference(
+                title = label,
+                summary = description,
+                checked = uiState.fullscreen,
+                onCheckedChange = onFullscreenChange,
+            )
+        }
+
+        row(R.string.pref_titlebarhide_title, R.string.pref_titlebarhide_summary) { label, description ->
+            SwitchPreference(
+                title = label,
+                summary = description,
+                checked = uiState.titlebarhide,
+                onCheckedChange = onTitleBarHideChange,
+            )
+        }
+
+        row(R.string.pref_terminal_accessibility_controls_title, R.string.pref_terminal_accessibility_controls_summary) { label, description ->
+            SwitchPreference(
+                title = label,
+                summary = description,
+                checked = uiState.showTerminalAccessibilityControls,
+                onCheckedChange = onTerminalAccessibilityControlsChange,
+            )
+        }
+
+        row(R.string.pref_pg_updn_gesture_title, R.string.pref_pg_updn_gesture_summary) { label, description ->
+            SwitchPreference(
+                title = label,
+                summary = description,
+                checked = uiState.pgupdngesture,
+                onCheckedChange = onPgUpDnGestureChange,
+            )
+        }
+
+        row(R.string.pref_swipe_sessions_title, R.string.pref_swipe_sessions_summary) { label, description ->
+            SwitchPreference(
+                title = label,
+                summary = description,
+                checked = uiState.swipeSessions,
+                onCheckedChange = onSwipeSessionsChange,
+            )
+        }
+
+        row(R.string.pref_keepalive_title, R.string.pref_keepalive_summary) { label, description ->
+            SwitchPreference(
+                title = label,
+                summary = description,
+                checked = uiState.keepalive,
+                onCheckedChange = onKeepAliveChange,
+            )
+        }
+
+        category(R.string.pref_keyboard_category)
+
+        row(R.string.keyboard_settings_title, R.string.keyboard_navigation_summary) { label, description ->
+            ListItem(
+                supportingContent = { Text(description) },
+                trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
+                modifier = Modifier.clickable(onClick = onNavigateToKeyboard),
+            ) { Text(label) }
+            HorizontalDivider()
+        }
+
+        row(R.string.pref_volume_up_action) { label, _ ->
+            VolumeKeyPreference(label, uiState.volumeUpAction) {
+                onVolumeKeyActionChange(VolumeButton.UP, it)
+            }
+        }
+
+        row(R.string.pref_volume_down_action) { label, _ ->
+            VolumeKeyPreference(label, uiState.volumeDownAction) {
+                onVolumeKeyActionChange(VolumeButton.DOWN, it)
+            }
+        }
+
+        row(R.string.pref_alwaysvisible_title, R.string.pref_alwaysvisible_summary) { label, description ->
+            SwitchPreference(
+                title = label,
+                summary = description,
+                checked = uiState.alwaysvisible,
+                onCheckedChange = onAlwaysVisibleChange,
+            )
+        }
+
+        row(R.string.pref_ime_shortcut_mode_title) { label, _ ->
+            val shortcutModeLabels = mapOf(
+                ImeShortcutInputMode.DISABLED to stringResource(R.string.pref_ime_shortcut_mode_disabled),
+                ImeShortcutInputMode.TYPE_NULL to stringResource(R.string.pref_ime_shortcut_mode_type_null),
+                ImeShortcutInputMode.FORCE_ASCII to stringResource(R.string.pref_ime_shortcut_mode_force_ascii),
+            )
+            ListPreference(
+                title = label,
+                summary = shortcutModeLabels.getValue(uiState.imeShortcutInputMode),
+                value = uiState.imeShortcutInputMode.name,
+                entries = ImeShortcutInputMode.entries.map { mode ->
+                    shortcutModeLabels.getValue(mode) to mode.name
+                },
+                onValueChange = { value ->
+                    ImeShortcutInputMode.entries
+                        .firstOrNull { it.name == value }
+                        ?.let(onImeShortcutInputModeChange)
                 },
             )
-        },
-        modifier = modifier,
-    ) { padding ->
-        val listState = rememberLazyListState()
-        var highlightConnectionAlerts by remember { mutableStateOf(false) }
-        val connectionAlertsHighlightColor by animateColorAsState(
-            targetValue = if (highlightConnectionAlerts) {
-                MaterialTheme.colorScheme.primaryContainer
-            } else {
-                Color.Transparent
-            },
-            animationSpec = tween(durationMillis = 500),
-            label = "connectionAlertsHighlight",
-        )
-
-        LaunchedEffect(highlightItem) {
-            if (highlightItem == "conn_persist" || highlightItem == "connection_alerts") {
-                // Security header, optional unlock row, key cache, PIV timeout, then SSH policy.
-                val connectionAlertsIndex = if (uiState.canAuthenticate) 5 else 4
-                listState.animateScrollToItem(connectionAlertsIndex)
-                delay(300)
-                highlightConnectionAlerts = true
-                delay(1500)
-                highlightConnectionAlerts = false
-            }
         }
 
-        LazyColumn(state = listState, modifier = Modifier.padding(padding)) {
-            item {
-                PreferenceCategory(title = stringResource(R.string.pref_security_category))
-            }
+        row(R.string.pref_shiftfkeys_title, R.string.pref_shiftfkeys_summary) { label, description ->
+            SwitchPreference(
+                title = label,
+                summary = description,
+                checked = uiState.shiftfkeys,
+                onCheckedChange = onShiftFkeysChange,
+            )
+        }
 
-            if (uiState.canAuthenticate) {
-                item {
-                    SwitchPreference(
-                        title = stringResource(R.string.pref_auth_on_launch_title),
-                        summary = stringResource(R.string.pref_auth_on_launch_summary),
-                        checked = uiState.authOnLaunch,
-                        onCheckedChange = onAuthOnLaunchChange,
-                    )
-                }
-            }
+        row(R.string.pref_ctrlfkeys_title, R.string.pref_ctrlfkeys_summary) { label, description ->
+            SwitchPreference(
+                title = label,
+                summary = description,
+                checked = uiState.ctrlfkeys,
+                onCheckedChange = onCtrlFkeysChange,
+            )
+        }
 
-            item {
-                SwitchPreference(
-                    title = stringResource(R.string.pref_memkeys_title),
-                    summary = stringResource(R.string.pref_memkeys_summary),
-                    checked = uiState.memkeys,
-                    onCheckedChange = onMemkeysChange,
-                )
-            }
+        row(R.string.pref_stickymodifiers_title) { label, _ ->
+            ListPreference(
+                title = label,
+                summary = when (uiState.stickymodifiers) {
+                    "no" -> stringResource(R.string.no)
+                    "alt" -> stringResource(R.string.only_alt)
+                    "yes" -> stringResource(R.string.yes)
+                    else -> uiState.stickymodifiers
+                },
+                value = uiState.stickymodifiers,
+                entries = listOf(
+                    stringResource(R.string.no) to "no",
+                    stringResource(R.string.only_alt) to "alt",
+                    stringResource(R.string.yes) to "yes",
+                ),
+                onValueChange = onStickyModifiersChange,
+            )
+        }
 
-            item {
-                val pivIdleEntries = listOf(
-                    stringResource(R.string.pref_piv_session_idle_never) to "0",
-                    stringResource(R.string.pref_piv_session_idle_1_minute) to "60",
-                    stringResource(R.string.pref_piv_session_idle_5_minutes) to "300",
-                    stringResource(R.string.pref_piv_session_idle_15_minutes) to "900",
-                    stringResource(R.string.pref_piv_session_idle_1_hour) to "3600",
-                )
-                ListPreference(
-                    title = stringResource(R.string.pref_piv_session_idle_title),
-                    summary = pivIdleEntries.firstOrNull { it.second == uiState.pivSessionIdleSeconds }?.first
-                        ?: stringResource(R.string.pref_piv_session_idle_5_minutes),
-                    value = uiState.pivSessionIdleSeconds,
-                    entries = pivIdleEntries,
-                    onValueChange = onPivSessionIdleChange,
-                )
-            }
+        row(R.string.pref_keymode_title) { label, _ ->
+            ListPreference(
+                title = label,
+                summary = when (uiState.keymode) {
+                    "Use right-side keys" -> stringResource(R.string.list_keymode_right)
+                    "Use left-side keys" -> stringResource(R.string.list_keymode_left)
+                    "none" -> stringResource(R.string.list_keymode_none)
+                    else -> uiState.keymode
+                },
+                value = uiState.keymode,
+                entries = listOf(
+                    stringResource(R.string.list_keymode_right) to "Use right-side keys",
+                    stringResource(R.string.list_keymode_left) to "Use left-side keys",
+                    stringResource(R.string.list_keymode_none) to "none",
+                ),
+                onValueChange = onKeyModeChange,
+            )
+        }
 
-            item {
-                ListItem(
-                    modifier = Modifier.clickable(onClick = onEditGlobalCrypto),
-                    supportingContent = { Text(policyLabel(uiState.globalCrypto.preset)) },
-                ) { Text(stringResource(R.string.pref_ssh_crypto_policy_title)) }
-                HorizontalDivider()
+        row(R.string.pref_camera_title) { label, _ ->
+            val cameraSummary = when (uiState.camera) {
+                "Ctrl+A then Space" -> stringResource(R.string.list_camera_ctrlaspace_description)
+                "Ctrl+A" -> stringResource(R.string.list_camera_ctrla_description)
+                "Esc" -> stringResource(R.string.list_camera_esc_description)
+                "Esc+A" -> stringResource(R.string.list_camera_esc_a_description)
+                "None" -> stringResource(R.string.list_camera_none_description)
+                "text_input" -> stringResource(R.string.list_camera_text_input_description)
+                else -> uiState.camera
             }
+            ListPreference(
+                title = label,
+                summary = cameraSummary,
+                value = uiState.camera,
+                entries = listOf(
+                    stringResource(R.string.list_camera_ctrlaspace) to "Ctrl+A then Space",
+                    stringResource(R.string.list_camera_ctrla) to "Ctrl+A",
+                    stringResource(R.string.list_camera_esc) to "Esc",
+                    stringResource(R.string.list_camera_esc_a) to "Esc+A",
+                    stringResource(R.string.list_camera_none) to "None",
+                    stringResource(R.string.list_camera_text_input) to "text_input",
+                ),
+                onValueChange = onCameraChange,
+            )
+        }
 
-            item {
-                SwitchPreference(
-                    title = stringResource(R.string.pref_connection_alerts_title),
-                    summary = stringResource(
-                        if (uiState.connectionAlerts) R.string.pref_connection_alerts_summary else R.string.pref_connection_alerts_disabled_summary,
-                    ),
-                    checked = uiState.connectionAlerts,
-                    onCheckedChange = onConnectionAlertsChange,
-                    highlightColor = connectionAlertsHighlightColor,
-                )
-            }
+        row(R.string.pref_bumpyarrows_title, R.string.pref_bumpyarrows_summary) { label, description ->
+            SwitchPreference(
+                title = label,
+                summary = description,
+                checked = uiState.bumpyarrows,
+                onCheckedChange = onBumpyArrowsChange,
+            )
+        }
 
-            item {
-                ListItem {
-                    Text(stringResource(R.string.pref_service_notification_visibility))
-                }
-            }
-            if (!uiState.notificationsAvailable) {
-                item {
-                    ListItem(
-                        trailingContent = { Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null) },
-                        modifier = Modifier.clickable(onClick = onNotificationSettingsClick),
-                    ) {
-                        Text(stringResource(R.string.pref_notifications_blocked))
-                    }
-                }
-            }
+        category(R.string.pref_bell_category)
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                item {
-                    NotificationChannelsPreference(onClick = onNotificationSettingsClick)
-                }
-            } else if (uiState.connectionAlerts) {
-                item {
-                    SwitchPreference(
-                        title = stringResource(R.string.pref_bell_notification_title),
-                        summary = stringResource(R.string.pref_bell_notification_summary),
-                        checked = uiState.bellNotification,
-                        onCheckedChange = onBellNotificationChange,
-                    )
-                }
-                item {
-                    SwitchPreference(
-                        title = stringResource(R.string.pref_connection_lost_notification_title),
-                        summary = stringResource(R.string.pref_connection_lost_notification_summary),
-                        checked = uiState.connectionLostNotification,
-                        onCheckedChange = onConnectionLostNotificationChange,
-                    )
-                }
-            }
+        row(R.string.pref_bell_title, R.string.pref_bell_summary) { label, description ->
+            SwitchPreference(
+                title = label,
+                summary = description,
+                checked = uiState.bell,
+                onCheckedChange = onBellChange,
+            )
+        }
 
-            item {
-                SwitchPreference(
-                    title = stringResource(R.string.pref_wifilock_title),
-                    summary = stringResource(R.string.pref_wifilock_summary),
-                    checked = uiState.wifilock,
-                    onCheckedChange = onWifilockChange,
-                )
-            }
+        row(R.string.pref_bell_volume_title) { label, _ ->
+            SliderPreference(
+                title = label,
+                value = uiState.bellVolume,
+                onValueChange = onBellVolumeChange,
+            )
+        }
 
-            item {
-                SwitchPreference(
-                    title = stringResource(R.string.pref_backupkeys_title),
-                    summary = stringResource(R.string.pref_backupkeys_summary),
-                    checked = uiState.backupkeys,
-                    onCheckedChange = onBackupkeysChange,
-                )
-            }
-
-            item {
-                PreferenceCategory(title = stringResource(R.string.pref_emulation_category))
-            }
-
-            item {
-                TextPreference(
-                    title = stringResource(R.string.pref_scrollback_title),
-                    summary = stringResource(R.string.pref_scrollback_summary),
-                    value = uiState.scrollback,
-                    onValueChange = onScrollbackChange,
-                )
-            }
-
-            item {
-                AddCustomTerminalTypePreference(
-                    customTerminalTypes = uiState.customTerminalTypes,
-                    onAddTerminalType = onAddCustomTerminalType,
-                    onRemoveTerminalType = onRemoveCustomTerminalType,
-                )
-            }
-
-            item {
-                PreferenceCategory(title = stringResource(R.string.pref_fonts_category))
-            }
-
-            item {
-                ListItem { Text(stringResource(R.string.pref_fonts_profile_guidance)) }
-            }
-
-            // Only show downloadable fonts UI if Google Play Services is available
-            if (BuildConfig.HAS_DOWNLOADABLE_FONTS) {
-                item {
-                    AddCustomFontPreference(
-                        customFonts = uiState.customFonts,
-                        validationInProgress = uiState.fontValidationInProgress,
-                        validationError = uiState.fontValidationError,
-                        onAddFont = onAddCustomFont,
-                        onRemoveFont = onRemoveCustomFont,
-                        onClearError = onClearFontError,
-                    )
-                }
-            }
-
-            item {
-                LocalFontPreference(
-                    localFonts = uiState.localFonts,
-                    importInProgress = uiState.fontImportInProgress,
-                    importError = uiState.fontImportError,
-                    onImportFont = onImportLocalFont,
-                    suggestLocalFontName = suggestLocalFontName,
-                    onDeleteFont = onDeleteLocalFont,
-                    onClearError = onClearImportError,
-                )
-            }
-
-            item {
-                PreferenceCategory(title = stringResource(R.string.pref_profiles_category))
-            }
-
-            item {
-                val selectedProfile = if (uiState.defaultProfileId == EntityIds.NONE) {
-                    null
-                } else {
-                    uiState.availableProfiles.find { it.id == uiState.defaultProfileId }
-                }
-                val noneLabel = stringResource(R.string.pref_default_profile_none)
-                val profileEntries = listOf(noneLabel to EntityIds.NONE.toString()) +
-                    uiState.availableProfiles.map { it.name to it.id.toString() }
-                ListPreference(
-                    title = stringResource(R.string.pref_default_profile_title),
-                    summary = selectedProfile?.name ?: noneLabel,
-                    value = uiState.defaultProfileId.toString(),
-                    entries = profileEntries,
-                    onValueChange = { onDefaultProfileChange(EntityIds.parse(it)) },
-                )
-            }
-
-            item {
-                PreferenceCategory(title = stringResource(R.string.pref_ui_category))
-            }
-
-            item {
-                val context = LocalContext.current
-                val systemDefaultLabel = stringResource(R.string.pref_language_system_default)
-                val languageEntries = remember {
-                    listOf("" to systemDefaultLabel) + buildAvailableLanguageList(context)
-                }
-                val currentLabel = if (uiState.language.isEmpty()) {
-                    systemDefaultLabel
-                } else {
-                    languageEntries.find { it.first == uiState.language }?.second
-                        ?: uiState.language
-                }
-                LanguageListPreference(
-                    title = stringResource(R.string.pref_language_title),
-                    summary = currentLabel,
-                    value = uiState.language,
-                    entries = languageEntries.map { (tag, label) -> label to tag },
-                    downloadStates = uiState.languageDownloadStates,
-                    installedLanguages = uiState.installedLanguages,
-                    onEntryClick = onLanguageChange,
-                )
-            }
-
-            item {
-                ListPreference(
-                    title = stringResource(R.string.pref_theme_title),
-                    summary = when (uiState.themeMode) {
-                        ThemeMode.SYSTEM -> stringResource(R.string.pref_theme_system)
-                        ThemeMode.LIGHT -> stringResource(R.string.pref_theme_light)
-                        ThemeMode.DARK -> stringResource(R.string.pref_theme_dark)
-                    },
-                    value = uiState.themeMode.name,
-                    entries = listOf(
-                        stringResource(R.string.pref_theme_system) to ThemeMode.SYSTEM.name,
-                        stringResource(R.string.pref_theme_light) to ThemeMode.LIGHT.name,
-                        stringResource(R.string.pref_theme_dark) to ThemeMode.DARK.name,
-                    ),
-                    onValueChange = { onThemeModeChange(ThemeMode.fromString(it)) },
-                )
-            }
-
-//            item {
-//                ListPreference(
-//                    title = stringResource(R.string.pref_rotation_title),
-//                    summary = when (uiState.rotation) {
-//                        PreferenceConstants.ROTATION_DEFAULT -> stringResource(R.string.list_rotation_default)
-//                        PreferenceConstants.ROTATION_LANDSCAPE -> stringResource(R.string.list_rotation_land)
-//                        PreferenceConstants.ROTATION_PORTRAIT -> stringResource(R.string.list_rotation_port)
-//                        PreferenceConstants.ROTATION_AUTO -> stringResource(R.string.list_rotation_auto)
-//                        else -> uiState.rotation
-//                    },
-//                    value = uiState.rotation,
-//                    entries = listOf(
-//                        stringResource(R.string.list_rotation_default) to PreferenceConstants.ROTATION_DEFAULT,
-//                        stringResource(R.string.list_rotation_land) to PreferenceConstants.ROTATION_LANDSCAPE,
-//                        stringResource(R.string.list_rotation_port) to PreferenceConstants.ROTATION_PORTRAIT,
-//                        stringResource(R.string.list_rotation_auto) to PreferenceConstants.ROTATION_AUTO,
-//                    ),
-//                    onValueChange = onRotationChange,
-//                )
-//            }
-
-            item {
-                SwitchPreference(
-                    title = stringResource(R.string.pref_zmodem_title),
-                    summary = stringResource(R.string.pref_zmodem_summary),
-                    checked = uiState.zmodem,
-                    onCheckedChange = onZmodemChange,
-                )
-            }
-
-            item {
-                SwitchPreference(
-                    title = stringResource(R.string.pref_fullscreen_title),
-                    summary = stringResource(R.string.pref_fullscreen_summary),
-                    checked = uiState.fullscreen,
-                    onCheckedChange = onFullscreenChange,
-                )
-            }
-
-            item {
-                SwitchPreference(
-                    title = stringResource(R.string.pref_titlebarhide_title),
-                    summary = stringResource(R.string.pref_titlebarhide_summary),
-                    checked = uiState.titlebarhide,
-                    onCheckedChange = onTitleBarHideChange,
-                )
-            }
-
-            item {
-                SwitchPreference(
-                    title = stringResource(R.string.pref_terminal_accessibility_controls_title),
-                    summary = stringResource(R.string.pref_terminal_accessibility_controls_summary),
-                    checked = uiState.showTerminalAccessibilityControls,
-                    onCheckedChange = onTerminalAccessibilityControlsChange,
-                )
-            }
-
-            item {
-                SwitchPreference(
-                    title = stringResource(R.string.pref_pg_updn_gesture_title),
-                    summary = stringResource(R.string.pref_pg_updn_gesture_summary),
-                    checked = uiState.pgupdngesture,
-                    onCheckedChange = onPgUpDnGestureChange,
-                )
-            }
-
-            item {
-                SwitchPreference(
-                    title = stringResource(R.string.pref_swipe_sessions_title),
-                    summary = stringResource(R.string.pref_swipe_sessions_summary),
-                    checked = uiState.swipeSessions,
-                    onCheckedChange = onSwipeSessionsChange,
-                )
-            }
-
-            item {
-                SwitchPreference(
-                    title = stringResource(R.string.pref_keepalive_title),
-                    summary = stringResource(R.string.pref_keepalive_summary),
-                    checked = uiState.keepalive,
-                    onCheckedChange = onKeepAliveChange,
-                )
-            }
-
-            item {
-                PreferenceCategory(title = stringResource(R.string.pref_keyboard_category))
-                ListItem(
-                    supportingContent = { Text(stringResource(R.string.keyboard_navigation_summary)) },
-                    trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
-                    modifier = Modifier.clickable(onClick = onNavigateToKeyboard),
-                ) { Text(stringResource(R.string.keyboard_settings_title)) }
-                HorizontalDivider()
-            }
-
-            item {
-                VolumeKeyPreference(stringResource(R.string.pref_volume_up_action), uiState.volumeUpAction) {
-                    onVolumeKeyActionChange(VolumeButton.UP, it)
-                }
-            }
-
-            item {
-                VolumeKeyPreference(stringResource(R.string.pref_volume_down_action), uiState.volumeDownAction) {
-                    onVolumeKeyActionChange(VolumeButton.DOWN, it)
-                }
-            }
-
-            item {
-                SwitchPreference(
-                    title = stringResource(R.string.pref_alwaysvisible_title),
-                    summary = stringResource(R.string.pref_alwaysvisible_summary),
-                    checked = uiState.alwaysvisible,
-                    onCheckedChange = onAlwaysVisibleChange,
-                )
-            }
-
-            item {
-            }
-
-            item {
-                val shortcutModeLabels = mapOf(
-                    ImeShortcutInputMode.DISABLED to stringResource(R.string.pref_ime_shortcut_mode_disabled),
-                    ImeShortcutInputMode.TYPE_NULL to stringResource(R.string.pref_ime_shortcut_mode_type_null),
-                    ImeShortcutInputMode.FORCE_ASCII to stringResource(R.string.pref_ime_shortcut_mode_force_ascii),
-                )
-                ListPreference(
-                    title = stringResource(R.string.pref_ime_shortcut_mode_title),
-                    summary = shortcutModeLabels.getValue(uiState.imeShortcutInputMode),
-                    value = uiState.imeShortcutInputMode.name,
-                    entries = ImeShortcutInputMode.entries.map { mode ->
-                        shortcutModeLabels.getValue(mode) to mode.name
-                    },
-                    onValueChange = { value ->
-                        ImeShortcutInputMode.entries
-                            .firstOrNull { it.name == value }
-                            ?.let(onImeShortcutInputModeChange)
-                    },
-                )
-            }
-
-            item {
-                SwitchPreference(
-                    title = stringResource(R.string.pref_shiftfkeys_title),
-                    summary = stringResource(R.string.pref_shiftfkeys_summary),
-                    checked = uiState.shiftfkeys,
-                    onCheckedChange = onShiftFkeysChange,
-                )
-            }
-
-            item {
-                SwitchPreference(
-                    title = stringResource(R.string.pref_ctrlfkeys_title),
-                    summary = stringResource(R.string.pref_ctrlfkeys_summary),
-                    checked = uiState.ctrlfkeys,
-                    onCheckedChange = onCtrlFkeysChange,
-                )
-            }
-
-            item {
-                ListPreference(
-                    title = stringResource(R.string.pref_stickymodifiers_title),
-                    summary = when (uiState.stickymodifiers) {
-                        "no" -> stringResource(R.string.no)
-                        "alt" -> stringResource(R.string.only_alt)
-                        "yes" -> stringResource(R.string.yes)
-                        else -> uiState.stickymodifiers
-                    },
-                    value = uiState.stickymodifiers,
-                    entries = listOf(
-                        stringResource(R.string.no) to "no",
-                        stringResource(R.string.only_alt) to "alt",
-                        stringResource(R.string.yes) to "yes",
-                    ),
-                    onValueChange = onStickyModifiersChange,
-                )
-            }
-
-            item {
-                ListPreference(
-                    title = stringResource(R.string.pref_keymode_title),
-                    summary = when (uiState.keymode) {
-                        "Use right-side keys" -> stringResource(R.string.list_keymode_right)
-                        "Use left-side keys" -> stringResource(R.string.list_keymode_left)
-                        "none" -> stringResource(R.string.list_keymode_none)
-                        else -> uiState.keymode
-                    },
-                    value = uiState.keymode,
-                    entries = listOf(
-                        stringResource(R.string.list_keymode_right) to "Use right-side keys",
-                        stringResource(R.string.list_keymode_left) to "Use left-side keys",
-                        stringResource(R.string.list_keymode_none) to "none",
-                    ),
-                    onValueChange = onKeyModeChange,
-                )
-            }
-
-            item {
-                val cameraSummary = when (uiState.camera) {
-                    "Ctrl+A then Space" -> stringResource(R.string.list_camera_ctrlaspace_description)
-                    "Ctrl+A" -> stringResource(R.string.list_camera_ctrla_description)
-                    "Esc" -> stringResource(R.string.list_camera_esc_description)
-                    "Esc+A" -> stringResource(R.string.list_camera_esc_a_description)
-                    "None" -> stringResource(R.string.list_camera_none_description)
-                    "text_input" -> stringResource(R.string.list_camera_text_input_description)
-                    else -> uiState.camera
-                }
-                ListPreference(
-                    title = stringResource(R.string.pref_camera_title),
-                    summary = cameraSummary,
-                    value = uiState.camera,
-                    entries = listOf(
-                        stringResource(R.string.list_camera_ctrlaspace) to "Ctrl+A then Space",
-                        stringResource(R.string.list_camera_ctrla) to "Ctrl+A",
-                        stringResource(R.string.list_camera_esc) to "Esc",
-                        stringResource(R.string.list_camera_esc_a) to "Esc+A",
-                        stringResource(R.string.list_camera_none) to "None",
-                        stringResource(R.string.list_camera_text_input) to "text_input",
-                    ),
-                    onValueChange = onCameraChange,
-                )
-            }
-
-            item {
-                SwitchPreference(
-                    title = stringResource(R.string.pref_bumpyarrows_title),
-                    summary = stringResource(R.string.pref_bumpyarrows_summary),
-                    checked = uiState.bumpyarrows,
-                    onCheckedChange = onBumpyArrowsChange,
-                )
-            }
-
-            item {
-                PreferenceCategory(title = stringResource(R.string.pref_bell_category))
-            }
-
-            item {
-                SwitchPreference(
-                    title = stringResource(R.string.pref_bell_title),
-                    summary = stringResource(R.string.pref_bell_summary),
-                    checked = uiState.bell,
-                    onCheckedChange = onBellChange,
-                )
-            }
-
-            item {
-                SliderPreference(
-                    title = stringResource(R.string.pref_bell_volume_title),
-                    value = uiState.bellVolume,
-                    onValueChange = onBellVolumeChange,
-                )
-            }
-
-            item {
-                SwitchPreference(
-                    title = stringResource(R.string.pref_bell_vibrate_title),
-                    summary = stringResource(R.string.pref_bell_vibrate_summary),
-                    checked = uiState.bellVibrate,
-                    onCheckedChange = onBellVibrateChange,
-                )
-            }
+        row(R.string.pref_bell_vibrate_title, R.string.pref_bell_vibrate_summary) { label, description ->
+            SwitchPreference(
+                title = label,
+                summary = description,
+                checked = uiState.bellVibrate,
+                onCheckedChange = onBellVibrateChange,
+            )
         }
     }
+
+    SettingsSearchScaffold(
+        rows = rows,
+        highlightItem = highlightItem,
+        highlightConnectionAlerts = { highlightConnectionAlerts = it },
+        onNavigateBack = onNavigateBack,
+        modifier = modifier,
+    )
 
     if (uiState.fontDownloadInProgress) {
         FontDownloadProgressDialog()
@@ -875,6 +808,10 @@ private fun buildAvailableLanguageList(context: Context): List<Pair<String, Stri
         }
         .distinctBy { it.first }
         .sortedBy { it.second.lowercase() }
+}
+
+private fun MutableList<SettingsRow>.category(title: Int) {
+    add(SettingsRow(title, description = null, searchable = false) { label, _ -> PreferenceCategory(label) })
 }
 
 @Composable

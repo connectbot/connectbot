@@ -31,6 +31,7 @@ import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.result.ActivityResultRegistry
 import androidx.activity.result.ActivityResultRegistryOwner
 import androidx.activity.result.contract.ActivityResultContract
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,6 +45,7 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
@@ -647,6 +649,95 @@ class SettingsScreenTest {
         assertEquals(VolumeKeyAction.Key("tab", listOf("shift")), saved)
     }
 
+    @Test
+    fun settingsSearchFindsDescriptionsAndLeavesSettingsUsable() {
+        var bellEnabled: Boolean? = null
+        setSettingsContent(uiState = SettingsUiState(bell = false), onBellChange = { bellEnabled = it })
+
+        openSettingsSearch()
+        val field = composeTestRule.onNode(hasSetTextAction())
+        field.performTextInput("  PLAY SOUND ON TERMINAL ALERT  ")
+        assertSearchPosition(1, 1)
+        searchButton(R.string.settings_search_previous).assertIsNotEnabled()
+        searchButton(R.string.settings_search_next).assertIsNotEnabled()
+        val bell = composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pref_bell_title))
+        bell.assertIsDisplayed().performClick()
+        assertEquals(true, bellEnabled)
+
+        field.performTextReplacement("no such setting")
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.settings_search_no_matches)).assertIsDisplayed()
+        searchButton(R.string.settings_search_next).assertIsNotEnabled()
+        searchButton(R.string.settings_search_clear).performClick()
+        searchButton(R.string.settings_search_next).assertDoesNotExist()
+        bell.assertIsDisplayed()
+
+        composeTestRule.runOnIdle { composeTestRule.activity.onBackPressedDispatcher.onBackPressed() }
+        searchButton(R.string.settings_search).assertIsDisplayed()
+        bell.assertIsDisplayed()
+    }
+
+    @Test
+    fun settingsSearchWrapsInListOrderAndRestoresTheSelectedMatch() {
+        val restoration = StateRestorationTester(composeTestRule)
+        setSettingsContent(restoration = restoration)
+
+        openSettingsSearch()
+        composeTestRule.onNode(hasSetTextAction()).performTextInput("volume")
+        assertSearchPosition(1, 3)
+        assertSettingIsDisplayed(R.string.pref_volume_up_action)
+
+        searchButton(R.string.settings_search_previous).performClick()
+        assertSearchPosition(3, 3)
+        assertSettingIsDisplayed(R.string.pref_bell_volume_title)
+        searchButton(R.string.settings_search_next).performClick()
+        assertSearchPosition(1, 3)
+
+        searchButton(R.string.settings_search_next).performClick()
+        restoration.emulateSavedInstanceStateRestore()
+        assertSearchPosition(2, 3)
+        assertSettingIsDisplayed(R.string.pref_volume_down_action)
+    }
+
+    @Test
+    fun settingsSearchOnlyFindsDownloadableFontsWhenAvailable() {
+        setSettingsContent()
+        openSettingsSearch()
+        composeTestRule.onNode(hasSetTextAction())
+            .performTextInput(composeTestRule.activity.getString(R.string.pref_customfont_summary))
+
+        if (BuildConfig.HAS_DOWNLOADABLE_FONTS) {
+            assertSearchPosition(1, 1)
+            assertSettingIsDisplayed(R.string.pref_customfont_title)
+        } else {
+            composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.settings_search_no_matches)).assertIsDisplayed()
+        }
+    }
+
+    @Test
+    @Config(sdk = [24])
+    fun settingsSearchOmitsLegacyNotificationRowsWhenAlertsAreDisabled() {
+        setSettingsContent(uiState = SettingsUiState(connectionAlerts = false))
+        openSettingsSearch()
+        composeTestRule.onNode(hasSetTextAction())
+            .performTextInput(composeTestRule.activity.getString(R.string.pref_bell_notification_title))
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.settings_search_no_matches)).assertIsDisplayed()
+    }
+
+    private fun searchButton(description: Int) = composeTestRule.onNodeWithContentDescription(composeTestRule.activity.getString(description))
+
+    private fun openSettingsSearch() {
+        searchButton(R.string.settings_search).performClick()
+    }
+
+    private fun assertSearchPosition(position: Int, count: Int) {
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.settings_search_position, position, count))
+            .assertIsDisplayed()
+    }
+
+    private fun assertSettingIsDisplayed(title: Int) {
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(title)).assertIsDisplayed()
+    }
+
     private fun setSettingsContent(
         onEditGlobalCrypto: () -> Unit = {},
         uiState: SettingsUiState = SettingsUiState(),
@@ -661,11 +752,13 @@ class SettingsScreenTest {
         onRemoveCustomTerminalType: (String) -> Unit = {},
         onDefaultProfileChange: (UUID) -> Unit = {},
         onImeShortcutInputModeChange: (ImeShortcutInputMode) -> Unit = {},
+        onBellChange: (Boolean) -> Unit = {},
+        restoration: StateRestorationTester? = null,
         onBellNotificationChange: (Boolean) -> Unit = {},
         onConnectionLostNotificationChange: (Boolean) -> Unit = {},
         onNotificationSettingsClick: () -> Unit = {},
     ) {
-        composeTestRule.setContent {
+        val content: @Composable () -> Unit = {
             ConnectBotTheme {
                 SettingsScreenContent(
                     uiState = uiState,
@@ -707,7 +800,7 @@ class SettingsScreenTest {
                     onKeyModeChange = {},
                     onCameraChange = {},
                     onBumpyArrowsChange = {},
-                    onBellChange = {},
+                    onBellChange = onBellChange,
                     onBellVolumeChange = {},
                     onBellVibrateChange = {},
                     onBellNotificationChange = onBellNotificationChange,
@@ -716,5 +809,6 @@ class SettingsScreenTest {
                 )
             }
         }
+        if (restoration == null) composeTestRule.setContent(content) else restoration.setContent(content)
     }
 }
