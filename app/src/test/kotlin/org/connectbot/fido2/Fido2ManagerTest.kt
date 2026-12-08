@@ -131,6 +131,9 @@ class Fido2ManagerTest {
     }
 
     private val signedClientDataHashes = mutableListOf<ByteArray>()
+
+    /** Order of PIN use and session closes, to catch work on an already closed session. */
+    private val sessionEvents = mutableListOf<String>()
     private val assertionOptions = mutableListOf<Any?>()
     private val assertionPinAuth = mutableListOf<Any?>()
 
@@ -150,6 +153,7 @@ class Fido2ManagerTest {
             }
 
             "close" -> {
+                sessionEvents.add("close")
                 if (closeError) throw IOException("close failed")
                 null
             }
@@ -207,6 +211,7 @@ class Fido2ManagerTest {
                         when (call.method.name) {
                             "getPinToken" -> {
                                 pinTokenObserver?.invoke()
+                                sessionEvents.add("pin")
                                 val failure = if (pinTokenErrors.isNotEmpty()) pinTokenErrors.removeAt(0) else pinError
                                 failure?.let { throw it }
                                 ByteArray(32) { 1 }
@@ -321,25 +326,55 @@ class Fido2ManagerTest {
     }
 
     @Test
+    fun usbImportReadsCredentialsBeforeClosingItsSession() = runTest(dispatcher) {
+        connected()
+        var result: Fido2Result<List<Fido2Credential>>? = null
+        manager.setPendingPin("1234")
+        manager.setUsbCredentialCallback { result = it }
+        manager.retryUsbWithPin()
+        advanceUntilIdle()
+        assertTrue(result is Fido2Result.Success)
+        assertEquals(listOf("pin", "close"), sessionEvents)
+
+        // A stale first session is closed before the reconnect opens a second one.
+        sessionEvents.clear()
+        pinTokenErrors.addAll(listOf(IOException("Failed to send full packet"), null))
+        manager.setPendingPin("1234")
+        manager.setUsbCredentialCallback { result = it }
+        manager.retryUsbWithPin()
+        advanceUntilIdle()
+        assertTrue(result is Fido2Result.Success)
+        assertEquals(listOf("pin", "close", "pin", "close"), sessionEvents)
+    }
+
+    @Test
     fun usbImportRunsOnIoAndSerializesRetries() = runTest(dispatcher) {
         connected()
         var calls = 0
         pinTokenObserver = {
             assertEquals("PIN authentication must use the injected IO dispatcher", true, onIo.get())
             calls++
+            // The first session fails as stale; hold the reconnect that follows.
+            delayNfcConnection = true
         }
         // Suspend a stale-session reconnect while another enumeration is submitted.
         pinError = IOException("broken pipe")
-        delayNfcConnection = true
         manager.setPendingPin("1234")
         manager.setUsbCredentialCallback {}
         manager.retryUsbWithPin()
         runCurrent()
         assertEquals(1, calls)
+        manager.setPendingPin("1234")
         manager.retryUsbWithPin()
         runCurrent()
         assertEquals("Second operation must wait for the reconnect", 1, calls)
+        assertEquals(1, pendingNfcConnections.size)
         pinError = null
+        pinTokenObserver = {
+            assertEquals("PIN authentication must use the injected IO dispatcher", true, onIo.get())
+            calls++
+        }
+        delayNfcConnection = false
         // YubiKit invokes callbacks on its own worker; model that on injected IO.
         val completion = async(ioDispatcher) { pendingNfcConnections.removeAt(0).invoke() }
         completion.await()

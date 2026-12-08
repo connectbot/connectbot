@@ -35,7 +35,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.connectbot.R
-import org.connectbot.ctap2.Ctap2Client
 import org.connectbot.ctap2.Ctap2Errors
 import org.connectbot.ctap2.Fido2Credential
 import org.connectbot.ctap2.Fido2Result
@@ -190,18 +189,17 @@ class Fido2Manager @Inject constructor(
         usbCredentialCallback = callback
     }
 
-    private fun retryUsbWithPinSession(session: Ctap2Client?) {
+    /**
+     * Read SSH credentials from the connected USB key with the pending PIN.
+     * Call this after setting the PIN and the USB credential callback.
+     *
+     * The USB session is opened, used and closed inside one serialized device operation, so
+     * the credentials are read before the session closes and no other key operation overlaps.
+     */
+    fun retryUsbWithPin() {
         val pin = pendingPin
         val callback = usbCredentialCallback
         val generation = importGeneration.get()
-
-        if (session == null) {
-            Timber.e("retryUsbWithPin: No session or protocol available")
-            callback?.invoke(Fido2Result.Error("No device connection"))
-            usbCredentialCallback = null
-            pendingPin = null
-            return
-        }
 
         if (pin == null) {
             Timber.e("retryUsbWithPin: No PIN provided")
@@ -210,11 +208,25 @@ class Fido2Manager @Inject constructor(
             return
         }
 
+        if (currentDevice == null) {
+            Timber.e("retryUsbWithPin: No USB security key connected")
+            callback?.invoke(Fido2Result.Error("No device connection"))
+            usbCredentialCallback = null
+            pendingPin = null
+            return
+        }
+
         scope.launch {
             val result = withDevice {
                 if (generation != importGeneration.get()) return@withDevice null
                 val device = currentDevice ?: return@withDevice Fido2Result.Error("No device connection")
-                device.enumerateUsbCredentials(session, pin) { it.startsWith(SSH_RP_ID) }
+                try {
+                    device.enumerateUsbCredentials(pin) { it.startsWith(SSH_RP_ID) }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Ctap2Errors.fromException(e, "USB operation failed")
+                }
             }
             if (generation != importGeneration.get()) return@launch
 
@@ -222,22 +234,6 @@ class Fido2Manager @Inject constructor(
             pendingPin = null
             if (result != null) callback?.invoke(result)
             usbCredentialCallback = null
-        }
-    }
-
-    /**
-     * Perform USB credential enumeration with PIN using existing session.
-     * Call this after setting the PIN to enumerate credentials.
-     * Uses the session that was kept open from the initial connection.
-     */
-    fun retryUsbWithPin() {
-        scope.launch scope@{
-            val device = currentDevice
-            if (device == null) {
-                Timber.e("retryUsbWithPin: No session or protocol available")
-                return@scope
-            }
-            device.withUsbSession{ session -> retryUsbWithPinSession(session) }
         }
     }
 
@@ -367,14 +363,6 @@ class Fido2Manager @Inject constructor(
     fun disconnect() {
         currentDevice = null
         _connectionState.value = Fido2ConnectionState.Disconnected
-    }
-
-    private fun closeSession(session: Ctap2Client?) {
-        try {
-            session?.close()
-        } catch (e: Exception) {
-            Timber.e(e, "Error closing session")
-        }
     }
 
     // ==================== SSH Authentication Support ====================
