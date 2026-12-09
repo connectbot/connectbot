@@ -55,11 +55,10 @@ import androidx.compose.ui.unit.Density
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
-import androidx.room.Room
 import androidx.test.filters.SdkSuppress
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
-import org.connectbot.data.ConnectBotDatabase
+import org.connectbot.data.RoomTestDatabase
 import org.connectbot.data.entity.Host
 import org.connectbot.data.keyboard.KeyboardDefaults
 import org.connectbot.data.keyboard.KeyboardDraft
@@ -88,7 +87,8 @@ import java.util.UUID
 @RunWith(RobolectricTestRunner::class)
 class KeyboardSettingsScreenTest {
     @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
-    private lateinit var db: ConnectBotDatabase
+    private lateinit var databaseFixture: RoomTestDatabase
+    private val db get() = databaseFixture.database
     private lateinit var restoration: StateRestorationTester
     private val store = ViewModelStore()
     private lateinit var viewModel: KeyboardViewModel
@@ -100,7 +100,7 @@ class KeyboardSettingsScreenTest {
 
     @Before fun setUp() {
         val context = rule.activity
-        db = Room.inMemoryDatabaseBuilder(context, ConnectBotDatabase::class.java).allowMainThreadQueries().build()
+        databaseFixture = RoomTestDatabase(context)
         KeyboardDefaults.seed(db.openHelper.writableDatabase)
         val repository = KeyboardRepository(db, CoroutineDispatchers(Dispatchers.Default, Dispatchers.IO, Dispatchers.Main), context.getSharedPreferences("keyboard-settings-test", Context.MODE_PRIVATE))
         viewModel = ViewModelProvider(
@@ -136,12 +136,15 @@ class KeyboardSettingsScreenTest {
     }
 
     @After fun tearDown() {
-        rule.runOnIdle {
-            rule.activity.setContent { }
-            store.clear()
+        try {
+            rule.runOnIdle {
+                rule.activity.setContent { }
+                store.clear()
+            }
+            rule.waitForIdle()
+        } finally {
+            if (::databaseFixture.isInitialized) databaseFixture.close()
         }
-        rule.waitForIdle()
-        db.close()
     }
 
     private fun navigateUp() {

@@ -21,12 +21,12 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
-import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.take
@@ -35,7 +35,7 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
-import org.connectbot.data.ConnectBotDatabase
+import org.connectbot.data.RoomTestDatabase
 import org.connectbot.data.entity.Host
 import org.connectbot.data.entity.Profile
 import org.connectbot.data.keyboard.KeyboardLayout
@@ -51,10 +51,11 @@ import org.robolectric.RobolectricTestRunner
 class KeyboardViewModelTest {
     @Test fun temporaryUuidHostUsesItsProfileAndObservesLayoutChanges() = runTest {
         val dispatcher = UnconfinedTestDispatcher(testScheduler)
-        Dispatchers.setMain(dispatcher)
         val context = ApplicationProvider.getApplicationContext<Context>()
-        val db = Room.inMemoryDatabaseBuilder(context, ConnectBotDatabase::class.java).allowMainThreadQueries().build()
+        val databaseFixture = RoomTestDatabase(context)
+        val db = databaseFixture.database
         val store = ViewModelStore()
+        Dispatchers.setMain(dispatcher)
         try {
             val layout = KeyboardLayout(name = "Temporary layout")
             val replacement = KeyboardLayout(name = "Replacement")
@@ -73,26 +74,27 @@ class KeyboardViewModelTest {
             )[KeyboardViewModel::class.java]
             val selection = vm.layoutSelection(Host(isTemporary = true, profileId = profile.id))
             assertEquals(layout.id, selection.first())
-            val observed = CompletableDeferred<Unit>()
-            val changes = backgroundScope.async(dispatcher) {
-                selection.onEach { observed.complete(Unit) }.take(2).toList()
+            coroutineScope {
+                val observed = CompletableDeferred<Unit>()
+                val changes = async(dispatcher) {
+                    selection.onEach { observed.complete(Unit) }.take(2).toList()
+                }
+                observed.await()
+                db.profileDao().update(profile.copy(keyboardLayoutId = replacement.id))
+                assertEquals(listOf(layout.id, replacement.id), changes.await())
             }
-            observed.await()
-            db.profileDao().update(profile.copy(keyboardLayoutId = replacement.id))
-            assertEquals(listOf(layout.id, replacement.id), changes.await())
         } finally {
-            store.clear()
-            db.close()
-            Dispatchers.resetMain()
+            tearDown(store, databaseFixture)
         }
     }
 
     @Test fun savedHostObservesProfileReassignment() = runTest {
         val dispatcher = UnconfinedTestDispatcher(testScheduler)
-        Dispatchers.setMain(dispatcher)
         val context = ApplicationProvider.getApplicationContext<Context>()
-        val db = Room.inMemoryDatabaseBuilder(context, ConnectBotDatabase::class.java).allowMainThreadQueries().build()
+        val databaseFixture = RoomTestDatabase(context)
+        val db = databaseFixture.database
         val store = ViewModelStore()
+        Dispatchers.setMain(dispatcher)
         try {
             val layout = KeyboardLayout(name = "Saved layout")
             db.keyboardDao().saveLayout(layout)
@@ -122,8 +124,14 @@ class KeyboardViewModelTest {
             db.profileDao().update(profile.copy(keyboardLayoutId = null))
             assertEquals(null, vm.layoutSelection(host).first())
         } finally {
-            store.clear()
-            db.close()
+            tearDown(store, databaseFixture)
+        }
+    }
+
+    private fun tearDown(store: ViewModelStore, databaseFixture: RoomTestDatabase) {
+        try {
+            databaseFixture.use { store.clear() }
+        } finally {
             Dispatchers.resetMain()
         }
     }
