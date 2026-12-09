@@ -2,6 +2,17 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Import OpenSSH FIDO2 security key files (`id_ecdsa_sk`, `id_ed25519_sk`), including passphrase-protected ones, so keys created with `ssh-keygen -t ecdsa-sk` or `-t ed25519-sk` work without being stored on the security key
+- Sign in with imported security keys using only a touch, asking for the PIN only when the key was created with `verify-required` or the security key requests it, and honor `no-touch-required`
+- Recognize the Google Titan Security Key over USB when it is already plugged in
+
+### Changed
+- Security key sign-in listens for a USB key and an NFC tap at the same time and uses whichever arrives first, instead of asking for the key's configured connection method
+- Importing keys from a security key no longer asks whether it is connected over USB or NFC: after the PIN, plug in or tap the key
+
 ## [1.11.1][1.11.1]
 
 ### Added

@@ -41,7 +41,13 @@ class YubiKitCtap2Client private constructor(private val session: Ctap2Session) 
         }
     }
 
-    override fun getAssertion(pin: String, credentialId: ByteArray, rpId: String, clientDataHash: ByteArray): Fido2Result<Fido2SignatureResult> = Ctap2Operations().getAssertion(session, pin, credentialId, clientDataHash, rpId)
+    override fun getAssertion(
+        pin: String?,
+        credentialId: ByteArray,
+        rpId: String,
+        clientDataHash: ByteArray,
+        userPresence: Boolean,
+    ): Fido2Result<Fido2SignatureResult> = Ctap2Operations().getAssertion(session, pin, credentialId, clientDataHash, rpId, userPresence)
 
     override fun close() {
         try {

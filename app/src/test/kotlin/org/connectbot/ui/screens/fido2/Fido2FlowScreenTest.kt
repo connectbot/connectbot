@@ -46,7 +46,7 @@ import org.connectbot.ctap2.android.Fido2ConnectionState
 import org.connectbot.data.entity.Fido2Transport
 import org.connectbot.service.PromptRequest
 import org.connectbot.service.PromptResponse
-import org.connectbot.ui.components.Fido2NfcTapOverlay
+import org.connectbot.ui.components.Fido2SigningOverlay
 import org.connectbot.ui.components.InlinePrompt
 import org.connectbot.ui.theme.ConnectBotTheme
 import org.junit.Assert.assertEquals
@@ -57,6 +57,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mockito.atLeastOnce
 import org.mockito.Mockito.mock
+import org.mockito.Mockito.never
 import org.mockito.Mockito.times
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
@@ -96,41 +97,36 @@ class Fido2FlowScreenTest {
     private fun credential(algorithm: Fido2Algorithm, name: String?) = Fido2Credential(byteArrayOf(1), "ssh:server", null, name, byteArrayOf(1), algorithm)
 
     @Test
-    fun transportSelectionForwardsUsbNfcContinueAndCancelActions() {
+    fun importStartsWithPinWhileListeningForUsbWithoutAskingForTransport() {
         render()
-        click(R.string.fido2_transport_nfc)
-        verify(vm).updateTransport(Fido2Transport.NFC)
-        update(state.value.copy(selectedTransport = Fido2Transport.NFC))
-        click(R.string.fido2_transport_usb)
-        verify(vm).updateTransport(Fido2Transport.USB)
-        click(R.string.fido2_continue)
-        verify(vm).confirmTransportSelection()
+        rule.onNodeWithText(text(R.string.fido2_pin_title)).assertIsDisplayed()
+        rule.onNodeWithText(text(R.string.fido2_transport_usb)).assertDoesNotExist()
+        rule.onNodeWithText(text(R.string.fido2_transport_nfc)).assertDoesNotExist()
+        // USB is ready during PIN entry; NFC starts once the PIN is entered.
+        verify(vm).startUsbDiscovery()
+        verify(vm, never()).startNfcDiscovery(rule.activity)
         click(R.string.fido2_cancel)
         assertEquals(1, backs)
     }
 
     @Test
-    fun rendersUsbAndNfcConnectionProgressErrorsAndTapInstructions() {
-        update(state.value.copy(transportSelected = true))
+    fun waitsForEitherKeyThenShowsReadingProgressAndErrors() {
+        update(state.value.copy(needsPin = false, waitingForKey = true))
         render()
+        rule.onNodeWithText(text(R.string.fido2_security_key_title)).assertIsDisplayed()
         verify(vm).startUsbDiscovery()
-        rule.onNodeWithText(text(R.string.fido2_connect_usb)).assertIsDisplayed()
-        update(state.value.copy(connectionState = Fido2ConnectionState.Connecting))
+        verify(vm, atLeastOnce()).startNfcDiscovery(rule.activity)
+        update(state.value.copy(waitingForKey = false, connectionState = Fido2ConnectionState.Connecting))
         rule.onNodeWithText(text(R.string.fido2_waiting_connection)).assertIsDisplayed()
+        verify(vm, atLeastOnce()).stopNfcDiscovery(rule.activity)
         update(state.value.copy(connectionState = Fido2ConnectionState.Connected("USB", "key")))
         rule.onNodeWithText(text(R.string.fido2_connected)).assertIsDisplayed()
         update(state.value.copy(isScanning = true))
         rule.onNodeWithText(text(R.string.fido2_scanning)).assertIsDisplayed()
         update(state.value.copy(isScanning = false, connectionState = Fido2ConnectionState.Error("offline")))
         rule.onNodeWithText("offline").assertIsDisplayed()
-        update(state.value.copy(connectionState = Fido2ConnectionState.Disconnected, selectedTransport = Fido2Transport.NFC))
+        update(state.value.copy(connectionState = Fido2ConnectionState.Disconnected))
         rule.onNodeWithText(text(R.string.fido2_waiting_connection)).assertIsDisplayed()
-        verify(vm, atLeastOnce()).startNfcDiscovery(rule.activity)
-        rule.runOnUiThread { owner.lifecycle.currentState = Lifecycle.State.CREATED }
-        rule.runOnUiThread { owner.lifecycle.currentState = Lifecycle.State.RESUMED }
-        verify(vm, atLeastOnce()).stopNfcDiscovery(rule.activity)
-        update(state.value.copy(waitingForNfcTap = true))
-        rule.onNodeWithText(text(R.string.fido2_tap_and_hold)).assertIsDisplayed()
         rule.runOnIdle { visible.value = false }
         rule.waitForIdle()
         verify(vm, atLeastOnce()).stopUsbDiscovery()
@@ -138,7 +134,7 @@ class Fido2FlowScreenTest {
 
     @Test
     fun nfcDiscoveryStartsOncePerResumeAndStopsOnPauseAndDisposal() {
-        update(state.value.copy(transportSelected = true, selectedTransport = Fido2Transport.NFC))
+        update(state.value.copy(needsPin = false, waitingForKey = true))
         render()
         verify(vm, times(1)).startNfcDiscovery(rule.activity)
         rule.runOnUiThread { owner.lifecycle.currentState = Lifecycle.State.CREATED }
@@ -152,7 +148,6 @@ class Fido2FlowScreenTest {
 
     @Test
     fun pinEntryDisplaysErrorsAndSubmitsThroughButtonAndKeyboard() {
-        update(state.value.copy(transportSelected = true, needsPin = true))
         render()
         rule.onNodeWithText(text(R.string.button_ok)).assertIsNotEnabled()
         rule.onNode(hasSetTextAction()).performTextReplacement("1234")
@@ -166,10 +161,10 @@ class Fido2FlowScreenTest {
     }
 
     @Test
-    fun credentialSelectionNicknameAndTransportControlsCompleteImport() {
+    fun credentialSelectionAndNicknameCompleteImport() {
         val ed = credential(Fido2Algorithm.EDDSA, "user")
         val ec = credential(Fido2Algorithm.ES256, null)
-        update(state.value.copy(transportSelected = true, credentials = listOf(ed, ec)))
+        update(state.value.copy(needsPin = false, credentials = listOf(ed, ec)))
         render()
         rule.onNodeWithText("user").performClick()
         verify(vm).selectCredential(ed)
@@ -180,11 +175,7 @@ class Fido2FlowScreenTest {
         rule.onNode(hasSetTextAction()).performTextReplacement("nickname")
         verify(vm).updateNickname("nickname")
         update(state.value.copy(nickname = "nickname"))
-        click(R.string.fido2_transport_nfc)
-        verify(vm).updateTransport(Fido2Transport.NFC)
-        update(state.value.copy(selectedTransport = Fido2Transport.NFC, selectedCredential = ed))
-        click(R.string.fido2_transport_usb)
-        verify(vm).updateTransport(Fido2Transport.USB)
+        rule.onNodeWithText(text(R.string.fido2_transport_usb)).assertDoesNotExist()
         click(R.string.fido2_import_credential)
         verify(vm).importSelectedCredential()
         click(R.string.fido2_cancel)
@@ -217,13 +208,33 @@ class Fido2FlowScreenTest {
     }
 
     @Test
-    fun nfcSigningOverlayExplainsTapAndOffersCancellation() {
+    fun signingOverlayOffersUsbAndNfcThenTouchAndCancellation() {
         var cancelled = false
         val tagLost = mutableStateOf(false)
-        rule.setContent { ConnectBotTheme { Fido2NfcTapOverlay(onCancel = { cancelled = true }, tagLost = tagLost.value) } }
-        rule.onNodeWithText(text(R.string.fido2_nfc_tap_title)).assertIsDisplayed()
+        val usbSigning = mutableStateOf(false)
+        val nfcAvailable = mutableStateOf(true)
+        rule.setContent {
+            ConnectBotTheme {
+                Fido2SigningOverlay(
+                    onCancel = { cancelled = true },
+                    nfcAvailable = nfcAvailable.value,
+                    tagLost = tagLost.value,
+                    usbSigning = usbSigning.value,
+                )
+            }
+        }
+        rule.onNodeWithText(text(R.string.fido2_security_key_title)).assertIsDisplayed()
+        rule.onNodeWithText(text(R.string.fido2_security_key_usb_or_nfc)).assertIsDisplayed()
+        rule.runOnIdle { nfcAvailable.value = false }
+        rule.onNodeWithText(text(R.string.fido2_connect_usb)).assertIsDisplayed()
         rule.runOnIdle { tagLost.value = true }
         rule.onNodeWithText(text(R.string.fido2_nfc_tag_lost_retry)).assertIsDisplayed()
+        rule.runOnIdle {
+            tagLost.value = false
+            usbSigning.value = true
+        }
+        rule.onNodeWithText(text(R.string.fido2_usb_touch_title)).assertIsDisplayed()
+        rule.onNodeWithText(text(R.string.terminal_auth_fido2_touch)).assertIsDisplayed()
         click(R.string.fido2_cancel)
         assertTrue(cancelled)
     }

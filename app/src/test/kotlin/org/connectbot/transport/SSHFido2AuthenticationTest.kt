@@ -30,6 +30,7 @@ import org.connectbot.data.entity.KeyStorageType
 import org.connectbot.data.entity.Pubkey
 import org.connectbot.di.CoroutineDispatchers
 import org.connectbot.fido2.Fido2Manager
+import org.connectbot.fido2.ssh.OpenSshSkKey
 import org.connectbot.service.PromptManager
 import org.connectbot.service.TerminalBridge
 import org.connectbot.service.TerminalManager
@@ -143,7 +144,8 @@ class SSHFido2AuthenticationTest {
                         promptOrder.clear()
                         assertNotNull(runBlocking { handler.onSignatureRequest(offered.single(), byteArrayOf(9)) })
                         org.junit.Assert.assertSame(bridge, signingOwner)
-                        assertEquals(if (transport == Fido2Transport.USB) listOf("pin", "connect") else listOf("pin"), promptOrder)
+                        // Signing waits for USB and NFC at once, so no transport needs a connect prompt.
+                        assertEquals(listOf("pin"), promptOrder)
                         invalidPin = true
                         try {
                             val error = assertThrows(java.io.IOException::class.java) {
@@ -194,8 +196,7 @@ class SSHFido2AuthenticationTest {
             assertNull(runBlocking { handler.onSignatureRequest(offered.single(), byteArrayOf(9)) })
             AuthResult.Success
         }
-        for (variant in listOf("noCredential", "noRp", "unknown", "cancelConnect", "cancelPin", "noHardware")) {
-            allowConnection = variant != "cancelConnect"
+        for (variant in listOf("noCredential", "noRp", "unknown", "cancelPin", "noHardware")) {
             pin = if (variant == "cancelPin") null else "1234"
             hardwareAvailable = variant != "noHardware"
             current = when (variant) {
@@ -207,6 +208,80 @@ class SSHFido2AuthenticationTest {
             `when`(repository.getByIdBlocking(current.id)).thenReturn(current)
             `when`(repository.getAll()).thenReturn(listOf(current))
             val ssh = SSH(Host(username = "user", pubkeyId = current.id), bridge, manager)
+            SSH::class.java.getDeclaredField("client").apply { isAccessible = true }.set(ssh, client)
+            assertEquals(AuthResult.Success, ssh.authenticate())
+        }
+    }
+
+    @Test
+    fun importedKeyFileFlagsDecideWhenToAskForPinAndTouch() = runTest {
+        val dispatcher = UnconfinedTestDispatcher(testScheduler)
+        val repository = mock(PubkeyRepository::class.java)
+        val manager = mock(TerminalManager::class.java)
+        `when`(manager.pubkeyRepository).thenReturn(repository)
+        `when`(manager.dispatchers).thenReturn(CoroutineDispatchers(dispatcher, dispatcher, dispatcher))
+        val signingCalls = mutableListOf<Pair<String?, Boolean>>()
+        var needsPin = false
+        val hardware = mock(
+            Fido2Manager::class.java,
+            Answer { call ->
+                when (call.method.name) {
+                    "signSshChallenge" -> {
+                        val suppliedPin = call.getArgument<String?>(3)
+                        signingCalls.add(suppliedPin to call.getArgument<Boolean>(6))
+                        if (needsPin && suppliedPin == null) {
+                            Fido2Result.PinRequired(null)
+                        } else {
+                            Fido2Result.Success(Fido2SignatureResult(ByteArray(37), ByteArray(64), 0))
+                        }
+                    }
+
+                    else -> Answers.RETURNS_DEFAULTS.answer(call)
+                }
+            },
+        )
+        val prompts = promptManager()
+        val bridge = mock(
+            TerminalBridge::class.java,
+            Answer { call ->
+                when (call.method.name) {
+                    "getFido2Manager" -> hardware
+                    "getPromptManager" -> prompts
+                    else -> Answers.RETURNS_DEFAULTS.answer(call)
+                }
+            },
+        )
+        val touch = OpenSshSkKey.FLAG_USER_PRESENCE_REQUIRED
+        val verify = OpenSshSkKey.FLAG_USER_VERIFICATION_REQUIRED
+        data class Case(val flags: Int, val needsPin: Boolean, val prompts: List<String>, val calls: List<Pair<String?, Boolean>>)
+        val cases = listOf(
+            // Default ssh-keygen key: a touch is enough, so nothing is asked.
+            Case(touch, false, emptyList(), listOf(null to true)),
+            // The security key asks for user verification anyway: prompt late and retry.
+            Case(touch, true, listOf("pin"), listOf(null to true, "1234" to true)),
+            // verify-required: ask for the PIN before signing.
+            Case(touch or verify, false, listOf("pin"), listOf("1234" to true)),
+            // no-touch-required: the authenticator is told not to wait for a touch.
+            Case(0, false, emptyList(), listOf(null to false)),
+        )
+        for (case in cases) {
+            val stored = key().copy(fido2Flags = case.flags)
+            needsPin = case.needsPin
+            `when`(repository.getByIdBlocking(stored.id)).thenReturn(stored)
+            `when`(repository.getAll()).thenReturn(listOf(stored))
+            val client = mock(SshClient::class.java)
+            val fallback = mock(AuthHandler::class.java)
+            `when`(client.authenticate(anyString(), any(AuthHandler::class.java) ?: fallback)).thenAnswer {
+                val handler = it.getArgument<AuthHandler>(1)
+                val offered = runBlocking { handler.onPublicKeysNeeded() }
+                promptOrder.clear()
+                signingCalls.clear()
+                assertNotNull(runBlocking { handler.onSignatureRequest(offered.single(), byteArrayOf(9)) })
+                assertEquals(case.prompts, promptOrder)
+                assertEquals(case.calls, signingCalls)
+                AuthResult.Success
+            }
+            val ssh = SSH(Host(username = "user", pubkeyId = stored.id), bridge, manager)
             SSH::class.java.getDeclaredField("client").apply { isAccessible = true }.set(ssh, client)
             assertEquals(AuthResult.Success, ssh.authenticate())
         }

@@ -106,7 +106,7 @@ import java.util.UUID
         KeyboardMacro::class,
         KeyboardSettings::class,
     ],
-    version = 22,
+    version = 23,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
@@ -126,6 +126,7 @@ import java.util.UUID
         AutoMigration(from = 18, to = 19),
         AutoMigration(from = 20, to = 21, spec = ConnectBotDatabase.LocaleMigration::class),
         AutoMigration(from = 21, to = 22),
+        AutoMigration(from = 22, to = 23),
     ],
 )
 @TypeConverters(Converters::class)

@@ -35,7 +35,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.connectbot.R
-import org.connectbot.ctap2.Ctap2Client
 import org.connectbot.ctap2.Ctap2Errors
 import org.connectbot.ctap2.Fido2Credential
 import org.connectbot.ctap2.Fido2Result
@@ -93,7 +92,6 @@ class Fido2Manager @Inject constructor(
     )
 
     private var currentDevice: Ctap2Device? = null
-    private var currentSession: Ctap2Client? = null
 
     private var usbConnectInProgress = false
     private val nfcConnectionMutex = Mutex()
@@ -192,23 +190,16 @@ class Fido2Manager @Inject constructor(
     }
 
     /**
-     * Perform USB credential enumeration with PIN using existing session.
-     * Call this after setting the PIN to enumerate credentials.
-     * Uses the session that was kept open from the initial connection.
+     * Read SSH credentials from the connected USB key with the pending PIN.
+     * Call this after setting the PIN and the USB credential callback.
+     *
+     * The USB session is opened, used and closed inside one serialized device operation, so
+     * the credentials are read before the session closes and no other key operation overlaps.
      */
     fun retryUsbWithPin() {
-        val session = currentSession
         val pin = pendingPin
         val callback = usbCredentialCallback
         val generation = importGeneration.get()
-
-        if (session == null) {
-            Timber.e("retryUsbWithPin: No session or protocol available")
-            callback?.invoke(Fido2Result.Error("No device connection"))
-            usbCredentialCallback = null
-            pendingPin = null
-            return
-        }
 
         if (pin == null) {
             Timber.e("retryUsbWithPin: No PIN provided")
@@ -217,11 +208,25 @@ class Fido2Manager @Inject constructor(
             return
         }
 
+        if (currentDevice == null) {
+            Timber.e("retryUsbWithPin: No USB security key connected")
+            callback?.invoke(Fido2Result.Error("No device connection"))
+            usbCredentialCallback = null
+            pendingPin = null
+            return
+        }
+
         scope.launch {
             val result = withDevice {
                 if (generation != importGeneration.get()) return@withDevice null
                 val device = currentDevice ?: return@withDevice Fido2Result.Error("No device connection")
-                device.enumerateUsbCredentials(session, pin) { it.startsWith(SSH_RP_ID) }
+                try {
+                    device.enumerateUsbCredentials(pin) { it.startsWith(SSH_RP_ID) }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Ctap2Errors.fromException(e, "USB operation failed")
+                }
             }
             if (generation != importGeneration.get()) return@launch
 
@@ -258,7 +263,6 @@ class Fido2Manager @Inject constructor(
             withDevice {
                 if (isNfc && request.generation != importGeneration.get()) return@withDevice
                 // Disconnect any existing session before opening another.
-                closeCurrentSession()
                 currentDevice = null
 
                 _connectionState.value = Fido2ConnectionState.Connecting
@@ -280,14 +284,15 @@ class Fido2Manager @Inject constructor(
     }
 
     private suspend fun connectUsbDevice(device: Ctap2Device, deviceName: String?) {
-        currentSession = device.openUsbSession()
         currentDevice = device
 
         _connectionState.value = Fido2ConnectionState.Connected(
             transport = "USB",
             deviceName = deviceName,
         )
-        // The ViewModel requests the PIN after discovery.
+        // The ViewModel requests the PIN after discovery. A signing request waiting for any
+        // security key takes this one, unless an NFC tap claimed it first.
+        scope.launch { claimUsbForSigning() }
     }
 
     private suspend fun connectNfcDevice(device: Ctap2Device, deviceName: String?, request: NfcImportRequest) {
@@ -356,27 +361,8 @@ class Fido2Manager @Inject constructor(
      * Disconnect from the current device.
      */
     fun disconnect() {
-        val session = currentSession
         currentDevice = null
-        currentSession = null
         _connectionState.value = Fido2ConnectionState.Disconnected
-        scope.launch(dispatchers.io) {
-            deviceWorker.execute { closeSession(session) }
-        }
-    }
-
-    private fun closeCurrentSession() {
-        val session = currentSession
-        currentSession = null
-        closeSession(session)
-    }
-
-    private fun closeSession(session: Ctap2Client?) {
-        try {
-            session?.close()
-        } catch (e: Exception) {
-            Timber.e(e, "Error closing session")
-        }
     }
 
     // ==================== SSH Authentication Support ====================
@@ -386,26 +372,34 @@ class Fido2Manager @Inject constructor(
     private val _signingRequest = MutableStateFlow<SigningRequest?>(null)
     val signingRequest: StateFlow<SigningRequest?> = _signingRequest.asStateFlow()
 
-    /** Own the request until completion; cancellation while queued cannot affect its predecessor. */
+    /**
+     * Own the request until completion; cancellation while queued cannot affect its predecessor.
+     *
+     * Signing listens for a USB security key and an NFC tap at the same time and uses
+     * whichever arrives first, so [transport] is only the key's stored preference.
+     *
+     * @param pin Authenticator PIN, or null to sign with user presence only. Returns
+     *   [Fido2Result.PinRequired] if the credential needs the PIN after all.
+     * @param userPresence Whether the key requires a touch (false for "no-touch-required" keys).
+     */
     suspend fun signSshChallenge(
         credentialId: ByteArray,
         challenge: ByteArray,
         rpId: String,
-        pin: String,
+        pin: String?,
         transport: Fido2Transport,
         owner: Any? = null,
+        userPresence: Boolean = true,
     ): Fido2Result<Fido2SignatureResult> = signingMutex.withLock {
         withContext(dispatchers.main) {
             var request: SigningRequest? = null
             try {
                 suspendCancellableCoroutine { continuation ->
-                    request = prepareSshSigning(credentialId, challenge, rpId, owner) { result ->
+                    request = prepareSshSigning(credentialId, challenge, rpId, owner, userPresence) { result ->
                         continuation.resume(result)
                     }
-                    when (transport) {
-                        Fido2Transport.USB -> connectAndSignUsb(pin)
-                        Fido2Transport.NFC -> requestNfcSigning(pin)
-                    }
+                    Timber.d("Waiting for a security key over USB or NFC (stored preference: %s)", transport)
+                    awaitSecurityKeyForSigning(pin)
                 }
             } finally {
                 if (_signingRequest.value === request) clearSigningRequest()
@@ -419,12 +413,21 @@ class Fido2Manager @Inject constructor(
     private var sshChallenge: ByteArray? = null
     private var sshPin: String? = null
     private var sshRpId: String? = null
+    private var sshUserPresence: Boolean = true
+    private var nfcSigningRequested = false
+
+    // Whether a USB security key arriving now should be used for the pending signing request.
+    private var usbSigningRequested = false
 
     // State flow to signal when waiting for NFC tap for SSH signing
     private val _waitingForNfcSigning = MutableStateFlow(false)
     val waitingForNfcSigning: StateFlow<Boolean> = _waitingForNfcSigning.asStateFlow()
     private val _nfcSigningTagLost = MutableStateFlow(false)
     val nfcSigningTagLost: StateFlow<Boolean> = _nfcSigningTagLost.asStateFlow()
+
+    // True while a USB security key is signing and waiting for the user's touch.
+    private val _usbSigningActive = MutableStateFlow(false)
+    val usbSigningActive: StateFlow<Boolean> = _usbSigningActive.asStateFlow()
 
     /**
      * Set up for SSH signing operation.
@@ -435,6 +438,7 @@ class Fido2Manager @Inject constructor(
         challenge: ByteArray,
         rpId: String = SSH_RP_ID,
         owner: Any? = null,
+        userPresence: Boolean = true,
         callback: (Fido2Result<Fido2SignatureResult>) -> Unit,
     ): SigningRequest {
         check(_signingRequest.value == null) { "Signing request already active" }
@@ -443,28 +447,61 @@ class Fido2Manager @Inject constructor(
         sshCredentialId = credentialId
         sshChallenge = challenge
         sshRpId = rpId
+        sshUserPresence = userPresence
         sshSigningCallback = callback
         return request
+    }
+
+    /**
+     * Wait for a security key on either transport. The UI starts NFC discovery while
+     * [waitingForNfcSigning] is true; USB discovery restarts so a key that is already plugged
+     * in is found again and one that was removed is forgotten. The first key to arrive is used.
+     */
+    internal fun awaitSecurityKeyForSigning(pin: String?) {
+        val request = _signingRequest.value ?: return
+        requestNfcSigning(pin)
+        usbSigningRequested = true
+        currentDevice = null
+        scope.launch {
+            withContext(dispatchers.io) {
+                stopUsbDiscovery()
+                startUsbDiscovery()
+            }
+            // Discovery can report a key before this coroutine resumes.
+            if (_signingRequest.value === request) claimUsbForSigning()
+        }
+    }
+
+    /** Use a newly connected USB key for the pending signing request, unless NFC got there first. */
+    private fun claimUsbForSigning() {
+        if (!usbSigningRequested || currentDevice == null || _signingRequest.value == null) return
+        usbSigningRequested = false
+        // Stop waiting for an NFC tap: this request belongs to the USB key now.
+        nfcSigningRequested = false
+        _waitingForNfcSigning.value = false
+        _nfcSigningTagLost.value = false
+        connectAndSignUsb(sshPin)
     }
 
     /**
      * Request NFC tap for SSH signing.
      * UI should observe waitingForNfcSigning and start NFC discovery when true.
      */
-    internal fun requestNfcSigning(pin: String) {
+    internal fun requestNfcSigning(pin: String?) {
         sshPin = pin
+        nfcSigningRequested = true
         _nfcSigningTagLost.value = false
         _waitingForNfcSigning.value = true
     }
 
     /**
-     * Cancel pending NFC signing request.
+     * Cancel the pending signing request, whether it is waiting for a key or for a touch.
      */
     fun cancelNfcSigning(request: SigningRequest? = _signingRequest.value) {
         if (request == null || _signingRequest.value !== request) return
         val callback = sshSigningCallback
         clearSigningRequest()
-        callback?.invoke(Fido2Result.Error("NFC signing cancelled"))
+        callback?.invoke(Fido2Result.Error("Security key signing cancelled"))
     }
 
     private fun clearSigningRequest() {
@@ -473,9 +510,13 @@ class Fido2Manager @Inject constructor(
         sshChallenge = null
         sshPin = null
         sshRpId = null
+        sshUserPresence = true
+        nfcSigningRequested = false
+        usbSigningRequested = false
         sshSigningCallback = null
         _nfcSigningTagLost.value = false
         _waitingForNfcSigning.value = false
+        _usbSigningActive.value = false
     }
 
     /** Keep the tap prompt and NFC reader active until signing completes or is cancelled. */
@@ -484,18 +525,24 @@ class Fido2Manager @Inject constructor(
         try {
             val credId = sshCredentialId ?: return
             val challenge = sshChallenge ?: return
-            val pin = sshPin ?: return
+            if (!nfcSigningRequested) return
+            val pin = sshPin
             val rpId = sshRpId ?: SSH_RP_ID
+            val userPresence = sshUserPresence
             val callback = sshSigningCallback ?: return
             _nfcSigningTagLost.value = false
+            // This request belongs to the NFC key now; ignore USB keys plugged in meanwhile.
+            usbSigningRequested = false
 
-            val result = connectAndSignNfc(tag, pin, credId, challenge, rpId)
+            val result = connectAndSignNfc(tag, pin, credId, challenge, rpId, userPresence)
             // Cancellation or a replacement request must not receive a late signature.
             if (sshSigningCallback !== callback) return
             if (result is Fido2Result.Error &&
                 generateSequence(result.cause) { it.cause }.any { it is TagLostException }
             ) {
+                // Let the user tap again or plug the key in instead.
                 _nfcSigningTagLost.value = true
+                usbSigningRequested = true
                 return
             }
 
@@ -510,11 +557,12 @@ class Fido2Manager @Inject constructor(
      * Connect to USB device and perform SSH signing.
      * This handles the full flow: connect -> PIN auth -> sign -> return result via callback.
      */
-    internal fun connectAndSignUsb(pin: String) {
+    internal fun connectAndSignUsb(pin: String?) {
         val request = _signingRequest.value ?: return
         val credId = sshCredentialId ?: return
         val challenge = sshChallenge ?: return
         val rpId = sshRpId ?: SSH_RP_ID
+        val userPresence = sshUserPresence
         val callback = sshSigningCallback ?: return
 
         val device = currentDevice
@@ -524,14 +572,14 @@ class Fido2Manager @Inject constructor(
             return
         }
 
+        _usbSigningActive.value = true
         scope.launch {
             val result = withDevice {
                 if (_signingRequest.value !== request) return@withDevice null
-                closeCurrentSession()
 
                 try {
-                    device.openUsbSession().use { client ->
-                        client.getAssertion(pin, credId, rpId, sha256(challenge))
+                    device.withUsbSession { client ->
+                        client.getAssertion(pin, credId, rpId, sha256(challenge), userPresence)
                     }
                 } catch (e: Exception) {
                     if (e is IllegalStateException || e is SecurityException) {
@@ -554,11 +602,18 @@ class Fido2Manager @Inject constructor(
      * Connect to NFC device and perform SSH signing.
      * This handles the full flow: connect -> PIN auth -> sign in a single NFC tap.
      */
-    suspend fun connectAndSignNfc(tag: Tag, pin: String, credentialId: ByteArray, challenge: ByteArray, rpId: String = SSH_RP_ID): Fido2Result<Fido2SignatureResult> = withDevice {
+    suspend fun connectAndSignNfc(
+        tag: Tag,
+        pin: String?,
+        credentialId: ByteArray,
+        challenge: ByteArray,
+        rpId: String = SSH_RP_ID,
+        userPresence: Boolean = true,
+    ): Fido2Result<Fido2SignatureResult> = withDevice {
         try {
             val device = nfcSessions.device(tag)
             device.withNfcSession { client ->
-                client.getAssertion(pin, credentialId, rpId, sha256(challenge))
+                client.getAssertion(pin, credentialId, rpId, sha256(challenge), userPresence)
             }
         } catch (e: Exception) {
             Ctap2Errors.fromException(e, "NFC signing failed")

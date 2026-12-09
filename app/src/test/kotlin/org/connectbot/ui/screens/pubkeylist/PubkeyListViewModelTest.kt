@@ -29,7 +29,10 @@ import kotlinx.coroutines.test.setMain
 import org.connectbot.data.PubkeyRepository
 import org.connectbot.data.entity.Pubkey
 import org.connectbot.di.CoroutineDispatchers
+import org.connectbot.fido2.ssh.OpenSshSkKey
+import org.connectbot.fido2.ssh.OpenSshSkKeyFileTest
 import org.connectbot.sshlib.SshKeys
+import org.connectbot.util.PubkeyConstants
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -117,6 +120,49 @@ class PubkeyListViewModelTest {
      * Scenario: User imports an encrypted private key and chooses NOT to encrypt it for storage.
      * Expected: The key is decrypted and saved with encrypted=false.
      */
+    @Test
+    fun importKeyFromText_SecurityKeyFile_CreatesFido2Key() = runTest {
+        viewModel = createViewModel()
+        advanceUntilIdle()
+
+        viewModel.importKeyFromText(OpenSshSkKeyFileTest.ED25519_SK1, "id_ed25519_sk")
+        advanceUntilIdle()
+
+        val pubkey = viewModel.uiState.value.pendingNicknameConfirmation
+        assertNotNull("Security key file should be ready to save", pubkey)
+        assertTrue(pubkey!!.isFido2)
+        assertEquals(PubkeyConstants.KEY_TYPE_SK_ED25519, pubkey.type)
+        assertEquals("ssh:", pubkey.fido2RpId)
+        assertEquals(OpenSshSkKey.FLAG_USER_PRESENCE_REQUIRED, pubkey.fido2Flags)
+        assertEquals(64, pubkey.credentialId?.size)
+    }
+
+    @Test
+    fun completeImportWithPassword_SecurityKeyFile_SavesKeyHandleWithoutReEncrypting() = runTest {
+        viewModel = createViewModel()
+        advanceUntilIdle()
+
+        viewModel.importKeyFromText(OpenSshSkKeyFileTest.ED25519_SK1_PW, "id_ed25519_sk")
+        advanceUntilIdle()
+        assertEquals(PubkeyConstants.KEY_TYPE_SK_ED25519, viewModel.uiState.value.pendingImport?.keyType)
+
+        viewModel.completeImportWithPassword(
+            nickname = "yubikey",
+            decryptPassword = OpenSshSkKeyFileTest.PASSPHRASE,
+            encrypt = true,
+            encryptPassword = "ignored",
+        )
+        advanceUntilIdle()
+
+        val captor = argumentCaptor<Pubkey>()
+        verify(repository).save(captor.capture())
+        val saved = captor.firstValue
+        assertEquals("yubikey", saved.nickname)
+        assertTrue(saved.isFido2)
+        assertFalse(saved.encrypted)
+        assertNull(saved.privateKey)
+    }
+
     @Test
     fun completeImportWithPassword_WithEncryptFalse_SavesUnencryptedKey() = runTest {
         viewModel = createViewModel()

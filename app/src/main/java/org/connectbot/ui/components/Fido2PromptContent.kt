@@ -107,15 +107,34 @@ internal fun Fido2ConnectPromptContent(
 }
 
 /**
- * Overlay shown when waiting for NFC tap during SSH signing.
+ * Overlay shown while SSH signing waits for a security key. Both transports are active at
+ * once: the user can plug in a USB key or tap an NFC key, and the first one found is used.
+ *
+ * @param nfcAvailable Whether this phone can read NFC keys; otherwise only USB is offered.
+ * @param tagLost The NFC key moved away before signing finished.
+ * @param usbSigning A USB key was found and is waiting for the user's touch.
  */
 @Composable
-fun Fido2NfcTapOverlay(
+fun Fido2SigningOverlay(
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,
+    nfcAvailable: Boolean = true,
     tagLost: Boolean = false,
+    usbSigning: Boolean = false,
 ) {
     val terminalColors = MaterialTheme.colorScheme.terminal
+    val icon = when {
+        usbSigning -> Icons.Filled.Usb
+        tagLost -> Icons.Filled.Nfc
+        else -> Icons.Filled.Key
+    }
+    val title = if (usbSigning) R.string.fido2_usb_touch_title else R.string.fido2_security_key_title
+    val message = when {
+        usbSigning -> R.string.terminal_auth_fido2_touch
+        tagLost -> R.string.fido2_nfc_tag_lost_retry
+        nfcAvailable -> R.string.fido2_security_key_usb_or_nfc
+        else -> R.string.fido2_connect_usb
+    }
 
     Column(
         modifier = modifier
@@ -125,7 +144,7 @@ fun Fido2NfcTapOverlay(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(
-            imageVector = Icons.Filled.Nfc,
+            imageVector = icon,
             contentDescription = null,
             tint = terminalColors.overlayText,
             modifier = Modifier
@@ -134,16 +153,14 @@ fun Fido2NfcTapOverlay(
         )
 
         Text(
-            text = stringResource(R.string.fido2_nfc_tap_title),
+            text = stringResource(title),
             style = MaterialTheme.typography.titleMedium,
             color = terminalColors.overlayText,
             modifier = Modifier.padding(bottom = 8.dp),
         )
 
         Text(
-            text = stringResource(
-                if (tagLost) R.string.fido2_nfc_tag_lost_retry else R.string.fido2_nfc_tap_message,
-            ),
+            text = stringResource(message),
             style = MaterialTheme.typography.bodyMedium,
             color = terminalColors.overlayTextSecondary,
             modifier = Modifier.padding(bottom = 16.dp),

@@ -22,5 +22,19 @@ import java.io.Closeable
 /** A single blocking CTAP2 session. Serialize calls and use a worker thread. */
 interface Ctap2Client : Closeable {
     fun enumerateCredentials(pin: String, rpFilter: (String) -> Boolean = { true }, retryWithPinProtocolV1: Boolean = false): Fido2Result<List<Fido2Credential>>
-    fun getAssertion(pin: String, credentialId: ByteArray, rpId: String, clientDataHash: ByteArray): Fido2Result<Fido2SignatureResult>
+
+    /**
+     * Sign [clientDataHash] with a credential.
+     *
+     * @param pin Authenticator PIN, or null to request only user presence. Without a PIN an
+     *   authenticator that needs user verification returns [Fido2Result.PinRequired].
+     * @param userPresence Whether the user must touch the authenticator.
+     */
+    fun getAssertion(
+        pin: String?,
+        credentialId: ByteArray,
+        rpId: String,
+        clientDataHash: ByteArray,
+        userPresence: Boolean = true,
+    ): Fido2Result<Fido2SignatureResult>
 }

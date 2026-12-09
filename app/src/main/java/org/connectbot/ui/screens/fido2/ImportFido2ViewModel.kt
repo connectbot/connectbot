@@ -51,11 +51,13 @@ data class ImportFido2UiState(
     val credentials: List<Fido2Credential> = emptyList(),
     val selectedCredential: Fido2Credential? = null,
     val nickname: String = "",
-    val selectedTransport: Fido2Transport = Fido2Transport.USB,
-    val transportSelected: Boolean = false, // True when transport has been selected
+    // How the credentials were read; stored as the key's preference, not used to pick one.
+    val keyTransport: Fido2Transport = Fido2Transport.USB,
     val isScanning: Boolean = false,
-    val needsPin: Boolean = false,
-    val waitingForNfcTap: Boolean = false, // True when PIN entered and waiting for NFC tap
+    // Reading credentials needs the PIN, so it is asked first, before the key is connected.
+    val needsPin: Boolean = true,
+    // PIN entered; listening for a USB key and an NFC tap at the same time.
+    val waitingForKey: Boolean = false,
     val pinError: String? = null,
     val error: String? = null,
     val importSuccess: Boolean = false,
@@ -73,7 +75,6 @@ class ImportFido2ViewModel @Inject constructor(
 
     init {
         observeConnectionState()
-        // Start with transport selection - user picks USB or NFC first
     }
 
     private fun observeConnectionState() {
@@ -83,24 +84,22 @@ class ImportFido2ViewModel @Inject constructor(
 
                 when (state) {
                     is Fido2ConnectionState.Connected -> {
-                        // Both USB and NFC now use callback-based credential delivery
-                        // When USB connects for the first time (without PIN), just show PIN prompt
-                        // When PIN is submitted, retryUsbWithPin is called and results come via callback
-                        if (state.transport == "USB" && _uiState.value.credentials.isEmpty() && !_uiState.value.isScanning) {
-                            // First USB connection - show PIN prompt
-                            _uiState.update {
-                                it.copy(needsPin = true)
-                            }
+                        // A USB key plugged in after the PIN was entered is read right away.
+                        // A key plugged in earlier is read when the PIN is submitted.
+                        // NFC results arrive through the callback set in submitPin.
+                        if (state.transport == "USB" && _uiState.value.waitingForKey) {
+                            readUsbCredentials()
                         }
-                        // NFC: Results delivered via callback, nothing to do here
                     }
 
                     is Fido2ConnectionState.Error -> {
+                        // Start over from the PIN: the pending PIN may have been used up.
                         _uiState.update {
                             it.copy(
                                 error = state.message,
                                 isScanning = false,
-                                waitingForNfcTap = false,
+                                waitingForKey = false,
+                                needsPin = it.credentials.isEmpty() && it.selectedCredential == null,
                             )
                         }
                     }
@@ -152,65 +151,45 @@ class ImportFido2ViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Use [pin] with whichever security key arrives first: a USB key, already plugged in or
+     * plugged in later, or an NFC tap.
+     */
     fun submitPin(pin: String) {
         importCancelled = false
-
-        // Check if we're already connected via USB
-        val currentState = _uiState.value.connectionState
-        val isUsbConnected = currentState is Fido2ConnectionState.Connected &&
-            currentState.transport == "USB"
-
-        // Set the PIN for both USB and NFC
         fido2Manager.setPendingPin(pin)
+        fido2Manager.setNfcCredentialCallback { result ->
+            viewModelScope.launch { handleCredentialResult(result, Fido2Transport.NFC) }
+        }
 
-        if (isUsbConnected) {
-            // USB: Set callback and retry with PIN
-            fido2Manager.setUsbCredentialCallback { result ->
-                viewModelScope.launch {
-                    handleCredentialResult(result)
-                }
-            }
-
-            _uiState.update {
-                it.copy(
-                    pinError = null,
-                    needsPin = false,
-                    isScanning = true,
-                )
-            }
-
-            // Retry USB connection with PIN - all operations happen in callback
-            fido2Manager.retryUsbWithPin()
+        val currentState = _uiState.value.connectionState
+        if (currentState is Fido2ConnectionState.Connected && currentState.transport == "USB") {
+            _uiState.update { it.copy(pinError = null, needsPin = false) }
+            readUsbCredentials()
         } else {
-            // NFC mode: Set up for NFC tap
-            fido2Manager.setNfcCredentialCallback { result ->
-                viewModelScope.launch {
-                    handleCredentialResult(result)
-                }
-            }
-
-            _uiState.update {
-                it.copy(
-                    pinError = null,
-                    needsPin = false,
-                    waitingForNfcTap = true, // Now waiting for user to tap NFC
-                )
-            }
-            // Wait for NFC tap which will trigger connection
-            // Fido2Manager will do all operations in the NFC callback and deliver results
+            _uiState.update { it.copy(pinError = null, needsPin = false, waitingForKey = true) }
         }
     }
 
-    private fun handleCredentialResult(result: Fido2Result<List<Fido2Credential>>) {
+    private fun readUsbCredentials() {
+        fido2Manager.setUsbCredentialCallback { result ->
+            viewModelScope.launch { handleCredentialResult(result, Fido2Transport.USB) }
+        }
+        _uiState.update { it.copy(waitingForKey = false, isScanning = true) }
+        fido2Manager.retryUsbWithPin()
+    }
+
+    private fun handleCredentialResult(result: Fido2Result<List<Fido2Credential>>, transport: Fido2Transport) {
         when (result) {
             is Fido2Result.Success -> {
                 val credentials = result.value
                 _uiState.update {
                     it.copy(
                         credentials = credentials,
+                        keyTransport = transport,
                         isScanning = false,
                         needsPin = false,
-                        waitingForNfcTap = false,
+                        waitingForKey = false,
                         error = if (credentials.isEmpty()) "No SSH credentials found on security key" else null,
                     )
                 }
@@ -221,7 +200,7 @@ class ImportFido2ViewModel @Inject constructor(
                     it.copy(
                         isScanning = false,
                         needsPin = true,
-                        waitingForNfcTap = false,
+                        waitingForKey = false,
                     )
                 }
             }
@@ -231,7 +210,7 @@ class ImportFido2ViewModel @Inject constructor(
                     it.copy(
                         isScanning = false,
                         needsPin = true,
-                        waitingForNfcTap = false,
+                        waitingForKey = false,
                         pinError = "Invalid PIN. ${result.attemptsRemaining ?: "Unknown"} attempts remaining.",
                     )
                 }
@@ -242,7 +221,7 @@ class ImportFido2ViewModel @Inject constructor(
                     it.copy(
                         isScanning = false,
                         needsPin = false,
-                        waitingForNfcTap = false,
+                        waitingForKey = false,
                         error = result.message,
                     )
                 }
@@ -252,7 +231,7 @@ class ImportFido2ViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         isScanning = false,
-                        waitingForNfcTap = false,
+                        waitingForKey = false,
                         error = result.message,
                     )
                 }
@@ -276,34 +255,6 @@ class ImportFido2ViewModel @Inject constructor(
         _uiState.update { it.copy(nickname = nickname) }
     }
 
-    fun updateTransport(transport: Fido2Transport) {
-        _uiState.update { it.copy(selectedTransport = transport) }
-    }
-
-    /**
-     * Confirm transport selection and start the connection flow.
-     * For USB: Start discovery and wait for connection
-     * For NFC: Show PIN prompt first (connection is transient)
-     */
-    fun confirmTransportSelection() {
-        importCancelled = false
-        val transport = _uiState.value.selectedTransport
-        _uiState.update { it.copy(transportSelected = true) }
-
-        when (transport) {
-            Fido2Transport.USB -> {
-                // USB: Start discovery and wait for connection
-                // PIN prompt will show after device is detected
-                fido2Manager.startUsbDiscovery()
-            }
-
-            Fido2Transport.NFC -> {
-                // NFC: Need PIN upfront since connection is transient
-                _uiState.update { it.copy(needsPin = true) }
-            }
-        }
-    }
-
     fun clearSelection() {
         _uiState.update {
             it.copy(
@@ -317,7 +268,7 @@ class ImportFido2ViewModel @Inject constructor(
         val state = _uiState.value
         val credential = state.selectedCredential ?: return
         val nickname = state.nickname.ifBlank { "FIDO2 Key" }
-        val transport = state.selectedTransport
+        val transport = state.keyTransport
 
         viewModelScope.launch(dispatchers.io) {
             try {

@@ -86,4 +86,68 @@ class Ctap2ClientTest {
             }
         }
     }
+
+    private fun assertionSession(onGetAssertions: (org.mockito.invocation.InvocationOnMock) -> Any?): com.yubico.yubikit.fido.ctap.Ctap2Session {
+        val info = mock(com.yubico.yubikit.fido.ctap.Ctap2Session.InfoData::class.java)
+        org.mockito.Mockito.`when`(info.pinUvAuthProtocols).thenReturn(listOf(1, 2))
+        return mock(
+            com.yubico.yubikit.fido.ctap.Ctap2Session::class.java,
+            org.mockito.Mockito.withSettings().defaultAnswer { call ->
+                when (call.method.name) {
+                    "getCachedInfo" -> info
+                    "getAssertions" -> onGetAssertions(call)
+                    else -> org.mockito.Answers.RETURNS_DEFAULTS.answer(call)
+                }
+            },
+        )
+    }
+
+    private fun assertionData(): com.yubico.yubikit.fido.ctap.Ctap2Session.AssertionData {
+        val assertion = mock(com.yubico.yubikit.fido.ctap.Ctap2Session.AssertionData::class.java)
+        org.mockito.Mockito.`when`(assertion.authenticatorData).thenReturn(ByteArray(37))
+        org.mockito.Mockito.`when`(assertion.signature).thenReturn(byteArrayOf(7))
+        return assertion
+    }
+
+    @Test
+    fun assertionWithoutPinSendsNoPinAuthAndNeverUsesClientPin() {
+        var options: Any? = "unset"
+        var pinUvAuthParam: Any? = "unset"
+        var protocol: Any? = "unset"
+        val session = assertionSession { call ->
+            options = call.getArgument(4)
+            pinUvAuthParam = call.getArgument(5)
+            protocol = call.getArgument(6)
+            listOf(assertionData())
+        }
+        org.mockito.Mockito.mockConstruction(com.yubico.yubikit.fido.ctap.ClientPin::class.java).use { pins ->
+            val result = Ctap2Operations().getAssertion(session, null, byteArrayOf(1), ByteArray(32), "ssh:")
+            org.junit.Assert.assertTrue(result is Fido2Result.Success)
+            org.junit.Assert.assertTrue(pins.constructed().isEmpty())
+        }
+        org.junit.Assert.assertNull(options)
+        org.junit.Assert.assertNull(pinUvAuthParam)
+        org.junit.Assert.assertNull(protocol)
+    }
+
+    @Test
+    fun noTouchRequiredKeysDisableUserPresence() {
+        var options: Any? = null
+        val session = assertionSession { call ->
+            options = call.getArgument(4)
+            listOf(assertionData())
+        }
+        val result = Ctap2Operations().getAssertion(session, null, byteArrayOf(1), ByteArray(32), "ssh:", userPresence = false)
+        org.junit.Assert.assertTrue(result is Fido2Result.Success)
+        org.junit.Assert.assertEquals(mapOf("up" to false), options)
+    }
+
+    @Test
+    fun credentialNeedingUserVerificationReportsPinRequired() {
+        val session = assertionSession {
+            throw com.yubico.yubikit.core.fido.CtapException(com.yubico.yubikit.core.fido.CtapException.ERR_PUAT_REQUIRED)
+        }
+        val result = Ctap2Operations().getAssertion(session, null, byteArrayOf(1), ByteArray(32), "ssh:")
+        org.junit.Assert.assertTrue(result is Fido2Result.PinRequired)
+    }
 }

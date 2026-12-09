@@ -39,6 +39,9 @@ import org.connectbot.data.PubkeyRepository
 import org.connectbot.data.entity.KeyStorageType
 import org.connectbot.data.entity.Pubkey
 import org.connectbot.di.CoroutineDispatchers
+import org.connectbot.fido2.ssh.OpenSshSkKeyFile
+import org.connectbot.fido2.ssh.storedKeyType
+import org.connectbot.fido2.ssh.toPubkey
 import org.connectbot.piv.YubiKeyPiv
 import org.connectbot.service.TerminalManager
 import org.connectbot.sshlib.SshKeys
@@ -923,6 +926,16 @@ class PubkeyListViewModel @Inject constructor(
     ): Pubkey? {
         val keyString = String(keyData)
 
+        if (OpenSshSkKeyFile.isSkKey(keyString)) {
+            // Only the key handle is encrypted; there is no private key to re-encrypt.
+            return try {
+                OpenSshSkKeyFile.parse(keyString, decryptPassword).toPubkey(nickname)
+            } catch (e: Exception) {
+                Timber.e(e, "Failed to decrypt security key file")
+                null
+            }
+        }
+
         try {
             // Use PEMDecoder to decrypt the key
             val kp = SshKeys.decodePemPrivateKey(keyString, decryptPassword)
@@ -988,6 +1001,19 @@ class PubkeyListViewModel @Inject constructor(
 
     private fun parseKeyBytes(keyData: ByteArray, nickname: String): ImportResult {
         val keyString = String(keyData)
+
+        // OpenSSH FIDO2 key handle files (id_ecdsa_sk, id_ed25519_sk) refer to a security key.
+        OpenSshSkKeyFile.skAlgorithm(keyString)?.let { algorithm ->
+            if (OpenSshSkKeyFile.isEncrypted(keyString)) {
+                return ImportResult.NeedsPassword(keyData, nickname, algorithm.storedKeyType)
+            }
+            return try {
+                ImportResult.Success(OpenSshSkKeyFile.parse(keyString).toPubkey(nickname))
+            } catch (e: Exception) {
+                Timber.e(e, "Failed to parse security key file")
+                ImportResult.Failed
+            }
+        }
 
         // Try to decode using SshKeys (handles PEM, PKCS#8, and OpenSSH formats)
         try {

@@ -17,6 +17,7 @@
 
 package org.connectbot.ui.screens.fido2
 
+import android.nfc.NfcAdapter
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,14 +36,11 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Key
-import androidx.compose.material.icons.filled.Nfc
-import androidx.compose.material.icons.filled.Usb
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -70,7 +68,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -80,7 +77,6 @@ import org.connectbot.R
 import org.connectbot.ctap2.Fido2Algorithm
 import org.connectbot.ctap2.Fido2Credential
 import org.connectbot.ctap2.android.Fido2ConnectionState
-import org.connectbot.data.entity.Fido2Transport
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -100,19 +96,18 @@ fun ImportFido2Screen(
         onDispose { viewModel.cancelImport() }
     }
 
-    // Handle USB discovery lifecycle only when USB transport is selected
-    DisposableEffect(uiState.transportSelected, uiState.selectedTransport) {
-        if (uiState.transportSelected && uiState.selectedTransport == Fido2Transport.USB) {
-            viewModel.startUsbDiscovery()
-        }
+    // USB and NFC are both active: the user plugs in or taps whichever key they have.
+    // USB discovery runs for the whole screen, so a key plugged in during PIN entry is ready.
+    DisposableEffect(viewModel) {
+        viewModel.startUsbDiscovery()
         onDispose {
             viewModel.stopUsbDiscovery()
         }
     }
 
-    // Handle NFC discovery lifecycle only when NFC transport is selected
-    DisposableEffect(lifecycleOwner, activity, uiState.transportSelected, uiState.selectedTransport) {
-        val shouldUseNfc = uiState.transportSelected && uiState.selectedTransport == Fido2Transport.NFC
+    // NFC discovery runs once the PIN is entered: a tap reads the credentials immediately.
+    DisposableEffect(lifecycleOwner, activity, uiState.waitingForKey) {
+        val shouldUseNfc = uiState.waitingForKey
         val observer = LifecycleEventObserver { _, event ->
             if (activity != null && shouldUseNfc) {
                 when (event) {
@@ -122,6 +117,7 @@ fun ImportFido2Screen(
                 }
             }
         }
+        // Adding the observer replays ON_RESUME when the screen is already resumed.
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)
@@ -167,31 +163,19 @@ fun ImportFido2Screen(
                 .fillMaxSize(),
         ) {
             when {
-                !uiState.transportSelected -> {
-                    // First step: Select transport type (USB or NFC)
-                    TransportSelectionContent(
-                        selectedTransport = uiState.selectedTransport,
-                        onTransportChange = viewModel::updateTransport,
-                        onConfirm = viewModel::confirmTransportSelection,
-                        onCancel = onNavigateBack,
-                    )
-                }
-
                 uiState.selectedCredential != null -> {
                     // Show import confirmation with nickname input
                     ImportConfirmationContent(
                         credential = uiState.selectedCredential!!,
                         nickname = uiState.nickname,
-                        selectedTransport = uiState.selectedTransport,
                         onNicknameChange = viewModel::updateNickname,
-                        onTransportChange = viewModel::updateTransport,
                         onConfirm = viewModel::importSelectedCredential,
                         onCancel = viewModel::clearSelection,
                     )
                 }
 
                 uiState.needsPin -> {
-                    // Show PIN entry (for NFC, this is shown before tapping)
+                    // The PIN comes first: reading credentials from any key needs it.
                     PinEntryContent(
                         pinError = uiState.pinError,
                         onSubmitPin = viewModel::submitPin,
@@ -199,9 +183,9 @@ fun ImportFido2Screen(
                     )
                 }
 
-                uiState.waitingForNfcTap -> {
-                    // PIN entered, waiting for NFC tap
-                    WaitingForNfcTapContent()
+                uiState.waitingForKey -> {
+                    // PIN entered, waiting for a USB key or an NFC tap
+                    WaitingForKeyContent()
                 }
 
                 uiState.credentials.isNotEmpty() -> {
@@ -213,11 +197,10 @@ fun ImportFido2Screen(
                 }
 
                 else -> {
-                    // Show connection status (USB waiting or scanning)
+                    // Show connection status (reading credentials or an error)
                     ConnectionStatusContent(
                         connectionState = uiState.connectionState,
                         isScanning = uiState.isScanning,
-                        transport = uiState.selectedTransport,
                     )
                 }
             }
@@ -226,11 +209,9 @@ fun ImportFido2Screen(
 }
 
 @Composable
-private fun TransportSelectionContent(
-    selectedTransport: Fido2Transport,
-    onTransportChange: (Fido2Transport) -> Unit,
-    onConfirm: () -> Unit,
-    onCancel: () -> Unit,
+private fun ConnectionStatusContent(
+    connectionState: Fido2ConnectionState,
+    isScanning: Boolean,
 ) {
     Column(
         modifier = Modifier
@@ -249,79 +230,8 @@ private fun TransportSelectionContent(
         Spacer(modifier = Modifier.height(24.dp))
 
         Text(
-            text = stringResource(R.string.fido2_select_transport_title),
-            style = MaterialTheme.typography.headlineSmall,
-            textAlign = TextAlign.Center,
-        )
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Text(
-            text = stringResource(R.string.fido2_select_transport_hint),
-            style = MaterialTheme.typography.bodyMedium,
-            textAlign = TextAlign.Center,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        Fido2TransportSelector(
-            selectedTransport = selectedTransport,
-            onTransportChange = onTransportChange,
-            spacing = 12.dp,
-        )
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.End,
-        ) {
-            TextButton(onClick = onCancel) {
-                Text(stringResource(R.string.fido2_cancel))
-            }
-            Button(
-                onClick = onConfirm,
-                modifier = Modifier.padding(start = 8.dp),
-            ) {
-                Text(stringResource(R.string.fido2_continue))
-            }
-        }
-    }
-}
-
-@Composable
-private fun ConnectionStatusContent(
-    connectionState: Fido2ConnectionState,
-    isScanning: Boolean,
-    transport: Fido2Transport,
-) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Icon(
-            imageVector = if (transport == Fido2Transport.USB) Icons.Filled.Usb else Icons.Filled.Nfc,
-            contentDescription = null,
-            modifier = Modifier.size(64.dp),
-            tint = MaterialTheme.colorScheme.primary,
-        )
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        Text(
             text = when (connectionState) {
-                is Fido2ConnectionState.Disconnected -> {
-                    if (transport == Fido2Transport.USB) {
-                        stringResource(R.string.fido2_connect_usb)
-                    } else {
-                        stringResource(R.string.fido2_waiting_connection)
-                    }
-                }
-
+                is Fido2ConnectionState.Disconnected,
                 is Fido2ConnectionState.Connecting -> stringResource(R.string.fido2_waiting_connection)
 
                 is Fido2ConnectionState.Connected -> {
@@ -346,7 +256,10 @@ private fun ConnectionStatusContent(
 }
 
 @Composable
-private fun WaitingForNfcTapContent() {
+private fun WaitingForKeyContent() {
+    val context = LocalContext.current
+    val nfcAvailable = remember(context) { NfcAdapter.getDefaultAdapter(context)?.isEnabled == true }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -364,7 +277,7 @@ private fun WaitingForNfcTapContent() {
         Spacer(modifier = Modifier.height(24.dp))
 
         Text(
-            text = stringResource(R.string.fido2_tap_and_hold),
+            text = stringResource(R.string.fido2_security_key_title),
             style = MaterialTheme.typography.titleMedium,
             textAlign = TextAlign.Center,
         )
@@ -372,11 +285,14 @@ private fun WaitingForNfcTapContent() {
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = stringResource(R.string.fido2_tap_and_hold_hint),
+            text = stringResource(if (nfcAvailable) R.string.fido2_security_key_usb_or_nfc else R.string.fido2_connect_usb),
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+
+        Spacer(modifier = Modifier.height(24.dp))
+        CircularProgressIndicator()
     }
 }
 
@@ -528,9 +444,7 @@ private fun CredentialCard(
 private fun ImportConfirmationContent(
     credential: Fido2Credential,
     nickname: String,
-    selectedTransport: Fido2Transport,
     onNicknameChange: (String) -> Unit,
-    onTransportChange: (Fido2Transport) -> Unit,
     onConfirm: () -> Unit,
     onCancel: () -> Unit,
 ) {
@@ -575,23 +489,6 @@ private fun ImportConfirmationContent(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Transport selection
-        Text(
-            text = stringResource(R.string.fido2_transport_label),
-            style = MaterialTheme.typography.labelMedium,
-            modifier = Modifier.fillMaxWidth(),
-        )
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Fido2TransportSelector(
-            selectedTransport = selectedTransport,
-            onTransportChange = onTransportChange,
-            spacing = 8.dp,
-        )
-
         Spacer(modifier = Modifier.height(32.dp))
 
         Row(
@@ -608,38 +505,6 @@ private fun ImportConfirmationContent(
             ) {
                 Text(stringResource(R.string.fido2_import_credential))
             }
-        }
-    }
-}
-
-@Composable
-private fun Fido2TransportSelector(
-    selectedTransport: Fido2Transport,
-    onTransportChange: (Fido2Transport) -> Unit,
-    spacing: Dp,
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(spacing),
-    ) {
-        Fido2Transport.entries.forEach { transport ->
-            val (label, icon) = when (transport) {
-                Fido2Transport.USB -> R.string.fido2_transport_usb to Icons.Filled.Usb
-                Fido2Transport.NFC -> R.string.fido2_transport_nfc to Icons.Filled.Nfc
-            }
-            FilterChip(
-                selected = selectedTransport == transport,
-                onClick = { onTransportChange(transport) },
-                label = { Text(stringResource(label)) },
-                leadingIcon = {
-                    Icon(
-                        imageVector = icon,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                },
-                modifier = Modifier.weight(1f),
-            )
         }
     }
 }

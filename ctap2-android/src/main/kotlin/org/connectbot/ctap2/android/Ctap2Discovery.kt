@@ -76,8 +76,8 @@ class Ctap2Discovery(
             val deviceList = usbManager.deviceList
 
             for ((_, usbDevice) in deviceList) {
-                // Check if this is a supported FIDO2 security key
-                if (usbDevice.vendorId in SUPPORTED_VENDOR_IDS) {
+                // Check if this is a known FIDO security key
+                if (SecurityKeyUsbIds.isSecurityKey(usbDevice.vendorId, usbDevice.productId)) {
                     Timber.d("Found already-connected FIDO2 device: ${usbDevice.productName}")
 
                     if (usbManager.hasPermission(usbDevice)) {
@@ -124,7 +124,7 @@ class Ctap2Discovery(
                 NfcConfiguration().skipNdefCheck(true).timeout(30000), // 30 second timeout
                 activity,
             ) { device ->
-                Timber.d("NFC YubiKey detected")
+                Timber.d("NFC security key detected")
                 onNfcDevice(Ctap2Device(device))
             }
         } catch (e: NfcNotAvailable) {
@@ -155,15 +155,6 @@ class Ctap2Discovery(
 
     companion object {
         private const val TAG = "Ctap2Discovery"
-
-        /** Yubico vendor ID for USB devices */
-        private const val YUBICO_VENDOR_ID = 0x1050
-
-        /** SoloKey vendor ID for USB devices (pid.codes open source hardware) */
-        private const val SOLOKEY_VENDOR_ID = 0x1209
-
-        /** Set of supported FIDO2 security key vendor IDs */
-        private val SUPPORTED_VENDOR_IDS = setOf(YUBICO_VENDOR_ID, SOLOKEY_VENDOR_ID)
 
         /**
          * DeviceFilter that accepts all FIDO2 security keys.

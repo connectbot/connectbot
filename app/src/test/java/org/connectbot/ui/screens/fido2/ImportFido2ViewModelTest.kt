@@ -104,48 +104,20 @@ class ImportFido2ViewModelTest {
         assertThat(state.credentials).isEmpty()
         assertThat(state.selectedCredential).isNull()
         assertThat(state.nickname).isEmpty()
-        assertThat(state.selectedTransport).isEqualTo(Fido2Transport.USB)
-        assertThat(state.transportSelected).isFalse()
+        assertThat(state.keyTransport).isEqualTo(Fido2Transport.USB)
         assertThat(state.isScanning).isFalse()
-        assertThat(state.needsPin).isFalse()
-        assertThat(state.waitingForNfcTap).isFalse()
+        // Import starts with the PIN; there is no USB or NFC choice to make first.
+        assertThat(state.needsPin).isTrue()
+        assertThat(state.waitingForKey).isFalse()
         assertThat(state.pinError).isNull()
         assertThat(state.error).isNull()
         assertThat(state.importSuccess).isFalse()
     }
 
-    // ==================== Transport Selection Tests ====================
-
-    @Test
-    fun `updateTransport changes selected transport`() {
-        viewModel.updateTransport(Fido2Transport.NFC)
-
-        assertThat(viewModel.uiState.value.selectedTransport).isEqualTo(Fido2Transport.NFC)
-    }
-
-    @Test
-    fun `confirmTransportSelection for USB starts discovery`() {
-        viewModel.updateTransport(Fido2Transport.USB)
-        viewModel.confirmTransportSelection()
-
-        assertThat(viewModel.uiState.value.transportSelected).isTrue()
-        verify(fido2Manager).startUsbDiscovery()
-    }
-
-    @Test
-    fun `confirmTransportSelection for NFC shows PIN prompt`() {
-        viewModel.updateTransport(Fido2Transport.NFC)
-        viewModel.confirmTransportSelection()
-
-        assertThat(viewModel.uiState.value.transportSelected).isTrue()
-        assertThat(viewModel.uiState.value.needsPin).isTrue()
-        verify(fido2Manager, never()).startUsbDiscovery()
-    }
-
     // ==================== Connection State Tests ====================
 
     @Test
-    fun `USB connection triggers PIN prompt when no credentials`() = runTest {
+    fun `USB key plugged in before PIN entry waits for the PIN`() = runTest {
         connectionStateFlow.value = Fido2ConnectionState.Connected(
             transport = "USB",
             deviceName = "YubiKey 5",
@@ -153,6 +125,22 @@ class ImportFido2ViewModelTest {
         advanceUntilIdle()
 
         assertThat(viewModel.uiState.value.needsPin).isTrue()
+        verify(fido2Manager, never()).retryUsbWithPin()
+    }
+
+    @Test
+    fun `USB key plugged in after PIN entry is read right away`() = runTest {
+        viewModel.submitPin(Fido2TestData.PIN)
+        advanceUntilIdle()
+        verify(fido2Manager, never()).retryUsbWithPin()
+
+        connectionStateFlow.value = Fido2ConnectionState.Connected("USB", "YubiKey 5")
+        advanceUntilIdle()
+
+        verify(fido2Manager).setUsbCredentialCallback(any())
+        verify(fido2Manager).retryUsbWithPin()
+        assertThat(viewModel.uiState.value.waitingForKey).isFalse()
+        assertThat(viewModel.uiState.value.isScanning).isTrue()
     }
 
     @Test
@@ -162,6 +150,9 @@ class ImportFido2ViewModelTest {
 
         assertThat(viewModel.uiState.value.error).isEqualTo("Connection failed")
         assertThat(viewModel.uiState.value.isScanning).isFalse()
+        // The pending PIN may be used up, so the user starts again from the PIN.
+        assertThat(viewModel.uiState.value.needsPin).isTrue()
+        assertThat(viewModel.uiState.value.waitingForKey).isFalse()
     }
 
     // ==================== PIN Submission Tests ====================
@@ -186,18 +177,15 @@ class ImportFido2ViewModelTest {
     }
 
     @Test
-    fun `submitPin for NFC sets waitingForNfcTap`() = runTest {
-        // NFC mode - not connected via USB
-        viewModel.updateTransport(Fido2Transport.NFC)
-        viewModel.confirmTransportSelection()
-
+    fun `submitPin without a USB key waits for a USB key or an NFC tap`() = runTest {
         viewModel.submitPin(Fido2TestData.PIN)
         advanceUntilIdle()
 
         verify(fido2Manager).setPendingPin(Fido2TestData.PIN)
         verify(fido2Manager).setNfcCredentialCallback(any())
+        verify(fido2Manager, never()).retryUsbWithPin()
         assertThat(viewModel.uiState.value.needsPin).isFalse()
-        assertThat(viewModel.uiState.value.waitingForNfcTap).isTrue()
+        assertThat(viewModel.uiState.value.waitingForKey).isTrue()
     }
 
     // ==================== Credential Discovery Tests ====================
@@ -445,9 +433,14 @@ class ImportFido2ViewModelTest {
     }
 
     @Test
-    fun `importSelectedCredential respects selected NFC transport`() = runTest {
+    fun `credentials read over NFC are saved with NFC as the key's transport`() = runTest {
         val credential = Fido2TestData.createEd25519Credential()
-        viewModel.updateTransport(Fido2Transport.NFC)
+        val callbackCaptor = argumentCaptor<(Fido2Result<List<Fido2Credential>>) -> Unit>()
+        viewModel.submitPin(Fido2TestData.PIN)
+        verify(fido2Manager).setNfcCredentialCallback(callbackCaptor.capture())
+        callbackCaptor.firstValue.invoke(Fido2Result.Success(listOf(credential)))
+        advanceUntilIdle()
+        assertThat(viewModel.uiState.value.keyTransport).isEqualTo(Fido2Transport.NFC)
         viewModel.selectCredential(credential)
 
         val pubkeyCaptor = argumentCaptor<Pubkey>()

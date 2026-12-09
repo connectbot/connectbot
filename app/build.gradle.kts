@@ -539,6 +539,7 @@ dependencies {
     coreLibraryDesugaring(libs.desugar)
     implementation(libs.json5)
     implementation(libs.sshlib)
+    implementation(libs.jbcrypt)
     implementation(libs.yubikit.android)
     implementation(libs.yubikit.piv)
     implementation(libs.termlib)

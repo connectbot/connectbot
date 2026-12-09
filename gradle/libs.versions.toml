@@ -30,6 +30,8 @@ activityCompose = "1.13.0"
 zmodemlib = "0.1.1"
 telnetlib = "0.1.1"
 sshlib = "0.6.11"
+# Bcrypt KDF for passphrase-protected OpenSSH security key files; also used by sshlib.
+jbcrypt = "1.0.2"
 termlib = "0.4.0"
 
 yubikit = "3.3.0"
@@ -81,6 +83,7 @@ asm = { module = "org.ow2.asm:asm", version.ref = "asm" }
 telnetlib = { module = "org.connectbot.telnetlib:telnetlib", version.ref = "telnetlib" }
 telnetlib-ktor = { module = "org.connectbot.telnetlib:telnetlib-ktor", version.ref = "telnetlib" }
 sshlib = { module = "org.connectbot.sshlib:sshlib", version.ref = "sshlib" }
+jbcrypt = { module = "org.connectbot:jbcrypt", version.ref = "jbcrypt" }
 termlib = { module = "org.connectbot:termlib", version.ref = "termlib" }
 play-services-basement = { module = "com.google.android.gms:play-services-basement", version.ref = "playServicesBasement" }
 play-feature-delivery = { module = "com.google.android.play:feature-delivery-ktx", version.ref = "playFeatureDelivery" }
