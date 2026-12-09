@@ -1093,4 +1093,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">தவிர்க்கவும்</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d பைட்டுகள்</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">தரவு பரிமாற்றத்தை ரத்து செய்கிறது…</string>
+  <string name="settings_search" tools:machine_translated="true">அமைப்புகள் தேடல்</string>
+  <string name="settings_search_close" tools:machine_translated="true">தேடலை மூடு</string>
+  <string name="settings_search_clear" tools:machine_translated="true">தேடலை நீக்கு</string>
+  <string name="settings_search_previous" tools:machine_translated="true">முந்தைய பொருத்தமான அமைப்பு</string>
+  <string name="settings_search_next" tools:machine_translated="true">அடுத்த பொருத்தமான அமைப்பிற்குச் செல்லுதல்.</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">பொருத்தமான முடிவுகள் எதுவும் இல்லை.</string>
+  <string name="settings_search_position" tools:machine_translated="true">பொருத்தம் %1$d / %2$d</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">பிந்தைய-குவாண்டம் கலப்பின</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">பயன்படுத்தப்படாமல் உள்ளது.</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">எஸ்எஸ்ஹெச் (SSH) விசைகளை உருவாக்கும் வசதிக்கான ஆதரவைச் சரிபார்க்கிறது…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">இந்தச் சாதனத்தில் கலப்பின விசைகள் கிடைக்கவில்லை.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">கிடைக்கும்போது, குவாண்டம்-எதிர்ப்பு கலப்பின விசைகளைப் பயன்படுத்துவது பரிந்துரைக்கப்படுகிறது.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">ECDSA P-256 ஐப் பயன்படுத்துவது பரிந்துரைக்கப்படவில்லை. உங்களுக்கு ECDSA தேவைப்பட்டால், P-384 அல்லது அதற்கும் மேற்பட்டவற்றைத் தேர்ந்தெடுக்கவும்.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">%1$d பிட்களை விடக் குறைவான பிட்களைக் கொண்ட RSA விசைகளைப் பயன்படுத்துவது பரிந்துரைக்கப்படவில்லை.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">சாவி உருவாக்க முடியவில்லை.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">எழுத்துருக்கள்</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">சுயவிவர அமைப்புகளில், டெர்மினலுக்கான எழுத்துரு மற்றும் அதன் தடிமனைத் தேர்ந்தெடுக்கவும்.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">ஒலியளவை அதிகரி</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">ஒலியைக் குறைத்தல்</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">ஆண்ட்ராய்டு ஒலி அளவு</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">ஒலி அளவு பொத்தான்கள்</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">அமைப்புகள் பகுதியில், விசைப்பலகையின் கீழ், இயற்பியல் ஒலி அளவு பொத்தான்களுக்கான செயல்பாடுகளைத் தேர்ந்தெடுக்கவும். எடுத்துக்காட்டாக, \"ஒலி அளவை அதிகரி\" என்பதை Ctrl பொத்தானுடனும், \"ஒலி அளவைக் குறை\" என்பதை Tab பொத்தானுடனும் இணைக்கவும்.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">பயன்படுத்திய பிறகு, யூபிகே பிஐவி-ஐ இணைத்து வைத்திருங்கள்.</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">ஒருபோதும் வேண்டாம் (ஒவ்வொரு முறையும் PIN குறியீட்டைக் கேட்கவும்)</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 நிமிடம்</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 நிமிடங்கள்</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 நிமிடங்கள்</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 மணிநேரம்</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">எழுத்துரு: %1$s, அளவு: %2$d புள்ளிகள், தடிமன்: %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">\'%1$s\' என்ற பாதுகாப்புச் சாவிக்கு FIDO2 பாதுகாப்புச் சாவி அங்கீகாரத்தை கோருகிறோம்.</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">மோஷ் சேவையகத்தின் வெளியேறும் குறியீடு %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">FIDO2 வன்பொருள் சாவி</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">புதிய SSH வழிமுறைகள்</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">உங்கள் தனிப்பயன் கொள்கைகள், இயல்பாக செயல்படுத்தப்படும் இந்த புதிய வழிமுறைகளை விலக்குகின்றன.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">%1$s ஐ மதிப்பாய்வு செய்க</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">எஸ்எஸ்ஹெச் மறையாக்கக் கொள்கை</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">பொது அமைப்பைப் பயன்படுத்துக</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">பயன்பாட்டின் பொதுக் கொள்கையைப் பின்பற்றுகிறது (%1$s).</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">இந்த மறைகுறியாக்கக் கொள்கையைச் சேமிக்க முடியவில்லை. நீங்கள் தேர்ந்தெடுத்த வழிமுறை மற்றும் குறைந்தபட்ச விசை அளவுகளைச் சரிபார்க்கவும்.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">எழுத்துருவின் தடிமன்</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">சாதாரண</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">நடுத்தரம்</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">அரை தடித்த எழுத்து</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">தடித்த எழுத்து</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">டெர்மினல் உரையின் இயல்புநிலை தடிமனை அமைக்கிறது.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">அளவு %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">எழுத்துரு அளவு %1$d; %3$d வரிசைகளில் %2$d நிரல்கள்</string>
+  <string name="console_font_size_current" tools:machine_translated="true">அளவு %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">எழுத்துரு அளவு %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">தற்காலிக அமர்வு மட்டும் · சுயவிவரத்தைப் பயன்படுத்தும் கணினிகளுக்கு மட்டும் சேமிக்கவும்</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">தற்காலிக அமர்வு மட்டும்; சுயவிவரம் கிடைக்கவில்லை.</string>
+  <string name="console_font_size_save" tools:machine_translated="true">சேமி</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">எழுத்துரு அளவை சுயவிவரத்தில் சேமி; இது பயன்படுத்தும் அனைத்து ஹோஸ்ட்களையும் பாதிக்கும்.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">எழுத்துரு அளவை சுயவிவரத்தில் சேமிக்க முடியவில்லை.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">பாதுகாப்பு விசையை இணைக்கவும்</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">உங்கள் பாதுகாப்பு விசையை USB வழியாக இணைக்கவும் அல்லது உங்கள் சாதனத்தின் பின்புறத்தில் தட்டவும் (NFC), இதன் மூலம் \'%1$s\' உடன் அங்கீகரிக்க முடியும்.</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">பாதுகாப்புச் சாவியின் PIN</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">«%1$s» மூலம் அடையாளத்தை உறுதிப்படுத்த, பாதுகாப்புச் சாவியின் PIN குறியீட்டை உள்ளிடவும்.</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">பாதுகாப்புச் சாவியின் PIN குறியீட்டை உள்ளிடவும் (மீதமுள்ள முயற்சிகள்: %1$d).</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">பாதுகாப்புச் சாவியின் PIN</string>
+  <string name="fido2_cancel" tools:machine_translated="true">ரத்து செய்</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">FIDO2 பாதுகாப்பு சாவி</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">பாதுகாப்பு விசையிலிருந்து இறக்குமதி செய்.</string>
+  <string name="fido2_import_title" tools:machine_translated="true">பாதுகாப்பு விசையை இறக்குமதி செய்க</string>
+  <string name="fido2_scanning" tools:machine_translated="true">SSH உள்நுழைவுச் சான்றுகளைத் தேடுகிறது…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">பாதுகாப்புச் சாதன இணைப்புக்காகக் காத்திருக்கிறோம்…</string>
+  <string name="fido2_connected" tools:machine_translated="true">பாதுகாப்புச் சாதனம் இணைக்கப்பட்டது.</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">பாதுகாப்பு விசையில் எந்த SSH சான்றுகளும் காணப்படவில்லை.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">பயனர்: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">இறக்குமதி செய்</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">பாதுகாப்புச் சாவியைத் தொலைபேசிக்கு அருகில் வைத்திருங்கள்</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">செயல்பாடு முடியும் வரை உங்கள் தொலைபேசியைப் பாதுகாப்புச் சாவிக்கு அருகில் வைத்திருங்கள்.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">பாதுகாப்புச் சாவியைத் தொலைபேசிக்கு அருகில் வைத்திருங்கள்</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">உங்கள் NFC பாதுகாப்புச் சாவியைத் தொலைபேசிக்கு அருகில் கொண்டு வந்து, கையொப்பமிடுதல் முடியும் வரை அங்கேயே வைத்திருங்கள்.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">இணைப்பு முறை</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">யூ.எஸ்.பி.</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">என்எஃப்சி</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">இணைப்பு முறையைத் தேர்ந்தெடுக்கவும்.</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">உங்கள் பாதுகாப்பு விசையை எவ்வாறு இணைக்க விரும்புகிறீர்கள் என்பதைத் தேர்ந்தெடுக்கவும்.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">உங்கள் USB பாதுகாப்பு சாதனத்தை இணைக்கவும்.</string>
+  <string name="fido2_continue" tools:machine_translated="true">தொடரவும்</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">பாதுகாப்பு விசையுடன் ஏற்பட்ட இணைப்பு துண்டிக்கப்பட்டது. விசையை அகற்றி, பின்னர் கையொப்பம் முடியும் வரை அதை மீண்டும் தொலைபேசியில் வைத்து அழுத்தவும்.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">அங்கீகாரம் தோல்வியடைந்தது.</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">USB பாதுகாப்பு சாதனம் கிடைக்கவில்லை. அதை மீண்டும் இணைத்து, USB அணுகலை இயக்கி, மீண்டும் முயற்சிக்கவும்.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">யூபிகே பிஐவி-ஐச் சேர்.</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · யூபிகே பிஐவி (இடம் %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">யுபிகே (YubiKey) பிஐவி (PIV) ஸ்லாட் %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">யூபிகே (YubiKey) பிஐவி (PIV) வன்பொருள் சாவி.</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">பி.ஐ.வி ஸ்லாட்</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A என்பது அங்கீகாரத்திற்கான ஸ்லாட். மற்ற ஸ்லாட்டுகள் 9C, 9D, 9E மற்றும் 82–95 (ஹெக்ஸ்).</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">பொது விசையை வாசிக்கவும்.</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">%1$s மூலம் கையொப்பமிடு</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">%1$s இல் SSH மூலம் உள்நுழையவும்</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">யுபிகே PIV பின்</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">தொடரவும்</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">உங்கள் யூபிகீயை இணைத்துவிட்டு அல்லது அதை NFC ரீடருக்கு அருகில் வைத்துப் பிடிக்கவும். அது USB வழியாக ஒளிரும் போது, அந்த சாவியைத் தொடுங்கள்.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">NFC அணைக்கப்பட்டுள்ளது. உங்கள் யூபிகீயை NFC மூலம் பயன்படுத்த, அதை இயக்கவும்.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">NFC அமைப்புகள்</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">இங்கு YubiKey-ஐ அணுக முடியவில்லை.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">6 முதல் 8 பைட்டுகள் நீளமுள்ள PIV PIN குறியீட்டை உள்ளிடவும்.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">தவறான பிஐவி பின். மீதமுள்ள முயற்சிகள்: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">யூபிகே PIV பின் எண் தடுக்கப்பட்டுள்ளது.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">இந்த விசையைப் பயன்படுத்த PIV PIN குறியீட்டை உள்ளிடவும்.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">யூபிகே சாதனம் சரியான நேரத்தில் பதிலளிக்கவில்லை.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">இந்த YubiKey அதன் PIV விசைகள் பற்றிய விவரங்களை வழங்க முடியாது. ConnectBot இயங்க ஃபார்ம்வேர் பதிப்பு 5.3 அல்லது அதற்குப் பிந்தைய பதிப்பு தேவை.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">இந்த ஸ்லாட்டில் உள்ள சாவி %1$s ஆகும், இதை கனெக்ட் பாட் SSH-க்கு பயன்படுத்த முடியாது. இதில் EC P-256, EC P-384, RSA 2048, 3072 மற்றும் 4096, மற்றும் Ed25519 ஆகியவை ஆதரிக்கப்படுகின்றன.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">தேர்ந்தெடுக்கப்பட்ட இந்த PIV ஸ்லாட்டில் எந்தவொரு சாவி விவரமும் இல்லை.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">இந்த பிஐவி ஸ்லாட், சேமிக்கப்பட்ட எஸ்எஸ்ஹெச் விசையுடன் பொருந்தவில்லை. பதிவு செய்யப்பட்ட யூபிகே சாதனத்தை இணைக்கவும்.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">PIV ஸ்லாட்டைப் பயன்படுத்த முடியவில்லை. PIV இயக்கப்பட்டுள்ளதா, ஸ்லாட்டில் ஒரு விசை உள்ளதா, தேவைப்பட்டபோது YubiKey-ஐத் தொட்டு உறுதிப்படுத்தினீர்களா என்பதைச் சரிபார்க்கவும்.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">டெர்மினலுக்கான அணுகல்தன்மை கட்டுப்பாடுகளைக் காட்டு.</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">வெளியீட்டைப் பார்க்கவும், தேடவும், கட்டளைகளை உருவாக்கவும் டெர்மினலுக்குக் கீழே உள்ள பொத்தான்களைக் காட்டவும்.</string>
 </resources>

@@ -48,6 +48,11 @@ EOF = None
 SOURCE_LANG = "English"
 SOURCE_LANG_CODE = "en"
 
+REGIONAL_PARENTS = {
+    "b+zh+Hant+HK": "b+zh+Hant",
+    "pt-rBR": "pt",
+}
+
 PROMPT_WITH_CONTEXT = """\
 You are a professional {source_lang} ({src_lang_code}) to {target_lang} ({tgt_lang_code}) translator. Your goal is to accurately convey the meaning and nuances of the original {source_lang} text while adhering to {target_lang} grammar, vocabulary, and cultural sensitivities. Produce only the {target_lang} translation, without any additional explanations or commentary.
 
@@ -68,6 +73,7 @@ Please translate the following {source_lang} text into {target_lang}:
 {text}"""
 
 # Maps Android values-<suffix> → (full language name, BCP47 code)
+# Canadian and British English contain hand-maintained overrides of the source.
 LOCALE_MAP: dict[str, tuple[str, str]] = {
     "af": ("Afrikaans", "af"),
     "ar": ("Arabic", "ar"),
@@ -78,8 +84,6 @@ LOCALE_MAP: dict[str, tuple[str, str]] = {
     "da": ("Danish", "da"),
     "de": ("German", "de"),
     "el": ("Greek", "el"),
-    "en-rCA": ("Canadian English", "en-CA"),
-    "en-rGB": ("British English", "en-GB"),
     "es": ("Spanish", "es"),
     "eu": ("Basque", "eu"),
     "fa": ("Persian", "fa"),
@@ -473,6 +477,8 @@ def collect_jobs(
     target_file: Path,
     target_lang: str,
     tgt_code: str,
+    *,
+    inherited_work: FileWork | None = None,
 ) -> FileWork | None:
     """Parse source and target XML, return a FileWork with pending jobs (no LLM calls)."""
     source_root = load_xml(source_file).getroot()
@@ -486,13 +492,18 @@ def collect_jobs(
         target_root = target_tree.getroot()
 
     index = build_target_index(target_root)
-    # Hong Kong overrides inherit shared Traditional Chinese resources on Android.
-    # Leave inherited entries absent instead of regenerating redundant overrides.
+    # Regional overrides can inherit both existing and newly scheduled parent strings.
     inherited_index = {}
-    if target_file.parent.name == "values-b+zh+Hant+HK":
-        inherited_file = target_file.parent.parent / "values-b+zh+Hant" / target_file.name
+    parent_suffix = REGIONAL_PARENTS.get(locale_suffix(target_file.parent.name))
+    if parent_suffix:
+        inherited_file = target_file.parent.parent / f"values-{parent_suffix}" / target_file.name
         if inherited_file.exists():
             inherited_index = build_target_index(load_xml(inherited_file).getroot())
+    if inherited_work is not None:
+        inherited_index.update(
+            (source_element.get("name"), source_element)
+            for _, source_element, _ in inherited_work.jobs
+        )
     work = FileWork(source_file, target_file, target_lang, tgt_code, target_tree, target_root)
 
     for src_elem in source_root:
@@ -751,7 +762,7 @@ def main(res_dir: str) -> None:
         sys.exit(1)
 
     # Collect all jobs across all locales first
-    all_work: list[FileWork] = []
+    work_by_locale: dict[str, FileWork] = {}
     for values_dir in sorted(res_path.iterdir()):
         if not values_dir.is_dir():
             continue
@@ -760,10 +771,18 @@ def main(res_dir: str) -> None:
             continue
 
         target_lang, tgt_code = LOCALE_MAP[suffix]
-        work = collect_jobs(source_file, values_dir / "strings.xml", target_lang, tgt_code)
+        parent_suffix = REGIONAL_PARENTS.get(suffix, "")
+        work = collect_jobs(
+            source_file,
+            values_dir / "strings.xml",
+            target_lang,
+            tgt_code,
+            inherited_work=work_by_locale.get(parent_suffix),
+        )
         if work:
-            all_work.append(work)
+            work_by_locale[suffix] = work
 
+    all_work = list(work_by_locale.values())
     if not all_work:
         print("Nothing to translate.", flush=True)
         return

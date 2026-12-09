@@ -45,7 +45,7 @@
 	<string name="settings_search">Search settings</string>
 	<!-- Accessibility label for collapsing the Settings search bar. -->
 	<string name="settings_search_close">Close search</string>
-	<!-- Accessibility label for clearing the Settings search query. -->
+	<!-- Screen reader label for the button inside the search field. It erases the typed query and keeps the field open. -->
 	<string name="settings_search_clear">Clear search</string>
 	<!-- Accessibility label for jumping to the previous matching setting. -->
 	<string name="settings_search_previous">Previous match</string>
@@ -138,7 +138,7 @@
 	<!-- Dialog message prompting the user to enter password to unlock an encrypted key. -->
 	<string name="pubkey_unlock_message">"Enter password to unlock key '%1$s'"</string>
 	<!-- Label for the post-quantum hybrid SSH key type -->
-	<string name="pubkey_type_mldsa44_ed25519">ML-DSA-44/Ed25519</string>
+	<string name="pubkey_type_mldsa44_ed25519" translatable="false">ML-DSA-44/Ed25519</string>
 	<!-- Short badge identifying a post-quantum hybrid SSH key. PQ stands for post-quantum. -->
 	<string name="pubkey_badge_pq_hybrid">PQ Hybrid</string>
 	<!-- Short badge identifying a deprecated SSH key type. -->
@@ -338,7 +338,7 @@
 
 	<!-- Name for the page up/down gesture preference -->
 	<string name="pref_pg_updn_gesture_title">"Page up/down gesture"</string>
-	<!-- Summary for the full screen preference -->
+	<!-- Swiping within the left third of the screen sends Page Up or Page Down to the terminal. -->
 	<string name="pref_pg_updn_gesture_summary">"Swipe the left third of the screen to send pg up/dn to the terminal"</string>
 	<!-- Name for the optional swipe-to-switch-sessions preference -->
 	<string name="pref_swipe_sessions_title">Swipe between sessions</string>
@@ -391,7 +391,7 @@
 	<!-- Option for the YubiKey connection preference: stay connected for one hour after use. -->
 	<string name="pref_piv_session_idle_1_hour">1 hour</string>
 
-	<!-- Name for the memorize keys preference -->
+	<!-- Preference that keeps unlocked SSH private keys available in memory for later connections. -->
 	<string name="pref_memkeys_title">"Remember keys in memory"</string>
 	<!-- Summary for the memorize keys preference -->
 	<string name="pref_memkeys_summary">"Keep unlocked keys in memory until backend service is terminated"</string>
@@ -655,7 +655,7 @@
 	<string name="profile_editor_font_family_title">Font Family</string>
 	<!-- Subsection title showing current font size. Parameter is the font size in points. -->
 	<string name="profile_editor_font_size_title">Font Size: %d</string>
-	<!-- Subsection title for force size settings -->
+	<!-- Profile editor section for setting a fixed terminal width and height in columns and rows. -->
 	<string name="profile_editor_force_size_title">Force Size</string>
 	<!-- Summary text explaining what force size does -->
 	<string name="profile_editor_force_size_summary">Force the terminal to a specific size (columns x rows) instead of auto-sizing to fit the screen.</string>
@@ -1564,7 +1564,7 @@
 	<string name="list_camera_ctrla_description">Ctrl+A</string>
 	<!-- Summary description for Esc camera button action -->
 	<string name="list_camera_esc_description">Esc</string>
-	<!-- Summary description for Esc+A camera button action -->
+	<!-- Key combination shown for this camera button action. Display only the shortcut. -->
 	<string name="list_camera_esc_a_description">Esc+A</string>
 	<!-- Summary description for None camera button action -->
 	<string name="list_camera_none_description">None</string>
@@ -1904,7 +1904,7 @@
     <string name="crypto_policy_notice_title">New SSH algorithms</string>
     <!-- Explanation shown above the affected Custom policies in the notice. -->
     <string name="crypto_policy_notice_summary">Your Custom policies exclude these new algorithms that Default enables.</string>
-    <!-- Opens the global or host policy named in the argument. -->
+    <!-- Button opening the SSH algorithm settings. %1$s is a host nickname, hostname, or the title of the global policy. -->
     <string name="crypto_policy_notice_review">Review %1$s</string>
     <!-- Global SSH policy row and editor title in Security settings. -->
     <string name="pref_ssh_crypto_policy_title">SSH cryptographic policy</string>
@@ -2122,7 +2122,7 @@
 	<string name="keyboard_new_layout">New layout</string>
 	<!-- Terminal keyboard configuration: new macro. -->
 	<string name="keyboard_new_macro">New macro</string>
-	<!-- Terminal keyboard configuration: copy suffix. -->
+	<!-- Suffix appended directly to the name of a copied keyboard layout or macro. Include the leading space. -->
 	<string name="keyboard_copy_suffix"> (copy)</string>
 	<!-- Terminal keyboard configuration: back. -->
 	<string name="keyboard_back">Back</string>
@@ -2534,7 +2534,7 @@
     <string name="console_font_size_current">Size %1$d</string>
     <!-- Screen reader description of the current terminal font size. -->
     <string name="console_font_size_current_description">Font size %1$d</string>
-    <!-- Console: the size is temporary, and saving affects hosts using the profile. -->
+    <!-- Font size overlay: the change applies to this session. The Save button stores the size in the local profile shared by its hosts. -->
     <string name="console_font_size_shared_profile">Session only · save for profile hosts</string>
     <!-- Console: shown when the session's profile is temporarily unavailable. -->
     <string name="console_font_size_profile_unavailable">Session only; profile unavailable.</string>
@@ -2568,11 +2568,11 @@
 	<!-- FIDO2 Security Key strings -->
 	<!-- Title for FIDO2 connect prompt asking user to connect their security key -->
 	<string name="fido2_connect_title">Connect Security Key</string>
-	<!-- Message instructing user to connect their FIDO2 security key via USB or NFC -->
+	<!-- %1$s is the nickname of the saved SSH key used for authentication. Ask the user to connect the hardware security key via USB or hold it against the device for NFC. -->
 	<string name="fido2_connect_message">Connect your security key via USB or tap it on the back of your device (NFC) to authenticate with \'%1$s\'</string>
 	<!-- Title for FIDO2 PIN prompt asking user to enter their security key PIN -->
 	<string name="fido2_pin_title">Security Key PIN</string>
-	<!-- Message for FIDO2 PIN prompt -->
+	<!-- %1$s is the nickname of the saved SSH key. The PIN is for the hardware security key used to authenticate. -->
 	<string name="fido2_pin_message">Enter the PIN for your security key to authenticate with \'%1$s\'</string>
 	<!-- Message for FIDO2 PIN prompt when retries remaining is shown -->
 	<string name="fido2_pin_message_retries">Enter the PIN for your security key (%1$d attempts remaining)</string>
@@ -2600,7 +2600,7 @@
 	<string name="fido2_import_credential">Import</string>
 	<!-- Title shown when waiting for NFC tap after PIN entry -->
 	<string name="fido2_tap_and_hold">Tap and hold your security key</string>
-	<!-- Hint shown below tap and hold title -->
+	<!-- NFC hint after PIN entry. The key is the physical security token held against the phone. -->
 	<string name="fido2_tap_and_hold_hint">Hold your phone against the key until the operation completes</string>
 	<!-- Title for NFC tap prompt during SSH signing -->
 	<string name="fido2_nfc_tap_title">Tap and Hold Security Key</string>
@@ -2620,7 +2620,7 @@
 	<string name="fido2_connect_usb">Connect your USB security key</string>
 	<!-- Continue button -->
 	<string name="fido2_continue">Continue</string>
-    <!-- NFC signing overlay: asks the user to retry after the security key connection drops. -->
+    <!-- NFC signing overlay: move the physical security key away from the phone, then bring it back into NFC range and keep it there until the digital signature is complete. -->
     <string name="fido2_nfc_tag_lost_retry">Connection to the security key was lost. Remove the key, then tap and hold it against the phone again until signing completes.</string>
     <!-- Prominent heading above the persistent authentication failure details in the terminal. -->
     <string name="console_authentication_failed_title">Authentication failed</string>
@@ -2641,7 +2641,7 @@
     <string name="pubkey_piv_slot_help">9A is Authentication. Other slots are 9C, 9D, 9E, and 82–95 (hex).</string>
     <!-- Button that starts waiting for a key and reads its public key. -->
     <string name="pubkey_piv_read">Read public key</string>
-    <!-- Title of the SSH authentication prompt. %1$s is the key nickname. -->
+    <!-- Title while the YubiKey creates a digital signature for SSH authentication. %1$s is the signing key's nickname. -->
     <string name="pubkey_piv_sign">Sign with %1$s</string>
     <!-- SSH authentication destination. %1$s is the account and host. -->
     <string name="pubkey_piv_destination">SSH login to %1$s</string>
@@ -2657,7 +2657,7 @@
     <string name="pubkey_piv_nfc_settings">NFC settings</string>
     <!-- Error shown when the app cannot open a YubiKey reader. -->
     <string name="pubkey_piv_unavailable">YubiKey access is unavailable here.</string>
-    <!-- Error for an invalid PIN length, before any PIN is sent to the key. -->
+    <!-- Error before the PIN is sent to the key. The limit is measured in UTF-8 bytes. -->
     <string name="pubkey_piv_pin_length">Enter a PIV PIN of 6 to 8 bytes.</string>
     <!-- Error for incorrect PIV PIN. %1$d is the number of attempts remaining. -->
     <string name="pubkey_piv_pin_wrong">Incorrect PIV PIN. Attempts remaining: %1$d.</string>
@@ -2673,7 +2673,7 @@
     <string name="pubkey_piv_unsupported_algorithm">The key in this slot is %1$s, which ConnectBot cannot use for SSH. Supported are EC P-256, EC P-384, RSA 2048, 3072 and 4096, and Ed25519.</string>
     <!-- Error when the chosen PIV slot does not contain a key. -->
     <string name="pubkey_piv_empty_slot">This PIV slot is empty.</string>
-    <!-- Error when the connected token does not match the saved SSH public key. -->
+    <!-- The key in the selected PIV slot on the connected YubiKey does not match the saved SSH public key. A slot is a numbered key storage location on the token. -->
     <string name="pubkey_piv_wrong_key">This PIV slot does not match the saved SSH key. Connect the registered YubiKey.</string>
     <!-- Error when the reader cannot use the PIV slot or hardware touch is not confirmed. -->
     <string name="pubkey_piv_failed">Could not use the PIV slot. Check that PIV is enabled, the slot contains a key, and any required touch was confirmed.</string>

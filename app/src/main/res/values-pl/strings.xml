@@ -1101,4 +1101,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">Zamknij</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d bajtów</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">Anulowanie przesyłania…</string>
+  <string name="settings_search" tools:machine_translated="true">Wyszukiwanie w ustawieniach</string>
+  <string name="settings_search_close" tools:machine_translated="true">Zamknij wyszukiwarkę.</string>
+  <string name="settings_search_clear" tools:machine_translated="true">Wyczyść wyszukiwanie</string>
+  <string name="settings_search_previous" tools:machine_translated="true">Poprzednie dopasowanie</string>
+  <string name="settings_search_next" tools:machine_translated="true">Następne dopasowanie.</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">Nie znaleziono wyników.</string>
+  <string name="settings_search_position" tools:machine_translated="true">Wynik %1$d z %2$d</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">Hybrydowy klucz postkwantowy.</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">Przestarzały</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">Sprawdzanie obsługi kluczy…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">Na tym urządzeniu nie można wygenerować hybrydowych kluczy postkwantowych.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">Zaleca się stosowanie hybrydowych kluczy odpornych na ataki kwantowe, jeśli są dostępne.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">Nie zaleca się używania ECDSA P-256. Jeśli potrzebujesz ECDSA, wybierz krzywą P-384 lub krzywą o większej liczbie bitów.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">Zaleca się unikanie stosowania kluczy RSA o długości mniejszej niż %1$d bitów.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">Nie udało się wygenerować klucza.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">Czcionki</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">W ustawieniach profilu wybierz czcionkę i jej grubość, które mają być używane w terminalu.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">Zwiększ głośność</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">Zmniejsz głośność</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">Głośność w systemie Android.</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">Przyciski regulacji głośności.</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">W ustawieniach w sekcji Klawiatura możesz przypisać przyciskom głośności działania terminala. Na przykład przypisz Ctrl do przycisku „Zwiększ głośność”, a Tab do przycisku „Zmniejsz głośność”.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">Utrzymuj połączenie YubiKey PIV po jego użyciu.</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">Nie, w żadnym wypadku (za każdym razem wymagaj wprowadzenia kodu PIN).</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 minuta</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 minut</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 minut</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 godzina</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">Czcionka: %1$s, rozmiar: %2$d pkt, grubość: %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">Żądanie uwierzytelnienia za pomocą klucza bezpieczeństwa FIDO2 o nazwie „%1$s”.</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">Kod zakończenia działania serwera Mosh: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">Sprzętowy klucz FIDO2.</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">Nowe algorytmy SSH</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">Twoje niestandardowe zasady wykluczają te nowe algorytmy, które są domyślnie włączone.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">Przejrzyj %1$s.</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">Polityka kryptograficzna SSH</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">Użyj ustawienia globalnego.</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">Stosuje się globalną zasadę (%1$s).</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">Nie można zapisać tej polityki kryptograficznej. Sprawdź wybrane algorytmy i minimalne rozmiary kluczy.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">Grubość czcionki</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">Standardowy</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">Średni</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">Półgruby</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">Pogrubiony</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">Ustawia domyślną grubość tekstu w terminalu.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">Rozmiar %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">Rozmiar czcionki: %1$d; %2$d kolumn i %3$d wierszy.</string>
+  <string name="console_font_size_current" tools:machine_translated="true">Rozmiar %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">Rozmiar czcionki: %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">Tylko dla bieżącej sesji · zapisz dla hostów korzystających z profilu.</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">Dostępne tylko w ramach sesji; profil jest niedostępny.</string>
+  <string name="console_font_size_save" tools:machine_translated="true">Zapisz</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">Zapisz wybrany rozmiar czcionki w profilu; wpłynie to na wszystkie hosty, które z niego korzystają.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">Nie można zapisać ustawionej wielkości czcionki w profilu.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">Podłącz klucz bezpieczeństwa.</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">Aby uwierzytelnić się kluczem „%1$s”, podłącz klucz bezpieczeństwa przez USB lub zbliż go do tylnej części urządzenia (NFC).</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">Kod PIN klucza zabezpieczającego</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">Aby uwierzytelnić się kluczem „%1$s”, wpisz PIN klucza bezpieczeństwa.</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">Wprowadź kod PIN dla klucza zabezpieczającego (%1$d prób pozostało).</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">Kod PIN klucza zabezpieczającego.</string>
+  <string name="fido2_cancel" tools:machine_translated="true">Anuluj</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">Klucz bezpieczeństwa FIDO2</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">Importuj z klucza zabezpieczającego.</string>
+  <string name="fido2_import_title" tools:machine_translated="true">Importuj klucz zabezpieczający.</string>
+  <string name="fido2_scanning" tools:machine_translated="true">Trwa wyszukiwanie danych uwierzytelniających SSH…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">Oczekiwanie na połączenie z kluczem zabezpieczającym…</string>
+  <string name="fido2_connected" tools:machine_translated="true">Klucz zabezpieczający został podłączony.</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">Nie znaleziono danych uwierzytelniających SSH na kluczu zabezpieczającym.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">Użytkownik: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">Importuj</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">Przyłóż i przytrzymaj klucz zabezpieczający.</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">Przyłóż telefon do klucza bezpieczeństwa i przytrzymaj do zakończenia operacji.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">Przyłóż i przytrzymaj klucz zabezpieczający.</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">Przyłóż klucz zabezpieczający NFC i przytrzymaj, aż proces podpisywania się zakończy.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">Sposób połączenia</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">Wybierz metodę połączenia.</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">Wybierz sposób, w jaki podłączysz klucz zabezpieczający.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">Podłącz klucz zabezpieczający USB.</string>
+  <string name="fido2_continue" tools:machine_translated="true">Dalej</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">Połączenie z kluczem zabezpieczającym zostało przerwane. Odłącz klucz, a następnie przyłóż go ponownie do telefonu i przytrzymaj, aż proces podpisywania się zakończy.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">Uwierzytelnianie nie powiodło się.</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">Klucz zabezpieczający USB jest niedostępny. Podłącz go ponownie, zezwól na dostęp do portu USB i spróbuj ponownie.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">Dodaj klucz PIV YubiKey.</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV (gniazdo %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">Gniazdo PIV YubiKey %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">Sprzętowy klucz PIV YubiKey.</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">Gniazdo PIV.</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A oznacza uwierzytelnianie. Pozostałe sloty to 9C, 9D, 9E oraz 82–95 (w systemie szesnastkowym).</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">Odczytaj klucz publiczny.</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">Podpisz kluczem %1$s</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">Logowanie przez SSH do %1$s.</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">Kod PIN YubiKey PIV</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">Kontynuuj</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">Podłącz YubiKey lub przyłóż go do czytnika NFC. Jeśli dioda na urządzeniu miga, dotknij klucza.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">Funkcja NFC jest wyłączona. Włącz ją, aby korzystać z YubiKey przez NFC.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">Ustawienia NFC</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">Nie można tutaj uzyskać dostępu do klucza YubiKey.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">Wprowadź kod PIN PIV o długości od 6 do 8 bajtów.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">Nieprawidłowy kod PIN PIV. Pozostała liczba prób: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">Kod PIN PIV klucza YubiKey jest zablokowany.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">Wprowadź kod PIN aplikacji PIV, aby użyć tego klucza.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">Klucz YubiKey nie zareagował w odpowiednim czasie.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">Ten klucz YubiKey nie może przekazać szczegółowych informacji o kluczach PIV. Aplikacja ConnectBot wymaga oprogramowania układowego w wersji 5.3 lub nowszej.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">Klucz w tym gnieździe to %1$s, którego ConnectBot nie może użyć do uwierzytelniania SSH. Obsługiwane są klucze EC P-256, EC P-384, RSA 2048, 3072 i 4096 oraz Ed25519.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">W wybranym gnieździe PIV nie ma klucza.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">Ten slot PIV nie pasuje do zapisanego klucza SSH. Podłącz zarejestrowany klucz YubiKey.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">Nie można było użyć gniazda PIV. Sprawdź, czy funkcja PIV jest włączona, czy w gnieździe znajduje się klucz oraz czy potwierdzono wymagane dotknięcie.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Wyświetl elementy sterujące dostępnością terminala.</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Wyświetl przyciski pod oknem terminala, aby przeglądać wyniki, wyszukiwać i tworzyć polecenia.</string>
 </resources>

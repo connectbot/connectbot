@@ -1097,4 +1097,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">Tanca</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d bytes</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">S’està cancel·lant la transferència…</string>
+  <string name="settings_search" tools:machine_translated="true">Cerca a la configuració</string>
+  <string name="settings_search_close" tools:machine_translated="true">Tanca la cerca</string>
+  <string name="settings_search_clear" tools:machine_translated="true">Esborra la cerca</string>
+  <string name="settings_search_previous" tools:machine_translated="true">Coincidència anterior</string>
+  <string name="settings_search_next" tools:machine_translated="true">Següent coincidència</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">No s\'han trobat resultats.</string>
+  <string name="settings_search_position" tools:machine_translated="true">Coincidència: %1$d de %2$d</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">Híbrida postquàntica</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">En desús.</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">S’està comprovant la compatibilitat amb la generació de claus…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">Les claus híbrides no estan disponibles en aquest dispositiu.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">Es recomanen les claus híbrides postquàntiques quan estiguin disponibles.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">No es recomana l’ús d’ECDSA P-256. Si necessiteu ECDSA, trieu P-384 o una corba més gran.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">No es recomana l’ús de claus RSA amb una longitud inferior a %1$d bits.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">No s’ha pogut generar la clau.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">Tipus de lletra</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">Seleccioneu el tipus de lletra i el gruix que voleu utilitzar al terminal, a la secció de configuració del perfil.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">Augmenta el volum</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">Reducció de volum</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">Volum d\'Android</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">Botons de volum</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">A la secció Configuració, dins de Teclat, assigneu les accions desitjades als botons de volum. Per exemple, podeu assignar l\'acció d\'augmentar el volum a la tecla Ctrl i l\'acció de disminuir el volum a la tecla Tab.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">Mantingueu el YubiKey PIV connectat després d’utilitzar-lo.</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">En absolut (demana el PIN cada vegada)</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 minut</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 minuts</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 minuts</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 hora</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">Tipus de lletra: %1$s %2$dpt, %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">S\'està sol·licitant l\'autenticació de la clau de seguretat FIDO2 per a la clau \'%1$s\'.</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">Codi de sortida del servidor Mosh: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">Clau de maquinari FIDO2</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">Algorismes SSH nous</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">Les vostres polítiques personalitzades exclouen aquests algorismes nous que la política predeterminada habilita.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">Reviseu %1$s.</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">Política criptogràfica de SSH</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">Utilitza la configuració global.</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">S’aplica la política global (%1$s).</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">No s’ha pogut desar aquesta política criptogràfica. Comproveu les seleccions d’algoritmes i les mides mínimes de les claus.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">Pes del tipus de lletra</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">Normal</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">Mitjà</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">Seminegreta</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">Negreta</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">Estableix el gruix per defecte del text que s’hi mostra.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">Mida %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">Mida del tipus de lletra: %1$d; %2$d columnes per %3$d files.</string>
+  <string name="console_font_size_current" tools:machine_translated="true">Mida %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">Mida del tipus de lletra: %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">Només per a la sessió · desa-ho per als hostes que utilitzen el perfil.</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">Només per a aquesta sessió; el perfil no està disponible.</string>
+  <string name="console_font_size_save" tools:machine_translated="true">Desa</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">Guarda la mida del tipus de lletra al perfil; afecta a tots els hostes que l’utilitzen.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">No s’ha pogut desar la mida del tipus de lletra al perfil.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">Connecta la clau de seguretat.</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">Connecteu la vostra clau de seguretat mitjançant USB o toqueu-la a la part posterior del vostre dispositiu (NFC) per autenticar-vos amb \'%1$s\'.</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">PIN de la clau de seguretat</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">Introduïu el PIN de la vostra clau de seguretat per autenticar-vos amb \'%1$s\'.</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">Introduïu el PIN de la vostra clau de seguretat (%1$d intents restants)</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">PIN de la clau de seguretat</string>
+  <string name="fido2_cancel" tools:machine_translated="true">Cancel·lar</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">Clau de seguretat FIDO2</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">Importa des d\'una clau de seguretat.</string>
+  <string name="fido2_import_title" tools:machine_translated="true">Importa la clau de seguretat.</string>
+  <string name="fido2_scanning" tools:machine_translated="true">S’estan cercant les credencials SSH…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">Esperant la connexió de la clau de seguretat…</string>
+  <string name="fido2_connected" tools:machine_translated="true">Clau de seguretat connectada.</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">No s\'han trobat credencials SSH a la clau de seguretat.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">Usuari: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">Importa</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">Apropeu la clau de seguretat al telèfon i mantingueu-la-hi</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">Mantingueu el telèfon a prop de la clau de seguretat fins que es completi l’operació.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">Mantingueu la clau de seguretat a prop del telèfon</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">Apropeu la vostra clau de seguretat NFC i manteniu-la a prop fins que s’acabi el procés de signatura.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">Mètode de connexió</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">Seleccioneu el mètode de connexió.</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">Trieu com voleu connectar la clau de seguretat.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">Connecteu la vostra clau de seguretat USB.</string>
+  <string name="fido2_continue" tools:machine_translated="true">Continua</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">S\'ha perdut la connexió amb la clau de seguretat. Retireu la clau, després toqueu-la i manteniu-la sobre el telèfon fins que s\'acabi el procés de signatura.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">L\'autenticació ha fallat.</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">La clau de seguretat USB no està disponible. Torneu-la a connectar, permeteu l’accés USB i torneu-ho a provar.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">Afegeix la YubiKey PIV.</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV (ranura %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">Ranura PIV de YubiKey %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">Clau de maquinari PIV de YubiKey.</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">Ranura PIV</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A correspon a l’autenticació. Les altres ranures són 9C, 9D, 9E i de la 82 a la 95 (en format hexadecimal).</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">Llegeix la clau pública.</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">Signa amb %1$s</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">Inici de sessió SSH a %1$s.</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">PIN de YubiKey PIV</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">Continua</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">Connecteu el vostre YubiKey o acosteu-lo al lector NFC. Si parpelleja quan està connectat per USB, toqueu la clau.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">El NFC està desactivat. Activeu-lo per utilitzar el YubiKey a través del NFC.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">Configuració de NFC</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">L’accés a YubiKey no està disponible aquí.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">Introduïu un PIN PIV de 6 a 8 bytes.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">PIN de PIV incorrecte. Intents restants: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">El PIN PIV de YubiKey està bloquejat.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">Introduïu el codi PIN de la targeta PIV per utilitzar aquesta clau.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">El YubiKey no va respondre a temps.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">Aquest YubiKey no pot proporcionar informació detallada sobre les seves claus PIV. ConnectBot necessita la versió 5.3 o posterior del firmware.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">La clau en aquesta ranura és %1$s, que ConnectBot no pot utilitzar per a SSH. Els tipus de clau admesos són EC P-256, EC P-384, RSA 2048, 3072 i 4096, i Ed25519.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">Aquesta ranura PIV està buida.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">Aquesta ranura PIV no coincideix amb la clau SSH emmagatzemada. Connecteu el YubiKey registrat.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">No s’ha pogut utilitzar la ranura PIV. Comproveu que PIV estigui activat, que la ranura contingui una clau i que s’hagi confirmat qualsevol interacció tàctil necessària.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Mostra els controls d’accessibilitat del terminal.</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Mostra els botons a sota del terminal per revisar la sortida, fer cerques i redactar ordres.</string>
 </resources>

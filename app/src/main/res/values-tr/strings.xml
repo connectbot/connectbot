@@ -1093,4 +1093,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">Kapat</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d bayt</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">Aktarım iptal ediliyor…</string>
+  <string name="settings_search" tools:machine_translated="true">Ayarlar içinde ara</string>
+  <string name="settings_search_close" tools:machine_translated="true">Aramayı kapat</string>
+  <string name="settings_search_clear" tools:machine_translated="true">Aramayı temizle</string>
+  <string name="settings_search_previous" tools:machine_translated="true">Önceki eşleşme</string>
+  <string name="settings_search_next" tools:machine_translated="true">Sonraki eşleşme</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">Sonuç bulunamadı.</string>
+  <string name="settings_search_position" tools:machine_translated="true">Eşleşme %1$d / %2$d</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">Kuantum Sonrası Hibrit</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">Kullanımdan kaldırıldı.</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">Anahtar desteği kontrol ediliyor…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">Bu cihazda hibrit anahtarlar kullanılamıyor.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">Mümkünse, kuantum sonrası hibrit anahtarların kullanılması önerilir.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">ECDSA P-256 kullanılması önerilmez. ECDSA kullanmanız gerekiyorsa, P-384 veya daha yüksek bir değer seçin.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">%1$d bitten kısa RSA anahtarları önerilmez.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">Anahtar oluşturulamadı.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">Yazı Tipleri</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">Profil ayarlarında terminal için kullanılacak yazı tipini ve kalınlığını seçin.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">Ses seviyesini artır</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">Ses seviyesini azalt</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">Android ses düzeyi</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">Ses düğmeleri</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">Ayarlar menüsünde, Klavye bölümünde, fiziksel ses düğmelerine terminal komutları atayın. Örneğin, \"Ses Artır\" düğmesine Ctrl, \"Ses Azalt\" düğmesine Tab komutunu atayın.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">YubiKey PIV cihazını kullanımdan sonra bağlı bırakın.</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">Hiçbir zaman (her seferinde PIN iste)</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 dakika</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 dakika</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 dakika</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 saat</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">Yazı tipi: %1$s, %2$d punto, %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">\'%1$s\' adlı güvenlik anahtarı için FIDO2 güvenlik anahtarı kimlik doğrulaması isteniyor.</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">Uzak Mosh sunucu komutunun dönüş kodu: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">FIDO2 donanım anahtarı</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">Yeni SSH algoritmaları</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">Özel politikalarınız, Varsayılan ayarların etkinleştirdiği bu yeni algoritmaları kapsam dışı bırakır.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">%1$s\'yi inceleyin.</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">SSH şifreleme politikası</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">Genel ayarı kullanın.</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">Genel politikayı (%1$s) izler.</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">Bu şifreleme ilkesi kaydedilemedi. Lütfen kullanılan algoritmayı ve minimum anahtar boyutunu kontrol edin.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">Yazı kalınlığı</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">Normal</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">Orta</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">Yarı kalın</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">Kalın</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">Terminaldeki metnin varsayılan kalınlığını ayarlar.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">Boyut: %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">Yazı tipi boyutu %1$d; %2$d sütun ve %3$d satır.</string>
+  <string name="console_font_size_current" tools:machine_translated="true">Boyut: %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">Yazı tipi boyutu: %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">Yalnızca oturum için · profil kullanan cihazlar için kaydet</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">Yalnızca bu oturum için geçerli. Profil kullanılamıyor.</string>
+  <string name="console_font_size_save" tools:machine_translated="true">Kaydet</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">Yazı tipi boyutunu profile kaydet; bu, bu ayarı kullanan tüm cihazları etkiler.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">Yazı tipi boyutu, kullanıcı profiline kaydedilemedi.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">Güvenlik Anahtarınızı Bağlayın</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">Güvenlik anahtarınızı USB üzerinden bağlayın veya cihazınızın arkasına dokundurarak (NFC) \'%1$s\' ile kimliğinizi doğrulayın.</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">Güvenlik Anahtarı PIN\'i</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">Güvenlik anahtarınız için PIN\'i girerek \'%1$s\' ile kimliğinizi doğrulayın.</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">Güvenlik anahtarınız için PIN\'i girin (%1$d deneme hakkınız kaldı).</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">Güvenlik anahtarı PIN\'i</string>
+  <string name="fido2_cancel" tools:machine_translated="true">İptal et</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">FIDO2 güvenlik anahtarı</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">Güvenlik anahtarından aktar</string>
+  <string name="fido2_import_title" tools:machine_translated="true">Güvenlik Anahtarını İçe Aktar</string>
+  <string name="fido2_scanning" tools:machine_translated="true">SSH kimlik bilgileri aranıyor…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">Güvenlik anahtarı bağlantısı bekleniyor…</string>
+  <string name="fido2_connected" tools:machine_translated="true">Güvenlik anahtarı bağlandı.</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">Güvenlik anahtarında SSH kimlik bilgisi bulunamadı.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">Kullanıcı: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">İçe Aktar</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">Güvenlik anahtarınıza dokunup basılı tutun.</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">İşlem tamamlanana kadar telefonunuzu güvenlik anahtarına dayalı tutun.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">NFC ile dokunup basılı tutarak güvenlik anahtarını kullanın.</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">NFC güvenlik anahtarınızı telefona yaklaştırın ve imzalama tamamlanana kadar orada tutun.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">Bağlantı yöntemi</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">Yakın Alan İletişimi</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">Bağlantı Yöntemini Seçin</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">Güvenlik anahtarınızı nasıl bağlayacağınızı seçin.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">USB güvenlik anahtarınızı bağlayın.</string>
+  <string name="fido2_continue" tools:machine_translated="true">Devam et</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">Güvenlik anahtarıyla bağlantı kesildi. Anahtarı çıkarın, ardından imzalama işlemi tamamlanana kadar tekrar telefona dokunup basılı tutun.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">Kimlik doğrulama başarısız oldu.</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">USB güvenlik anahtarı kullanılamıyor. Lütfen tekrar bağlayın, USB erişimine izin verin ve yeniden deneyin.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">YubiKey PIV\'yi ekle</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV (yuva %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">YubiKey PIV yuvası %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">YubiKey donanım PIV anahtarı</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">PIV yuvası</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A, Kimlik Doğrulama anlamına gelir. Diğer yuvalar 9C, 9D, 9E ve 82–95 (onaltılık) şeklindedir.</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">Herkese açık anahtarı oku.</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">%1$s ile imzala</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">%1$s adresine SSH ile giriş yap</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">YubiKey PIV PIN\'i</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">Devam et</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">YubiKey cihazınızı takın veya NFC okuyucuya yaklaştırın. USB üzerinden yanıp sönüyorsa, cihaza dokunun.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">NFC özelliği devre dışı. YubiKey\'inizi NFC üzerinden kullanmak için bu özelliği etkinleştirin.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">NFC ayarları</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">YubiKey\'e erişim burada mümkün değil.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">6 ila 8 bayt uzunluğunda bir PIV PIN\'i girin.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">Yanlış PIV PIN\'i. Kalan deneme sayısı: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">YubiKey PIV PIN\'i engellendi.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">Bu anahtarı kullanmak için PIV PIN\'inizi girin.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">YubiKey zamanında yanıt vermedi.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">Bu YubiKey, PIV anahtarlarının ayrıntılarını bildiremiyor. ConnectBot için YubiKey aygıt yazılımının 5.3 veya daha yeni bir sürümü gerekir.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">Bu yuvanın içerisindeki anahtar %1$s türünde ve ConnectBot bu anahtarı SSH için kullanamıyor. Desteklenen anahtar türleri şunlardır: EC P-256, EC P-384, RSA 2048, 3072 ve 4096, ve Ed25519.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">Seçilen PIV yuvası boş.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">Bu PIV yuvası, kaydedilmiş SSH anahtarıyla eşleşmiyor. Kayıtlı YubiKey\'i bağlayın.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">PIV yuvası kullanılamadı. PIV\'nin etkinleştirildiğinden, yuvada bir anahtar bulunduğundan ve gerekli tüm dokunmatik işlemlerin onaylandığından emin olun.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Terminal erişilebilirlik kontrollerini göster.</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Terminalin altında, çıktıları incelemek, arama yapmak ve komutlar oluşturmak için düğmeleri göster.</string>
 </resources>

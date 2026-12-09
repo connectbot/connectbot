@@ -1101,4 +1101,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">Zavrieť</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d bajtov</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">Prenos sa ruší…</string>
+  <string name="settings_search" tools:machine_translated="true">Vyhľadávanie v nastaveniach</string>
+  <string name="settings_search_close" tools:machine_translated="true">Zavrieť vyhľadávanie</string>
+  <string name="settings_search_clear" tools:machine_translated="true">Vymazať vyhľadávanie</string>
+  <string name="settings_search_previous" tools:machine_translated="true">Predchádzajúca zhoda</string>
+  <string name="settings_search_next" tools:machine_translated="true">Ďalšia zhoda.</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">Nenájdené žiadne výsledky.</string>
+  <string name="settings_search_position" tools:machine_translated="true">Výsledok %1$d z %2$d</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">PQ hybridný</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">Zastaralé</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">Overujem podporu pre generovanie kľúčov…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">Na tomto zariadení nie sú dostupné hybridné kľúče.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">Ak sú k dispozícii, odporúča sa používať hybridné kľúče odolné voči kvantovým útokom.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">Odporúčame nepoužívať ECDSA P-256. Ak potrebujete použiť ECDSA, vyberte si P-384 alebo vyšší.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">Odporúčame nepoužívať RSA kľúče, ktoré majú menej ako %1$d bitov.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">Nepodarilo sa vygenerovať kľúč.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">Písma</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">Vyberte písmo a jeho hrúbku pre terminál v nastaveniach profilu.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">Zvýšiť hlasitosť</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">Znížiť hlasitosť</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">Hlasitosť v systéme Android</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">Tlačidlá na ovládanie hlasitosti</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">V nastaveniach v časti Klávesnica môžete tlačidlám hlasitosti priradiť akcie terminálu. Napríklad tlačidlu „Zvýšiť hlasitosť“ priraďte Ctrl a tlačidlu „Znížiť hlasitosť“ Tab.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">Nechajte YubiKey PIV pripojený aj po použití.</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">Vôbec nie (požiadať o PIN pri každom prihlásení)</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 minúta</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 minút</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 minút</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 hodina</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">Písmo: %1$s, veľkosť %2$d bodov, hrúbka %3$s.</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">Požadujem overenie bezpečnostného kľúča FIDO2 pre kľúč „%1$s“.</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">Výstupný kód servera Mosh: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">Hardvérový kľúč FIDO2</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">Nové algoritmy SSH</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">Vaše vlastné zásady vylučujú tieto nové algoritmy, ktoré sú predvolene povolené.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">Skontrolujte %1$s.</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">Kryptografické zásady SSH</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">Použite globálne nastavenie.</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">Používa sa globálna zásada (%1$s).</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">Nepodarilo sa uložiť túto kryptografickú zásadu. Skontrolujte nastavené algoritmy a minimálne veľkosti kľúčov.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">Hrúbka písma</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">Štandardné</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">Stredné</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">Polotučné</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">Tučné</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">Nastavuje predvolenú hrúbku písma v termináli.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">Veľkosť %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">Veľkosť písma %1$d; %2$d stĺpcov a %3$d riadkov.</string>
+  <string name="console_font_size_current" tools:machine_translated="true">Veľkosť %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">Veľkosť písma: %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">Platí iba pre aktuálne prihlásenie · uložiť pre hostiteľov, ktorí používajú daný profil.</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">Platí iba pre aktuálnu reláciu; profil je momentálne nedostupný.</string>
+  <string name="console_font_size_save" tools:machine_translated="true">Uložiť</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">Uložiť veľkosť písma do profilu; ovplyvní to všetky hostiteľské systémy, ktoré ho používajú.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">Nepodarilo sa uložiť veľkosť písma do profilu.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">Pripojte bezpečnostný kľúč.</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">Ak sa chcete overiť pomocou kľúča „%1$s“, pripojte bezpečnostný kľúč cez USB alebo ho priložte k zadnej strane zariadenia (NFC).</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">PIN kód bezpečnostného kľúča</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">Ak sa chcete overiť pomocou kľúča „%1$s“, zadajte PIN bezpečnostného kľúča.</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">Zadajte PIN kód pre váš bezpečnostný kľúč (%1$d pokusov zostáva).</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">PIN kód bezpečnostného kľúča</string>
+  <string name="fido2_cancel" tools:machine_translated="true">Zrušiť</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">Bezpečnostný kľúč FIDO2</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">Importovať zo zabezpečovacieho kľúča</string>
+  <string name="fido2_import_title" tools:machine_translated="true">Importovať bezpečnostný kľúč</string>
+  <string name="fido2_scanning" tools:machine_translated="true">Prebieha vyhľadávanie údajov pre prihlásenie pomocou SSH…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">Čakám na pripojenie bezpečnostného kľúča…</string>
+  <string name="fido2_connected" tools:machine_translated="true">Bezpečnostný kľúč pripojený.</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">Nenašli sa žiadne údaje pre SSH na bezpečnostnom kľúči.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">Používateľ: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">Importovať</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">Priložte a podržte bezpečnostný kľúč.</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">Pridržte telefón pri bezpečnostnom kľúči, kým sa operácia neskončí.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">Priložte a podržte bezpečnostný kľúč.</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">Priložte bezpečnostný kľúč NFC a podržte ho, kým sa proces podpisu nedokončí.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">Spôsob pripojenia</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">Vyberte spôsob pripojenia.</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">Vyberte spôsob, akým pripojíte svoj bezpečnostný kľúč.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">Pripojte svoj USB bezpečnostný kľúč.</string>
+  <string name="fido2_continue" tools:machine_translated="true">Pokračovať</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">Spojenie so bezpečnostným kľúčom sa prerušilo. Odstráňte kľúč, potom ho položte na telefón a podržte, kým sa proces podpisu nedokončí.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">Overenie zlyhalo.</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">USB bezpečnostný kľúč nie je dostupný. Pripojte ho znova, povoľte prístup cez USB a skúste to znova.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">Pridať YubiKey PIV</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV (slot %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">Slot YubiKey PIV %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">Hardvérový kľúč YubiKey PIV</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">Slot PIV</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A označuje overovanie. Ďalšie sloty sú 9C, 9D, 9E a 82 až 95 (v hexadecimálnej sústave).</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">Prečítajte verejný kľúč.</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">Podpísať kľúčom %1$s</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">Prihlásenie cez SSH na %1$s</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">PIN kód pre YubiKey PIV</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">Pokračovať</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">Pripojte YubiKey cez USB alebo ho priložte k čítačke NFC. Ak pri pripojení cez USB bliká, dotknite sa ho.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">Funkcia NFC je vypnutá. Zapnite ju, aby ste mohli používať svoj YubiKey cez NFC.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">Nastavenia NFC</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">Prístup k zariadeniu YubiKey tu nie je možný.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">Zadajte PIN kód PIV s dĺžkou 6 až 8 bajtov.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">Nesprávny PIN kód PIV. Počet zostávajúcich pokusov: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">PIN kód pre YubiKey PIV je zablokovaný.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">Na používanie tohto kľúča zadajte PIN kód aplikácie PIV.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">YubiKey neodpovedal včas.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">Táto YubiKey nedokáže poskytnúť podrobné informácie o svojich PIV kľúčoch. ConnectBot vyžaduje firmvér verzie 5.3 alebo novšej.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">Kľúč v tomto slote je typu %1$s, ktorý ConnectBot nemôže použiť pre SSH. Podporované typy sú EC P-256, EC P-384, RSA 2048, 3072 a 4096 a Ed25519.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">V tomto slote PIV sa nenachádza žiadny kľúč.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">Tento slot PIV sa nezhoduje s uloženým kľúčom SSH. Pripojte registrovaný YubiKey.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">Slot PIV sa nepodarilo použiť. Skontrolujte, či je PIV povolené a či je v slote uložený kľúč. Ak sa zobrazila výzva na dotyk, dotknite sa kľúča YubiKey.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Zobraziť ovládacie prvky pre prístupnosť terminálu.</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Zobrazte tlačidlá pod terminálom, aby ste mohli prezerať výstup, vyhľadávať a vytvárať príkazy.</string>
 </resources>

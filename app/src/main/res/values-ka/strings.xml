@@ -1093,4 +1093,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">უარყოფა</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d ბაიტი</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">ტრანსფერის გაუქმება…</string>
+  <string name="settings_search" tools:machine_translated="true">პარამეტრების ძიება</string>
+  <string name="settings_search_close" tools:machine_translated="true">ძიების დახურვა</string>
+  <string name="settings_search_clear" tools:machine_translated="true">ძიების გაწმენდა</string>
+  <string name="settings_search_previous" tools:machine_translated="true">წინა შესატყვისი</string>
+  <string name="settings_search_next" tools:machine_translated="true">შემდეგი შესატყვისი</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">შესაბამისი შედეგები არ მოიძებნა.</string>
+  <string name="settings_search_position" tools:machine_translated="true">დამთხვევა %1$d სულ %2$d-დან</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">პოსტ-კვანტური ჰიბრიდული</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">მოძველებული</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">მიმდინარეობს SSH გასაღების გენერაციის მხარდაჭერის შემოწმება…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">ამ მოწყობილობაზე ჰიბრიდული გასაღების გამოყენება შეუძლებელია.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">თუ შესაძლებელია, რეკომენდებულია პოსტ-კვანტური ჰიბრიდული გასაღების გამოყენება.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">ECDSA P-256-ის გამოყენება არ არის რეკომენდებული. თუ ECDSA-ს გამოყენება გსურთ, აირჩიეთ P-384 ან უფრო მაღალი ვარიანტი.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">RSA გასაღების გამოყენება, რომელთა სიგრძე %1$d ბიტზე ნაკლებია, არ არის რეკომენდებული.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">გასაღების შექმნა ვერ მოხერხდა.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">შრიფტები</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">პროფილის პარამეტრებში აირჩიეთ ტერმინალის შრიფტი და მისი სისქე.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">ხმის აწევა</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">ხმის დაწევა</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">Android-ის ხმის დაყენება</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">ხმის დაყენების ღილაკები</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">პარამეტრების კლავიატურის განყოფილებაში ხმის ღილაკებს ტერმინალის მოქმედებები მიანიჭეთ. მაგალითად, ხმის აწევის ღილაკს მიანიჭეთ Ctrl, ხოლო ხმის დაწევის ღილაკს — Tab.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">გამოყენების შემდეგ, YubiKey PIV მოწყობილობა დატოვეთ შეერთებულ მდგომარეობაში.</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">ვერა (თითოეული ავტორიზაციის დროს PIN-კოდი ითხოვება).</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 წუთი</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 წუთი</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 წუთი</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 საათი</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">შრიფტი: %1$s, ზომა: %2$d პუნქტი, სტილი: %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">ვთხოვთ FIDO2 დაცვის გასაღების ავტორიზაციას გასაღების \'%1$s\'-თვის.</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">Mosh სერვერის გამოსვლის კოდი: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">FIDO2-ის აპარატურული გასაღები</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">ახალი SSH ალგორითმები</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">თქვენი მორგებული პოლიტიკები გამორიცხავს ამ ახალ ალგორითმებს, რომლებსაც სტანდარტულად ჩართული ფუნქცია აქტივრებს.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">%1$s-ის განხილვა</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">SSH კრიპტოგრაფიული პოლიტიკა</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">გლობალური პარამეტრის გამოყენება</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">გამოიყენება გლობალური პოლიტიკა (%1$s).</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">ვერ შეინახებოდა ეს კრიპტოგრაფიული პოლიტიკა. გადაამოწმეთ, სწორად არის თუ არა არჩეული ალგორითმები და მინიმალური გასაღების ზომები.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">შრიფტის სისქე</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">სტანდარტული</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">საშუალო</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">ნახევრად მსხვილი</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">მუქი</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">ადგენს ტერმინალის ტექსტის ნაგულისხმევ სისქეს.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">ზომა %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">შრიფტის ზომა %1$d; %2$d სვეტი და %3$d სტრიქი.</string>
+  <string name="console_font_size_current" tools:machine_translated="true">ზომა %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">შრიფტის ზომა: %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">მხოლოდ ამ სესიისთვის · შენახვა პროფილის პარამეტრების მქონე ჰოსტებისთვის</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">მხოლოდ ამ სესიისთვის; პროფილი დროებით არ არის ხელმისაწვდომი.</string>
+  <string name="console_font_size_save" tools:machine_translated="true">შენახვა</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">შრიფტის ზომის პროფილში შენახვა. ცვლილება შეეხება ყველა ჰოსტს, რომელიც ამ პროფილს იყენებს.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">პროფილში შრიფტის ზომის შენახვა ვერ მოხერხდა.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">დააკავშირეთ თქვენი უსაფრთხოების გასაღები.</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">„%1$s“ გასაღებით ავთენტიფიკაციისთვის უსაფრთხოების გასაღები USB-ით შეაერთეთ ან მოწყობილობის უკანა მხარეს მიადეთ (NFC).</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">უსაფრთხოების გასაღების PIN-კოდი</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">„%1$s“ გასაღებით ავთენტიფიკაციისთვის შეიყვანეთ უსაფრთხოების გასაღების PIN-კოდი.</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">შეიყვანეთ თქვენი უსაფრთხოების გასაღების PIN-კოდი (%1$d მცდელობა დარჩა).</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">უსაფრთხოების გასაღების PIN-კოდი</string>
+  <string name="fido2_cancel" tools:machine_translated="true">გაუქმება</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">FIDO2 დაცვის გასაღები</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">იმპორტირება დაცვის გასაღებიდან</string>
+  <string name="fido2_import_title" tools:machine_translated="true">უსაფრთხოების გასაღების იმპორტი</string>
+  <string name="fido2_scanning" tools:machine_translated="true">მიმდინარეობს SSH-ის ავტორიზაციის მონაცემების ძიება…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">დაიცადეთ, სანამ FIDO2 მოწყობილობა დაუკავშირდება…</string>
+  <string name="fido2_connected" tools:machine_translated="true">უსაფრთხოების გასაღები დაუკავშირდა</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">უსაფრთხოების გასაღებზე SSH-ის ავთენტიფიკაციის მონაცემები ვერ მოიძებნა.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">მომხმარებელი: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">იმპორტი</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">მიადეთ უსაფრთხოების გასაღები ტელეფონს და გააჩერეთ</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">ოპერაციის დასრულებამდე ტელეფონი უსაფრთხოების გასაღებთან ახლოს გააჩერეთ.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">გააჩერეთ უსაფრთხოების გასაღები ტელეფონთან</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">მიადეთ NFC უსაფრთხოების გასაღები ტელეფონს და გააჩერეთ ხელმოწერის დასრულებამდე.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">დაკავშირების მეთოდი</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC (Near Field Communication)</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">აირჩიეთ კავშირის მეთოდი.</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">აირჩიეთ, როგორ დაუკავშირებთ თქვენს უსაფრთხოების გასაღებს.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">დააკავშირეთ თქვენი USB-უსაფრთხოების გასაღები.</string>
+  <string name="fido2_continue" tools:machine_translated="true">გაგრძელება</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">დაკავშირება უსაფრთხოების გასაღებთან გაწყდა. მოაცილეთ გასაღები, შემდეგ კვლავ მიაწებეთ ტელეფონს და შეინარჩუნეთ, სანამ ხელმოწერის პროცესი არ დასრულდება.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">ავტორიზაცია წარუმატებელი აღმოჩნდა</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">USB-უსაფრთხოების გასაღები არ არის ხელმისაწვდომი. ხელახლა დააკავშირეთ, გაააქტივეთ USB-ზე წვდომა და სცადეთ ხელახლა.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">დამატება: YubiKey PIV</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV (სლოტი %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">YubiKey PIV სლოტი %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">YubiKey PIV-ის ფიზიკური გასაღები.</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">PIV სლოტი</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A ავთენტიფიკაციის სლოტია. სხვა სლოტებია 9C, 9D, 9E და 82–95 (თექვსმეტობით სისტემაში).</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">საჯარო გასაღების წაკითხვა</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">ხელმოწერა გასაღებით %1$s</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">SSH-ით შესვლა %1$s-ში</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">YubiKey PIV-ის PIN-კოდი</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">გაგრძელება</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">შეაერთეთ YubiKey ან მიიტანეთ NFC-სკანერთან. თუ USB-პორტზე მიერთებისას ინდიკატორი ციმციმებს, შეხეთ YubiKey.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">NFC ფუნქცია გამორთულია. ჩართეთ, რათა გამოიყენოთ YubiKey NFC-ის საშუალებით.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">NFC პარამეტრები</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">YubiKey-ს გამოყენება ამჟამად შეუძლებელია.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">შეიყვანეთ PIV PIN, რომლის სიგრძე 6-დან 8 ბაითამდე უნდა იყოს.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">არასწორი PIV PIN-კოდი. დარჩენილი მცდელობების რაოდენობა: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">YubiKey PIV-ის PIN-კოდი დაბლოკილია.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">ამ გასაღების გამოყენებისთვის შეიყვანეთ PIV-ის PIN-კოდი.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">YubiKey-მ დროულად არ გაგზავნა პასუხი.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">ეს YubiKey ვერ აწვდის ინფორმაციას თავისი PIV გასაღებების შესახებ. ConnectBot-ისთვის საჭიროა YubiKey-ის მიკროპროგრამის ვერსია 5.3 ან უფრო ახალი.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">ამ სლოტში არსებული გასაღები არის %1$s, რომელსაც ConnectBot ვერ გამოიყენებს SSH-თვის. მხარდაჭერილია EC P-256, EC P-384, RSA 2048, 3072 და 4096, ასევე Ed25519.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">შერჩეული PIV სლოტი ცარიელია.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">ეს PIV სლოტი არ შეესაბამება შენახულ SSH გასაღებს. დააკავშირეთ რეგისტრირებული YubiKey.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">PIV-ს სლოტი ვერ გამოიყენა. გადაამოწმეთ, რომ PIV ჩართულია, სლოტში არის გასაღები და ყველა საჭირო შეხება დადასტურებულია.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">ტერმინალის სპეციალური შესაძლებლობების მართვის ღილაკების ჩვენება</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">გამოიტანეთ ღილაკები ტერმინალის ქვემოთ, რათა შეძლოთ შედეგის ნახვა, ძიება და ბრძანებების შედგენა.</string>
 </resources>
