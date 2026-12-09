@@ -9,7 +9,7 @@ on:
 jobs:
   verify:
     name: Checks and unit tests
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     permissions:
       contents: write
       pull-requests: write
@@ -26,7 +26,7 @@ jobs:
         uses: gradle/actions/wrapper-validation@v6.4.1
 
       - name: Set up JDK
-        uses: actions/setup-java@v6.2.0
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -101,7 +101,7 @@ jobs:
 
   release:
     name: Release ${{ matrix.flavor }}
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     permissions:
       contents: read
     strategy:
@@ -124,7 +124,7 @@ jobs:
         uses: gradle/actions/wrapper-validation@v6.4.1
 
       - name: Set up JDK
-        uses: actions/setup-java@v6.2.0
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -213,7 +213,7 @@ jobs:
 
       - name: Record release metadata
         if: ${{ github.event_name == 'push' }}
-        uses: kruton/bathysign/bathysign@v0.2.3
+        uses: kruton/bathysign/bathysign@v0.2.5
         with:
           command: build-info
           out: support
@@ -236,7 +236,7 @@ jobs:
     strategy:
       matrix:
         flavor: [oss, google]
-    uses: kruton/bathysign/.github/workflows/bathysign-attest.yml@v0.2.3
+    uses: kruton/bathysign/.github/workflows/bathysign-attest.yml@v0.2.5
     permissions:
       contents: read
       actions: read
@@ -247,7 +247,7 @@ jobs:
 
   instrumentation:
     name: Instrumentation ${{ matrix.flavor }}
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     permissions:
       contents: read
     strategy:
@@ -269,7 +269,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up JDK
-        uses: actions/setup-java@v6.2.0
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -303,6 +303,7 @@ jobs:
           api-level: 29
           target: default
           arch: x86_64
+          profile: Nexus 6
           disk-size: 2G
           script: bash .github/scripts/run_instrumentation_tests.sh "$FLAVOR_TASK"
 
@@ -316,6 +317,11 @@ jobs:
           free -h > "$diagnostics/host-memory.txt" 2>&1 || true
           ps -eo pid,ppid,rss,comm --sort=-rss > "$diagnostics/host-processes.txt" 2>&1 || true
           timeout --kill-after=5s 10s sudo -n dmesg --ctime > "$diagnostics/host-kernel.txt" 2>&1 || true
+          # Native emulator crash reports remain available after adb disappears.
+          shopt -s nullglob
+          for crash in /tmp/android-*/emu-crash-*; do
+            cp -a "$crash" "$diagnostics/" || true
+          done
 
       - name: Store instrumentation test results
         if: always()
@@ -366,19 +372,47 @@ jobs:
 
   analysis-inputs:
     name: Assemble isolated analysis inputs
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     needs: [verify, instrumentation]
     permissions:
       actions: read
       contents: read
     steps:
+      - name: Select SonarQube inputs
+        id: inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A partial rerun can reuse successful jobs from earlier attempts of this run.
+          ids=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -er '
+            [.[] | .artifacts[] | select(.expired == false)] as $artifacts |
+            ["sonar-verify", "sonar-instrumentation-oss", "sonar-instrumentation-google"] |
+            map(. as $prefix |
+              [$artifacts[] | .id as $id |
+                .name | capture("^" + $prefix + "-(?<attempt>[0-9]+)$") |
+                {id: $id, attempt: (.attempt | tonumber)}] |
+              max_by(.attempt) |
+              if . == null then error("Missing artifact for " + $prefix) else .id end
+            ) | join(",")')
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+
       # Only data crosses into the authenticated workflow; never execute these inputs.
       - name: Download SonarQube inputs
         uses: actions/download-artifact@v8.0.2
         with:
-          pattern: sonar-*-${{ github.run_attempt }}
+          artifact-ids: ${{ steps.inputs.outputs.ids }}
+          github-token: ${{ github.token }}
           merge-multiple: true
           path: sonar-inputs
+
+      - name: Verify assembled coverage reports
+        run: |
+          for report in kover/{ctap2,reportOssDebug,reportGoogleDebug}.xml androidTest/{oss,google}/report.xml; do
+            if [[ ! -s "sonar-inputs/reports/$report" ]]; then
+              echo "::error::Missing or empty SonarQube report: $report"
+              exit 1
+            fi
+          done
 
       - name: Store isolated analysis inputs
         uses: actions/upload-artifact@v7.0.2
@@ -390,7 +424,7 @@ jobs:
 
   uuid-migration-min-sdk:
     name: UUID migration API 24
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     permissions:
       contents: read
     steps:
@@ -402,7 +436,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up JDK
-        uses: actions/setup-java@v6.2.0
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: 'zulu'
           java-version: '17'

@@ -26,9 +26,22 @@ class MoshServerCommandTest {
     fun defaultServerAdvertises256Colors() {
         assertEquals(
             "sh -c '[ -n \"\$SSH_CONNECTION\" ] && printf \"\\nMOSH SSH_CONNECTION %s\\n\" \"\$SSH_CONNECTION\"; " +
-                "exec env LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 MOSH_SERVER_NETWORK_TMOUT=\${MOSH_SERVER_NETWORK_TMOUT:-604800} mosh-server new -c 256'",
+                "exec env MOSH_SERVER_NETWORK_TMOUT=\"\${MOSH_SERVER_NETWORK_TMOUT:-604800}\" mosh-server new -c 256 -l LANG=en_US.UTF-8'",
             Mosh().buildMoshServerCommand(Host()),
         )
+    }
+
+    @Test
+    fun blankLocaleUsesSameFallbackAsDefault() {
+        val mosh = Mosh()
+        assertEquals(mosh.buildMoshServerCommand(Host()), mosh.buildMoshServerCommand(Host(locale = " ")))
+    }
+
+    @Test
+    fun explicitUsEnglishOverridesRemoteLocale() {
+        val command = Mosh().buildMoshServerCommand(Host(locale = "en_US.UTF-8"))
+        assertEquals(false, command.contains(" -l "))
+        org.junit.Assert.assertTrue(command.contains("LC_ALL="))
     }
 
     @Test
@@ -37,9 +50,22 @@ class MoshServerCommandTest {
             Host(moshServer = "/usr/local/bin/mosh-server", moshPort = 60042, locale = "de_DE.UTF-8"),
         )
         assertEquals(
-            "exec env LANG=de_DE.UTF-8 LC_ALL=de_DE.UTF-8 MOSH_SERVER_NETWORK_TMOUT=\${MOSH_SERVER_NETWORK_TMOUT:-604800} /usr/local/bin/mosh-server new -c 256 -p 60042'",
+            "exec env LANG='\\''de_DE.UTF-8'\\'' LC_ALL='\\''de_DE.UTF-8'\\'' MOSH_SERVER_NETWORK_TMOUT=\"\${MOSH_SERVER_NETWORK_TMOUT:-604800}\" /usr/local/bin/mosh-server new -c 256 -p 60042'",
             command.substringAfter("; "),
         )
+    }
+
+    @Test
+    fun customLocaleIsPassedAsOneShellWord() {
+        val locale = "de_DE.UTF-8' with spaces"
+        val command = Mosh().buildMoshServerCommand(
+            Host(locale = locale, moshServer = "sh -c 'printf %s \"\$LC_ALL\"' --"),
+        )
+        val builder = ProcessBuilder("sh", "-c", command)
+        builder.environment().remove("SSH_CONNECTION")
+        val process = builder.start()
+        assertEquals(locale, process.inputStream.bufferedReader().readText())
+        assertEquals(0, process.waitFor())
     }
 
     @Test
@@ -52,14 +78,11 @@ class MoshServerCommandTest {
 
     @Test
     fun defaultTimeoutPreservesRemoteSetting() {
-        val command = Mosh().buildMoshServerCommand(Host())
-        for ((remote, expected) in listOf(null to "604800", "" to "604800", "0" to "0", "86400" to "86400")) {
-            val builder = ProcessBuilder("sh", "-c", command.removePrefix("sh -c '").removeSuffix("'"))
-            builder.environment().remove("MOSH_SERVER_NETWORK_TMOUT")
-            if (remote != null) builder.environment()["MOSH_SERVER_NETWORK_TMOUT"] = remote
-            // Replace the actual server with a command that prints the expanded environment.
-            val script = builder.command()[2].substringBefore("mosh-server new") + "sh -c 'printf %s \"\$MOSH_SERVER_NETWORK_TMOUT\"'"
-            builder.command("sh", "-c", script)
+        val command = Mosh().buildMoshServerCommand(Host(moshServer = "sh -c 'printf %s \"\$MOSH_SERVER_NETWORK_TMOUT\"' --"))
+        for (remote in listOf(null, "", "0", "86400", "two words *")) {
+            val expected = remote.orEmpty().ifEmpty { "604800" }
+            val builder = ProcessBuilder("sh", "-c", command)
+            if (remote == null) builder.environment().remove("MOSH_SERVER_NETWORK_TMOUT") else builder.environment()["MOSH_SERVER_NETWORK_TMOUT"] = remote
             builder.environment().remove("SSH_CONNECTION")
             val process = builder.start()
             assertEquals(expected, process.inputStream.bufferedReader().readText())

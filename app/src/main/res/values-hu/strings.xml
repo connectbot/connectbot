@@ -758,7 +758,7 @@
   <string name="connection_info_ssh_port" tools:machine_translated="true">SSH port</string>
   <string name="connection_info_username" tools:machine_translated="true">Felhasználónév</string>
   <string name="connection_info_status" tools:machine_translated="true">Állapot</string>
-  <string name="connection_info_connecting" tools:machine_translated="true">Csatlakozás folyamatban...</string>
+  <string name="connection_info_connecting" tools:machine_translated="true">Csatlakozás folyamatban…</string>
   <string name="connection_info_connected" tools:machine_translated="true">Csatlakoztatva</string>
   <string name="connection_info_disconnected" tools:machine_translated="true">Kapcsolat bontva.</string>
   <string name="connection_info_local_address" tools:machine_translated="true">Helyi cím</string>
@@ -1093,4 +1093,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">Elvetés</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d bájt</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">A fájlátvitel megszakítása…</string>
+  <string name="settings_search" tools:machine_translated="true">Beállítások keresése</string>
+  <string name="settings_search_close" tools:machine_translated="true">A keresés bezárása</string>
+  <string name="settings_search_clear" tools:machine_translated="true">Keresőmező törlése</string>
+  <string name="settings_search_previous" tools:machine_translated="true">Előző egyezés</string>
+  <string name="settings_search_next" tools:machine_translated="true">Következő egyező beállítás</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">Nincs találat.</string>
+  <string name="settings_search_position" tools:machine_translated="true">%1$d. találat (összesen %2$d)</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">Posztkvantumos hibrid</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">Elavult</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">Az SSH-kulcsok generálásának támogatásának ellenőrzése…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">A hibrid kulcsok nem állnak rendelkezésre ezen az eszközön.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">Ha elérhető, javasoljuk a kvantum-rezisztens hibrid kulcsok használatát.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">Az ECDSA P-256 használata nem ajánlott. Ha ECDSA-ra van szüksége, válassza a P-384 görbét vagy egy nagyobb görbét.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">Nem ajánlott %1$d bitnél rövidebb RSA kulcsokat használni.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">A kulcs létrehozása sikertelen volt.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">Betűtípusok</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">Válassza ki a terminálban használandó betűtípust és annak vastagságát a profilbeállításokban.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">Hangerő növelése</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">Hangerő csökkentése</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">Android hangerő</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">Hangszabályzó gombok</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">A beállítások Billentyűzet részében terminálműveleteket rendelhet a hangerőgombokhoz. Például a hangerőnövelő gombhoz a Ctrl, a hangerőcsökkentőhöz a Tab billentyűt rendelheti.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">Tartsa a YubiKey PIV-t csatlakoztatva használat után.</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">Egyáltalán nem (minden bejelentkezéskor kérje a PIN-kódot)</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 perc</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 perc</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 perc</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 óra</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">Betűtípus: %1$s, méret: %2$d pont, vastagság: %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">A \'%1$s\' nevű biztonsági kulcs FIDO2 hitelesítését kérjük.</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">A távoli Mosh-szerver parancsának visszatérési kódja: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">FIDO2 hardveres kulcs</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">Új SSH-algoritmusok</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">Az egyéni szabályzatok kizárják ezeket az új algoritmusokat, amelyek az alapértelmezett szabályzatban engedélyezve vannak.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">%1$s áttekintése</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">SSH kriptográfiai szabályzat</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">Használd a globális beállítást.</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">A globális szabályzat (%1$s) érvényes.</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">Nem sikerült menteni ezt a kriptográfiai szabályzatot. Ellenőrizze az algoritmusok kiválasztását és a minimális kulcsméretet.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">Betűvastagság</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">Normál</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">Közepes</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">Félkövér</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">Kövér</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">Beállítja a terminálban megjelenő szöveg alapértelmezett vastagságát.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">Méret: %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">Betűméret: %1$d; %2$d oszlop és %3$d sor</string>
+  <string name="console_font_size_current" tools:machine_translated="true">Méret: %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">Betűméret: %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">Csak az aktuális munkamenetre · mentés a profilhoz tartozó eszközök számára</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">Csak a jelenlegi munkamenet érvényes; a profil jelenleg nem elérhető.</string>
+  <string name="console_font_size_save" tools:machine_translated="true">Mentés</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">Betűméret mentése a profilba. A változás a profilt használó összes kiszolgálóra érvényes.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">Nem sikerült menteni a betűméretet a profilba.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">Csatlakoztassa a biztonsági kulcsot!</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">A(z) „%1$s” kulccsal való hitelesítéshez csatlakoztassa a biztonsági kulcsot USB-n, vagy érintse a készülék hátuljához (NFC).</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">Biztonsági kulcs PIN-kódja</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">A(z) „%1$s” kulccsal való hitelesítéshez adja meg a biztonsági kulcs PIN-kódját.</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">Adja meg a biztonsági kulcsához tartozó PIN-kódot (%1$d megmaradt próbálkozás).</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">Biztonsági kulcs PIN-kódja</string>
+  <string name="fido2_cancel" tools:machine_translated="true">Mégsem</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">FIDO2 biztonsági kulcs</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">Importálás a biztonsági kulcsból</string>
+  <string name="fido2_import_title" tools:machine_translated="true">Biztonsági kulcs importálása</string>
+  <string name="fido2_scanning" tools:machine_translated="true">Az SSH-hitelesítő adatok keresése folyamatban…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">Várakozás a biztonsági kulcs csatlakoztatására…</string>
+  <string name="fido2_connected" tools:machine_translated="true">A biztonsági kulcs csatlakoztatva.</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">Nem található SSH-hitelesítő adat a biztonsági kulcson.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">Felhasználó: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">Importálás</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">Tartsa a biztonsági kulcsát a telefonhoz</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">Tartsa a telefonját a biztonsági kulcshoz, amíg a művelet be nem fejeződik.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">Tartsa a biztonsági kulcsot a telefonhoz</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">Tartsa az NFC-s biztonsági kulcsot a telefonhoz az aláírás befejezéséig.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">Csatlakozási mód</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">Válassza ki a kapcsolat típusát!</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">Válaszd ki, hogyan szeretnéd csatlakoztatni a biztonsági kulcsodat.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">Csatlakoztassa az USB biztonsági kulcsát.</string>
+  <string name="fido2_continue" tools:machine_translated="true">Folytatás</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">A kapcsolat a biztonsági kulccsal megszakadt. Távolítsa el a kulcsot, majd helyezze vissza a telefonhoz, és tartsa ott, amíg az aláírás be nem fejeződik.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">A hitelesítés sikertelen volt.</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">A USB biztonsági kulcs nem érhető el. Csatlakoztassa újra, engedélyezze a USB-hozzáférést, és próbálja meg újra.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">YubiKey PIV hozzáadása</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV (nyílás: %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">YubiKey PIV nyílás: %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">YubiKey PIV hardveres kulcs</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">PIV nyílás</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">A 9A azonosító az autentikációhoz használatos. A többi foglalat azonosítója a következő: 9C, 9D, 9E és 82–95 (hexadecimális formában).</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">Olvassa be a nyilvános kulcsot.</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">Aláírás a következő kulccsal: %1$s</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">SSH-kapcsolat létesítése a %1$s-re.</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">YubiKey PIV PIN-kód</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">Folytatás</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">Csatlakoztassa a YubiKey-t, vagy tartsa a NFC-olvasóhoz. Ha a YubiKey villog az USB-n keresztül, érintse meg.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">Az NFC funkció ki van kapcsolva. Kapcsolja be, hogy NFC-n keresztül használhassa a YubiKey-t.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">NFC-beállítások</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">A YubiKey-hez való hozzáférés jelenleg nem lehetséges.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">Adjon meg egy 6–8 bájt hosszú PIV PIN-kódot.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">Helytelen PIV PIN-kód. Megmaradt próbálkozások száma: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">A YubiKey PIV PIN-kódja letiltásra került.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">Adja meg a PIV-kódját a kulcs használatához.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">A YubiKey nem reagált időben.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">Ez a YubiKey nem tudja lekérdezni és megjeleníteni a PIV-kulcsaihoz tartozó adatokat. A ConnectBot alkalmazáshoz a 5.3-as vagy annál újabb verziójú firmware szükséges.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">A jelen foglalatban található kulcs típusa %1$s, amelyet a ConnectBot nem használhat SSH-hoz. A támogatott kulcsok a következők: EC P-256, EC P-384, RSA 2048, 3072 és 4096, valamint Ed25519.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">Ez a PIV-nyílás üres.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">Ez a PIV-nyílás nem egyezik a mentett SSH-kulccsal. Csatlakoztassa a regisztrált YubiKey-t.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">Nem sikerült használni a PIV-kulcshelyet. Ellenőrizze, hogy a PIV engedélyezve van-e, van-e kulcs a kulcshelyen, és megérintette-e a YubiKey-t, ha a rendszer kérte.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">A terminálhoz tartozó akadálymentesítési vezérlők megjelenítése.</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">A terminál alatt jelenítse meg a gombokat, hogy áttekinthesse a kimenetet, kereshessen, és új parancsokat állíthat össze.</string>
 </resources>

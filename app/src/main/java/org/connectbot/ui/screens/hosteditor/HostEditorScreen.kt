@@ -26,6 +26,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -61,6 +63,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
@@ -111,6 +114,7 @@ fun HostEditorScreen(
     onNavigateToAutomation: (UUID) -> Unit = {},
     viewModel: HostEditorViewModel = hiltViewModel(),
     onNavigateToKnownHosts: (UUID) -> Unit = {},
+    reviewCryptoPolicy: Boolean = false,
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val keyboardDraft by viewModel.keyboardDraft.collectAsState()
@@ -138,6 +142,7 @@ fun HostEditorScreen(
 
     HostEditorScreenContent(
         hostId = uiState.hostId,
+        reviewCryptoPolicy = reviewCryptoPolicy,
         onCryptoChange = viewModel::updateCrypto,
         onResolveCrypto = viewModel::resolveCrypto,
         uiState = uiState,
@@ -229,6 +234,7 @@ fun HostEditorScreenContent(
     onMoshServerChange: (String) -> Unit = {},
     onLocaleChange: (String) -> Unit = {},
     onNavigateToKnownHosts: (UUID) -> Unit = {},
+    reviewCryptoPolicy: Boolean = false,
 ) {
     val coroutineScope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -236,7 +242,16 @@ fun HostEditorScreenContent(
         uiState.error?.let { snackbarHostState.showSnackbar(it, withDismissAction = true) }
     }
     var showProtocolMenu by remember { mutableStateOf(false) }
-    var showAdvancedOptions by rememberSaveable(hostId) { mutableStateOf(false) }
+    var showAdvancedOptions by rememberSaveable(hostId) { mutableStateOf(reviewCryptoPolicy) }
+    var reviewedCryptoPosition by rememberSaveable(hostId) { mutableStateOf(false) }
+    val cryptoPosition = remember { BringIntoViewRequester() }
+    LaunchedEffect(reviewCryptoPolicy, uiState.isLoading, showAdvancedOptions) {
+        if (reviewCryptoPolicy && !uiState.isLoading && showAdvancedOptions && !reviewedCryptoPosition) {
+            withFrameNanos { }
+            cryptoPosition.bringIntoView()
+            reviewedCryptoPosition = true
+        }
+    }
     val protocols = listOf("ssh", "mosh", "telnet", "local")
     val canSave = (uiState.protocol == "local" || uiState.hostname.isNotBlank()) &&
         (uiState.protocol != "mosh" || uiState.isMoshNetworkTimeoutValid)
@@ -554,7 +569,18 @@ fun HostEditorScreenContent(
             // SSH policy and host identity follow the authentication key selection.
             if (showAdvancedOptions && (uiState.protocol == "ssh" || uiState.protocol == "mosh")) {
                 HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
-                CryptoPolicyEditor(uiState.crypto, uiState.algorithmCatalog, uiState.algorithmDefaults, onCryptoChange, onResolveCrypto, uiState.defaultMinimumRsaBits, uiState.defaultMinimumDhBits)
+                Column(Modifier.bringIntoViewRequester(cryptoPosition)) {
+                    CryptoPolicyEditor(
+                        uiState.crypto,
+                        uiState.algorithmCatalog,
+                        uiState.algorithmDefaults,
+                        onCryptoChange,
+                        onResolveCrypto,
+                        uiState.defaultMinimumRsaBits,
+                        uiState.defaultMinimumDhBits,
+                        globalPolicy = uiState.globalCrypto,
+                    )
+                }
                 if (hostId != EntityIds.NONE) {
                     HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
                     Row(

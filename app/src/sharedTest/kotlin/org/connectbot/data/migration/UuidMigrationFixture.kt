@@ -190,7 +190,7 @@ class UuidMigrationFixture(base: Context, private val readSchema: (Int) -> Strin
             DatabaseModule.provideConnectBotDatabase(context)
         } else {
             Room.databaseBuilder(context, ConnectBotDatabase::class.java, DATABASE_NAME)
-                .addMigrations(ConnectBotDatabase.MIGRATION_4_5, ConnectBotDatabase.MIGRATION_10_11, migration).build()
+                .addMigrations(ConnectBotDatabase.MIGRATION_4_5, ConnectBotDatabase.MIGRATION_10_11, migration, ConnectBotDatabase.MIGRATION_19_20).build()
         }
         databases.add(database)
         return database
@@ -246,7 +246,11 @@ class UuidMigrationFixture(base: Context, private val readSchema: (Int) -> Strin
                 val column = field.getString("columnName")
                 if (column !in oldColumns && field.has("defaultValue")) {
                     val raw = field.getString("defaultValue")
-                    val expected = if (field.getString("affinity") == "INTEGER") raw.toLong() else raw.removeSurrounding("'")
+                    val expected = when {
+                        table == "hosts" && column == "locale" -> ""
+                        field.getString("affinity") == "INTEGER" -> raw.toLong()
+                        else -> raw.removeSurrounding("'")
+                    }
                     after.getValue(table).forEach { assertEquals("default $table.$column", expected, it[column]) }
                 }
             }

@@ -145,12 +145,9 @@ data class Host(
     @ColumnInfo(name = "mosh_server")
     val moshServer: String? = null,
 
-    /**
-     * Locale to use for mosh sessions.
-     * Mosh requires locale to be set properly for UTF-8 support.
-     */
+    /** Mosh locale override. A blank value uses the server locale with en_US.UTF-8 as a fallback. */
     @ColumnInfo(name = "locale", defaultValue = "en_US.UTF-8")
-    val locale: String = "en_US.UTF-8",
+    val locale: String = "",
 
     @ColumnInfo(name = "telnet_echo_mode", defaultValue = "'AUTO'")
     val telnetEchoMode: TelnetEchoMode = TelnetEchoMode.AUTO,
@@ -250,7 +247,7 @@ data class Host(
             username: String,
             moshPort: Int = 0,
             moshServer: String? = null,
-            locale: String = "en_US.UTF-8",
+            locale: String = "",
         ): Host = Host(
             id = UUID.randomUUID(),
             nickname = nickname,

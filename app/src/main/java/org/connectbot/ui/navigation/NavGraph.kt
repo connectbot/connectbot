@@ -86,6 +86,14 @@ fun ConnectBotNavHost(
                 HostListScreen(
                     makingShortcut = makingShortcut,
                     onNavigateToConsole = onNavigateToConsole,
+                    onReviewCryptoPolicy = { host ->
+                        val route = if (host == null) {
+                            "${NavDestinations.SETTINGS}?highlight=crypto_policy"
+                        } else {
+                            "${NavDestinations.HOST_EDITOR}?${NavArgs.HOST_ID}=${host.id}&reviewCryptoPolicy=true"
+                        }
+                        navController.navigateSafely(route)
+                    },
                     onSelectShortcut = onSelectShortcut,
                     onNavigateToEditHost = { host ->
                         if (host != null) {
@@ -130,15 +138,20 @@ fun ConnectBotNavHost(
             }
 
             composable(
-                route = "${NavDestinations.HOST_EDITOR}?${NavArgs.HOST_ID}={${NavArgs.HOST_ID}}",
+                route = "${NavDestinations.HOST_EDITOR}?${NavArgs.HOST_ID}={${NavArgs.HOST_ID}}&reviewCryptoPolicy={reviewCryptoPolicy}",
                 arguments = listOf(
                     navArgument(NavArgs.HOST_ID) {
                         type = NavType.StringType
                         defaultValue = ""
                     },
+                    navArgument("reviewCryptoPolicy") {
+                        type = NavType.BoolType
+                        defaultValue = false
+                    },
                 ),
             ) {
                 HostEditorScreen(
+                    reviewCryptoPolicy = it.arguments?.getBoolean("reviewCryptoPolicy") == true,
                     onNavigateBack = { navController.safePopBackStack() },
                     onNavigateToProfile = { profileId ->
                         navController.navigateSafely("${NavDestinations.PROFILE_EDITOR}/$profileId")

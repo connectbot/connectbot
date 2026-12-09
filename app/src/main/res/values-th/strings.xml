@@ -557,9 +557,9 @@
   <string name="console_menu_compose_mode" tools:machine_translated="true">โหมดการพิมพ์ (สำหรับระบบ IME)</string>
   <string name="hostpref_profile_edit" tools:machine_translated="true">แก้ไขโปรไฟล์ที่เลือก</string>
   <string name="terminal_mosh_installing" tools:machine_translated="true">กำลังเตรียมการติดตั้งส่วนประกอบที่รองรับโปรแกรม Mosh…</string>
-  <string name="terminal_mosh_starting" tools:machine_translated="true">กำลังเริ่มต้นการเชื่อมต่อแบบ Mosh...</string>
+  <string name="terminal_mosh_starting" tools:machine_translated="true">กำลังเริ่มต้นการเชื่อมต่อแบบ Mosh…</string>
   <string name="terminal_mosh_install_timeout" tools:machine_translated="true">คำเตือน: การติดตั้งโปรแกรม Mosh ใช้เวลานานเกินไป</string>
-  <string name="terminal_mosh_launching_server" tools:machine_translated="true">กำลังเริ่มการทำงานของโปรแกรม mosh-server บนเครื่องเซิร์ฟเวอร์ระยะไกล...</string>
+  <string name="terminal_mosh_launching_server" tools:machine_translated="true">กำลังเริ่มการทำงานของโปรแกรม mosh-server บนเครื่องเซิร์ฟเวอร์ระยะไกล…</string>
   <string name="terminal_mosh_server_failed" tools:machine_translated="true">ไม่สามารถเริ่มต้นใช้งาน mosh-server บนเครื่องระยะไกลได้</string>
   <string name="terminal_mosh_client_failed" tools:machine_translated="true">ไม่สามารถเริ่มต้นโปรแกรม mosh-client ได้</string>
   <string name="terminal_mosh_connected" tools:machine_translated="true">การเชื่อมต่อแบบ Mosh สำเร็จแล้ว</string>
@@ -567,7 +567,7 @@
   <string name="hostpref_mosh_server_title" tools:machine_translated="true">คำสั่งสำหรับเซิร์ฟเวอร์ Mosh</string>
   <string name="hostpref_mosh_server_summary" tools:machine_translated="true">ระบุเส้นทางหรือคำสั่งสำหรับเซิร์ฟเวอร์ Mosh ที่กำหนดเอง (หากต้องการใช้ค่าเริ่มต้น ให้เว้นว่างไว้)</string>
   <string name="hostpref_mosh_port_title" tools:machine_translated="true">พอร์ต UDP ของ Mosh</string>
-  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">กำหนดพอร์ต UDP ที่แน่นอนสำหรับโปรแกรม mosh (หากตั้งค่าเป็น 0 โปรแกรมจะเลือกพอร์ตโดยอัตโนมัติในช่วง 60000-61000)</string>
+  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">กำหนดพอร์ต UDP ที่แน่นอนสำหรับโปรแกรม mosh (หากตั้งค่าเป็น 0 โปรแกรมจะเลือกพอร์ตโดยอัตโนมัติในช่วง 60000–61000)</string>
   <string name="hostpref_locale_title" tools:machine_translated="true">ภาษาท้องถิ่น</string>
   <string name="hostpref_locale_summary" tools:machine_translated="true">ภาษาที่ใช้สำหรับเซสชันของโปรแกรม Mosh (เช่น en_US.UTF-8)</string>
   <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
@@ -1093,4 +1093,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">ปิด</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d ไบต์</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">กำลังยกเลิกการถ่ายโอนข้อมูล…</string>
+  <string name="settings_search" tools:machine_translated="true">ค้นหาในการตั้งค่า</string>
+  <string name="settings_search_close" tools:machine_translated="true">ปิดการค้นหา</string>
+  <string name="settings_search_clear" tools:machine_translated="true">ล้างการค้นหา</string>
+  <string name="settings_search_previous" tools:machine_translated="true">รายการที่ตรงกันก่อนหน้า</string>
+  <string name="settings_search_next" tools:machine_translated="true">รายการถัดไปที่ตรงกัน</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">ไม่พบผลลัพธ์</string>
+  <string name="settings_search_position" tools:machine_translated="true">ผลลัพธ์ที่ %1$d จาก %2$d</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">แบบผสมผสานที่รองรับระบบรักษาความปลอดภัยหลังยุคควอนตัม</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">เลิกใช้งานแล้ว</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">กำลังตรวจสอบว่าแอปพลิเคชันรองรับการสร้างคีย์ SSH หรือไม่…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">ไม่สามารถสร้างคีย์แบบผสม (ไฮบริด) บนอุปกรณ์นี้ได้</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">หากอุปกรณ์รองรับ ขอแนะนำให้ใช้คีย์แบบผสมที่ต้านทานการโจมตีด้วยคอมพิวเตอร์ควอนตัม</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">ไม่แนะนำให้ใช้ ECDSA P-256 หากจำเป็นต้องใช้ ECDSA ให้เลือกเส้นโค้ง P-384 หรือเส้นโค้งที่ใหญ่กว่า</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">ไม่แนะนำให้ใช้คีย์ RSA ที่มีขนาดสั้นกว่า %1$d บิต</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">ไม่สามารถสร้างคีย์ได้</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">แบบอักษร</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">เลือกแบบอักษรและความหนาของตัวอักษรสำหรับเทอร์มินัลในการตั้งค่าโปรไฟล์</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">เพิ่มระดับเสียง</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">ลดระดับเสียง</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">ระดับเสียงของ Android</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">ปุ่มปรับระดับเสียง</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">ในส่วนของการตั้งค่า ภายใต้เมนูแป้นพิมพ์ ให้กำหนดการทำงานของปุ่มปรับระดับเสียง โดยตัวอย่างเช่น กำหนดให้ปุ่มเพิ่มระดับเสียงทำงานเหมือนปุ่ม Ctrl และปุ่มลดระดับเสียงทำงานเหมือนปุ่ม Tab</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">คงสถานะการเชื่อมต่อของ YubiKey PIV ไว้หลังการใช้งาน</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">ไม่จำเป็น (ให้ระบบสอบถามรหัส PIN ทุกครั้ง)</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 นาที</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 นาที</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 นาที</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 ชั่วโมง</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">ฟอนต์: %1$s ขนาด %2$d พอยต์, %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">กำลังขอการยืนยันตัวตนด้วยคีย์ความปลอดภัย FIDO2 สำหรับคีย์ \'%1$s\'</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">รหัสการออกจากโปรแกรมของเซิร์ฟเวอร์ Mosh คือ %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">อุปกรณ์รักษาความปลอดภัย FIDO2</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">อัลกอริทึม SSH ใหม่</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">นโยบายที่คุณกำหนดเองจะไม่รวมอัลกอริทึมใหม่เหล่านี้ ซึ่งโดยค่าเริ่มต้นระบบจะเปิดใช้งานไว้</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">ตรวจสอบ %1$s</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">นโยบายการเข้ารหัสลับ SSH</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">ใช้การตั้งค่าของแอป</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">ใช้นโยบายของแอป (%1$s)</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">ไม่สามารถบันทึกนโยบายการเข้ารหัสนี้ได้ โปรดตรวจสอบการเลือกอัลกอริทึมและขนาดคีย์ขั้นต่ำ</string>
+  <string name="profile_font_weight" tools:machine_translated="true">ความหนาของตัวอักษร</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">ปกติ</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">ขนาดกลาง</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">ตัวหนาปานกลาง</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">ตัวหนา</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">กำหนดความหนาเริ่มต้นของตัวอักษรในหน้าต่างเทอร์มินัล</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">ขนาด %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">ขนาดตัวอักษร %1$d; จำนวนคอลัมน์ %2$d และจำนวนแถว %3$d</string>
+  <string name="console_font_size_current" tools:machine_translated="true">ขนาด %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">ขนาดตัวอักษร %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">ใช้ได้เฉพาะในเซสชันนี้ · บันทึกเพื่อใช้กับเครื่องที่ใช้โปรไฟล์นี้</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">ใช้ได้เฉพาะในเซสชันนี้เท่านั้น ข้อมูลโปรไฟล์ไม่พร้อมใช้งานชั่วคราว</string>
+  <string name="console_font_size_save" tools:machine_translated="true">บันทึก</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">บันทึกขนาดตัวอักษรไว้ในโปรไฟล์ จะส่งผลต่อเครื่องทั้งหมดที่ใช้โปรไฟล์นี้</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">ไม่สามารถบันทึกขนาดตัวอักษรไปยังโปรไฟล์ได้</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">เชื่อมต่อคีย์ความปลอดภัย</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">เชื่อมต่อคีย์ความปลอดภัยของคุณผ่าน USB หรือแตะที่ด้านหลังของอุปกรณ์ (NFC) เพื่อยืนยันตัวตนกับ \'%1$s\'</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">รหัส PIN ของอุปกรณ์รักษาความปลอดภัย</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">ป้อนรหัส PIN สำหรับคีย์ความปลอดภัยของคุณเพื่อยืนยันตัวตนกับ \'%1$s\'</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">ป้อนรหัส PIN สำหรับอุปกรณ์รักษาความปลอดภัยของคุณ (เหลือจำนวนครั้งที่สามารถลองได้อีก %1$d ครั้ง)</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">รหัส PIN ของอุปกรณ์รักษาความปลอดภัย</string>
+  <string name="fido2_cancel" tools:machine_translated="true">ยกเลิก</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">คีย์ความปลอดภัย FIDO2</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">นำเข้าจากคีย์ความปลอดภัย</string>
+  <string name="fido2_import_title" tools:machine_translated="true">นำเข้าคีย์ความปลอดภัย</string>
+  <string name="fido2_scanning" tools:machine_translated="true">กำลังค้นหาข้อมูลรับรองสำหรับ SSH…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">กำลังรอการเชื่อมต่ออุปกรณ์รักษาความปลอดภัย…</string>
+  <string name="fido2_connected" tools:machine_translated="true">เชื่อมต่อคีย์ความปลอดภัยแล้ว</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">ไม่พบข้อมูลรับรองการใช้งาน SSH บนคีย์ความปลอดภัย</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">ผู้ใช้: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">นำเข้า</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">นำคีย์ความปลอดภัยมาแนบโทรศัพท์ค้างไว้</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">นำโทรศัพท์แนบกับคีย์ความปลอดภัยค้างไว้จนกว่าการทำงานจะเสร็จสิ้น</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">แนบคีย์ความปลอดภัยกับโทรศัพท์ค้างไว้</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">แนบคีย์ความปลอดภัย NFC กับโทรศัพท์ค้างไว้จนกว่าจะลงนามเสร็จ</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">วิธีการเชื่อมต่อ</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">เลือกวิธีการเชื่อมต่อ</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">เลือกวิธีการเชื่อมต่อคีย์ความปลอดภัยของคุณ</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">เชื่อมต่ออุปกรณ์รักษาความปลอดภัย USB ของคุณ</string>
+  <string name="fido2_continue" tools:machine_translated="true">ดำเนินการต่อ</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">การเชื่อมต่อกับคีย์ความปลอดภัยขาดหายไป นำคีย์ออกห่างจากโทรศัพท์ แล้วนำมาแนบอีกครั้งจนกว่าจะลงนามเสร็จ</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">การยืนยันตัวตนล้มเหลว</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">ไม่พบอุปกรณ์รักษาความปลอดภัย USB โปรดเชื่อมต่อใหม่อนุญาตให้เข้าถึง USB และลองใหม่อีกครั้ง</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">เพิ่ม YubiKey PIV</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV (ช่อง %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">ช่อง PIV ของ YubiKey หมายเลข %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">คีย์ฮาร์ดแวร์ PIV ของ YubiKey</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">ช่อง PIV</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A คือช่องสำหรับยืนยันตัวตน ช่องอื่นๆ ได้แก่ 9C, 9D, 9E และ 82–95 (เลขฐานสิบหก)</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">อ่านคีย์สาธารณะ</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">ลงชื่อโดยใช้ %1$s</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">เข้าสู่ระบบ SSH ที่ %1$s</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">รหัส PIN ของ YubiKey PIV</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">ดำเนินการต่อ</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">เสียบ YubiKey หรือแตะ YubiKey กับเครื่องอ่าน NFC หากไฟบน YubiKey กระพริบ ให้แตะที่ YubiKey</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">ปิดใช้งาน NFC แล้ว โปรดเปิดใช้งานเพื่อใช้ YubiKey ผ่าน NFC</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">การตั้งค่า NFC</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">ไม่สามารถเข้าถึง YubiKey ได้ในขณะนี้</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">ป้อนรหัส PIN ของ PIV ที่มีความยาว 6 ถึง 8 ไบต์</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">ใส่รหัส PIN ของ PIV ไม่ถูกต้อง จำนวนครั้งที่เหลือ: %1$d</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">YubiKey PIV ถูกบล็อกการใช้งานรหัส PIN แล้ว</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">กรุณาป้อนรหัส PIN ของ PIV เพื่อใช้คีย์นี้</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">YubiKey ไม่ตอบสนองภายในเวลาที่กำหนด</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">YubiKey รุ่นนี้ไม่สามารถแสดงรายละเอียดเกี่ยวกับคีย์ PIV ได้ ConnectBot ต้องใช้เฟิร์มแวร์เวอร์ชัน 5.3 หรือสูงกว่า</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">คีย์ในช่องนี้คือ %1$s ซึ่ง ConnectBot ไม่สามารถใช้สำหรับการเชื่อมต่อ SSH ได้ คีย์ที่รองรับคือ EC P-256, EC P-384, RSA 2048, 3072 และ 4096 และ Ed25519</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">ช่อง PIV นี้ว่างเปล่า</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">ช่องเสียบ PIV นี้ไม่ตรงกับคีย์ SSH ที่บันทึกไว้ โปรดเชื่อมต่อ YubiKey ที่ลงทะเบียนแล้ว</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">ไม่สามารถใช้งานช่องเสียบ PIV ได้ โปรดตรวจสอบว่าได้เปิดใช้งาน PIV แล้ว มีคีย์อยู่ในช่องเสียบ และมีการยืนยันการสัมผัสตามที่กำหนด</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">แสดงตัวเลือกการเข้าถึงสำหรับเทอร์มินัล</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">แสดงปุ่มด้านล่างหน้าต่างเทอร์มินัล เพื่อใช้ดูผลลัพธ์ ค้นหา และสร้างคำสั่ง</string>
 </resources>

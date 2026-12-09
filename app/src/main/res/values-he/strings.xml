@@ -567,7 +567,7 @@
   <string name="hostpref_mosh_server_title" tools:machine_translated="true">פקודה להגדרת שרת Mosh</string>
   <string name="hostpref_mosh_server_summary" tools:machine_translated="true">נתיב או פקודה מותאמת אישית עבור שרת Mosh (השאירו ריק כדי להשתמש בהגדרות ברירת המחדל).</string>
   <string name="hostpref_mosh_port_title" tools:machine_translated="true">יציאת UDP של Mosh</string>
-  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">יציאת UDP קבועה עבור mosh (0 מציין שימוש בטווח אוטומטי של 60000-61000).</string>
+  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">יציאת UDP קבועה עבור mosh (0 מציין שימוש בטווח אוטומטי של 60000–61000).</string>
   <string name="hostpref_locale_title" tools:machine_translated="true">אזור תרבותי/שפה</string>
   <string name="hostpref_locale_summary" tools:machine_translated="true">הגדרת אזור עבור סשן Mosh (לדוגמה, en_US.UTF-8).</string>
   <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
@@ -1097,4 +1097,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">סגור</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d בתים</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">ביטול ההעברה…</string>
+  <string name="settings_search" tools:machine_translated="true">חיפוש בהגדרות</string>
+  <string name="settings_search_close" tools:machine_translated="true">סגור את החיפוש</string>
+  <string name="settings_search_clear" tools:machine_translated="true">ניקוי שדה החיפוש</string>
+  <string name="settings_search_previous" tools:machine_translated="true">התאמה קודמת</string>
+  <string name="settings_search_next" tools:machine_translated="true">התאמה הבאה</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">לא נמצאו תוצאות.</string>
+  <string name="settings_search_position" tools:machine_translated="true">התאמה: %1$d מתוך %2$d</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">היברידי פוסט-קוונטי</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">מיושן</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">בדיקת תמיכה ביצירת מפתחות…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">לא ניתן ליצור מפתחות היברידיים במכשיר זה.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">מומלץ להשתמש במפתחות היברידיים פוסט-קוונטיים כאשר הם זמינים.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">השימוש ב־ECDSA P-256 אינו מומלץ. אם נדרש ECDSA, בחרו בעקומה P-384 או בעקומה גדולה יותר.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">שימוש במפתחות RSA הקצרים מ-%1$d ביטים אינו מומלץ.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">לא ניתן היה ליצור את המפתח.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">גופנים</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">בחרו את הגופן והעובי של הטקסט במסוף בהגדרות הפרופיל.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">הגברת עוצמת הקול</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">הנמכת עוצמת קול</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">עוצמת קול במערכת אנדרואיד</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">כפתורי עוצמת הקול</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">בהגדרות, תחת \"מקלדת\", הגדירו פעולות עבור כפתורי עוצמת הקול. לדוגמה, הגדירו \"העלאת עוצמת קול\" לפעולה Ctrl ו\"הורדת עוצמת קול\" לפעולה Tab.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">שמור על חיבור ה-YubiKey PIV גם לאחר השימוש.</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">ניתוק מיידי (בקשת PIN בכל פעם)</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">דקה אחת</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 דקות</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 דקות</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">שעה אחת</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">גופן: %1$s, גודל: %2$d נקודות, עובי: %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">נדרש אימות באמצעות מפתח אבטחה FIDO2 עבור המפתח „%1$s”.</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">קוד היציאה של שרת Mosh: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">מפתח חומרה FIDO2</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">אלגוריתמים חדשים של SSH</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">כללי המדיניות המותאמים אישית שלכם אינם כוללים את האלגוריתמים החדשים שמופעלים כברירת מחדל.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">בדוק את %1$s.</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">מדיניות הצפנה של SSH</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">השתמש בהגדרה הגלובלית.</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">המדיניות הגלובלית חלה כאן (%1$s).</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">לא ניתן לשמור את מדיניות ההצפנה הזו. בדוק את האלגוריתמים שנבחרו ואת גודלי המפתח המינימליים.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">משקל הגופן</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">רגיל</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">בינוני</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">מודגש למחצה</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">מודגש</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">קובע את עובי ברירת המחדל של הטקסט במסוף.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">גודל: %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">גודל גופן: %1$d; %2$d עמודות ו-%3$d שורות.</string>
+  <string name="console_font_size_current" tools:machine_translated="true">גודל %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">גודל הגופן: %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">רק עבור סשן זה • שמור עבור המארחים המשתמשים בפרופיל.</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">הפעלה זמנית בלבד; הפרופיל אינו זמין.</string>
+  <string name="console_font_size_save" tools:machine_translated="true">שמור</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">שמור את גודל הגופן בפרופיל; פעולה זו תשפיע על כל המארחים שמשתמשים בו.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">לא ניתן לשמור את גודל הגופן בפרופיל.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">חבר את מפתח האבטחה</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">חברו את מפתח האבטחה שלכם באמצעות USB או הניחו אותו על החלק האחורי של המכשיר שלכם (NFC) כדי לבצע אימות עם \'%1$s\'.</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">קוד PIN למפתח האבטחה</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">הזינו את קוד ה-PIN של מפתח האבטחה כדי לאמת את זהותכם באמצעות המפתח „%1$s”.</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">הזן את קוד ה-PIN עבור מפתח האבטחה שלך (%1$d ניסיונות שנותרו).</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">קוד PIN למפתח האבטחה</string>
+  <string name="fido2_cancel" tools:machine_translated="true">בטל</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">מפתח אבטחה FIDO2</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">ייבוא ממפתח אבטחה</string>
+  <string name="fido2_import_title" tools:machine_translated="true">ייבוא מפתח אבטחה</string>
+  <string name="fido2_scanning" tools:machine_translated="true">סריקה אחר אישורי SSH…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">ממתינים לחיבור מפתח האבטחה…</string>
+  <string name="fido2_connected" tools:machine_translated="true">מפתח האבטחה מחובר.</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">לא נמצאו פרטי זהות SSH במפתח האבטחה.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">משתמש: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">ייבא</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">הצמד והחזק את מפתח האבטחה שלך.</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">הצמידו את הטלפון למפתח האבטחה עד לסיום הפעולה.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">הצמידו את מפתח האבטחה לטלפון</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">הצמידו את מפתח האבטחה שלכם עם NFC והחזיקו אותו עד שהחתימה תושלם.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">שיטת חיבור</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">בחר שיטת חיבור</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">בחרו כיצד תתחברו למפתח האבטחה שלכם.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">חברו את מפתח האבטחה באמצעות USB.</string>
+  <string name="fido2_continue" tools:machine_translated="true">המשך</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">החיבור למפתח האבטחה אבד. הרחיקו אותו מהטלפון, ואז הצמידו אותו שוב עד להשלמת החתימה.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">האימות נכשל.</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">מפתח האבטחה של ה-USB אינו זמין. חברו אותו מחדש, אפשרו גישת USB, ונסו שוב.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">הוסף מפתח PIV של YubiKey.</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV (חריץ %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">חריץ PIV של YubiKey: %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">מפתח חומרה מסוג YubiKey עבור PIV.</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">משבצת PIV</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A מציין אימות. שמות החריצים האחרים הם 9C, 9D, 9E ו-82–95 (בשיטה הקסדצימלית).</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">קריאת המפתח הציבורי</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">חתימה באמצעות %1$s</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">התחברות באמצעות SSH ל-%1$s.</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">קוד PIN של YubiKey PIV</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">המשך</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">חברו את ה-YubiKey שלכם או הניחו אותו על גבי קורא ה-NFC. אם הוא מהבהב כאשר הוא מחובר באמצעות USB, געו במכשיר.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">חיבור ה-NFC כבוי. הפעילו אותו כדי להשתמש ב-YubiKey שלכם באמצעות חיבור NFC.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">הגדרות NFC</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">הגישה ל-YubiKey אינה זמינה כאן.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">הזן קוד PIV באורך של 6 עד 8 בתים.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">קוד PIN שגוי עבור PIV. מספר הניסיונות שנותרו: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">קוד ה-PIN של ה-YubiKey PIV נחסם.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">הזן את קוד ה-PIN של ה-PIV כדי להשתמש במפתח זה.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">ה-YubiKey לא הגיב בזמן.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">מפתח YubiKey זה אינו יכול לספק פרטים על מפתחות ה־PIV שלו. נדרשת גרסת קושחה 5.3 ומעלה לשימוש ב־ConnectBot.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">המפתח בחריץ זה הוא %1$s, ו-ConnectBot אינו יכול להשתמש בו עבור SSH. סוגי המפתחות הנתמכים הם: EC P-256, EC P-384, RSA 2048, 3072 ו-4096, ו-Ed25519.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">חריץ ה-PIV שבחרת ריק.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">חריץ ה-PIV הזה אינו תואם למפתח ה-SSH השמור. חברו את ה-YubiKey הרשום.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">לא ניתן להשתמש בחריץ ה־PIV. ודאו ש־PIV מופעל, שיש מפתח בחריץ ושנגעתם ב־YubiKey אם התבקשתם לעשות זאת.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">הצג את פקדי הנגישות של הטרמינל.</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">הצג כפתורים מתחת למסך הפקודות כדי לעיין בפלט, לבצע חיפוש ולהרכיב פקודות.</string>
 </resources>

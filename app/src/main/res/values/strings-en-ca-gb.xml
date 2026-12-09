@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <!-- Shared spelling for the Canadian and British English overrides. -->
+  <string name="title_eula_en_ca_gb" translatable="false">Licence</string>
+  <string name="title_color_picker_en_ca_gb" translatable="false">"Pick a colour"</string>
+  <string name="hostpref_color_title_en_ca_gb" translatable="false">"Colour category"</string>
+  <string name="color_gray_en_ca_gb" translatable="false">Grey</string>
+  <string name="hostpref_colorscheme_title_en_ca_gb" translatable="false">"Terminal colour scheme"</string>
+  <string name="profile_editor_section_icon_color_en_ca_gb" translatable="false">Icon Colour</string>
+  <string name="profile_editor_section_color_scheme_en_ca_gb" translatable="false">Colour Scheme</string>
+  <string name="profile_bold_as_bright_summary_en_ca_gb" translatable="false" tools:machine_translated="true">Use bright ANSI colours for bold text. Applies to new terminal sessions.</string>
+  <string name="profile_icon_color_none_en_ca_gb" translatable="false" tools:machine_translated="true">None (use host colour)</string>
+  <string name="list_menu_sortcolor_en_ca_gb" translatable="false">"Sort by colour"</string>
+  <string name="title_scheme_manager_en_ca_gb" translatable="false">"Manage Colour Schemes"</string>
+  <string name="dialog_title_new_scheme_en_ca_gb" translatable="false">"New Colour Scheme"</string>
+  <string name="title_palette_editor_en_ca_gb" translatable="false">"Edit Colour Palette"</string>
+  <string name="section_ansi_colors_en_ca_gb" translatable="false">"ANSI Colours (0–15)"</string>
+  <string name="dialog_title_edit_color_en_ca_gb" translatable="false">"Edit Colour %1$d"</string>
+  <string name="dialog_title_reset_all_en_ca_gb" translatable="false">"Reset All Colours?"</string>
+  <string name="dialog_message_reset_all_en_ca_gb" translatable="false">"This will reset all 256 colours to their default values. This action cannot be undone."</string>
+  <string name="label_hex_color_en_ca_gb" translatable="false">"Hex Colour"</string>
+  <string name="menu_manage_colors_en_ca_gb" translatable="false">Manage Colour Schemes</string>
+  <string name="error_color_scheme_load_failed_en_ca_gb" translatable="false">Failed to load colour scheme: %s</string>
+  <string name="colorscheme_default_description_en_ca_gb" translatable="false">Default terminal colours</string>
+  <string name="colorscheme_solarized_dark_description_en_ca_gb" translatable="false">Precision colours for machines and people</string>
+  <string name="colorscheme_nord_description_en_ca_gb" translatable="false">An arctic, north-bluish colour palette</string>
+  <string name="colorscheme_gruvbox_dark_description_en_ca_gb" translatable="false">Retro groove colour scheme</string>
+  <string name="shortcut_icon_color_en_ca_gb" translatable="false">Icon Colour</string>
+  <string name="shortcut_use_host_color_en_ca_gb" translatable="false">Use host colour</string>
+  <string name="keyboard_background_color_en_ca_gb" translatable="false" tools:machine_translated="true">Background colour</string>
+  <string name="keyboard_text_color_en_ca_gb" translatable="false" tools:machine_translated="true">Text colour</string>
+  <string name="keyboard_outline_color_en_ca_gb" translatable="false" tools:machine_translated="true">Outline colour</string>
+  <string name="keyboard_behavior_en_ca_gb" translatable="false" tools:machine_translated="true">Behaviour</string>
+  <string name="keyboard_repeat_default_en_ca_gb" translatable="false" tools:machine_translated="true">Use default repeat behaviour</string>
+  <string name="keyboard_outline_preview_en_ca_gb" translatable="false" tools:machine_translated="true">Colour preview</string>
+</resources>

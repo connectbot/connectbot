@@ -567,7 +567,7 @@
   <string name="hostpref_mosh_server_title" tools:machine_translated="true">Команда за Mosh сървъра</string>
   <string name="hostpref_mosh_server_summary" tools:machine_translated="true">Потребителски път или команда за mosh-сървъра (оставете полето празно, за да се използва стойността по подразбиране).</string>
   <string name="hostpref_mosh_port_title" tools:machine_translated="true">UDP порт на Mosh</string>
-  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">Фиксиран UDP порт за mosh (0 за автоматичен диапазон 60000-61000)</string>
+  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">Фиксиран UDP порт за mosh (0 за автоматичен диапазон 60000–61000)</string>
   <string name="hostpref_locale_title" tools:machine_translated="true">Регионални настройки</string>
   <string name="hostpref_locale_summary" tools:machine_translated="true">Езикова настройка за сесията на Mosh (например, en_US.UTF-8)</string>
   <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
@@ -1093,4 +1093,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">Затвори</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d байта</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">Прекъсване на трансфера…</string>
+  <string name="settings_search" tools:machine_translated="true">Търсене в настройките</string>
+  <string name="settings_search_close" tools:machine_translated="true">Затвори търсенето</string>
+  <string name="settings_search_clear" tools:machine_translated="true">Изчистване на търсенето</string>
+  <string name="settings_search_previous" tools:machine_translated="true">Предишно съвпадение</string>
+  <string name="settings_search_next" tools:machine_translated="true">Следващо съвпадение</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">Не са намерени съвпадения.</string>
+  <string name="settings_search_position" tools:machine_translated="true">Резултат %1$d от %2$d</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">Хибриден ключ, устойчив на квантови атаки.</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">Остарял</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">Проверява се поддръжката за генериране на ключове…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">Хибридните ключове не са достъпни на това устройство.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">Препоръчително е да се използват хибридни ключове, устойчиви на квантови атаки, когато са налични.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">Използването на ECDSA P-256 не се препоръчва. Ако ви трябва ECDSA, изберете P-384 или крива с повече битове.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">Препоръчва се да не се използват RSA ключове с дължина, по-малка от %1$d бита.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">Не успях да генерирам ключа.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">Шрифтове</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">Изберете шрифта и дебелината му за терминала в настройките на профила.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">Увеличаване на звука</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">Намаляване на звука</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">Ниво на звука в Android</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">Бутони за регулиране на звука</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">В настройките за клавиатурата задайте действия на терминала за бутоните за звука. Например задайте Ctrl за бутона за увеличаване на звука и Tab за бутона за намаляване.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">Поддържайте YubiKey PIV свързан след използване.</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">Незабавно прекъсване на връзката (изискване на ПИН при всяко използване)</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 минута</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 минути</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 минути</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 час</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">Шрифт: %1$s, %2$d точки, %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">Извършва се заявка за удостоверяване чрез FIDO2 защитен ключ за ключа „%1$s“.</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">Код за изход на сървъра Mosh: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">Хардуерен ключ FIDO2</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">Нови SSH алгоритми</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">Вашите персонализирани настройки изключват тези нови алгоритми, които са активирани по подразбиране.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">Прегледайте %1$s.</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">Криптографска политика за SSH</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">Използвайте глобална настройка.</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">Прилага се глобалната политика (%1$s).</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">Не успях да запазя тази криптографска политика. Проверете избраните алгоритми и минималните размери на ключовете.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">Дебелина на шрифта</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">Обикновен</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">Средно</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">Полудебел</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">Удебелен</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">Задава стандартната дебелина на текста в терминала.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">Размер %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">Размер на шрифта: %1$d; %2$d колони и %3$d реда.</string>
+  <string name="console_font_size_current" tools:machine_translated="true">Размер %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">Размер на шрифта: %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">Само за текущата сесия · запазване за хостовете, използващи профила.</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">Само за текущата сесия; профилът е недостъпен.</string>
+  <string name="console_font_size_save" tools:machine_translated="true">Запази</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">Запазете размера на шрифта в профила; това ще се отрази на всички устройства, които го използват.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">Не успях да запазя размера на шрифта в профила.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">Свържете защитния ключ.</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">За удостоверяване с ключа „%1$s“ свържете ключа за сигурност чрез USB или го доближете до гърба на устройството (NFC).</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">ПИН код на ключа за сигурност</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">Въведете ПИН кода на ключа за сигурност, за да се удостоверите с ключа „%1$s“.</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">Въведете ПИН кода на ключа за сигурност (оставащи опити: %1$d).</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">ПИН код на ключа за сигурност</string>
+  <string name="fido2_cancel" tools:machine_translated="true">Отмени</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">Сигурен ключ FIDO2</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">Импортиране от защитен ключ.</string>
+  <string name="fido2_import_title" tools:machine_translated="true">Импортиране на защитен ключ</string>
+  <string name="fido2_scanning" tools:machine_translated="true">Извършва се сканиране за SSH идентификационни данни…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">Изчаква се свързване със защитния ключ…</string>
+  <string name="fido2_connected" tools:machine_translated="true">Ключът за сигурност е свързан.</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">Не бяха намерени SSH идентификационни данни в ключа за сигурност.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">Потребител: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">Импортиране</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">Докоснете и задръжте вашия ключ за сигурност.</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">Задръжте телефона си до ключа за сигурност, докато операцията приключи.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">Докоснете и задръжте защитния ключ.</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">Докоснете вашия NFC ключ за сигурност и задръжте, докато процесът на подписване приключи.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">Начин на свързване</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">Изберете метод за свързване.</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">Изберете начина, по който ще свържете вашия ключ за сигурност.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">Свържете вашия USB ключ за сигурност.</string>
+  <string name="fido2_continue" tools:machine_translated="true">Продължете</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">Връзката със защитния ключ беше прекъсната. Отстранете ключа, след това го докоснете и задръжте до телефона, докато процесът на подписване не приключи.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">Удостоверяването не беше успешно.</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">USB защитният ключ не е достъпен. Свържете го отново, разрешете достъпа до USB и опитайте отново.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">Добавяне на YubiKey PIV.</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV (слот %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">Слот на YubiKey PIV %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">Хардуерен ключ YubiKey PIV.</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">Слот PIV</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A е идентификатор за удостоверяване. Другите слотове са 9C, 9D, 9E и 82–95 (шестнадесетична система).</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">Прочитане на публичния ключ.</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">Подписване с %1$s</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">SSH вход към %1$s</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">ПИН код за YubiKey PIV</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">Продължете</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">Включете вашия YubiKey или го доближете до NFC четеца. Ако мига, докато е свързан към USB, докоснете го.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">NFC е изключен. Включете го, за да използвате YubiKey чрез NFC.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">Настройки за NFC</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">Достъпът до YubiKey не е възможен тук.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">Въведете ПИН код за PIV с дължина от 6 до 8 байта.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">Неправилен ПИН код за PIV. Оставащи опити: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">PIN кодът на YubiKey PIV е блокиран.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">Въведете ПИН кода на PIV, за да използвате този ключ.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">YubiKey не отговори в рамките на определеното време.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">Този YubiKey не може да предостави информация за своите PIV ключове. ConnectBot изисква фърмуер версия 5.3 или по-нова.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">Ключът в този слот е от тип %1$s, който ConnectBot не може да използва за SSH. Поддържат се EC P-256, EC P-384, RSA 2048, 3072 и 4096, както и Ed25519.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">Този слот за PIV е празен.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">Този слот за PIV не съответства на запазения SSH ключ. Свържете регистрирания YubiKey.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">Не може да се използва слотът за PIV. Проверете дали PIV е активиран, дали в слота има ключ и дали е потвърдено всяко необходимо докосване.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Показване на елементите за управление на достъпността на терминала.</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Показвайте бутоните под терминала, за да преглеждате изхода, да извършвате търсене и да създавате команди.</string>
 </resources>

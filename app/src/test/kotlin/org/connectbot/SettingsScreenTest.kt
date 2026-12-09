@@ -17,14 +17,38 @@
 
 package org.connectbot
 
-import android.annotation.TargetApi
+import android.app.Activity
+import android.content.ContentProvider
+import android.content.ContentValues
+import android.content.Intent
+import android.content.pm.ProviderInfo
+import android.database.Cursor
+import android.database.MatrixCursor
 import android.graphics.Bitmap
+import android.net.Uri
+import android.provider.OpenableColumns
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.result.ActivityResultRegistry
+import androidx.activity.result.ActivityResultRegistryOwner
+import androidx.activity.result.contract.ActivityResultContract
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -35,15 +59,26 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
+import androidx.core.app.ActivityOptionsCompat
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.filters.SdkSuppress
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
+import kotlinx.coroutines.CompletableDeferred
 import org.connectbot.data.EntityIds
+import org.connectbot.data.entity.HostCryptoConfig
 import org.connectbot.data.entity.Profile
+import org.connectbot.data.keyboard.VolumeKeyAction
+import org.connectbot.sshlib.SshCryptoPolicy
 import org.connectbot.terminal.ImeShortcutInputMode
+import org.connectbot.ui.screens.settings.GlobalCryptoEditorDialog
+import org.connectbot.ui.screens.settings.LocalFontPreference
 import org.connectbot.ui.screens.settings.SettingsScreen
 import org.connectbot.ui.screens.settings.SettingsScreenContent
 import org.connectbot.ui.screens.settings.SettingsUiState
+import org.connectbot.ui.screens.settings.SettingsViewModel
+import org.connectbot.ui.screens.settings.VolumeKeyPreference
 import org.connectbot.ui.theme.ConnectBotTheme
 import org.connectbot.util.HostConstants
 import org.junit.Assert.assertEquals
@@ -54,6 +89,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowContentResolver
 import java.io.File
 import java.util.UUID
 
@@ -72,9 +108,64 @@ class SettingsScreenTest {
     }
 
     @Test
+    fun globalCryptoFieldsStayDisabledUntilSaveFinishes() {
+        val result = CompletableDeferred<String?>()
+        val defaults = SshCryptoPolicy.resolve()
+        val activity = composeTestRule.activity
+        composeTestRule.setContent {
+            ConnectBotTheme {
+                GlobalCryptoEditorDialog(
+                    initial = HostCryptoConfig(preset = "CUSTOM"),
+                    loadOptions = { SshCryptoPolicy.catalog() to defaults },
+                    resolvePolicy = { defaults },
+                    savePolicy = { result.await() },
+                    onDismiss = {},
+                )
+            }
+        }
+
+        composeTestRule.onNodeWithText(activity.getString(R.string.editor_save)).performClick()
+        val rsa = composeTestRule.onNodeWithText(activity.getString(R.string.crypto_minimum_rsa))
+        val dh = composeTestRule.onNodeWithText(activity.getString(R.string.crypto_minimum_dh))
+        val preset = composeTestRule.onNodeWithText(activity.getString(R.string.crypto_policy_title))
+        val algorithms = composeTestRule.onNodeWithText(activity.getString(R.string.crypto_category_kex))
+        rsa.assertIsNotEnabled()
+        dh.assertIsNotEnabled()
+        preset.assertIsNotEnabled()
+        algorithms.assertIsNotEnabled()
+
+        composeTestRule.runOnIdle { result.complete("Try again") }
+        rsa.assertIsEnabled()
+        preset.assertIsEnabled()
+        algorithms.assertIsEnabled()
+    }
+
+    @Test
+    fun unavailablePolicyOptionsShowAnErrorAndAllowCancel() {
+        var dismissed = false
+        val activity = composeTestRule.activity
+        composeTestRule.setContent {
+            ConnectBotTheme {
+                GlobalCryptoEditorDialog(
+                    initial = HostCryptoConfig(),
+                    loadOptions = { error("Provider unavailable") },
+                    resolvePolicy = { error("No options to preview") },
+                    savePolicy = { error("No options to save") },
+                    onDismiss = { dismissed = true },
+                )
+            }
+        }
+
+        composeTestRule.onNodeWithText(activity.getString(R.string.crypto_policy_save_failed)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(activity.getString(R.string.editor_save)).assertIsNotEnabled()
+        composeTestRule.onNodeWithText(activity.getString(R.string.button_cancel)).performClick()
+        composeTestRule.runOnIdle { assertTrue(dismissed) }
+    }
+
+    @Test
     @Config(sdk = [34], qualifiers = "w411dp-h891dp")
     @GraphicsMode(GraphicsMode.Mode.NATIVE)
-    @TargetApi(26)
+    @SdkSuppress(minSdkVersion = 26)
     fun captureTerminalKeyboardSettingsRow() {
         setSettingsContent()
         composeTestRule.onNode(hasScrollAction()).performScrollToNode(hasText(composeTestRule.activity.getString(R.string.pref_keyboard_category)))
@@ -94,6 +185,103 @@ class SettingsScreenTest {
         composeTestRule.onNode(hasScrollAction()).performScrollToNode(hasText(guidance))
         composeTestRule.onNodeWithText(guidance).assertIsDisplayed()
         composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pref_fontfamily_title)).assertDoesNotExist()
+    }
+
+    @Test
+    fun localFontImportSuggestsFileNameAndUsesTheEditedName() {
+        verifyLocalFontImport("Iosevka.Term", "Iosevka Custom") { fontMetadata("Iosevka.Term.OTF") }
+    }
+
+    @Test
+    fun localFontImportSuggestsNameForTrueTypeFont() {
+        verifyLocalFontImport("Iosevka") { fontMetadata("  Iosevka.ttf  ") }
+    }
+
+    @Test
+    fun localFontImportSuggestsNameForTrueTypeCollection() {
+        verifyLocalFontImport("Iosevka Collection") { fontMetadata("Iosevka Collection.ttc") }
+    }
+
+    @Test
+    fun localFontImportAllowsManualNamingWhenDisplayNameIsMissing() {
+        verifyLocalFontImport("", "My Font") { fontMetadata(null) }
+    }
+
+    @Test
+    fun localFontImportAllowsManualNamingWhenMetadataQueryReturnsNoCursor() {
+        verifyLocalFontImport("", "My Font") { null }
+    }
+
+    @Test
+    fun localFontImportAllowsManualNamingWhenDisplayNameColumnIsMissing() {
+        verifyLocalFontImport("", "My Font") {
+            MatrixCursor(arrayOf(OpenableColumns.SIZE)).apply { addRow(arrayOf(1024)) }
+        }
+    }
+
+    @Test
+    fun localFontImportAllowsManualNamingWhenMetadataIsUnreadable() {
+        verifyLocalFontImport("", "My Font") { throw SecurityException("Metadata unavailable") }
+    }
+
+    private fun fontMetadata(fileName: String?): Cursor = MatrixCursor(arrayOf(OpenableColumns.DISPLAY_NAME)).apply {
+        fileName?.let { addRow(arrayOf(it)) }
+    }
+
+    private fun verifyLocalFontImport(expectedName: String, editedName: String? = null, queryFontMetadata: () -> Cursor?) {
+        val activity = composeTestRule.activity
+        val authority = "org.connectbot.test.fonts"
+        val uri = Uri.parse("content://$authority/document/42")
+        val provider = object : ContentProvider() {
+            override fun onCreate() = true
+            override fun getType(uri: Uri) = "font/otf"
+            override fun query(uri: Uri, projection: Array<out String>?, selection: String?, selectionArgs: Array<out String>?, sortOrder: String?) = queryFontMetadata()
+            override fun insert(uri: Uri, values: ContentValues?) = error("Unexpected insert")
+            override fun update(uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<out String>?) = error("Unexpected update")
+            override fun delete(uri: Uri, selection: String?, selectionArgs: Array<out String>?) = error("Unexpected delete")
+        }
+        provider.attachInfo(activity, ProviderInfo().apply { this.authority = authority })
+        ShadowContentResolver.registerProviderInternal(authority, provider)
+        val owner = object : ActivityResultRegistryOwner {
+            override val activityResultRegistry = object : ActivityResultRegistry() {
+                override fun <I, O> onLaunch(requestCode: Int, contract: ActivityResultContract<I, O>, input: I, options: ActivityOptionsCompat?) {
+                    dispatchResult(requestCode, Activity.RESULT_OK, Intent().setData(uri))
+                }
+            }
+        }
+        var imported: Pair<Uri, String>? = null
+        composeTestRule.setContent {
+            val viewModel: SettingsViewModel = hiltViewModel()
+            CompositionLocalProvider(LocalActivityResultRegistryOwner provides owner) {
+                ConnectBotTheme {
+                    LocalFontPreference(
+                        localFonts = emptyList(),
+                        importInProgress = false,
+                        importError = null,
+                        onImportFont = { selectedUri, name -> imported = selectedUri to name },
+                        suggestLocalFontName = viewModel::suggestLocalFontName,
+                        onDeleteFont = {},
+                        onClearError = {},
+                    )
+                }
+            }
+        }
+
+        composeTestRule.onNodeWithText(activity.getString(R.string.pref_localfont_title)).performClick()
+        val nameField = hasSetTextAction()
+        composeTestRule.waitUntil(timeoutMillis = 5_000) {
+            composeTestRule.onAllNodes(nameField).fetchSemanticsNodes().isNotEmpty()
+        }
+        val confirm = composeTestRule.onNodeWithText(activity.getString(R.string.button_import))
+        if (expectedName.isEmpty()) {
+            confirm.assertIsNotEnabled()
+        } else {
+            composeTestRule.onNode(nameField and hasText(expectedName)).assertIsDisplayed()
+            confirm.assertIsEnabled()
+        }
+        editedName?.let { composeTestRule.onNode(nameField).performTextReplacement(it) }
+        confirm.performClick()
+        composeTestRule.runOnIdle { assertEquals(uri to (editedName ?: expectedName), imported) }
     }
 
     @Test
@@ -122,7 +310,7 @@ class SettingsScreenTest {
     @Test
     @Config(sdk = [34], qualifiers = "w411dp-h891dp")
     @GraphicsMode(GraphicsMode.Mode.NATIVE)
-    @TargetApi(26)
+    @SdkSuppress(minSdkVersion = 26)
     fun blockedNotificationsExplainBackgroundSupportAndOpenSettings() {
         var settingsOpened = false
         setSettingsContent(
@@ -275,6 +463,46 @@ class SettingsScreenTest {
     }
 
     @Test
+    fun sshCryptoPolicyShowsTheCurrentPresetAndOpensTheEditor() {
+        var opened = false
+        val title = composeTestRule.activity.getString(R.string.pref_ssh_crypto_policy_title)
+        val current = composeTestRule.activity.getString(R.string.crypto_policy_future)
+        setSettingsContent(
+            uiState = SettingsUiState(globalCrypto = HostCryptoConfig(preset = "FUTURE")),
+            onEditGlobalCrypto = { opened = true },
+        )
+
+        composeTestRule.onNodeWithText(current).assertIsDisplayed()
+        composeTestRule.onNodeWithText(title).performClick()
+        assertTrue(opened)
+    }
+
+    @Test
+    fun settingsScreenContent_pivSessionIdleShowsCurrentChoiceAndReturnsSelectedValue() {
+        var selected: String? = null
+        val title = composeTestRule.activity.getString(R.string.pref_piv_session_idle_title)
+        val current = composeTestRule.activity.getString(R.string.pref_piv_session_idle_15_minutes)
+        val never = composeTestRule.activity.getString(R.string.pref_piv_session_idle_never)
+
+        setSettingsContent(
+            uiState = SettingsUiState(pivSessionIdleSeconds = "900"),
+            onPivSessionIdleChange = { selected = it },
+        )
+
+        composeTestRule
+            .onNodeWithText(current)
+            .assertIsDisplayed()
+        composeTestRule
+            .onNodeWithText(title)
+            .performClick()
+        composeTestRule
+            .onNodeWithText(never)
+            .performClick()
+
+        assertTrue(selected == "0")
+    }
+
+    @Test
     fun settingsScreenContent_imeShortcutModeReturnsSelectedValue() {
         var selectedMode: ImeShortcutInputMode? = null
         val title = composeTestRule.activity.getString(R.string.pref_ime_shortcut_mode_title)
@@ -392,10 +620,130 @@ class SettingsScreenTest {
         assertTrue(selectedProfileId == UUID(0, 1))
     }
 
+    @Test
+    fun volumeKeyEditorSavesTerminalKeyAndDiscardsCanceledChanges() {
+        val activity = composeTestRule.activity
+        val title = activity.getString(R.string.pref_volume_down_action)
+        var saved: VolumeKeyAction? = null
+        composeTestRule.setContent {
+            ConnectBotTheme {
+                var action by remember { mutableStateOf<VolumeKeyAction>(VolumeKeyAction.Preset.DECREASE_FONT_SIZE) }
+                VolumeKeyPreference(title, action) {
+                    action = it
+                    saved = it
+                }
+            }
+        }
+
+        composeTestRule.onNodeWithText(title).performClick()
+        composeTestRule.onNodeWithText(activity.getString(R.string.keyboard_key_type)).performScrollTo().performClick()
+        composeTestRule.onAllNodesWithText(activity.getString(R.string.automation_key_shift)).onLast().performScrollTo().performClick()
+        composeTestRule.onNodeWithText(activity.getString(R.string.keyboard_save)).performClick()
+        assertEquals(VolumeKeyAction.Key("tab", listOf("shift")), saved)
+        composeTestRule.onNodeWithText("Shift+Tab").assertIsDisplayed()
+
+        composeTestRule.onNodeWithText(title).performClick()
+        composeTestRule.onNodeWithText(activity.getString(R.string.pref_volume_system_action)).performScrollTo().performClick()
+        composeTestRule.onNodeWithText(activity.getString(R.string.keyboard_cancel)).performClick()
+        composeTestRule.onNodeWithText("Shift+Tab").assertIsDisplayed()
+        assertEquals(VolumeKeyAction.Key("tab", listOf("shift")), saved)
+    }
+
+    @Test
+    fun settingsSearchFindsDescriptionsAndLeavesSettingsUsable() {
+        var bellEnabled: Boolean? = null
+        setSettingsContent(uiState = SettingsUiState(bell = false), onBellChange = { bellEnabled = it })
+
+        openSettingsSearch()
+        val field = composeTestRule.onNode(hasSetTextAction())
+        field.performTextInput("  PLAY SOUND ON TERMINAL ALERT  ")
+        assertSearchPosition(1, 1)
+        searchButton(R.string.settings_search_previous).assertIsNotEnabled()
+        searchButton(R.string.settings_search_next).assertIsNotEnabled()
+        val bell = composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pref_bell_title))
+        bell.assertIsDisplayed().performClick()
+        assertEquals(true, bellEnabled)
+
+        field.performTextReplacement("no such setting")
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.settings_search_no_matches)).assertIsDisplayed()
+        searchButton(R.string.settings_search_next).assertIsNotEnabled()
+        searchButton(R.string.settings_search_clear).performClick()
+        searchButton(R.string.settings_search_next).assertDoesNotExist()
+        bell.assertIsDisplayed()
+
+        composeTestRule.runOnIdle { composeTestRule.activity.onBackPressedDispatcher.onBackPressed() }
+        searchButton(R.string.settings_search).assertIsDisplayed()
+        bell.assertIsDisplayed()
+    }
+
+    @Test
+    fun settingsSearchWrapsInListOrderAndRestoresTheSelectedMatch() {
+        val restoration = StateRestorationTester(composeTestRule)
+        setSettingsContent(restoration = restoration)
+
+        openSettingsSearch()
+        composeTestRule.onNode(hasSetTextAction()).performTextInput("volume")
+        assertSearchPosition(1, 3)
+        assertSettingIsDisplayed(R.string.pref_volume_up_action)
+
+        searchButton(R.string.settings_search_previous).performClick()
+        assertSearchPosition(3, 3)
+        assertSettingIsDisplayed(R.string.pref_bell_volume_title)
+        searchButton(R.string.settings_search_next).performClick()
+        assertSearchPosition(1, 3)
+
+        searchButton(R.string.settings_search_next).performClick()
+        restoration.emulateSavedInstanceStateRestore()
+        assertSearchPosition(2, 3)
+        assertSettingIsDisplayed(R.string.pref_volume_down_action)
+    }
+
+    @Test
+    fun settingsSearchOnlyFindsDownloadableFontsWhenAvailable() {
+        setSettingsContent()
+        openSettingsSearch()
+        composeTestRule.onNode(hasSetTextAction())
+            .performTextInput(composeTestRule.activity.getString(R.string.pref_customfont_summary))
+
+        if (BuildConfig.HAS_DOWNLOADABLE_FONTS) {
+            assertSearchPosition(1, 1)
+            assertSettingIsDisplayed(R.string.pref_customfont_title)
+        } else {
+            composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.settings_search_no_matches)).assertIsDisplayed()
+        }
+    }
+
+    @Test
+    @Config(sdk = [24])
+    fun settingsSearchOmitsLegacyNotificationRowsWhenAlertsAreDisabled() {
+        setSettingsContent(uiState = SettingsUiState(connectionAlerts = false))
+        openSettingsSearch()
+        composeTestRule.onNode(hasSetTextAction())
+            .performTextInput(composeTestRule.activity.getString(R.string.pref_bell_notification_title))
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.settings_search_no_matches)).assertIsDisplayed()
+    }
+
+    private fun searchButton(description: Int) = composeTestRule.onNodeWithContentDescription(composeTestRule.activity.getString(description))
+
+    private fun openSettingsSearch() {
+        searchButton(R.string.settings_search).performClick()
+    }
+
+    private fun assertSearchPosition(position: Int, count: Int) {
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.settings_search_position, position, count))
+            .assertIsDisplayed()
+    }
+
+    private fun assertSettingIsDisplayed(title: Int) {
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(title)).assertIsDisplayed()
+    }
+
     private fun setSettingsContent(
+        onEditGlobalCrypto: () -> Unit = {},
         uiState: SettingsUiState = SettingsUiState(),
         onAuthOnLaunchChange: (Boolean) -> Unit = {},
         onMemkeysChange: (Boolean) -> Unit = {},
+        onPivSessionIdleChange: (String) -> Unit = {},
         onConnectionAlertsChange: (Boolean) -> Unit = {},
         onWifilockChange: (Boolean) -> Unit = {},
         onBackupkeysChange: (Boolean) -> Unit = {},
@@ -404,17 +752,21 @@ class SettingsScreenTest {
         onRemoveCustomTerminalType: (String) -> Unit = {},
         onDefaultProfileChange: (UUID) -> Unit = {},
         onImeShortcutInputModeChange: (ImeShortcutInputMode) -> Unit = {},
+        onBellChange: (Boolean) -> Unit = {},
+        restoration: StateRestorationTester? = null,
         onBellNotificationChange: (Boolean) -> Unit = {},
         onConnectionLostNotificationChange: (Boolean) -> Unit = {},
         onNotificationSettingsClick: () -> Unit = {},
     ) {
-        composeTestRule.setContent {
+        val content: @Composable () -> Unit = {
             ConnectBotTheme {
                 SettingsScreenContent(
                     uiState = uiState,
                     onNavigateBack = {},
+                    onEditGlobalCrypto = onEditGlobalCrypto,
                     onAuthOnLaunchChange = onAuthOnLaunchChange,
                     onMemkeysChange = onMemkeysChange,
+                    onPivSessionIdleChange = onPivSessionIdleChange,
                     onConnectionAlertsChange = onConnectionAlertsChange,
                     onWifilockChange = onWifilockChange,
                     onBackupkeysChange = onBackupkeysChange,
@@ -425,6 +777,7 @@ class SettingsScreenTest {
                     onRemoveCustomFont = {},
                     onClearFontError = {},
                     onImportLocalFont = { _, _ -> },
+                    suggestLocalFontName = { "" },
                     onDeleteLocalFont = {},
                     onClearImportError = {},
                     onDefaultProfileChange = onDefaultProfileChange,
@@ -433,8 +786,9 @@ class SettingsScreenTest {
                     onRotationChange = {},
                     onFullscreenChange = {},
                     onTitleBarHideChange = {},
+                    onTerminalAccessibilityControlsChange = {},
                     onPgUpDnGestureChange = {},
-                    onVolumeFontChange = {},
+                    onVolumeKeyActionChange = { _, _ -> },
                     onKeepAliveChange = {},
                     onAlwaysVisibleChange = {},
                     onSwipeSessionsChange = {},
@@ -446,7 +800,7 @@ class SettingsScreenTest {
                     onKeyModeChange = {},
                     onCameraChange = {},
                     onBumpyArrowsChange = {},
-                    onBellChange = {},
+                    onBellChange = onBellChange,
                     onBellVolumeChange = {},
                     onBellVibrateChange = {},
                     onBellNotificationChange = onBellNotificationChange,
@@ -455,5 +809,6 @@ class SettingsScreenTest {
                 )
             }
         }
+        if (restoration == null) composeTestRule.setContent(content) else restoration.setContent(content)
     }
 }

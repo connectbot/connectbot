@@ -8,15 +8,15 @@ workflows:
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.2'
-        - 'actions/setup-java@v6.2.0'
+        - 'actions/setup-java@v6.3.0'
         - 'actions/upload-artifact@v7.0.2'
         - 'android-actions/setup-android@v4.0.4'
         - 'gradle/actions@v6.4.1'
-        - 'kruton/bathysign@v0.2.3'
+        - 'kruton/bathysign@v0.2.5'
         - 'reactivecircus/android-emulator-runner@v2.38.0'
     '.github/workflows/ci-docs.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-java@v6.2.0'
+        - 'actions/setup-java@v6.3.0'
         - 'android-actions/setup-android@v4.0.4'
         - 'gradle/actions@v6.4.1'
     '.github/workflows/ci-tags.yml': []
@@ -44,9 +44,9 @@ dependencies:
         commit: 'sha1-9000827ccba6bdab643e8b6fd33ac0654aef8333'
         owner_id: 44036562
         repo_id: 192626254
-    'actions/setup-java@v6.2.0':
-        ref: 'v6.2.0'
-        commit: 'sha1-77dd5b2ce225ea11469928ac317850245a74ae78'
+    'actions/setup-java@v6.3.0':
+        ref: 'v6.3.0'
+        commit: 'sha1-d1374f8ac74474200d16ef8ecee22c7ae7a51880'
         owner_id: 44036562
         repo_id: 196057608
     'actions/upload-artifact@v7.0.2':
@@ -64,18 +64,18 @@ dependencies:
         commit: 'sha1-8da46b539cd8fe6ab27ca75128919a18d757604c'
         owner_id: 124156
         repo_id: 743626948
-    'jdx/mise-action@f5be966e4a917d54244728e6a5fdcd1d93a35e6c':
-        ref: 'v5.2.6'
-        commit: 'sha1-f5be966e4a917d54244728e6a5fdcd1d93a35e6c'
+    'jdx/mise-action@3277a0f272901982804abc53abd93520db809be4':
+        ref: 'v5.4.0'
+        commit: 'sha1-3277a0f272901982804abc53abd93520db809be4'
         owner_id: 216188
         repo_id: 738284564
-    'kruton/bathysign@v0.2.3':
-        ref: 'v0.2.3'
-        commit: 'sha1-5e626972aff1d9bec0dd6531ff4f57f1af84a072'
+    'kruton/bathysign@v0.2.5':
+        ref: 'v0.2.5'
+        commit: 'sha1-83af223e0db45e7075699f09f0fcf1f32144b6a8'
         owner_id: 50407
         repo_id: 1436515323
         uses:
-            - 'jdx/mise-action@f5be966e4a917d54244728e6a5fdcd1d93a35e6c'
+            - 'jdx/mise-action@3277a0f272901982804abc53abd93520db809be4'
     'reactivecircus/android-emulator-runner@v2.38.0':
         ref: 'v2.38.0'
         commit: 'sha1-a421e43855164a8197daf9d8d40fe71c6996bb0d'

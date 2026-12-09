@@ -17,8 +17,16 @@
 
 package org.connectbot.ui.screens.generatepubkey
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,6 +34,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -33,6 +42,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Fingerprint
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -43,6 +53,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -61,6 +72,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import org.connectbot.R
 import org.connectbot.ui.PreviewScreen
 import org.connectbot.ui.theme.ConnectBotTheme
+
+private const val MIN_RECOMMENDED_RSA_BITS = 2048
+private const val ADVICE_ANIMATION_DURATION_MILLIS = 180
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -156,31 +170,59 @@ fun GeneratePubkeyScreenContent(
             Spacer(modifier = Modifier.height(8.dp))
 
             KeyTypeOption(
-                label = stringResource(R.string.pubkey_type_rsa),
-                selected = uiState.keyType == KeyType.RSA,
-                onClick = { onKeyTypeChange(KeyType.RSA) },
+                label = stringResource(R.string.pubkey_type_mldsa44_ed25519),
+                selected = uiState.keyType == KeyType.MLDSA44_ED25519,
+                onClick = { onKeyTypeChange(KeyType.MLDSA44_ED25519) },
+                enabled = uiState.hybridAvailable,
+                badge = stringResource(R.string.pubkey_badge_pq_hybrid),
             )
-            KeyTypeOption(
-                label = stringResource(R.string.pubkey_type_dsa),
-                selected = uiState.keyType == KeyType.DSA,
-                onClick = { onKeyTypeChange(KeyType.DSA) },
-            )
+            if (uiState.checkingKeySupport || !uiState.hybridAvailable) {
+                val status = if (uiState.checkingKeySupport) {
+                    R.string.pubkey_checking_key_support
+                } else {
+                    R.string.pubkey_hybrid_unavailable
+                }
+                Text(
+                    text = stringResource(status),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
             KeyTypeOption(
                 label = stringResource(R.string.pubkey_type_ecdsa),
-                selected = uiState.keyType == KeyType.EC,
+                selected = !uiState.checkingKeySupport && uiState.keyType == KeyType.EC,
                 onClick = { onKeyTypeChange(KeyType.EC) },
-                enabled = uiState.ecdsaAvailable,
+                enabled = !uiState.checkingKeySupport && uiState.ecdsaAvailable,
             )
             KeyTypeOption(
                 label = stringResource(R.string.pubkey_type_ed25519),
-                selected = uiState.keyType == KeyType.ED25519,
+                selected = !uiState.checkingKeySupport && uiState.keyType == KeyType.ED25519,
                 onClick = { onKeyTypeChange(KeyType.ED25519) },
+                enabled = !uiState.checkingKeySupport,
+            )
+            KeyTypeOption(
+                label = stringResource(R.string.pubkey_type_rsa),
+                selected = !uiState.checkingKeySupport && uiState.keyType == KeyType.RSA,
+                onClick = { onKeyTypeChange(KeyType.RSA) },
+                enabled = !uiState.checkingKeySupport,
+            )
+            KeyTypeOption(
+                label = stringResource(R.string.pubkey_type_dsa),
+                selected = !uiState.checkingKeySupport && uiState.keyType == KeyType.DSA,
+                onClick = { onKeyTypeChange(KeyType.DSA) },
+                enabled = !uiState.checkingKeySupport,
+                badge = stringResource(R.string.pubkey_badge_deprecated),
+            )
+
+            KeyGenerationAdvice(
+                visible = !uiState.checkingKeySupport && uiState.keyType != KeyType.MLDSA44_ED25519,
+                message = stringResource(R.string.pubkey_recommend_hybrid),
+                modifier = Modifier.padding(top = 8.dp),
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
             // Bit Strength
-            if (uiState.allowBitStrengthChange) {
+            if (!uiState.checkingKeySupport && uiState.allowBitStrengthChange) {
                 val stepSize = if (uiState.keyType == KeyType.RSA) 1024 else 8
                 val steps = ((uiState.maxBits - uiState.minBits) / stepSize) - 1
                 val sliderState = key(uiState.keyType, uiState.minBits, uiState.maxBits, steps) {
@@ -191,10 +233,12 @@ fun GeneratePubkeyScreenContent(
                     )
                 }
                 sliderState.value = uiState.bits.toFloat()
-                Text(
-                    text = "${stringResource(R.string.prompt_bits)} ${uiState.bits}",
-                    style = MaterialTheme.typography.titleMedium,
-                )
+                val sizeLabel = if (uiState.keyType == KeyType.EC) {
+                    stringResource(R.string.pubkey_curve_nist, uiState.bits)
+                } else {
+                    "${stringResource(R.string.prompt_bits)} ${uiState.bits}"
+                }
+                Text(text = sizeLabel, style = MaterialTheme.typography.titleMedium)
                 Spacer(modifier = Modifier.height(8.dp))
                 Slider(
                     state = sliderState,
@@ -203,6 +247,17 @@ fun GeneratePubkeyScreenContent(
                 )
                 Spacer(modifier = Modifier.height(16.dp))
             }
+
+            KeyGenerationAdvice(
+                visible = !uiState.checkingKeySupport && uiState.keyType == KeyType.EC && uiState.bits == 256,
+                message = stringResource(R.string.pubkey_warn_ecdsa_p256),
+                modifier = Modifier.padding(bottom = 16.dp),
+            )
+            KeyGenerationAdvice(
+                visible = !uiState.checkingKeySupport && uiState.keyType == KeyType.RSA && uiState.bits < MIN_RECOMMENDED_RSA_BITS,
+                message = stringResource(R.string.pubkey_warn_rsa_size, MIN_RECOMMENDED_RSA_BITS),
+                modifier = Modifier.padding(bottom = 16.dp),
+            )
 
             // Biometric Protection Option
             if (uiState.biometricAvailable && uiState.keyTypeSupportsBiometric) {
@@ -343,6 +398,13 @@ fun GeneratePubkeyScreenContent(
 
             Spacer(modifier = Modifier.height(24.dp))
 
+            if (uiState.generationFailed) {
+                Text(
+                    text = stringResource(R.string.pubkey_generation_failed),
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
+
             // Generate Button
             Button(
                 onClick = onGenerateKey,
@@ -374,6 +436,7 @@ private fun KeyTypeOption(
     selected: Boolean,
     onClick: () -> Unit,
     enabled: Boolean = true,
+    badge: String? = null,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -388,14 +451,63 @@ private fun KeyTypeOption(
             enabled = enabled,
         )
         Spacer(modifier = Modifier.width(8.dp))
-        Text(
-            text = label,
-            color = if (enabled) {
-                MaterialTheme.colorScheme.onSurface
-            } else {
-                MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-            },
-        )
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = label,
+                color = if (enabled) {
+                    MaterialTheme.colorScheme.onSurface
+                } else {
+                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                },
+            )
+            if (badge != null) {
+                Surface(
+                    shape = MaterialTheme.shapes.small,
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                ) {
+                    Text(
+                        text = badge,
+                        style = MaterialTheme.typography.labelMedium,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun KeyGenerationAdvice(visible: Boolean, message: String, modifier: Modifier = Modifier) {
+    AnimatedVisibility(
+        visible = visible,
+        enter = expandVertically(tween(ADVICE_ANIMATION_DURATION_MILLIS), expandFrom = Alignment.Top) +
+            fadeIn(tween(ADVICE_ANIMATION_DURATION_MILLIS)),
+        exit = shrinkVertically(tween(ADVICE_ANIMATION_DURATION_MILLIS), shrinkTowards = Alignment.Top) +
+            fadeOut(tween(ADVICE_ANIMATION_DURATION_MILLIS)),
+    ) {
+        Surface(
+            modifier = modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.medium,
+            color = MaterialTheme.colorScheme.tertiaryContainer,
+            contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+        ) {
+            Row(
+                modifier = Modifier.padding(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Warning,
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp),
+                )
+                Text(text = message, style = MaterialTheme.typography.bodyMedium)
+            }
+        }
     }
 }
 

@@ -63,6 +63,29 @@ class CryptoPolicyPersistenceTest {
     }
 
     @Test
+    fun exportPreservesPinnedDefaultAndOldImportsInherit() = runTest {
+        val database = Room.inMemoryDatabaseBuilder(context, ConnectBotDatabase::class.java).allowMainThreadQueries().build()
+        val imported = Room.inMemoryDatabaseBuilder(context, ConnectBotDatabase::class.java).allowMainThreadQueries().build()
+        try {
+            database.hostDao().insert(Host(nickname = "Pinned", hostname = "pinned.example.com", crypto = HostCryptoConfig(overrideDefault = true)))
+            database.hostDao().insert(Host(nickname = "Inherited", hostname = "inherited.example.com"))
+            val json = JSONObject(HostConfigJson.exportToJson(context, database).first)
+            val hosts = json.getJSONArray("hosts")
+            for (index in 0 until hosts.length()) {
+                val row = hosts.getJSONObject(index)
+                if (row.getString("nickname") == "Inherited") row.remove("crypto.overrideDefault")
+            }
+            HostConfigJson.importFromJson(context, imported, json.toString())
+            val restored = imported.hostDao().getAll().associateBy(Host::nickname)
+            assertFalse(restored.getValue("Pinned").crypto.usesGlobalPolicy)
+            assertTrue(restored.getValue("Inherited").crypto.usesGlobalPolicy)
+        } finally {
+            imported.close()
+            database.close()
+        }
+    }
+
+    @Test
     fun version15MigrationInheritsDefaultAndRefreshesExistingSyncTrigger() = runTest {
         val name = "crypto-policy-migration-test"
         context.deleteDatabase(name)
@@ -78,13 +101,20 @@ class CryptoPolicyPersistenceTest {
                 for (i in 0 until indices.length()) db.execSQL(indices.getJSONObject(i).getString("createSql").replace("\${TABLE_NAME}", table))
             }
             db.execSQL("INSERT INTO hosts (id,nickname,protocol,hostname,username,port,last_connect,use_keys,pubkey_id,want_session,compression,stay_connected,quick_disconnect,scrollback_lines,use_ctrl_alt_as_meta_key) VALUES (?, 'Existing', 'ssh', 'example.com', 'alice', 22, 0, 1, ?, 1, 0, 0, 0, 140, 0)", arrayOf(id.toString(), org.connectbot.util.HostConstants.PUBKEYID_ANY.toString()))
-            db.execSQL("CREATE TRIGGER sync_hosts_update AFTER UPDATE ON hosts BEGIN SELECT 1; END")
+            db.execSQL("CREATE TABLE sync_control (id INTEGER PRIMARY KEY CHECK(id=1), applying INTEGER NOT NULL)")
+            db.execSQL("INSERT INTO sync_control VALUES (1, 0)")
+            db.execSQL("CREATE TRIGGER sync_hosts_update BEFORE UPDATE ON hosts BEGIN SELECT RAISE(ABORT, 'Read-only'); END")
             db.version = 15
         }
-        val database = Room.databaseBuilder(context, ConnectBotDatabase::class.java, name).addCallback(object : RoomDatabaseCallback() {}).build()
+        val database = Room.databaseBuilder(context, ConnectBotDatabase::class.java, name).openHelperFactory(SyncDatabase.openHelperFactory).addMigrations(ConnectBotDatabase.MIGRATION_19_20).build()
         try {
             val host = database.hostDao().getById(id)!!
             assertEquals(HostCryptoConfig(), host.crypto)
+            assertEquals("", host.locale)
+            database.openHelper.writableDatabase.query("SELECT COUNT(*) FROM sync_outbox").use {
+                assertTrue(it.moveToFirst())
+                assertEquals(0, it.getInt(0))
+            }
             database.openHelper.writableDatabase.query("SELECT sql FROM sqlite_master WHERE name='sync_hosts_update'").use {
                 assertTrue(it.moveToFirst())
                 assertTrue(it.getString(0).contains("crypto_policy"))
@@ -92,12 +122,6 @@ class CryptoPolicyPersistenceTest {
         } finally {
             database.close()
             context.deleteDatabase(name)
-        }
-    }
-
-    private open class RoomDatabaseCallback : androidx.room.RoomDatabase.Callback() {
-        override fun onOpen(db: androidx.sqlite.db.SupportSQLiteDatabase) {
-            SyncDatabase.install(db)
         }
     }
 }

@@ -17,6 +17,7 @@
 
 package org.connectbot
 
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -34,6 +35,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.connectbot.ui.screens.generatepubkey.GeneratePubkeyScreen
+import org.connectbot.ui.screens.generatepubkey.GeneratePubkeyScreenContent
+import org.connectbot.ui.screens.generatepubkey.GeneratePubkeyUiState
+import org.connectbot.ui.screens.generatepubkey.KeyType
 import org.connectbot.ui.theme.ConnectBotTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -110,6 +114,98 @@ class GeneratePubkeyScreenTest {
         composeTestRule
             .onNodeWithText("Key type")
             .assertIsDisplayed()
+
+        val resources = composeTestRule.activity.resources
+        composeTestRule.onNodeWithText(resources.getString(R.string.pubkey_badge_pq_hybrid)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(resources.getString(R.string.pubkey_badge_deprecated)).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun providerStatusTransitionsFromCheckingToUnavailable() {
+        val state = mutableStateOf(GeneratePubkeyUiState(checkingKeySupport = true))
+        composeTestRule.setContent {
+            ConnectBotTheme {
+                GeneratePubkeyScreenContent(
+                    uiState = state.value,
+                    onNavigateBack = {},
+                    onNicknameChange = {},
+                    onKeyTypeChange = {},
+                    onBitsChange = {},
+                    onPassword1Change = {},
+                    onPassword2Change = {},
+                    onUnlockAtStartupChange = {},
+                    onConfirmUseChange = {},
+                    onUseBiometricChange = {},
+                    onGenerateKey = {},
+                    onGatherEntropy = {},
+                    onCancelGeneration = {},
+                )
+            }
+        }
+
+        val resources = composeTestRule.activity.resources
+        val checking = composeTestRule.onNodeWithText(resources.getString(R.string.pubkey_checking_key_support))
+        val unavailable = composeTestRule.onNodeWithText(resources.getString(R.string.pubkey_hybrid_unavailable))
+        val recommendation = composeTestRule.onNodeWithText(resources.getString(R.string.pubkey_recommend_hybrid))
+        checking.assertIsDisplayed()
+        unavailable.assertDoesNotExist()
+        recommendation.assertDoesNotExist()
+        composeTestRule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress)).assertDoesNotExist()
+
+        composeTestRule.runOnIdle {
+            state.value = GeneratePubkeyUiState(keyType = KeyType.EC, bits = 384, minBits = 256, maxBits = 521)
+        }
+
+        checking.assertDoesNotExist()
+        unavailable.assertIsDisplayed()
+        recommendation.performScrollTo().assertIsDisplayed()
+        composeTestRule.onNodeWithText("NIST P-384").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun ecdsaShowsHybridAdviceAndWarnsOnlyAtP256() {
+        composeTestRule.setContent {
+            ConnectBotTheme {
+                GeneratePubkeyScreen(onNavigateBack = {})
+            }
+        }
+
+        composeTestRule.onNodeWithText("RSA").performClick()
+        composeTestRule.onNodeWithText("ECDSA").performClick()
+        val resources = composeTestRule.activity.resources
+        val warning = resources.getString(R.string.pubkey_warn_ecdsa_p256)
+        composeTestRule.onNodeWithText("NIST P-384").performScrollTo().assertIsDisplayed()
+        composeTestRule.onNodeWithText(resources.getString(R.string.pubkey_recommend_hybrid)).performScrollTo().assertIsDisplayed()
+        composeTestRule.onNodeWithText(warning).assertDoesNotExist()
+
+        val slider = composeTestRule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress))
+        slider.performSemanticsAction(SemanticsActions.SetProgress) { it(256f) }
+        composeTestRule.onNodeWithText("NIST P-256").performScrollTo().assertIsDisplayed()
+        composeTestRule.onNodeWithText(warning).performScrollTo().assertIsDisplayed()
+
+        slider.performSemanticsAction(SemanticsActions.SetProgress) { it(521f) }
+        composeTestRule.onNodeWithText("NIST P-521").performScrollTo().assertIsDisplayed()
+        composeTestRule.onNodeWithText(warning).assertDoesNotExist()
+    }
+
+    @Test
+    fun rsaWarnsBelow2048Bits() {
+        composeTestRule.setContent {
+            ConnectBotTheme {
+                GeneratePubkeyScreen(onNavigateBack = {})
+            }
+        }
+
+        composeTestRule.onNodeWithText("RSA").performScrollTo().performClick()
+        val warning = composeTestRule.activity.getString(R.string.pubkey_warn_rsa_size, 2048)
+        composeTestRule.onNodeWithText(warning).assertDoesNotExist()
+
+        val slider = composeTestRule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress))
+        slider.performSemanticsAction(SemanticsActions.SetProgress) { it(1024f) }
+        composeTestRule.onNodeWithText(warning).performScrollTo().assertIsDisplayed()
+
+        slider.performSemanticsAction(SemanticsActions.SetProgress) { it(2048f) }
+        composeTestRule.onNodeWithText(warning).assertDoesNotExist()
     }
 
     @Test
@@ -121,6 +217,8 @@ class GeneratePubkeyScreenTest {
         }
 
         val bitsLabel = composeTestRule.activity.getString(R.string.prompt_bits)
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pubkey_type_rsa))
+            .performScrollTo().performClick()
         val slider = composeTestRule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress))
         composeTestRule.onNodeWithText("$bitsLabel 2048").assertIsDisplayed()
 
@@ -156,7 +254,8 @@ class GeneratePubkeyScreenTest {
         assertEquals(256f..521f, ecRange.range)
         assertEquals(32, ecRange.steps)
         slider.performSemanticsAction(SemanticsActions.SetProgress) { it(384f) }
-        composeTestRule.onNodeWithText("$bitsLabel 384").assertIsDisplayed()
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pubkey_curve_nist, 384))
+            .performScrollTo().assertIsDisplayed()
 
         composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pubkey_type_rsa))
             .performScrollTo().performClick()

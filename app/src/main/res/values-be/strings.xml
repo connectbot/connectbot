@@ -1101,4 +1101,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">Адхіліць</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d байт</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">Адмена перадачы…</string>
+  <string name="settings_search" tools:machine_translated="true">Пошук у наладках</string>
+  <string name="settings_search_close" tools:machine_translated="true">Схаваць панэль пошуку.</string>
+  <string name="settings_search_clear" tools:machine_translated="true">Ачысціць поле пошуку</string>
+  <string name="settings_search_previous" tools:machine_translated="true">Папярэдняе супадзенне</string>
+  <string name="settings_search_next" tools:machine_translated="true">Наступнае супадзенне</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">Супадзенняў няма.</string>
+  <string name="settings_search_position" tools:machine_translated="true">Вынік %1$d з %2$d</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">Гібрыдны ключ, устойлівы да квантовых атак.</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">Застарэлы</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">Праверка падтрымкі ключоў…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">На гэтай прыладзе нельга стварыць гібрыдны ключ.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">Рэкамендуецца выкарыстоўваць гібрыдныя ключы, устойлівыя да квантовых атак, калі яны даступныя.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">Не рэкамендуецца выкарыстоўваць ECDSA P-256. Калі вам патрэбны ECDSA, выберыце P-384 або больш высокі ўзровень.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">Не рэкамендуецца выкарыстоўваць RSA-ключы, даўжыня якіх меншая за %1$d біт.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">Не ўдалося згенераваць ключ.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">Шрыфты</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">Абярыце шрыфт і яго насычанасць для тэрмінала ў наладках профілю.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">Павялічыць гучнасць</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">Зменшыць гучнасць</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">Гучнасць у Android.</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">Кнопкі рэгулявання гучнасці</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">У наладах клавіятуры прызначце кнопкам гучнасці дзеянні тэрмінала. Напрыклад, кнопцы павелічэння гучнасці прызначце Ctrl, а кнопцы памяншэння — Tab.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">Захоўвайце падлучаны YubiKey PIV пасля выкарыстання.</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">Адлучаць адразу (кожны раз запытваць PIN-код)</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 хвіліна</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 хвілін</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 хвілін</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 гадзіна</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">Шрыфт: %1$s, %2$d пунктаў, %3$s.</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">Запытваецца аўтэнтыфікацыя з выкарыстаннем FIDO2-ключа бяспекі для ключа «%1$s».</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">Код завяршэння працы сервера Mosh: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">Апаратны ключ FIDO2</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">Новыя алгарытмы SSH</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">Вашыя індывідуальныя налады не ўключаюць гэтыя новыя алгарытмы, якія ўключае стандартная канфігурацыя.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">Праглядзіце %1$s.</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">Крыптаграфічная палітыка SSH</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">Выкарыстоўвайце глабальныя налады.</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">Выкарыстоўваецца глабальная палітыка (%1$s).</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">Не ўдалося захаваць гэтую крыптаграфічную палітыку. Праверце выбраныя алгарытмы і мінімальныя памеры ключоў.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">Насычанасць шрыфта.</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">Звычайны</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">Сярэдні.</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">Паўтлусты</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">Тлусты</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">Задае стандартную таўшчыню тэксту ў тэрмінале.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">Памер %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">Памер шрыфта: %1$d; %2$d слупкоў у %3$d радах.</string>
+  <string name="console_font_size_current" tools:machine_translated="true">Памер %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">Памер шрыфта: %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">Толькі для бягучай сесіі · захаваць для хостаў, якія выкарыстоўваюць гэты профіль.</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">Толькі для бягучай сесіі; профіль недаступны.</string>
+  <string name="console_font_size_save" tools:machine_translated="true">Захаваць</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">Захаваць памер шрыфта ў профілі; гэта закране ўсе серверы, якія яго выкарыстоўваюць.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">Не ўдалося захаваць памер шрыфта ў профілі.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">Падключыце ключ аўтэнтыфікацыі.</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">Каб пацвердзіць асобу з дапамогай ключа «%1$s», падключыце ключ бяспекі праз USB або прыкладзіце яго да задняй панэлі прылады (NFC).</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">PIN-код для ключа аўтэнтыфікацыі</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">Увядзіце PIN-код ключа бяспекі, каб пацвердзіць асобу з дапамогай ключа «%1$s».</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">Увядзіце PIN-код для вашага ключа аўтэнтыфікацыі (%1$d спроб засталося).</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">PIN-код для ключа аўтэнтыфікацыі.</string>
+  <string name="fido2_cancel" tools:machine_translated="true">Скасаваць</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">Ключ бяспекі FIDO2</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">Імпартаваць з ключа бяспекі.</string>
+  <string name="fido2_import_title" tools:machine_translated="true">Імпартаваць ключ бяспекі</string>
+  <string name="fido2_scanning" tools:machine_translated="true">Выконваецца пошук даных для аўтэнтыфікацыі па пратаколе SSH…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">Чакаем устанаўлення злучэння з ключом аўтэнтыфікацыі…</string>
+  <string name="fido2_connected" tools:machine_translated="true">Ключ бяспекі падлучаны.</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">Не знойдзены даныя для аўтэнтыфікацыі SSH на ключы бяспекі.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">Карыстальнік: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">Імпартаваць</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">Прыкладзіце і ўтрымлівайце свой ключ аўтэнтыфікацыі.</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">Прыкладзіце тэлефон да ключа бяспекі і трымайце, пакуль аперацыя не завершыцца.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">Дакраніцеся і ўтрымлівайце ключ бяспекі.</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">Прыкладзіце ключ бяспекі NFC да тэлефона і трымайце яго там да завяршэння падпісання.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">Спосаб падлучэння</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">Абярыце спосаб падлучэння.</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">Абярыце, якім спосабам вы падключыце свой ключ аўтэнтыфікацыі.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">Падключыце ключ бяспекі праз USB.</string>
+  <string name="fido2_continue" tools:machine_translated="true">Працягніце</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">Сувязь з ключом бяспекі страчана. Адсуньце ключ ад тэлефона, потым зноў прыкладзіце яго і трымайце да завяршэння падпісання.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">Аўтэнтыфікацыя не ўдалася.</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">USB-ключ для аўтэнтыфікацыі недаступны. Падключыце яго зноў, дазвольце доступ да USB і паўтарыце спробу.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">Дадаць PIV-ключ YubiKey.</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV (слот %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">Слот YubiKey PIV %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">Апаратны ключ YubiKey PIV.</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">Слот PIV</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A — гэта аўтэнтыфікацыя. Іншыя слоты: 9C, 9D, 9E і 82–95 (шаснаццатковая сістэма).</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">Счытаць адкрыты ключ</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">Падпісаць з дапамогай %1$s</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">Увайсці праз SSH у %1$s.</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">PIN-код для YubiKey PIV.</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">Працягніце.</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">Устаўце YubiKey у порт або прыкладзіце яго да NFC-счытвальніка. Калі ён мігае праз USB, дакраніцеся да ключа.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">NFC выключаны. Уключыце яго, каб выкарыстоўваць YubiKey праз NFC.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">Налады NFC</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">У гэтым месцы немагчыма атрымаць доступ да YubiKey.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">Увядзіце PIN-код PIV даўжынёй ад 6 да 8 байтаў.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">Неправільны PIN-код PIV. Засталося спроб: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">PIN-код для PIV-ключа YubiKey заблакаваны.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">Увядзіце PIN-код PIV, каб выкарыстоўваць гэты ключ.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">YubiKey не адгукнуўся своечасова.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">Гэты YubiKey не можа перадаць інфармацыю пра свае ключы PIV. ConnectBot патрабуе версію прашыўкі 5.3 або больш новую.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">Ключ у гэтым слоце мае тып %1$s, які ConnectBot не можа выкарыстоўваць для SSH. Падтрымліваюцца наступныя тыпы: EC P-256, EC P-384, RSA 2048, 3072 і 4096, а таксама Ed25519.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">У гэтым слоце PIV няма ключа.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">Гэты слот PIV не адпавядае захаванаму ключу SSH. Падключыце зарэгістраваную прыладу YubiKey.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">Не ўдалося выкарыстаць слот PIV. Праверце, ці ўключаны PIV і ці захаваны ключ у слоце. Калі з’явіўся запыт, дакраніцеся да YubiKey.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Паказаць элементы кіравання для зручнага выкарыстання тэрміналам.</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Пакажыце кнопкі ніжэй у акне тэрмінала, каб праглядаць вынік, шукаць і складаць каманды.</string>
 </resources>

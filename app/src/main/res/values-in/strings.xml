@@ -1093,4 +1093,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">Tutup</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d byte</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">Pembatalan transfer sedang diproses…</string>
+  <string name="settings_search" tools:machine_translated="true">Cari pengaturan</string>
+  <string name="settings_search_close" tools:machine_translated="true">Tutup pencarian</string>
+  <string name="settings_search_clear" tools:machine_translated="true">Hapus pencarian</string>
+  <string name="settings_search_previous" tools:machine_translated="true">Hasil sebelumnya</string>
+  <string name="settings_search_next" tools:machine_translated="true">Hasil berikutnya</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">Tidak ada hasil yang ditemukan.</string>
+  <string name="settings_search_position" tools:machine_translated="true">Hasil yang cocok: %1$d dari %2$d</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">Hibrida Pasca-Kuantum</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">Tidak digunakan lagi</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">Memeriksa dukungan kunci…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">Kunci hibrida tidak tersedia di perangkat ini.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">Kunci hibrida pasca-kuantum direkomendasikan jika tersedia.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">Penggunaan ECDSA P-256 tidak disarankan. Pilih P-384 atau yang lebih tinggi jika Anda memerlukan ECDSA.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">Penggunaan kunci RSA dengan ukuran kurang dari %1$d bit tidak disarankan.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">Gagal membuat kunci.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">Jenis Huruf</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">Pilih jenis dan ketebalan font terminal di pengaturan profil.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">Naikkan volume</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">Turunkan volume</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">Volume Android</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">Tombol volume</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">Di Pengaturan, buka Keyboard untuk menetapkan tindakan terminal pada tombol volume. Misalnya, atur Naikkan volume ke Ctrl dan Turunkan volume ke Tab.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">Pertahankan koneksi YubiKey PIV setelah digunakan.</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">Tidak sama sekali (minta PIN setiap kali)</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 menit</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 menit</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 menit</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 jam</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">Jenis huruf: %1$s %2$dpt, %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">Meminta autentikasi kunci keamanan FIDO2 untuk kunci \'%1$s\'.</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">Kode keluar server Mosh: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">Kunci perangkat keras FIDO2</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">Algoritma SSH baru</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">Kebijakan Kustom Anda tidak menyertakan algoritma baru ini yang diaktifkan secara bawaan.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">Tinjau %1$s</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">Kebijakan kriptografi SSH</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">Gunakan pengaturan global.</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">Mengikuti kebijakan global (%1$s).</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">Tidak dapat menyimpan kebijakan kriptografi ini. Periksa pilihan algoritma dan ukuran kunci minimum.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">Ketebalan font</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">Normal</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">Sedang</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">Semi-tebal</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">Tebal</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">Menetapkan ketebalan standar teks di terminal.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">Ukuran %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">Ukuran font %1$d; %2$d kolom dengan %3$d baris.</string>
+  <string name="console_font_size_current" tools:machine_translated="true">Ukuran %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">Ukuran font: %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">Hanya untuk sesi ini · simpan untuk host yang menggunakan profil.</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">Hanya untuk sesi ini; profil tidak tersedia.</string>
+  <string name="console_font_size_save" tools:machine_translated="true">Simpan</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">Simpan ukuran font ke profil. Perubahan ini berlaku untuk semua host yang menggunakan profil tersebut.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">Ukuran font tidak dapat disimpan ke profil.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">Hubungkan Kunci Keamanan</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">Hubungkan kunci keamanan Anda melalui USB atau tempelkan pada bagian belakang perangkat Anda (NFC) untuk melakukan autentikasi dengan \'%1$s\'.</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">PIN Kunci Keamanan</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">Masukkan PIN untuk kunci keamanan Anda guna melakukan autentikasi dengan \'%1$s\'.</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">Masukkan PIN untuk kunci keamanan Anda (%1$d percobaan tersisa).</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">PIN kunci keamanan</string>
+  <string name="fido2_cancel" tools:machine_translated="true">Batalkan</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">Kunci keamanan FIDO2</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">Impor dari kunci keamanan</string>
+  <string name="fido2_import_title" tools:machine_translated="true">Impor Kunci Keamanan</string>
+  <string name="fido2_scanning" tools:machine_translated="true">Sedang mencari kredensial SSH…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">Menunggu koneksi kunci keamanan…</string>
+  <string name="fido2_connected" tools:machine_translated="true">Kunci keamanan terhubung.</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">Tidak ditemukan kredensial SSH pada kunci keamanan.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">Pengguna: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">Impor</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">Tempelkan kunci keamanan Anda pada ponsel</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">Tempelkan ponsel Anda pada kunci keamanan hingga proses selesai.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">Tempelkan kunci keamanan pada ponsel</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">Tempelkan kunci keamanan NFC pada ponsel hingga proses penandatanganan selesai.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">Metode koneksi</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">Pilih Metode Koneksi</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">Pilih cara Anda menghubungkan kunci keamanan Anda.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">Hubungkan kunci keamanan USB Anda.</string>
+  <string name="fido2_continue" tools:machine_translated="true">Lanjutkan</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">Koneksi ke kunci keamanan terputus. Lepaskan kunci tersebut, lalu tempelkan dan tahan kembali pada ponsel hingga proses penandatanganan selesai.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">Autentikasi gagal.</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">Kunci keamanan USB tidak tersedia. Sambungkan kembali, aktifkan akses USB, dan coba lagi.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">Tambahkan YubiKey PIV</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV (slot %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">Slot PIV YubiKey %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">Kunci perangkat keras YubiKey PIV</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">Slot PIV</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A adalah untuk Otentikasi. Slot lainnya adalah 9C, 9D, 9E, dan 82–95 (heksadesimal).</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">Baca kunci publik.</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">Tanda tangani dengan %1$s</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">Masuk ke %1$s melalui SSH</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">PIN YubiKey PIV</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">Lanjutkan</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">Colokkan YubiKey Anda atau tempelkan pada pembaca NFC. Jika lampu pada YubiKey berkedip saat terhubung melalui USB, sentuh YubiKey tersebut.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">NFC dinonaktifkan. Aktifkan untuk menggunakan YubiKey Anda melalui NFC.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">Pengaturan NFC</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">Akses YubiKey tidak tersedia di sini.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">Masukkan PIN PIV dengan panjang 6 hingga 8 bita.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">PIN PIV tidak benar. Sisa percobaan: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">PIN YubiKey PIV telah diblokir.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">Masukkan PIN PIV untuk menggunakan kunci ini.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">YubiKey tidak memberikan respons dalam waktu yang ditentukan.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">YubiKey ini tidak dapat memberikan rincian tentang kunci PIV-nya. ConnectBot memerlukan firmware YubiKey versi 5.3 atau yang lebih baru.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">Kunci pada slot ini adalah %1$s, yang tidak dapat digunakan oleh ConnectBot untuk SSH. Jenis kunci yang didukung adalah EC P-256, EC P-384, RSA 2048, 3072, dan 4096, serta Ed25519.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">Slot PIV ini kosong.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">Slot PIV ini tidak sesuai dengan kunci SSH yang tersimpan. Hubungkan YubiKey yang telah didaftarkan.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">Tidak dapat menggunakan slot PIV. Pastikan PIV diaktifkan, slot berisi kunci, dan semua tindakan sentuh yang diperlukan telah dikonfirmasi.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Tampilkan kontrol aksesibilitas terminal</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Tampilkan tombol di bawah terminal untuk meninjau hasil, melakukan pencarian, dan menyusun perintah.</string>
 </resources>

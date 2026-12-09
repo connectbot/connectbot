@@ -45,14 +45,15 @@ data class Hint(
     val description: String,
 )
 
-private val hints = listOf(
+@Composable
+private fun hintItems() = listOf(
     Hint(
         title = "Quick Connect",
         description = "Tap the + button on the main screen to quickly connect to a host using a URI like ssh://user@hostname:port",
     ),
     Hint(
-        title = "Volume Keys",
-        description = "Use volume up/down to send special keys. Volume Up = Ctrl, Volume Down = Tab",
+        title = stringResource(R.string.hint_volume_keys_title),
+        description = stringResource(R.string.hint_volume_keys_description),
     ),
     Hint(
         title = "Scroll Back",
@@ -94,6 +95,7 @@ fun HintsScreen(
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val hints = hintItems()
     Scaffold(
         topBar = {
             TopAppBar(

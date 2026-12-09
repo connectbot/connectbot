@@ -44,6 +44,7 @@ import org.connectbot.service.TerminalManager
 import org.connectbot.sshlib.SshKeys
 import org.connectbot.sshlib.SshSigning
 import org.connectbot.util.BiometricKeyManager
+import org.connectbot.util.CryptoProviderState
 import org.connectbot.util.PubkeyUtils
 import org.connectbot.util.SshKeyType
 import timber.log.Timber
@@ -276,6 +277,7 @@ class PubkeyListViewModel @Inject constructor(
     private fun loadKeyWithPassword(pubkey: Pubkey, password: String?) {
         viewModelScope.launch {
             try {
+                CryptoProviderState.ensureLoaded(context, dispatchers)
                 val keyPair = withContext(dispatchers.default) {
                     PubkeyUtils.convertToKeyPair(pubkey, password)
                 }
@@ -322,6 +324,7 @@ class PubkeyListViewModel @Inject constructor(
     fun copyPublicKey(pubkey: Pubkey) {
         viewModelScope.launch {
             try {
+                CryptoProviderState.ensureLoaded(context, dispatchers)
                 val publicKeyString = withContext(dispatchers.default) {
                     publicKeyForExport(pubkey)
                 }
@@ -356,6 +359,7 @@ class PubkeyListViewModel @Inject constructor(
     private fun copyPrivateKeyOpenSSHWithPassword(pubkey: Pubkey, password: String?) {
         viewModelScope.launch {
             try {
+                CryptoProviderState.ensureLoaded(context, dispatchers)
                 val isImported = pubkey.type == "IMPORTED"
 
                 val privateKeyString = withContext(dispatchers.default) {
@@ -408,6 +412,7 @@ class PubkeyListViewModel @Inject constructor(
     private fun copyPrivateKeyPemWithPassword(pubkey: Pubkey, password: String?) {
         viewModelScope.launch {
             try {
+                CryptoProviderState.ensureLoaded(context, dispatchers)
                 val isImported = pubkey.type == "IMPORTED"
 
                 val privateKeyString = withContext(dispatchers.default) {
@@ -470,6 +475,7 @@ class PubkeyListViewModel @Inject constructor(
     private fun copyPrivateKeyEncryptedWithPasswords(pubkey: Pubkey, password: String?, exportPassphrase: String) {
         viewModelScope.launch {
             try {
+                CryptoProviderState.ensureLoaded(context, dispatchers)
                 val privateKeyString = withContext(dispatchers.default) {
                     val privateKeyBytes = pubkey.privateKey ?: throw Exception("No private key data")
                     val pk = PubkeyUtils.decodePrivate(privateKeyBytes, pubkey.type, password)
@@ -634,6 +640,7 @@ class PubkeyListViewModel @Inject constructor(
 
         viewModelScope.launch {
             try {
+                CryptoProviderState.ensureLoaded(context, dispatchers)
                 val pubkey = pending.pubkey
                 val isImported = pubkey.type == "IMPORTED"
 
@@ -691,6 +698,7 @@ class PubkeyListViewModel @Inject constructor(
 
         viewModelScope.launch {
             try {
+                CryptoProviderState.ensureLoaded(context, dispatchers)
                 val pubkey = pending.pubkey
                 val isImported = pubkey.type == "IMPORTED"
                 val password = pending.password
@@ -755,8 +763,8 @@ class PubkeyListViewModel @Inject constructor(
 
     fun registerYubiKey(slot: Slot, publicKey: PublicKey) {
         val pubkey = Pubkey(
-            nickname = context.getString(R.string.pubkey_piv_type, slot.stringAlias.uppercase()),
-            type = "EC",
+            nickname = context.getString(R.string.pubkey_piv_nickname, slot.stringAlias.uppercase(), YubiKeyPiv.shortFingerprint(publicKey)),
+            type = YubiKeyPiv.storedType(publicKey),
             storageType = KeyStorageType.PIV,
             pivSlot = YubiKeyPiv.slotId(slot),
             privateKey = null,
@@ -773,6 +781,7 @@ class PubkeyListViewModel @Inject constructor(
     fun importKeyFromUri(uri: Uri) {
         viewModelScope.launch {
             try {
+                CryptoProviderState.ensureLoaded(context, dispatchers)
                 val result = withContext(dispatchers.io) {
                     readKeyFromUri(uri)
                 }
@@ -789,6 +798,7 @@ class PubkeyListViewModel @Inject constructor(
     fun importKeyFromText(keyText: String, nickname: String) {
         viewModelScope.launch {
             try {
+                CryptoProviderState.ensureLoaded(context, dispatchers)
                 val result = withContext(dispatchers.default) {
                     parseKeyBytes(keyText.toByteArray(Charsets.UTF_8), nickname)
                 }
@@ -867,6 +877,7 @@ class PubkeyListViewModel @Inject constructor(
 
         viewModelScope.launch {
             try {
+                CryptoProviderState.ensureLoaded(context, dispatchers)
                 val pubkey = withContext(dispatchers.io) {
                     decryptAndImportKey(pending.keyData, nickname, decryptPassword, encrypt, encryptPassword)
                 }

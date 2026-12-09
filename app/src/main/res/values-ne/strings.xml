@@ -556,10 +556,10 @@
   <string name="image_description_toggle_compose_mode" tools:machine_translated="true">आईएमई इनपुटका लागि कम्पोज मोड सक्रिय/निष्क्रिय गर्नुहोस्।</string>
   <string name="console_menu_compose_mode" tools:machine_translated="true">लेखन मोड (आईएमई)</string>
   <string name="hostpref_profile_edit" tools:machine_translated="true">चयन गरिएको प्रोफाइल सम्पादन गर्नुहोस्।</string>
-  <string name="terminal_mosh_installing" tools:machine_translated="true">मोश समर्थन तयार भइरहेको छ...</string>
-  <string name="terminal_mosh_starting" tools:machine_translated="true">मोश जडान सुरु गर्दै...</string>
+  <string name="terminal_mosh_installing" tools:machine_translated="true">मोश समर्थन तयार भइरहेको छ…</string>
+  <string name="terminal_mosh_starting" tools:machine_translated="true">मोश जडान सुरु गर्दै…</string>
   <string name="terminal_mosh_install_timeout" tools:machine_translated="true">चेतावनी: मोश स्थापनाको समय समाप्त भयो।</string>
-  <string name="terminal_mosh_launching_server" tools:machine_translated="true">दूरस्थ होस्टमा मोश सर्भर सुरु गर्दै...</string>
+  <string name="terminal_mosh_launching_server" tools:machine_translated="true">दूरस्थ होस्टमा मोश सर्भर सुरु गर्दै…</string>
   <string name="terminal_mosh_server_failed" tools:machine_translated="true">दूरस्थ होस्टमा मोश सर्भर सुरु गर्न असफल।</string>
   <string name="terminal_mosh_client_failed" tools:machine_translated="true">मोश क्लाइन्ट सुरु गर्न असफल।</string>
   <string name="terminal_mosh_connected" tools:machine_translated="true">मोश जडान स्थापित भयो।</string>
@@ -572,7 +572,7 @@
   <string name="hostpref_locale_summary" tools:machine_translated="true">मोश सत्रको लागि स्थानीय भाषा सेटिङ (उदाहरणका लागि, en_US.UTF-8)।</string>
   <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
   <string name="pref_mosh_release_title" tools:machine_translated="true">मोशको जारी गरिएको संस्करण र स्रोत कोड।</string>
-  <string name="pref_mosh_installing" tools:machine_translated="true">मोश समर्थनको लागि तयारी भइरहेको छ...</string>
+  <string name="pref_mosh_installing" tools:machine_translated="true">मोश समर्थनको लागि तयारी भइरहेको छ…</string>
   <string name="editor_discard_changes_title" tools:machine_translated="true">परिवर्तनहरू रद्द गर्नुहुन्छ?</string>
   <string name="editor_discard_changes_message" tools:machine_translated="true">तपाईंले परिवर्तनहरू बचत नगरी छोड्नुभयो भने, तपाईंको गरिएका सम्पादनहरू हराउनेछन्।</string>
   <string name="editor_discard" tools:machine_translated="true">त्याग गर्नुहोस्।</string>
@@ -1093,4 +1093,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">रद्द गर्नुहोस्</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d बाइट्स</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">स्थानान्तरण रद्द गर्दै…</string>
+  <string name="settings_search" tools:machine_translated="true">सेटिंग्स खोजी गर्नुहोस्</string>
+  <string name="settings_search_close" tools:machine_translated="true">खोज बन्द गर्नुहोस्।</string>
+  <string name="settings_search_clear" tools:machine_translated="true">खोजी बाकस खाली गर्नुहोस्</string>
+  <string name="settings_search_previous" tools:machine_translated="true">अघिल्लो मिल्दो विकल्प</string>
+  <string name="settings_search_next" tools:machine_translated="true">अर्को मिल्दो विकल्प</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">कुनै पनि परिणाम फेला परेन।</string>
+  <string name="settings_search_position" tools:machine_translated="true">%2$d मध्ये नतिजा %1$d</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">पोस्ट-क्वांटम हाइब्रिड</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">अब प्रयोगमा छैन</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">कुञ्जी समर्थन जाँच भइरहेको छ…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">यो उपकरणमा हाइब्रिड कुञ्जीहरू उपलब्ध छैनन्।</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">पोस्ट-क्वांटम हाइब्रिड कुञ्जीहरू उपलब्ध हुँदा प्रयोग गर्न सिफारिस गरिन्छ।</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">ECDSA P-256 प्रयोग नगर्नुहोस्। यदि तपाईंलाई ECDSA आवश्यक छ भने P-384 वा त्योभन्दा उच्च विकल्प छान्नुहोस्।</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">%1$d बिटभन्दा छोटा RSA कुञ्जीहरू प्रयोग गर्न सिफारिस गरिँदैन।</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">कुञ्जी बनाउन सकिएन।</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">फॉन्टहरू</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">प्रोफाइल सेटिङहरूमा टर्मिनलको फन्ट र त्यसको मोटाई छान्नुहोस्।</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">आवाज बढाउनुहोस्</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">आवाज कम गर्नुहोस्</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">एन्ड्रोइडको आवाज</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">आवाज नियन्त्रण बटनहरू</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">सेटिङको किबोर्ड खण्डमा आवाजका बटनहरूलाई टर्मिनलका कार्यहरू तोक्नुहोस्। उदाहरणका लागि, आवाज बढाउने बटनलाई Ctrl र आवाज घटाउने बटनलाई Tab तोक्नुहोस्।</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">प्रयोग गरिसकेपछि युबिकी पीआईभीलाई जडानमै राख्नुहोस्।</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">कहिल्यै नराख्ने (हरेक पटक पिन सोध्ने)</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">एक मिनेट</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">५ मिनेट</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 मिनेट</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">१ घण्टा</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">फॉन्ट: %1$s %2$dpt, %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">कुञ्जी \'%1$s\' का लागि FIDO2 सुरक्षा कुञ्जी प्रमाणीकरण अनुरोध गरिएको छ।</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">मोश सर्भरबाट फर्केको निकास कोड: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">FIDO2 हार्डवेयर कुञ्जी</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">नयाँ SSH एल्गोरिदमहरू</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">तपाईंको अनुकूल नीतिहरूले ती नयाँ एल्गोरिदमहरूलाई समावेश गर्दैन, जुन पूर्वनिर्धारित रूपमा सक्रिय हुन्छ।</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">%1$s को समीक्षा गर्नुहोस्।</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">एसएसएच क्रिप्टोग्राफिक नीति</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">सामान्य सेटिङ प्रयोग गर्नुहोस्।</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">यो विश्वव्यापी नीति (%1$s) पालना गर्दछ।</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">यो क्रिप्टोग्राफिक नीति बचत गर्न सकिएन। कृपया एल्गोरिदम चयनहरू र न्यूनतम कुञ्जी आकारहरू जाँच गर्नुहोस्।</string>
+  <string name="profile_font_weight" tools:machine_translated="true">अक्षरको मोटाई</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">सामान्य</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">मध्यम</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">सेमीबोल्ड</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">बोल्ड</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">टर्मिनल पाठको पूर्वनिर्धारित मोटाई सेट गर्दछ।</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">आकार %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">अक्षरको आकार %1$d; %3$d पङ्क्तिमा %2$d स्तम्भ</string>
+  <string name="console_font_size_current" tools:machine_translated="true">आकार %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">फॉन्ट साइज %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">केवल सत्र · प्रोफाइल होस्टहरूका लागि बचत गर्नुहोस्</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">केवल सत्र; प्रोफाइल उपलब्ध छैन।</string>
+  <string name="console_font_size_save" tools:machine_translated="true">सेभ गर्नुहोस्</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">प्रोफाइलमा फन्ट साइज बचत गर्नुहोस्; यसले यसलाई प्रयोग गर्ने सबै होस्टहरूमा प्रभाव पार्छ।</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">फोन्ट साइज प्रोफाइलमा बचत गर्न सकिएन।</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">सुरक्षा कुञ्जी जडान गर्नुहोस्</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">तपाईंको सुरक्षा कुञ्जीलाई USB मार्फत वा तपाईंको उपकरणको पछाडिको भागमा ट्याप गरेर (NFC) \'%1$s\' मार्फत प्रमाणीकरण गर्नुहोस्।</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">सुरक्षा कुञ्जी पिन</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">आफ्नो सुरक्षा कुञ्जीको लागि पिन प्रविष्ट गर्नुहोस् ताकि \'%1$s\' मार्फत प्रमाणीकरण गर्न सकियोस्।</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">तपाईंको सुरक्षा कुञ्जीको लागि पिन प्रविष्ट गर्नुहोस् (%1$d प्रयास बाँकी)</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">सुरक्षा कुञ्जी पिन</string>
+  <string name="fido2_cancel" tools:machine_translated="true">रद्द गर्नुहोस्</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">FIDO2 सुरक्षा कुञ्जी</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">सुरक्षा कुञ्जीबाट आयात गर्नुहोस्।</string>
+  <string name="fido2_import_title" tools:machine_translated="true">सुरक्षा कुञ्जी आयात गर्नुहोस्</string>
+  <string name="fido2_scanning" tools:machine_translated="true">एसएसएच क्रेडेंशियल्सका लागि स्क्यान गरिरहेको…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">सुरक्षा कुञ्जीको जडानको लागि प्रतिक्षा गरिँदैछ…</string>
+  <string name="fido2_connected" tools:machine_translated="true">सुरक्षा कुञ्जी जोडिएको।</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">सुरक्षा कुञ्जीमा कुनै SSH प्रमाणहरू फेला परेन।</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">प्रयोगकर्ता: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">आयात गर्नुहोस्</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">आफ्नो सुरक्षा साँचो फोनमा टाँसेर राख्नुहोस्।</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">यो कार्य सम्पन्न नभएसम्म आफ्नो फोनलाई कुञ्जीमा राख्नुहोस्।</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">सुरक्षा कुञ्जीलाई फोनको नजिक राख्नुहोस्</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">हस्ताक्षर पूरा नभएसम्म NFC सुरक्षा कुञ्जीलाई फोनको नजिक राख्नुहोस्।</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">जडान विधि</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">युएसबी</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">एनएफसी</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">जडान विधि छान्नुहोस्।</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">तपाईं आफ्नो सुरक्षा कुञ्जी कसरी जडान गर्नुहुन्छ, छनौट गर्नुहोस्।</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">तपाईंको USB सुरक्षा उपकरण जडान गर्नुहोस्।</string>
+  <string name="fido2_continue" tools:machine_translated="true">जारी राख्नुहोस्</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">सुरक्षा कुञ्जीसँगको जडान टुट्यो। कुञ्जीलाई फोनबाट टाढा लैजानुहोस्, त्यसपछि फेरि फोनको नजिक ल्याएर हस्ताक्षर पूरा नभएसम्म त्यहीँ राख्नुहोस्।</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">प्रमाणीकरण असफल भयो।</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">USB सुरक्षा उपकरण उपलब्ध छैन। कृपया यसलाई फेरि जोड्नुहोस्, USB पहुँच अनुमति दिनुहोस्, र फेरि प्रयास गर्नुहोस्।</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">युबिकी पीआईभी थप्नुहोस्।</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · युबिकी पीआईभी (स्लट %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">युबिकी पीआईभी स्लट %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">युबिकी पीआईभी हार्डवेयर कुञ्जी</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">पीआईभी स्लट</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A प्रमाणीकरणका लागि हो। अन्य स्लटहरू 9C, 9D, 9E र 82–95 (हेक्स) हुन्।</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">सार्वजनिक कुञ्जी पढ्नुहोस्।</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">%1$s प्रयोग गरी हस्ताक्षर गर्नुहोस्</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">%1$s मा SSH मार्फत लग इन गर्नुहोस्।</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">युबिकी पीआईभी पिन</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">जारी राख्नुहोस्</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">तपाईंको युबिकीलाई जडान गर्नुहोस् वा यसलाई एनएफसी पाठकमा राख्नुहोस्। यदि यसले युएसबी मार्फत झिलमिलाई, त्यसपछि कुञ्जीलाई छुनुहोस्।</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">NFC बन्द गरिएको छ। NFC मार्फत आफ्नो युबिकी प्रयोग गर्न यसलाई खोल्नुहोस्।</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">एनएफसी सेटिङहरू</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">यहाँ YubiKey खोल्न सकिँदैन।</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">६ देखि ८ बाइट्सको PIV पिन प्रविष्ट गर्नुहोस्।</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">गलत पीआईभी पिन। बाँकी प्रयासहरू: %1$d।</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">युबिकी पीआईभी पिन अवरुद्ध गरिएको छ।</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">यो कुञ्जी प्रयोग गर्न PIV पिन प्रविष्ट गर्नुहोस्।</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">युबिकी समयमै प्रतिक्रिया दिएन।</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">यो YubiKey ले आफ्ना PIV साँचोहरूको विवरण दिन सक्दैन। ConnectBot लाई फर्मवेयर संस्करण 5.3 वा त्यसपछिको संस्करण चाहिन्छ।</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">यस स्लटमा रहेको कुञ्जी %1$s हो, जुन कनेक्टबोटले SSH का लागि प्रयोग गर्न सक्दैन। यसमा EC P-256, EC P-384, RSA 2048, 3072 र 4096, र Ed25519 समर्थित छन्।</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">यो PIV स्लट खाली छ।</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">यो पीआईभी स्लटमा रहेको जानकारी, भण्डारण गरिएको एसएसएच कुञ्जीसँग मिल्दैन। दर्ता गरिएको युबिकीलाई जडान गर्नुहोस्।</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">पीआईभी स्लट प्रयोग गर्न सकिएन। कृपया जाँच गर्नुहोस् कि पीआईभी सक्रिय छ, स्लटमा कुञ्जी छ, र आवश्यक पर्ने टच पुष्टि गरिएको छ।</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">टर्मिनल पहुँच नियन्त्रणहरू देखाउनुहोस्।</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">आउटपुट समीक्षा गर्न, खोजी गर्न, र आदेशहरू तयार गर्न टर्मिनल मुनि बटनहरू देखाउनुहोस्।</string>
 </resources>

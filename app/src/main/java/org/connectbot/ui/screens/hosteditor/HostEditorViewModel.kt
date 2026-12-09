@@ -59,11 +59,13 @@ import org.connectbot.util.CryptoProviderState
 import org.connectbot.util.HostConstants
 import org.connectbot.util.InstallMosh
 import org.connectbot.util.SecurePasswordStorage
+import org.connectbot.util.readGlobalCryptoPolicy
 import java.util.UUID
 import javax.inject.Inject
 
 data class HostEditorUiState(
     val crypto: HostCryptoConfig = HostCryptoConfig(),
+    val globalCrypto: HostCryptoConfig = HostCryptoConfig(),
     val algorithmCatalog: Map<AlgorithmCategory, List<SshAlgorithm>> = emptyMap(),
     val algorithmDefaults: Map<AlgorithmCategory, List<String>> = emptyMap(),
     val defaultMinimumRsaBits: Int? = null,
@@ -101,7 +103,7 @@ data class HostEditorUiState(
     val moshPort: String = "0",
     val moshServer: String = "",
     val moshNetworkTimeout: String = "",
-    val locale: String = "en_US.UTF-8",
+    val locale: String = "",
     val isMoshInstalling: Boolean = false,
     val isLoading: Boolean = false,
     val error: String? = null,
@@ -299,6 +301,7 @@ class HostEditorViewModel @Inject constructor(
     }
 
     fun refreshAlgorithms() {
+        _uiState.update { it.copy(globalCrypto = prefs.readGlobalCryptoPolicy()) }
         viewModelScope.launch {
             try {
                 CryptoProviderState.ensureLoaded(context, dispatchers)
@@ -527,7 +530,7 @@ class HostEditorViewModel @Inject constructor(
                 moshPort = state.moshPort.toIntOrNull() ?: 0,
                 moshServer = state.moshServer.ifBlank { null },
                 moshNetworkTimeout = state.moshNetworkTimeout.toIntOrNull(),
-                locale = state.locale.ifBlank { "en_US.UTF-8" },
+                locale = state.locale.ifBlank { "" },
             )
 
             val savedHost = withContext(dispatchers.io) {

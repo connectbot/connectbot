@@ -556,10 +556,10 @@
   <string name="image_description_toggle_compose_mode" tools:machine_translated="true">ປ່ຽນໄປໃຊ້ໂໝດການປ້ອນຂໍ້ມູນແບບ IME</string>
   <string name="console_menu_compose_mode" tools:machine_translated="true">ໂໝດສ້າງຂໍ້ຄວາມ (IME)</string>
   <string name="hostpref_profile_edit" tools:machine_translated="true">ແກ້ໄຂຂໍ້ມູນທີ່ເລືອກໄວ້</string>
-  <string name="terminal_mosh_installing" tools:machine_translated="true">ກຳລັງກະກຽມການຕິດຕັ້ງສ່ວນປະກອບເພີ່ມເຕີມຂອງ Mosh...</string>
-  <string name="terminal_mosh_starting" tools:machine_translated="true">ກຳລັງສ້າງການເຊື່ອມຕໍ່ກັບ Mosh...</string>
+  <string name="terminal_mosh_installing" tools:machine_translated="true">ກຳລັງກະກຽມການຕິດຕັ້ງສ່ວນປະກອບເພີ່ມເຕີມຂອງ Mosh…</string>
+  <string name="terminal_mosh_starting" tools:machine_translated="true">ກຳລັງສ້າງການເຊື່ອມຕໍ່ກັບ Mosh…</string>
   <string name="terminal_mosh_install_timeout" tools:machine_translated="true">ຄຳເຕືອນ: ການຕິດຕັ້ງໂປຣແກຼມ Mosh ສิ้นສຸດເວລາ.</string>
-  <string name="terminal_mosh_launching_server" tools:machine_translated="true">ກຳລັງເປີດໃຊ້ງານ mosh-server ໃນເຄື່ອງແມ່ຂ່າຍທາງໄກ...</string>
+  <string name="terminal_mosh_launching_server" tools:machine_translated="true">ກຳລັງເປີດໃຊ້ງານ mosh-server ໃນເຄື່ອງແມ່ຂ່າຍທາງໄກ…</string>
   <string name="terminal_mosh_server_failed" tools:machine_translated="true">ບໍ່ສາມາດເປີດໃຊ້ງານ mosh-server ໃນເຄື່ອງແມ່ຂ່າຍທາງໄກໄດ້</string>
   <string name="terminal_mosh_client_failed" tools:machine_translated="true">ບໍ່ສາມາດເປີດໂປຣແກຼມ mosh-client ເລີ່ມຕົ້ນໄດ້</string>
   <string name="terminal_mosh_connected" tools:machine_translated="true">ການເຊື່ອມຕໍ່ Mosh ສ້າງສຳເລັດແລ້ວ</string>
@@ -567,12 +567,12 @@
   <string name="hostpref_mosh_server_title" tools:machine_translated="true">ຄຳສັ່ງຂອງເຊີເວີ Mosh</string>
   <string name="hostpref_mosh_server_summary" tools:machine_translated="true">ກຳນົດເສັ້ນທາງ ຫຼື ຄຳສັ່ງຂອງ mosh-server ແບບກຳນົດເອງ (ຖ້າບໍ່ຕ້ອງການ, ປ່ອຍໄວ້ຫວ່າງເພື່ອໃຊ້ຄ່າເລີ່ມຕົ້ນ)</string>
   <string name="hostpref_mosh_port_title" tools:machine_translated="true">ພອດ UDP ສຳລັບ Mosh</string>
-  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">ກຳນົດພອດ UDP ແບບຄົງທີ່ສໍາລັບ Mosh (ຕັ້ງເປັນ 0 ເພື່ອໃຫ້ລະບົບເລືອກເອງໃນຊ່ວງ 60000-61000)</string>
+  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">ກຳນົດພອດ UDP ແບບຄົງທີ່ສໍາລັບ Mosh (ຕັ້ງເປັນ 0 ເພື່ອໃຫ້ລະບົບເລືອກເອງໃນຊ່ວງ 60000–61000)</string>
   <string name="hostpref_locale_title" tools:machine_translated="true">ການຕັ້ງຄ່າພາສາ ແລະພື້ນທີ່</string>
   <string name="hostpref_locale_summary" tools:machine_translated="true">ການຕັ້ງຄ່າພາສາສໍາລັບເຊສຊັນຂອງ Mosh (ຕົວຢ່າງ: en_US.UTF-8)</string>
   <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
   <string name="pref_mosh_release_title" tools:machine_translated="true">ສະບັບປ່ອຍອອກມາຂອງ Mosh ແລະລະຫັດແຫຼ່ງ</string>
-  <string name="pref_mosh_installing" tools:machine_translated="true">ກຳລັງກະກຽມເພື່ອຕິດຕັ້ງສ່ວນປະກອບທີ່ຮອງຮັບ Mosh...</string>
+  <string name="pref_mosh_installing" tools:machine_translated="true">ກຳລັງກະກຽມເພື່ອຕິດຕັ້ງສ່ວນປະກອບທີ່ຮອງຮັບ Mosh…</string>
   <string name="editor_discard_changes_title" tools:machine_translated="true">ຍົກເລີກການປ່ຽນແປງບໍ?</string>
   <string name="editor_discard_changes_message" tools:machine_translated="true">ການແກ້ໄຂຂອງທ່ານຈະສູນຫາຍໄປຖ້າທ່ານອອກຈາກໜ້າຈໍໂດຍບໍ່ໄດ້ບັນທຶກໄວ້.</string>
   <string name="editor_discard" tools:machine_translated="true">ຍົກເລີກ</string>
@@ -664,7 +664,7 @@
   <string name="pref_notification_channels_title" tools:machine_translated="true">ຈັດການຊ່ອງທາງແຈ້ງເຕືອນໃນການຕັ້ງຄ່າ</string>
   <string name="notification_summary" tools:machine_translated="true">%1$s · %2$s</string>
   <string name="notification_connected" tools:machine_translated="true">ເຊື່ອມຕໍ່ແລ້ວ</string>
-  <string name="notification_connecting" tools:machine_translated="true">ກຳລັງເຊື່ອມຕໍ່...</string>
+  <string name="notification_connecting" tools:machine_translated="true">ກຳລັງເຊື່ອມຕໍ່…</string>
   <string name="notification_disconnected" tools:machine_translated="true">ເຊື່ອມຕໍ່ຖືກຕັດການ</string>
   <string name="notification_bell" tools:machine_translated="true">ສັນຍານເຕືອນຈາກເຄື່ອງ​ terminal</string>
   <string name="notification_session_detail" tools:machine_translated="true">%1$s: %2$s</string>
@@ -1092,5 +1092,116 @@
   <string name="zmodem_failed" tools:machine_translated="true">ການສົ່ງຕໍ່ໄຟລ໌ບໍ່ສຳເລັດ.</string>
   <string name="zmodem_dismiss" tools:machine_translated="true">ປິດໜ້າຕ່າງການແຈ້ງເຕືອນກ່ຽວກັບຂໍ້ຜິດພາດໃນການສົ່ງໄຟລ໌</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d ໄບ້</string>
-  <string name="zmodem_cancelling" tools:machine_translated="true">ກຳລັງຍົກເລີກການສົ່ງຂໍ້ມູນ...</string>
+  <string name="zmodem_cancelling" tools:machine_translated="true">ກຳລັງຍົກເລີກການສົ່ງຂໍ້ມູນ…</string>
+  <string name="settings_search" tools:machine_translated="true">ຄົ້ນຫາໃນການຕັ້ງຄ່າ</string>
+  <string name="settings_search_close" tools:machine_translated="true">ປິດການຄົ້ນຫາ</string>
+  <string name="settings_search_clear" tools:machine_translated="true">ລຶບການຄົ້ນຫາ</string>
+  <string name="settings_search_previous" tools:machine_translated="true">ໄປຫາການຕັ້ງຄ່າທີ່ກົງກັນກ່ອນໜ້າ</string>
+  <string name="settings_search_next" tools:machine_translated="true">ໄປຫາການຕັ້ງຄ່າທີ່ກົງກັນຕໍ່ໄປ</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">ບໍ່ພົບຜົນໄດ້ຮັບ</string>
+  <string name="settings_search_position" tools:machine_translated="true">ຜົນການຄົ້ນຫາທີ %1$d ຈາກ %2$d</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">ແບບປະສົມປະສານທີ່ໃຊ້ຫຼັງຈາກຍຸກຄວນຕຳ</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">ບໍ່ແນະນຳໃຫ້ໃຊ້ແລ້ວ</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">ກຳລັງກວດສອບການຮອງຮັບຄີ…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">ບໍ່ສາມາດສ້າງຄີປະເພດໄຮບຣິດໄດ້ໃນອຸປະກອນນີ້.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">ເມື່ອມີ, ແນະນຳໃຫ້ໃຊ້ກະແຈປະສົມແບບໂພສ-ຄວອນຕຳ.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">ບໍ່ແນະນຳໃຫ້ໃຊ້ ECDSA P-256. ໃຫ້ເລືອກໃຊ້ P-384 ຫຼືສູງກວ່າຖ້າທ່ານຕ້ອງການໃຊ້ ECDSA.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">ບໍ່ແນະນຳໃຫ້ໃຊ້ກະແຈ RSA ທີ່ສັ້ນກວ່າ %1$d ບິດ.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">ບໍ່ສາມາດສ້າງຄີໄດ້.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">ຕົວອັກສອນ</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">ເລືອກຕົວອັກສອນ ແລະ ຄວາມໜາຂອງຕົວອັກສອນທີ່ໃຊ້ໃນໜ້າຕາຕະລາງໃນການຕັ້ງຄ່າໂປຣໄຟລ໌.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">ເພີ່ມສຽງ</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">ຫຼຸດສຽງ</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">ລະດັບສຽງຂອງ Android</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">ປຸ່ມຄວບຄຸມສຽງ</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">ໃນເມນູການຕັ້ງຄ່າ ພາຍໃຕ້ສ່ວນ \"ແປ້ນພິມ\", ກຳນົດການກະທຳຕ່າງໆໃຫ້ແກ່ປຸ່ມຄວບຄຸມສຽງ. ຕົວຢ່າງ: ກຳນົດໃຫ້ \"ເພີ່ມສຽງ\" ເປັນ Ctrl ແລະ \"ຫຼຸດສຽງ\" ເປັນ Tab.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">ຮັກສາການເຊື່ອມຕໍ່ຂອງ YubiKey PIV ໄວ້ຫຼັງຈາກນຳໃຊ້</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">ບໍ່ຈຳເປັນເລີຍ (ຂໍລະຫັດ PIN ທຸກຄັ້ງ)</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 ນາທີ</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 ນາທີ</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 ນາທີ</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 ຊົ່ວໂມງ</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">ຟອນ: %1$s %2$d pt, %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">ກຳລັງຮ້ອງຂໍການຢືນຢັນຄວາມຖືກຕ້ອງຂອງລະບົບຄວາມປອດໄພ FIDO2 ສຳລັບລະບົບຄວາມປອດໄພ \'%1$s\'</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">ລະຫັດການອອກຈາກໂຄງການ Mosh server: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">ອຸປະກອນຄວາມປອດໄພ FIDO2</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">ອັນກໍຣິທຶມ SSH ໃໝ່</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">ນະໂຍບາຍທີ່ທ່ານກຳນົດຂຶ້ນ ບໍ່ລວມເອົາການເຮັດວຽກແບບໃໝ່ເຫຼົ່ານີ້ ທີ່ຖືກເປີດໃຊ້ງານໂດຍຄ່າເລີ່ມຕົ້ນ.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">ກວດແກ້ %1$s</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">ນະໂຍບາຍການເຂົ້າລະຫັດ SSH</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">ໃຊ້ການຕັ້ງຄ່າທົ່ວໄປ</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">ໃຊ້ນະໂຍບາຍລວມຂອງແອັບ (%1$s).</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">ບໍ່ສາມາດບັນທຶກນະໂຍບາຍການເຂົ້າລະຫັດນີ້ໄດ້. ກະລຸນາກວດສອບການເລືອກອະນຸສານ ແລະ ຂະໜາດຄີຕ່ຳສຸດ.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">ນ້ຳໜັກຕົວອັກສອນ</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">ປົກກະຕິ</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">ປານກາງ</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">ເຄິ່ງໜາ</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">ໂຕໜາ</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">ກຳນົດຄວາມໜາຂອງຕົວອັກສອນໃນໜ້າຈໍຄຳສັ່ງເລີ່ມຕົ້ນ.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">ຂະໜາດ %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">ຂະໜາດຕົວອັກສອນ %1$d; ມີ %2$d ຄໍລຳ ແລະ %3$d ແຖວ</string>
+  <string name="console_font_size_current" tools:machine_translated="true">ຂະໜາດ %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">ຂະໜາດຕົວອັກສອນ %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">ໃຊ້ໄດ້ພຽງໃນໄລຍະເວລາຂອງການເຂົ້າສູ່ລະບົບເທົ່ານັ້ນ · ບັນທຶກໄວ້ເພື່ອໃຊ້ກັບເຄື່ອງທີ່ໃຊ້ໂປຣໄຟລ໌ນີ້</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">ໃຊ້ສະເພາະໃນເຊດຊັນນີ້. ໂປຣໄຟລ໌ບໍ່ພ້ອມໃຊ້ງານ.</string>
+  <string name="console_font_size_save" tools:machine_translated="true">ບັນທຶກ</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">ບັນທຶກຂະໜາດຕົວອັກສອນໄວ້ໃນໂປຣໄຟລ໌; ສົ່ງຜົນກະທົບຕໍ່ເຄື່ອງທຸກເຄື່ອງທີ່ໃຊ້ຕົວອັກສອນນີ້</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">ບໍ່ສາມາດບັນທຶກຂະໜາດຕົວອັກສອນໄປໄວ້ໃນໂປຣໄຟລ໌ໄດ້.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">ເຊື່ອມຕໍ່ກຸນແຈຄວາມປອດໄພ</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">ເຊື່ອມຕໍ່ອຸປະກອນຄວາມປອດໄພຂອງທ່ານຜ່ານທາງ USB ຫຼື ແຕະມັນໃສ່ດ້ານຫຼັງຂອງອຸປະກອນຂອງທ່ານ (NFC) ເພື່ອຢືນຢັນຕົວຕົນກັບ \'%1$s\'</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">ລະຫັດ PIN ຂອງກຸນແຈຄວາມປອດໄພ</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">ປ້ອນລະຫັດ PIN ຂອງກະແຈຄວາມປອດໄພຂອງທ່ານເພື່ອຢືນຢັນຕົວຕົນກັບ \'%1$s\'</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">ປ້ອນລະຫັດ PIN ສຳລັບກະແຈຄວາມປອດໄພຂອງທ່ານ (%1$d ຄັ້ງທີ່ເຫຼືອ)</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">ລະຫັດ PIN ຂອງກະແຈຄວາມປອດໄພ</string>
+  <string name="fido2_cancel" tools:machine_translated="true">ຍົກເລີກ</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">ກຸນແຈຄວາມປອດໄພ FIDO2</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">ນຳເຂົ້າຈາກຄີຄວາມປອດໄພ</string>
+  <string name="fido2_import_title" tools:machine_translated="true">ນຳເຂົ້າກະແຈຄວາມປອດໄພ</string>
+  <string name="fido2_scanning" tools:machine_translated="true">ກຳລັງຄົ້ນຫາຂໍ້ມູນການເຂົ້າສູ່ລະບົບ SSH…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">ກຳລັງລໍຖ້າການເຊື່ອມຕໍ່ອຸປະກອນຄວາມປອດໄພ…</string>
+  <string name="fido2_connected" tools:machine_translated="true">ອຸປະກອນຄວາມປອດໄພເຊື່ອມຕໍ່ແລ້ວ</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">ບໍ່ພົບຂໍ້ມູນການເຂົ້າສູ່ລະບົບ SSH ໃນຄີຄວາມປອດໄພ</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">ຜູ້ໃຊ້: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">ນຳເຂົ້າ</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">ຖືກະແຈຄວາມປອດໄພໄວ້ໃກ້ໂທລະສັບ</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">ຖືໂທລະສັບໄວ້ຕິດກັບກຸນແຈຄວາມປອດໄພຈົນກວ່າການດຳເນີນການຈະສຳເລັດ.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">ຖືກະແຈຄວາມປອດໄພໄວ້ໃກ້ໂທລະສັບ</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">ຖືກະແຈຄວາມປອດໄພ NFC ໄວ້ໃກ້ໂທລະສັບຈົນກວ່າຈະລົງລາຍເຊັນສຳເລັດ.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">ວິທີການເຊື່ອມຕໍ່</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">ຢູເອັສບີ</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">ເລືອກວິທີການເຊື່ອມຕໍ່</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">ເລືອກວິທີທີ່ເຈົ້າຈະເຊື່ອມຕໍ່ກຸນແຈປອດໄພຂອງເຈົ້າ</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">ເຊື່ອມຕໍ່ອຸປະກອນຄວາມປອດໄພ USB ຂອງທ່ານ</string>
+  <string name="fido2_continue" tools:machine_translated="true">ດຳເນີນຕໍ່</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">ການເຊື່ອມຕໍ່ກັບກະແຈຄວາມປອດໄພຂາດແລ້ວ. ເອົາກະແຈອອກຫ່າງຈາກໂທລະສັບ ແລ້ວເອົາກັບມາໄວ້ໃກ້ໂທລະສັບຈົນກວ່າຈະລົງລາຍເຊັນສຳເລັດ.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">ການຢືນຢັນຕົວຕົນບໍ່ສຳເລັດ</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">ອຸປະກອນຄວາມປອດໄພ USB ບໍ່ສາມາດໃຊ້ໄດ້. ກະລຸນາເຊື່ອມຕໍ່ມັນຄືນ, ອະນຸຍາດໃຫ້ເຂົ້າເຖິງ USB, ແລະລອງອີກເທື່ອໜຶ່ງ.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">ເພີ່ມ YubiKey PIV</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV (ຊ່ອງ %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">ຊ່ອງ YubiKey PIV %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">ກະແຈຮາດແວ PIV ຂອງ YubiKey</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">ສະລັອດ PIV</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A ແມ່ນການຢັ້ງຢືນ. ຊ່ອງອື່ນໆປະກອບມີ 9C, 9D, 9E, ແລະ 82–95 (ເປັນລະບົບສັນຍາລັກສິບຫົກ).</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">ອ່ານກະແຈສາທາລະນະ</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">ເຊັນດ້ວຍ %1$s</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">ເຂົ້າສູ່ລະບົບ SSH ໄປທີ່ %1$s</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">ລະຫັດ PIN ຂອງ YubiKey PIV</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">ສືບຕໍ່</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">ສຽບ YubiKey ຂອງທ່ານ ຫຼື ຖືມັນໄວ້ໃກ້ກັບອຸປະກອນອ່ານ NFC. ຖ້າຫາກມັນກະພິບຢູ່ພອດ USB, ໃຫ້ແຕະທີ່ YubiKey.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">NFC ຖືກປິດ. ກະລຸນາເປີດເພື່ອໃຊ້ YubiKey ຜ່ານ NFC.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">ການຕັ້ງຄ່າ NFC</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">ບໍ່ສາມາດເຂົ້າເຖິງ YubiKey ໄດ້ໃນປັດຈຸບັນ.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">ປ້ອນລະຫັດ PIN ຂອງ PIV ທີ່ມີຄວາມຍາວ 6 ຫາ 8 ໄບຕ໌.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">ລະຫັດ PIN ຂອງ PIV ບໍ່ຖືກຕ້ອງ. ຈຳນວນເທື່ອທີ່ຍັງເຫຼືອ: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">YubiKey PIV ຖືກລັອກລະຫັດ PIN ແລ້ວ.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">ປ້ອນລະຫັດ PIN ຂອງ PIV ເພື່ອໃຊ້ງານກະແຈນີ້.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">YubiKey ບໍ່ສາມາດຕອບສະໜອງໄດ້ທັນເວລາ.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">YubiKey ອັນນີ້ບໍ່ສາມາດສະໜອງຂໍ້ມູນລາຍລະອຽດກ່ຽວກັບຄີ PIV ຂອງມັນໄດ້. ConnectBot ຕ້ອງໃຊ້ firmware 5.3 ຫຼືຮຸ່ນທີ່ສູງກວ່າ.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">ຄີໃນຊ່ອງນີ້ແມ່ນ %1$s, ເຊິ່ງ ConnectBot ບໍ່ສາມາດນຳໃຊ້ສຳລັບ SSH ໄດ້. ຮອງຮັບຄີປະເພດ EC P-256, EC P-384, RSA 2048, 3072 ແລະ 4096, ແລະ Ed25519.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">ຊ່ອງ PIV ນີ້ຫວ່າງ.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">ຊ່ອງ PIV ນີ້ບໍ່ສອດຄ່ອງກັບຄີ SSH ທີ່ບັນທຶກໄວ້. ກະລຸນາເຊື່ອມຕໍ່ YubiKey ທີ່ໄດ້ລົງທະບຽນແລ້ວ.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">ບໍ່ສາມາດໃຊ້ຊ່ອງ PIV ໄດ້. ກະລຸນາຕວດສອບວ່າ PIV ຖືກເປີດໃຊ້ແລ້ວ, ຊ່ອງມີກະແຈ, ແລະການສຳພັດທີ່ຈຳເປັນທຸກຢ່າງໄດ້ຖືກຢືນຢັນແລ້ວ.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">ສະແດງຕົວຄວບຄຸມການເຂົ້າເຖິງຂອງປ່ອງຢ້ອນ</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">ສະແດງປຸ່ມຢູ່ດ້ານລຸ່ມຂອງໜ້າຈໍເພື່ອເບິ່ງຜົນລັບ, ຄົ້ນຫາ, ແລະສ້າງຄຳສັ່ງ.</string>
 </resources>

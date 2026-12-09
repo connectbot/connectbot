@@ -13,9 +13,9 @@ concurrency:
 jobs:
   renovate:
     name: Validate Renovate config
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     container:
-      image: ghcr.io/renovatebot/renovate:44.235.1@sha256:b84e0630ca478e0318b85512e510b61f55a00b30b5b039585be2cb8460cce188
+      image: ghcr.io/renovatebot/renovate:45.11.2@sha256:29a7d71b6a5c5263919aa6e8bee740bbdfde7bb58d1dd16f9d1098edbc12628e
       options: --user root
     permissions:
       contents: read
@@ -36,7 +36,7 @@ jobs:
 
   changes:
     name: Check changed files
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     permissions:
       contents: read
     outputs:
@@ -105,7 +105,7 @@ jobs:
 
   required:
     name: Required
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     needs: [changes, docs, ci, lockfile, renovate]
     if: always()
 

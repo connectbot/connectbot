@@ -557,7 +557,7 @@
   <string name="console_menu_compose_mode" tools:machine_translated="true">조합 모드(IME)</string>
   <string name="hostpref_profile_edit" tools:machine_translated="true">선택한 프로필 수정</string>
   <string name="terminal_mosh_installing" tools:machine_translated="true">Mosh 지원 준비 중…</string>
-  <string name="terminal_mosh_starting" tools:machine_translated="true">Mosh 연결을 시작합니다...</string>
+  <string name="terminal_mosh_starting" tools:machine_translated="true">Mosh 연결을 시작합니다…</string>
   <string name="terminal_mosh_install_timeout" tools:machine_translated="true">경고: Mosh 설치 시간이 초과되었습니다.</string>
   <string name="terminal_mosh_launching_server" tools:machine_translated="true">원격 호스트에서 mosh 서버를 시작합니다.</string>
   <string name="terminal_mosh_server_failed" tools:machine_translated="true">원격 호스트에서 mosh 서버를 시작하는 데 실패했습니다.</string>
@@ -1093,4 +1093,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">닫기</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d 바이트 전송 완료 / 총 %3$d 바이트</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">전송 취소 중…</string>
+  <string name="settings_search" tools:machine_translated="true">설정 검색</string>
+  <string name="settings_search_close" tools:machine_translated="true">검색창 닫기</string>
+  <string name="settings_search_clear" tools:machine_translated="true">검색어 지우기</string>
+  <string name="settings_search_previous" tools:machine_translated="true">이전 일치 항목</string>
+  <string name="settings_search_next" tools:machine_translated="true">다음 일치 항목</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">검색 결과 없음</string>
+  <string name="settings_search_position" tools:machine_translated="true">검색 결과 %2$d개 중 %1$d번째</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">양자 내성 하이브리드</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">더 이상 사용되지 않음</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">SSH 키 생성 지원 여부를 확인하는 중…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">이 장치에서는 하이브리드 키를 사용할 수 없습니다.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">가능한 경우 양자 내성 하이브리드 키를 사용하는 것이 좋습니다.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">ECDSA P-256은 권장되지 않습니다. ECDSA가 필요하면 P-384 또는 비트 수가 더 큰 곡선을 선택하세요.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">권장되는 최소 비트 수인 %1$d보다 짧은 RSA 키는 사용하지 않는 것이 좋습니다.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">키를 생성할 수 없습니다.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">글꼴</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">프로필 설정에서 터미널 글꼴과 글꼴 두께를 선택하세요.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">볼륨 높이기</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">볼륨 줄이기</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">Android 볼륨</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">볼륨 버튼</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">설정의 키보드 메뉴에서 볼륨 버튼에 터미널 동작을 지정하세요. 예를 들어 ‘볼륨 높이기’에 Ctrl을, ‘볼륨 줄이기’에 Tab을 지정할 수 있습니다.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">사용 후 YubiKey PIV를 계속 연결 상태로 유지</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">즉시 연결 해제(매번 PIN 요청)</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1분</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5분</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15분</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1시간</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">글꼴: %1$s, 크기: %2$dpt, 굵기: %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">\'%1$s\' 키에 대한 FIDO2 보안 키 인증을 요청합니다.</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">원격 Mosh 서버 명령의 종료 코드: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">FIDO2 하드웨어 키</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">새 SSH 알고리즘</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">사용자 지정 정책에서는 기본 설정에서 활성화된 이러한 새로운 알고리즘이 제외됩니다.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">%1$s를 검토합니다.</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">SSH 암호화 정책</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">전역 설정을 사용합니다.</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">전역 정책(%1$s)을 따릅니다.</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">암호화 정책을 저장할 수 없습니다. 알고리즘 선택과 최소 키 크기를 확인하세요.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">글꼴 두께</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">기본</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">중간</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">약간 굵게</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">굵게</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">터미널 텍스트의 기본 두께를 설정합니다.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">크기 %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">글꼴 크기: %1$d; %2$d열 x %3$d행</string>
+  <string name="console_font_size_current" tools:machine_translated="true">크기 %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">글꼴 크기: %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">현재 세션에만 적용 · 프로필에 저장하면 이 프로필을 사용하는 모든 호스트에 적용</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">현재 세션에만 적용 · 프로필을 사용할 수 없음</string>
+  <string name="console_font_size_save" tools:machine_translated="true">저장</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">글꼴 크기를 프로필에 저장합니다. 저장된 설정은 해당 프로필을 사용하는 모든 호스트에 적용됩니다.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">글꼴 크기를 프로필에 저장할 수 없습니다.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">보안 키 연결</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">USB 또는 NFC를 통해 보안 키를 연결하여 \'%1$s\'로 인증하세요.</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">보안 키 PIN</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">보안 키의 PIN을 입력하여 \'%1$s\'로 인증하세요.</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">보안 키의 PIN을 입력하세요. (%1$d회 시도 가능)</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">보안 키 PIN</string>
+  <string name="fido2_cancel" tools:machine_translated="true">취소</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">FIDO2 보안 키</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">보안 키에서 가져오기</string>
+  <string name="fido2_import_title" tools:machine_translated="true">FIDO2 보안 키 가져오기</string>
+  <string name="fido2_scanning" tools:machine_translated="true">SSH 인증 정보를 검색 중입니다…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">보안 키 연결을 기다리는 중…</string>
+  <string name="fido2_connected" tools:machine_translated="true">보안 키 연결됨</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">보안 키에서 SSH 인증 정보를 찾을 수 없습니다.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">사용자: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">가져오기</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">보안 키를 휴대폰에 댄 채로 유지하세요</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">작업이 끝날 때까지 휴대폰을 보안 키에 댄 채로 유지하세요.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">보안 키를 휴대폰에 대세요</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">서명이 끝날 때까지 NFC 보안 키를 휴대폰에 댄 채로 유지하세요.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">연결 방법</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">연결 방법을 선택하세요.</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">보안 키를 연결하는 방법을 선택하세요.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">USB 보안 키를 연결하세요.</string>
+  <string name="fido2_continue" tools:machine_translated="true">계속하기</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">보안 키와의 연결이 끊어졌습니다. 키를 휴대폰에서 잠시 떼었다가 다시 대고 서명이 끝날 때까지 그대로 두세요.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">인증에 실패했습니다.</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">USB 보안 키를 사용할 수 없습니다. 다시 연결하고, USB 접근 권한을 허용한 후 다시 시도해 주세요.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">YubiKey PIV 등록</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV(슬롯 %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">YubiKey PIV 슬롯 %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">YubiKey PIV 하드웨어 키</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">PIV 슬롯</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A는 인증을 나타냅니다. 다른 슬롯은 9C, 9D, 9E, 82~95(16진수)입니다.</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">공개 키 읽기</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">%1$s 키로 서명</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">%1$s로 SSH 로그인</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">YubiKey PIV PIN</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">계속 진행</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">YubiKey를 연결하거나 NFC 리더에 대십시오. USB를 통해 YubiKey가 깜박이면 키를 터치하십시오.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">NFC 기능이 꺼져 있습니다. YubiKey를 NFC로 사용하려면 켜주세요.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">NFC 설정</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">여기서는 YubiKey에 접근할 수 없습니다.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">6~8바이트 길이의 PIV PIN을 입력하세요.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">잘못된 PIV PIN입니다. 남은 시도 횟수: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">YubiKey PIV PIN이 차단되었습니다.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">이 키를 사용하려면 PIV PIN을 입력하세요.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">YubiKey가 제때 응답하지 않았습니다.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">이 YubiKey는 PIV 키에 대한 세부 정보를 보고할 수 없습니다. ConnectBot에는 펌웨어 5.3 이상이 필요합니다.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">이 슬롯에 있는 키는 %1$s이며, ConnectBot에서 SSH에 사용할 수 없습니다. 지원되는 키 유형은 EC P-256, EC P-384, RSA 2048, 3072 및 4096, 그리고 Ed25519입니다.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">선택한 PIV 슬롯에 키가 없습니다.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">이 PIV 슬롯은 저장된 SSH 키와 일치하지 않습니다. 등록된 YubiKey를 연결하세요.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">PIV 슬롯을 사용할 수 없습니다. PIV가 활성화되어 있고 슬롯에 키가 저장되어 있는지 확인하세요. 터치 요청이 있으면 YubiKey를 터치하세요.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">터미널 접근성 컨트롤 표시</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">터미널 아래에 버튼을 표시하여 출력 내용을 확인하고, 검색하고, 명령을 작성할 수 있도록 합니다.</string>
 </resources>

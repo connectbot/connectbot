@@ -556,10 +556,10 @@
   <string name="image_description_toggle_compose_mode" tools:machine_translated="true">IME ulgamynyň girizilýän şypyndyz reżimini üýtgetmek üçin düwme</string>
   <string name="console_menu_compose_mode" tools:machine_translated="true">Ýazmak reżimi (IME)</string>
   <string name="hostpref_profile_edit" tools:machine_translated="true">Saýlanan profili üýtgetmek üçin aşakdaky baglanty.</string>
-  <string name="terminal_mosh_installing" tools:machine_translated="true">Mosh ulgamyny gurmakda...</string>
-  <string name="terminal_mosh_starting" tools:machine_translated="true">Mosh baglanşygyny ýola salýarys...</string>
+  <string name="terminal_mosh_installing" tools:machine_translated="true">Mosh ulgamyny gurmakda…</string>
+  <string name="terminal_mosh_starting" tools:machine_translated="true">Mosh baglanşygyny ýola salýarys…</string>
   <string name="terminal_mosh_install_timeout" tools:machine_translated="true">Duýdurma: Mosh-yň gurnama wagty dolup geçdi.</string>
-  <string name="terminal_mosh_launching_server" tools:machine_translated="true">Daşky serwerde mosh-serwery işe girizilýär...</string>
+  <string name="terminal_mosh_launching_server" tools:machine_translated="true">Daşky serwerde mosh-serwery işe girizilýär…</string>
   <string name="terminal_mosh_server_failed" tools:machine_translated="true">Daşky serwerde mosh-serweryni işe girizmek başarısız boldy.</string>
   <string name="terminal_mosh_client_failed" tools:machine_translated="true">Mosh-klient ulgamdyryş başarilmady.</string>
   <string name="terminal_mosh_connected" tools:machine_translated="true">Mosh baglanşygy ýola salyndy.</string>
@@ -567,12 +567,12 @@
   <string name="hostpref_mosh_server_title" tools:machine_translated="true">Mosh serweri buýrugy</string>
   <string name="hostpref_mosh_server_summary" tools:machine_translated="true">Kesgitlenän \"mosh-serwer\" ýoly ýa-da buýruk (standart ulanyň üçin boş goýuň).</string>
   <string name="hostpref_mosh_port_title" tools:machine_translated="true">Mosh-yň UDP porty</string>
-  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">Mosh üçin gurnama edilen UDP porty (awtomatikiň özi üçin 0, şol birnäçe 60000-61000 aralygy).</string>
+  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">Mosh üçin gurnama edilen UDP porty (awtomatikiň özi üçin 0, şol birnäçe 60000–61000 aralygy).</string>
   <string name="hostpref_locale_title" tools:machine_translated="true">Ýerli dil ulgamynyň sazlamalary</string>
   <string name="hostpref_locale_summary" tools:machine_translated="true">Mosh seansy üçin dil ýerleşişi (mysal, en_US.UTF-8).</string>
   <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
   <string name="pref_mosh_release_title" tools:machine_translated="true">Mosh-yň täze nusgasy we çeşme kody</string>
-  <string name="pref_mosh_installing" tools:machine_translated="true">Mosh ulgamynyň işläp başlamagy üçin taýarlanylýar...</string>
+  <string name="pref_mosh_installing" tools:machine_translated="true">Mosh ulgamynyň işläp başlamagy üçin taýarlanylýar…</string>
   <string name="editor_discard_changes_title" tools:machine_translated="true">Üzgertmeleri saklamadykmy?</string>
   <string name="editor_discard_changes_message" tools:machine_translated="true">Siz özüňizi saklap bilmän gitseňiz, siz edýän üýtgetmeleriňiz ýitiriler.</string>
   <string name="editor_discard" tools:machine_translated="true">Üýtgetmeleri saklamadan çykyp gitmek</string>
@@ -1093,4 +1093,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">Ýatdan geçirmek</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d bait</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">Göçerilmegiňy bes edýäris…</string>
+  <string name="settings_search" tools:machine_translated="true">Sazlamalarda gözle</string>
+  <string name="settings_search_close" tools:machine_translated="true">Gözlegi ýap</string>
+  <string name="settings_search_clear" tools:machine_translated="true">Gözleg tekstini arassala</string>
+  <string name="settings_search_previous" tools:machine_translated="true">Öňki gabat gelýän netije</string>
+  <string name="settings_search_next" tools:machine_translated="true">Indiki gabat gelýän netije</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">Tapylmady</string>
+  <string name="settings_search_position" tools:machine_translated="true">Netije: %1$d / %2$d</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">Post-kwantum giňişleýin ulgamly</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">Ulanmakdan çykarylan</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">Açar döretmek mümkinçiligi barlanýar…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">Bu enjamda gibrid açarlar ulanylmaýar.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">Mümkün bolanda, post-kwantum giňişli hibrid açarlar ulanylmagy maslahat berilýär.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">ECDSA P-256 ulgamyny ulanmak maslahat berilmeýär. Eger size ECDSA gerek bolsa, P-384 ýa-da ondan ýokary ulgamyny saýlaň.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">Uzynlygy %1$d bitden az bolan RSA açarlaryny ulanmak maslahat berilmeýär.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">Açary döretmek başartmady.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">Şriftler</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">Profiliň sazlamalarynda terminalyň şriftini we onuň galyňlygyny saýlaň.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">Sesi güýçlendir</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">Sesi peselt</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">Android ses derejesi</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">Ses ulaldyjy/azaldyjy düwmeler</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">Sazlamalaryň klawiatura bölüminde ses düwmelerine terminal hereketlerini belläň. Mysal üçin, sesi güýçlendiriş düwmesine Ctrl, sesi peseldiş düwmesine bolsa Tab belläň.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">YubiKey PIV-i ulanylan wagtyndan soň birleşdirip goýuň.</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">Hiç hili däl (her gezek PIN soralýar).</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 minut</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 minut</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 minut</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 sagat</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">Şrift: %1$s, %2$d punkt, %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">\'%1$s\' açary üçin FIDO2 howpsuzlyk açarynyň tassyklanyşy talap edilýär.</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">Uzakdaky Mosh serweri tarapyndan berlen çykysh kody: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">FIDO2 enjamlyk açar</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">Täze SSH algoritmleri</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">Siziň sazlan düzgünleriňiz adaty düzgünlerde işjeň bolan şu täze algoritmleri ulanmaýar.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">%1$s-i barlap geçiň</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">SSH şifrlama syýasaty</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">Umumy sazlamany ulan</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">Global syýasat ulanylýar (%1$s).</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">Bu şifrlama syýasatyny saklap bolmady. Algoritmleri we minimal açar ululyklaryny barlap geçiň.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">Şriftiň galyňlygy</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">Adaty</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">Orta</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">Ýarym galyň</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">Galyň</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">Terminaldäki tekstiň standart galynlygyny kesgitläýär.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">Ölçeg %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">Şriftiň ululygy %1$d; %3$d hatly %2$d sütün</string>
+  <string name="console_font_size_current" tools:machine_translated="true">Ölçeg %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">Şriftiň ululygy %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">Diňe sesýa · profili ulanýan serwerler üçin saklaň.</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">Diňe şu seans üçin. Profil elýeterli däl.</string>
+  <string name="console_font_size_save" tools:machine_translated="true">Saklaň</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">Şrift ululygyny profil bilen saklaň; bu ululykdan peýdalanýan ähli serwerleri öz içine alar.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">Şriftiň ululygyny profilde saklap bolmady.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">Howpsuzlyk açaryny birikdiriň</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">«%1$s» açary bilen şahsyýetiňizi tassyklamak üçin howpsuzlyk açaryňyzy USB arkaly birikdiriň ýa-da enjamyň arka tarapyna degiriň (NFC).</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">Howpsuzlyk açarynyň PIN-kody</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">«%1$s» açary bilen şahsyýetiňizi tassyklamak üçin howpsuzlyk açarynyň PIN koduny giriziň.</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">Howpsuzlyk açaryňyz üçin PIN-i giriziň (%1$d synanyş galdy)</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">Howpsuzlyk açarynyň PIN kody</string>
+  <string name="fido2_cancel" tools:machine_translated="true">Yatyryň</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">FIDO2 howpsuzlyk açary</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">Howpsuzlyk açaryndan import etmek</string>
+  <string name="fido2_import_title" tools:machine_translated="true">FIDO2 açaryny import etmek</string>
+  <string name="fido2_scanning" tools:machine_translated="true">SSH açarlaryny gözleýäris…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">Howpsuzlyk açarynyň ulgam bilen baglanyşmagy üçin garaýarys…</string>
+  <string name="fido2_connected" tools:machine_translated="true">Howpsuzlyk açary birikdirildi</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">Howpsuzlyk açarynda SSH maglumatlary tapylmady.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">Ulanyjy: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">Import et</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">Howpsuzlyk açaryňyzy telefona degirip saklaň</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">Amal tamamlanýança telefonyňyzy howpsuzlyk açaryna degirip saklaň.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">Howpsuzlyk açaryny telefona degirip saklaň</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">Gol çekmek tamamlanýança NFC howpsuzlyk açaryňyzy telefona degirip saklaň.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">Baglanyş usuly</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">Baglanyş usulyny saýlaň</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">Howpsuzlyk açaryňyzy nähili birikdirjekdigiňizi saýlaň.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">USB howpsuzlyk açaryňyzy birikdiriň</string>
+  <string name="fido2_continue" tools:machine_translated="true">Dowam etdiriň</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">Howpsuzlyk açary bilen baglanyşyk kesildi. Açary telefondan daşlaşdyryň, soňra ony ýene-de telefona degirip, gol çekmek tamamlanýança saklaň.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">Awtentifikasi amal etmedi.</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">USB howpsuzlyk açary elýeterli däl. Ony täzeden birikdiriň, USB arkaly girmäge rugsat beriň we gaýtadan synanyşyň.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">YubiKey PIV-i goşmak</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV (№%2$s slot)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">YubiKey PIV sloty: %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">YubiKey PIV enjamlyk açary</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">PIV sloty</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A şahsyýeti tassyklamak üçin ulanylýar. Beýleki öýjükler: 9C, 9D, 9E we 82–95 (onaltylyk san ulgamynda).</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">Açyk açary okaň.</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">%1$s bilen gol çek</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">%1$s-e SSH ulgamyna girizmek</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">YubiKey PIV PIN-i</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">Dowam et</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">YubiKey-i USB arkaly birikdiriň ýa-da NFC okaýjysyna ýakyn tutuň. USB arkaly birikdirilende çyrasy ýanyp-sönse, açara degiň.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">NFC işleýişden aýryldy. YubiKey-iňizi NFC arkaly ulanmak üçin ony işe giriziň.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">NFC ulgamynyň sazlamalary</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">Şeýlede YubiKey-i açmak mümkin däl.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">6-dan 8 çenli baýt ululykdaky PIV PIN-i giriziň.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">Dogry däl PIV PIN. Galan synanyşyklar: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">YubiKey PIV-iň PIN kody petiklendi.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">Bu açary ulanmak üçin PIV PIN-i giriziň.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">YubiKey degişli wagtyň içinde jogap bermedi.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">Bu YubiKey öz PIV açarlary barada jikme-jik maglumat berip bilmeýär. ConnectBot üçin YubiKey-iň içerki programma üpjünçiliginiň 5.3 ýa-da has täze wersiýasy gerek.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">Bu slotdaky açar %1$s görnüşindedir, ConnectBot ony SSH üçin ulanamaz. Goldanylýan görnüşler: EC P-256, EC P-384, RSA 2048, 3072 we 4096, şeýle-de Ed25519.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">Bu PIV öýjügi boş.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">Bu PIV öýjügindäki açar ýatda saklanan SSH açaryna gabat gelmeýär. Bellige alnan YubiKey enjamyny birikdiriň.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">PIV ulgamyny ulanmak başartmady. PIV ulgamynyň işläýändigini, ulgamda açar bardygyny we gerek bolan dokunylýan ýerleriň tassyklandygyny barlap geçiň.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Terminal üçin ulanylýan ýeňilleşdirilýän ulgamlar</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Terminalyň aşagynda çykarylan maglumatlara seredip geçmek, gözlemek we buýruklar düzmek üçin düwmeleri görkeziň.</string>
 </resources>

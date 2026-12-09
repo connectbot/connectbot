@@ -78,11 +78,11 @@
   <string name="alert_wrong_password_msg">گذرواژه اشتباه است!</string>
   <string name="button_resize">تغییر اندازه</string>
   <string name="alert_disconnect_msg">اتصال قطع شد</string>
-  <string name="network_lost_grace_period">اتصال شبکه قطع شد، در حال انتظار برای برقراری مجدد اتصال...</string>
-  <string name="network_grace_period_expired">شبکه بازیابی نشد، در حال قطع اتصال...</string>
+  <string name="network_lost_grace_period">اتصال شبکه قطع شد، در حال انتظار برای برقراری مجدد اتصال…</string>
+  <string name="network_grace_period_expired">شبکه بازیابی نشد، در حال قطع اتصال…</string>
   <string name="network_restored_same_ip">شبکه بازیابی شد، اتصال برقرار ماند</string>
-  <string name="network_restored_ip_changed">شبکه دوباره فعال شد اما آدرس IP تغییر کرد، در حال اتصال مجدد...</string>
-  <string name="network_restored_no_previous_state">شبکه دوباره برقرار شد، در حال بررسی اتصال...</string>
+  <string name="network_restored_ip_changed">شبکه دوباره فعال شد اما آدرس IP تغییر کرد، در حال اتصال مجدد…</string>
+  <string name="network_restored_no_previous_state">شبکه دوباره برقرار شد، در حال بررسی اتصال…</string>
   <string name="pref_emulation_category">شبیه ساز ترمینال</string>
   <string name="pref_emulation_title">حالت شبیه سازی</string>
   <string name="pref_scrollback_title">اندازه اسکرول به عقب</string>
@@ -94,14 +94,14 @@
   <string name="dialog_customfont_hint">نام فونت گوگل (به عنوان مثال، Cascadia Code)</string>
   <string name="button_add">افزودن</string>
   <string name="button_remove">حذف کن</string>
-  <string name="font_validating">در حال بررسی اعتبار فونت...</string>
-  <string name="font_downloading">در حال دانلود فونت...</string>
+  <string name="font_validating">در حال بررسی اعتبار فونت…</string>
+  <string name="font_downloading">در حال دانلود فونت…</string>
   <string name="pref_localfont_title">فونت محلی را وارد کنید</string>
   <string name="pref_localfont_summary">یک فایل فونت از حافظه دستگاه وارد کنید (فرمت‌های TTF و OTF).</string>
   <string name="dialog_localfont_title">وارد کردن فونت</string>
   <string name="dialog_localfont_hint">نام نمایشی برای فونت</string>
   <string name="button_import">وارد کردن</string>
-  <string name="font_importing">در حال وارد کردن فونت...</string>
+  <string name="font_importing">در حال وارد کردن فونت…</string>
   <string name="pref_backupkeys_title">پشتیبان گیری از کلیدهای عمومی</string>
   <string name="pref_backupkeys_summary">نگهداشتن پشتیبان گیری های کلیدهای خصوصی با استفاده از ماشین پشتیبان گیر اندروید</string>
   <string name="pref_ui_category">رابط کاربری</string>
@@ -282,7 +282,7 @@
   <string name="terminal_auth">در حال تلاش برای احراز هویت</string>
   <string name="terminal_auth_pass">تلاش برای احراز هویت با استفاده از \'رمز عبور\'</string>
   <string name="terminal_auth_pass_fail">روش احراز هویت \'رمز عبور\' با شکست مواجه شد.</string>
-  <string name="terminal_auth_saved_password">تلاش برای استفاده از رمز عبور ذخیره شده...</string>
+  <string name="terminal_auth_saved_password">تلاش برای استفاده از رمز عبور ذخیره شده…</string>
   <string name="terminal_auth_saved_password_fail">احراز هویت با رمز عبور ذخیره شده با شکست مواجه شد.</string>
   <string name="terminal_auth_pubkey_any">تلاش برای احراز هویت با استفاده از روش \'کلید عمومی\' و هر کلید عمومی موجود در حافظه</string>
   <string name="terminal_auth_pubkey_invalid">کلید عمومی انتخاب‌شده نامعتبر است، لطفاً کلید را دوباره در ویرایشگر میزبان انتخاب کنید.</string>
@@ -429,8 +429,8 @@
   <string name="connect_anyway">به هر حال، اتصال برقرار شود</string>
   <string name="open_settings">تنظیمات را باز کنید</string>
   <string name="terminal_no_route">آیا می‌خواهید به یک هاست محلی دسترسی پیدا کنید؟ مجوزهای شبکه محلی را فعال کنید.</string>
-  <string name="loading_message">در حال بارگذاری...</string>
-  <string name="migration_checking">در حال بررسی پایگاه داده...</string>
+  <string name="loading_message">در حال بارگذاری…</string>
+  <string name="migration_checking">در حال بررسی پایگاه داده…</string>
   <string name="migration_title">انتقال پایگاه داده</string>
   <string name="migration_warning">لطفاً در حین انتقال، برنامه را نبندید.</string>
   <string name="migration_stats_hosts">تعداد هاست‌های منتقل‌شده: %d</string>
@@ -556,10 +556,10 @@
   <string name="image_description_toggle_compose_mode" tools:machine_translated="true">حالت ویرایش را برای ورودی‌های IME فعال یا غیرفعال کنید.</string>
   <string name="console_menu_compose_mode" tools:machine_translated="true">حالت ویرایش (ورودی متنی چندزبانه)</string>
   <string name="hostpref_profile_edit" tools:machine_translated="true">ویرایش پروفایل انتخاب‌شده</string>
-  <string name="terminal_mosh_installing" tools:machine_translated="true">در حال آماده‌سازی پشتیبانی از Mosh...</string>
-  <string name="terminal_mosh_starting" tools:machine_translated="true">در حال برقراری ارتباط Mosh...</string>
+  <string name="terminal_mosh_installing" tools:machine_translated="true">در حال آماده‌سازی پشتیبانی از Mosh…</string>
+  <string name="terminal_mosh_starting" tools:machine_translated="true">در حال برقراری ارتباط Mosh…</string>
   <string name="terminal_mosh_install_timeout" tools:machine_translated="true">هشدار: زمان نصب Mosh به پایان رسید.</string>
-  <string name="terminal_mosh_launching_server" tools:machine_translated="true">در حال راه‌اندازی mosh-server در سرور راه دور...</string>
+  <string name="terminal_mosh_launching_server" tools:machine_translated="true">در حال راه‌اندازی mosh-server در سرور راه دور…</string>
   <string name="terminal_mosh_server_failed" tools:machine_translated="true">راه‌اندازی mosh-server در سرور راه دور با شکست مواجه شد.</string>
   <string name="terminal_mosh_client_failed" tools:machine_translated="true">راه‌اندازی mosh-client با خطا مواجه شد.</string>
   <string name="terminal_mosh_connected" tools:machine_translated="true">اتصال Mosh برقرار شد.</string>
@@ -572,7 +572,7 @@
   <string name="hostpref_locale_summary" tools:machine_translated="true">تنظیمات منطقه‌ای برای جلسه Mosh (مثلاً en_US.UTF-8)</string>
   <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
   <string name="pref_mosh_release_title" tools:machine_translated="true">نسخه و کد منبع Mosh</string>
-  <string name="pref_mosh_installing" tools:machine_translated="true">در حال آماده‌سازی پشتیبانی از Mosh...</string>
+  <string name="pref_mosh_installing" tools:machine_translated="true">در حال آماده‌سازی پشتیبانی از Mosh…</string>
   <string name="editor_discard_changes_title" tools:machine_translated="true">آیا می‌خواهید تغییرات را ذخیره نکنید؟</string>
   <string name="editor_discard_changes_message" tools:machine_translated="true">اگر بدون ذخیره کردن، از این صفحه خارج شوید، تغییرات شما از بین خواهد رفت.</string>
   <string name="editor_discard" tools:machine_translated="true">ذخیره نکردن</string>
@@ -976,7 +976,7 @@
   <string name="keyboard_customize" tools:machine_translated="true">سفارشی‌سازی کنید</string>
   <string name="keyboard_edit_shared" tools:machine_translated="true">ویرایش طرح‌بندی مشترک</string>
   <string name="keyboard_make_default" tools:machine_translated="true">به‌عنوان تنظیمات پیش‌فرض برنامه استفاده شود.</string>
-  <string name="keyboard_saving" tools:machine_translated="true">در حال ذخیره...</string>
+  <string name="keyboard_saving" tools:machine_translated="true">در حال ذخیره…</string>
   <string name="keyboard_context_name" tools:machine_translated="true">%1$s — %2$s</string>
   <string name="keyboard_copy_name" tools:machine_translated="true">سفارشی</string>
   <string name="keyboard_reset_inherited" tools:machine_translated="true">از کیبورد پیش‌فرض استفاده کنید.</string>
@@ -1093,4 +1093,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">بستن</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d از %3$d بایت</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">در حال لغو انتقال…</string>
+  <string name="settings_search" tools:machine_translated="true">جستجو در تنظیمات</string>
+  <string name="settings_search_close" tools:machine_translated="true">بستن جستجو</string>
+  <string name="settings_search_clear" tools:machine_translated="true">پاک کردن عبارت جستجو</string>
+  <string name="settings_search_previous" tools:machine_translated="true">نتیجهٔ قبلی</string>
+  <string name="settings_search_next" tools:machine_translated="true">نتیجهٔ بعدی</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">نتیجه‌ای یافت نشد.</string>
+  <string name="settings_search_position" tools:machine_translated="true">نتیجهٔ %1$d از %2$d</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">کلید ترکیبی مقاوم در برابر حملات کوانتومی</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">منسوخ‌شده</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">در حال بررسی پشتیبانی از کلید...</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">در این دستگاه، امکان ایجاد کلیدهای ترکیبی وجود ندارد.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">در صورت امکان، استفاده از کلیدهای ترکیبی مقاوم در برابر حملات کوانتومی توصیه می‌شود.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">استفاده از الگوریتم ECDSA با منحنی P-256 توصیه نمی‌شود. اگر به ECDSA نیاز دارید، از منحنی P-384 یا منحنی‌های با امنیت بالاتر استفاده کنید.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">استفاده از کلیدهای RSA با طول کمتر از %1$d بیت توصیه نمی‌شود.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">امکان تولید کلید وجود نداشت.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">فونت‌ها</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">فونت و ضخامت مورد نظر برای ترمینال را در تنظیمات پروفایل انتخاب کنید.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">افزایش صدا</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">کاهش صدا</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">صدای دستگاه اندروید</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">دکمه‌های تنظیم صدا</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">در بخش «صفحه‌کلید» تنظیمات، عملکردهای پایانه را به دکمه‌های صدا اختصاص دهید. برای مثال، Ctrl را به دکمهٔ افزایش صدا و Tab را به دکمهٔ کاهش صدا اختصاص دهید.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">پس از استفاده، اتصال YubiKey PIV را حفظ کنید.</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">اصلاً نه (هر بار درخواست کد پین)</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">۱ دقیقه</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">۵ دقیقه</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">پانزده دقیقه</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">۱ ساعت</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">فونت: %1$s، سایز: %2$d نقطه، ضخامت: %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">درخواست احراز هویت کلید امنیتی FIDO2 برای کلید \'%1$s\'.</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">کد خروج سرور Mosh: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">کلید سخت‌افزاری FIDO2</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">الگوریتم‌های جدید SSH</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">سیاست‌های سفارشی شما، الگوریتم‌های جدیدی را که به‌طور پیش‌فرض فعال شده‌اند، شامل نمی‌شوند.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">بررسی %1$s</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">سیاست رمزنگاری SSH</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">از تنظیمات سراسری استفاده کنید.</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">از سیاست کلی (%1$s) پیروی می‌کند.</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">ذخیره این سیاست رمزنگاری انجام نشد. گزینه‌های الگوریتم و حداقل اندازه کلید را بررسی کنید.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">وزن قلم</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">معمولی</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">متوسط</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">نیم‌پررنگ</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">پررنگ</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">ضخامت پیش‌فرض متن در ترمینال را تعیین می‌کند.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">اندازه %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">اندازه فونت: %1$d؛ %2$d ستون در %3$d ردیف</string>
+  <string name="console_font_size_current" tools:machine_translated="true">اندازه %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">اندازه فونت: %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">فقط برای این نشست · ذخیره برای میزبان‌های پروفایل</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">فقط برای این نشست معتبر است؛ پروفایل در دسترس نیست.</string>
+  <string name="console_font_size_save" tools:machine_translated="true">ذخیره</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">اندازه فونت را در پروفایل ذخیره کنید؛ این تغییر بر روی همه دستگاه‌هایی که از این پروفایل استفاده می‌کنند، اعمال می‌شود.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">امکان ذخیره اندازه فونت در پروفایل وجود نداشت.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">کلید امنیتی را متصل کنید</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">برای احراز هویت با کلید «%1$s»، کلید امنیتی را از طریق USB وصل کنید یا آن را نزدیک پشت دستگاه نگه دارید (NFC).</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">پین کلید امنیتی</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">برای احراز هویت با کلید «%1$s»، پین کلید امنیتی را وارد کنید.</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">کد پین مربوط به کلید امنیتی خود را وارد کنید (%1$d بار تلاش باقی مانده است)</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">پین کلید امنیتی</string>
+  <string name="fido2_cancel" tools:machine_translated="true">لغو کردن</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">کلید امنیتی FIDO2</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">وارد کردن از کلید امنیتی</string>
+  <string name="fido2_import_title" tools:machine_translated="true">وارد کردن کلید امنیتی</string>
+  <string name="fido2_scanning" tools:machine_translated="true">در حال جستجو برای اطلاعات احراز هویت SSH…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">در حال انتظار برای برقراری ارتباط با دستگاه امنیتی...</string>
+  <string name="fido2_connected" tools:machine_translated="true">کلید امنیتی متصل شد.</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">هیچ اطلاعات احراز هویتی برای SSH در کلید امنیتی یافت نشد.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">کاربر: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">وارد کردن</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">کلید امنیتی را نزدیک تلفن نگه دارید</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">تلفن خود را مقابل کلید نگه دارید تا عملیات به پایان برسد.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">کلید امنیتی را نزدیک تلفن نگه دارید</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">کلید امنیتی NFC را نزدیک تلفن نگه دارید تا امضا کامل شود.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">روش اتصال</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">روش اتصال را انتخاب کنید.</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">روش اتصال کلید امنیتی خود را انتخاب کنید.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">دستگاه امنیتی USB خود را متصل کنید.</string>
+  <string name="fido2_continue" tools:machine_translated="true">ادامه دهید</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">ارتباط با کلید امنیتی قطع شد. کلید را از گوشی دور کنید، سپس دوباره آن را کنار گوشی نگه دارید تا امضا کامل شود.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">احراز هویت با شکست مواجه شد.</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">کلید امنیتی USB در دسترس نیست. آن را دوباره وصل کنید، دسترسی USB را فعال کنید و دوباره امتحان کنید.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">افزودن YubiKey PIV</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · یوبی‌کی، استاندارد PIV (اسلات %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">اسلات PIV یوبی‌کی: %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">کلید سخت‌افزاری PIV یوبی‌کی</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">اسلات PIV</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A نشان‌دهنده احراز هویت است. سایر اسلات‌ها عبارتند از 9C، 9D، 9E و 82 تا 95 (به صورت هگزادسیمال).</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">خواندن کلید عمومی</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">امضا با %1$s</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">ورود به سیستم از طریق SSH به آدرس %1$s</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">پین‌کد YubiKey PIV</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">ادامه دهید</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">دستگاه YubiKey خود را به پورت USB وصل کنید یا آن را به حسگر NFC نزدیک نگه دارید. اگر چراغ دستگاه YubiKey از طریق USB چشمک می‌زند، به آن دست بزنید.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">NFC غیرفعال است. برای استفاده از YubiKey از طریق NFC، آن را فعال کنید.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">تنظیمات NFC</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">در حال حاضر، امکان دسترسی به YubiKey وجود ندارد.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">یک پین PIV به طول ۶ تا ۸ بایت وارد کنید.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">پین PIV نادرست است. تعداد تلاش‌های باقی‌مانده: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">پین PIV دستگاه YubiKey مسدود شده است.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">برای استفاده از این کلید، کد پین مربوط به برنامه PIV را وارد کنید.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">یوبی‌کی در زمان مقرر پاسخ نداد.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">این YubiKey نمی‌تواند جزئیات کلیدهای PIV خود را گزارش کند. ConnectBot به میان‌افزار نسخهٔ 5.3 یا جدیدتر روی YubiKey نیاز دارد.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">کلید موجود در این اسلات از نوع %1$s است که ConnectBot نمی‌تواند از آن برای SSH استفاده کند. انواع کلیدهای پشتیبانی‌شده عبارتند از: EC P-256، EC P-384، RSA 2048، 3072 و 4096، و Ed25519.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">این جایگاه PIV خالی است.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">این درگاه PIV با کلید SSH ذخیره شده مطابقت ندارد. دستگاه YubiKey ثبت‌شده را متصل کنید.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">امکان استفاده از درگاه PIV وجود نداشت. بررسی کنید که آیا PIV فعال است، درگاه حاوی کلید است و آیا هرگونه لمس مورد نیاز تأیید شده است یا خیر.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">نمایش کنترل‌های دسترسی‌پذیری ترمینال</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">دکمه‌هایی را در پایین پنجره ترمینال نمایش دهید تا بتوانید خروجی را مرور کنید، جستجو انجام دهید و دستورات را وارد کنید.</string>
 </resources>

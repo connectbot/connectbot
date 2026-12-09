@@ -270,6 +270,7 @@ class TerminalManager :
         updateSavingKeys()
         scope.launch(dispatchers.io) {
             try {
+                CryptoProviderState.ensureLoaded(this@TerminalManager, dispatchers)
                 val pubkeys = pubkeyRepository.getStartupKeys()
                 val encryptedPending = mutableListOf<Pubkey>()
                 for (pubkey in pubkeys) {
@@ -304,13 +305,9 @@ class TerminalManager :
         }
 
         vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            // API 31+ uses VibratorManager
-            val manager = getSystemService(VIBRATOR_MANAGER_SERVICE) as? VibratorManager
-            manager?.defaultVibrator
+            getSystemService(VibratorManager::class.java)?.defaultVibrator
         } else {
-            // Pre-API 31 uses direct Vibrator service
-            @Suppress("Deprecation")
-            getSystemService(VIBRATOR_SERVICE) as? Vibrator
+            getSystemService(Vibrator::class.java)
         }
 
         wantKeyVibration = prefs.getBoolean(PreferenceConstants.BUMPY_ARROWS, true)
@@ -327,8 +324,6 @@ class TerminalManager :
 
         connectivityMonitor = ConnectivityMonitor(this, lockingWifi)
         connectivityMonitor.init()
-
-        scope.launch(dispatchers.main) { CryptoProviderState.ensureLoaded(this@TerminalManager, dispatchers) }
     }
 
     private fun updateSavingKeys() {
@@ -681,7 +676,6 @@ class TerminalManager :
                 e is UserNotAuthenticatedException
             if (isKeyInvalidated) {
                 val message = res.getString(R.string.terminal_auth_biometric_invalidated, pubkey.nickname)
-                    ?: "Biometric key '${pubkey.nickname}' has been invalidated. Please generate a new key."
                 Timber.e(e, message)
                 return BiometricKeyResult.KeyInvalidated(message)
             } else {

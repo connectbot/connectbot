@@ -23,7 +23,7 @@
   <string name="pubkey_gather_entropy">Thu thập thông tin ngẫu nhiên (Entropy)</string>
   <string name="pubkey_touch_prompt">Chạm vào hộp thoại này để thu thập thông tin ngẫu nhiên: hoàn thành %1$d%%</string>
   <string name="pubkey_touch_hint">Để đảm bảo tính ngẫu nhiên trong quá trình tạo khóa, hãy di chuyển ngón tay của bạn một cách ngẫu nhiên trên hộp bên dưới.</string>
-  <string name="pubkey_generating">Đang tạo cặp khoá...</string>
+  <string name="pubkey_generating">Đang tạo cặp khoá…</string>
   <string name="pubkey_copy_private">Sao chép khóa riêng tư</string>
   <string name="pubkey_copy_private_openssh">Sao chép khóa riêng (OpenSSH)</string>
   <string name="pubkey_copy_private_pem">Sao chép khóa riêng (PEM)</string>
@@ -557,9 +557,9 @@
   <string name="console_menu_compose_mode" tools:machine_translated="true">Chế độ soạn thảo (IME)</string>
   <string name="hostpref_profile_edit" tools:machine_translated="true">Chỉnh sửa hồ sơ đã chọn</string>
   <string name="terminal_mosh_installing" tools:machine_translated="true">Đang chuẩn bị các tính năng hỗ trợ Mosh…</string>
-  <string name="terminal_mosh_starting" tools:machine_translated="true">Đang khởi tạo kết nối Mosh...</string>
+  <string name="terminal_mosh_starting" tools:machine_translated="true">Đang khởi tạo kết nối Mosh…</string>
   <string name="terminal_mosh_install_timeout" tools:machine_translated="true">Cảnh báo: Quá trình cài đặt Mosh đã hết thời gian cho phép.</string>
-  <string name="terminal_mosh_launching_server" tools:machine_translated="true">Đang khởi động mosh-server trên máy chủ từ xa...</string>
+  <string name="terminal_mosh_launching_server" tools:machine_translated="true">Đang khởi động mosh-server trên máy chủ từ xa…</string>
   <string name="terminal_mosh_server_failed" tools:machine_translated="true">Không thể khởi động mosh-server trên máy chủ từ xa.</string>
   <string name="terminal_mosh_client_failed" tools:machine_translated="true">Không thể khởi động chương trình mosh-client.</string>
   <string name="terminal_mosh_connected" tools:machine_translated="true">Kết nối Mosh đã được thiết lập.</string>
@@ -1093,4 +1093,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">Đóng.</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d byte</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">Đang hủy quá trình truyền dữ liệu…</string>
+  <string name="settings_search" tools:machine_translated="true">Tìm kiếm trong cài đặt</string>
+  <string name="settings_search_close" tools:machine_translated="true">Đóng tìm kiếm</string>
+  <string name="settings_search_clear" tools:machine_translated="true">Xóa nội dung tìm kiếm</string>
+  <string name="settings_search_previous" tools:machine_translated="true">Kết quả khớp trước đó</string>
+  <string name="settings_search_next" tools:machine_translated="true">Kết quả tiếp theo</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">Không tìm thấy kết quả.</string>
+  <string name="settings_search_position" tools:machine_translated="true">Kết quả %1$d trên %2$d</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">Khóa lai hậu lượng tử</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">Đã lỗi thời</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">Đang kiểm tra tính năng hỗ trợ tạo khóa…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">Không thể tạo khóa lai trên thiết bị này.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">Khi có thể, nên sử dụng các loại khóa lai chống lượng tử.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">Không nên dùng ECDSA P-256. Nếu cần dùng ECDSA, hãy chọn đường cong P-384 hoặc một đường cong lớn hơn.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">Việc sử dụng khóa RSA có độ dài ngắn hơn %1$d bit là không được khuyến khích.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">Không thể tạo khóa.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">Phông chữ</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">Chọn phông chữ và độ đậm cho giao diện dòng lệnh trong phần cài đặt cấu hình.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">Tăng âm lượng</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">Giảm âm lượng</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">Điều chỉnh âm lượng trên Android.</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">Các nút điều chỉnh âm lượng</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">Trong phần Bàn phím của Cài đặt, hãy gán thao tác trong thiết bị đầu cuối cho các nút âm lượng. Ví dụ, gán Ctrl cho nút tăng âm lượng và Tab cho nút giảm âm lượng.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">Giữ kết nối YubiKey PIV sau khi sử dụng.</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">Hoàn toàn không (yêu cầu nhập mã PIN mỗi lần)</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 phút</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 phút</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 phút</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 giờ</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">Phông chữ: %1$s, kích thước %2$d điểm, kiểu %3$s.</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">Đang yêu cầu xác thực bằng khóa bảo mật FIDO2 cho khóa \'%1$s\'.</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">Mã thoát của máy chủ Mosh là %1$d.</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">Thiết bị khóa phần cứng FIDO2</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">Các thuật toán SSH mới</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">Chính sách tùy chỉnh của bạn loại trừ các thuật toán mới mà chính sách mặc định cho phép.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">Xem lại %1$s</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">Chính sách mã hóa SSH</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">Sử dụng cài đặt chung.</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">Tuân theo chính sách chung (%1$s).</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">Không thể lưu chính sách mã hóa này. Vui lòng kiểm tra các tùy chọn thuật toán và kích thước khóa tối thiểu.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">Độ đậm của phông chữ</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">Thông thường</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">Mức trung bình.</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">In đậm vừa phải</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">In đậm</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">Đặt độ dày mặc định cho văn bản hiển thị trong giao diện dòng lệnh.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">Kích thước %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">Kích thước phông chữ: %1$d; %2$d cột và %3$d hàng.</string>
+  <string name="console_font_size_current" tools:machine_translated="true">Kích thước %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">Kích thước phông chữ: %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">Chỉ áp dụng cho phiên hiện tại · lưu để sử dụng cho các máy chủ có cấu hình tương ứng.</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">Chỉ áp dụng cho phiên hiện tại; hồ sơ không khả dụng.</string>
+  <string name="console_font_size_save" tools:machine_translated="true">Lưu</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">Lưu kích thước phông chữ vào cấu hình; thay đổi này sẽ áp dụng cho tất cả các thiết bị sử dụng cấu hình đó.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">Không thể lưu kích thước phông chữ vào cấu hình.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">Kết nối khóa bảo mật</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">Kết nối thiết bị bảo mật của bạn qua cổng USB hoặc chạm vào mặt sau của thiết bị (NFC) để xác thực với \'%1$s\'.</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">Mã PIN của thiết bị bảo mật</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">Nhập mã PIN cho thiết bị bảo mật của bạn để xác thực với \'%1$s\'.</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">Nhập mã PIN cho thiết bị bảo mật của bạn (%1$d lần thử còn lại).</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">Mã PIN của khóa bảo mật</string>
+  <string name="fido2_cancel" tools:machine_translated="true">Hủy bỏ</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">Khóa bảo mật FIDO2</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">Nhập từ khóa bảo mật.</string>
+  <string name="fido2_import_title" tools:machine_translated="true">Nhập khóa bảo mật.</string>
+  <string name="fido2_scanning" tools:machine_translated="true">Đang tìm kiếm thông tin đăng nhập SSH…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">Đang chờ kết nối thiết bị bảo mật…</string>
+  <string name="fido2_connected" tools:machine_translated="true">Thiết bị bảo mật đã được kết nối.</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">Không tìm thấy thông tin xác thực SSH trên khóa bảo mật.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">Người dùng: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">Nhập</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">Áp khóa bảo mật vào điện thoại và giữ nguyên</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">Giữ điện thoại áp sát khóa bảo mật cho đến khi thao tác hoàn tất.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">Giữ khóa bảo mật sát điện thoại</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">Đưa khóa bảo mật NFC lại gần điện thoại và giữ nguyên cho đến khi ký xong.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">Phương thức kết nối</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">Chọn phương thức kết nối.</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">Chọn cách bạn muốn kết nối khóa bảo mật.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">Kết nối thiết bị bảo mật USB của bạn.</string>
+  <string name="fido2_continue" tools:machine_translated="true">Tiếp tục</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">Đã mất kết nối với khóa bảo mật. Đưa khóa ra xa điện thoại, sau đó áp khóa vào điện thoại lần nữa và giữ nguyên cho đến khi ký xong.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">Xác thực không thành công.</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">Không thể truy cập thiết bị bảo mật USB. Vui lòng kết nối lại, cấp quyền truy cập USB và thử lại.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">Thêm YubiKey PIV.</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV (ổ %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">Khe cắm PIV của YubiKey %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">Khóa phần cứng PIV của YubiKey</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">Ô PIV</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">Ô 9A dùng để xác thực. Các ô khác là 9C, 9D, 9E và từ 82 đến 95 (hệ thập lục phân).</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">Đọc khóa công khai.</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">Ký bằng %1$s</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">Đăng nhập SSH vào %1$s.</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">Mã PIN của YubiKey PIV</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">Tiếp tục</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">Cắm YubiKey vào hoặc giữ nó gần bộ đọc NFC. Nếu đèn trên YubiKey nhấp nháy khi kết nối qua USB, hãy chạm vào YubiKey.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">Chế độ NFC đã tắt. Hãy bật nó để sử dụng YubiKey qua NFC.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">Cài đặt NFC</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">Không thể truy cập YubiKey tại đây.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">Nhập mã PIN PIV có độ dài từ 6 đến 8 byte.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">Mã PIN PIV không chính xác. Số lần thử còn lại: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">Mã PIN của YubiKey PIV đã bị khóa.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">Nhập mã PIN của PIV để sử dụng khóa này.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">YubiKey không phản hồi kịp thời.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">YubiKey này không thể cung cấp thông tin chi tiết về các khóa PIV của nó. ConnectBot yêu cầu YubiKey có firmware phiên bản 5.3 trở lên.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">Khóa trong khe này là %1$s, và ConnectBot không thể sử dụng khóa này cho SSH. Các loại khóa được hỗ trợ là EC P-256, EC P-384, RSA 2048, 3072 và 4096, và Ed25519.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">Khe cắm PIV này đang trống.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">Khóa trong vị trí PIV này không khớp với khóa SSH đã lưu. Hãy kết nối YubiKey đã đăng ký.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">Không thể sử dụng khe cắm PIV. Vui lòng kiểm tra xem PIV đã được kích hoạt chưa, khe cắm có chứa khóa hay không và tất cả các thao tác chạm cần thiết đã được xác nhận hay chưa.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Hiển thị các điều khiển hỗ trợ tiếp cận của giao diện dòng lệnh.</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Hiển thị các nút bên dưới cửa sổ dòng lệnh để xem lại kết quả, tìm kiếm và soạn thảo các lệnh.</string>
 </resources>

@@ -81,7 +81,10 @@ import java.util.UUID
  *   Includes fit-to-width sizing, preset template keys, five keyboard layers, shared automation macros,
  *   and per-button colors, background opacity, outlines, hold repeat, haptic feedback, and a fixed trailing-edge pinned region.
  * - Version 18: Added base font weight to profiles, defaulting to normal (AutoMigration)
- * - Version 19: Added FIDO2 credential fields and PIV slot references to pubkeys (AutoMigration)
+ * - Version 19: Added FIDO2 credential fields to pubkeys (AutoMigration)
+ * - Version 20: Added PIV slot to pubkeys, accepting both shipped version-19 layouts (manual migration)
+ * - Version 21: Store automatic Mosh locale selection as an empty string (AutoMigration)
+ * - Version 22: Distinguish an explicit Default cryptographic policy from inheritance (AutoMigration)
  * - Future versions: Use Room AutoMigration when possible for simple schema changes
  *
  * Security Considerations:
@@ -103,7 +106,7 @@ import java.util.UUID
         KeyboardMacro::class,
         KeyboardSettings::class,
     ],
-    version = 19,
+    version = 22,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
@@ -117,18 +120,20 @@ import java.util.UUID
         AutoMigration(from = 11, to = 12),
         AutoMigration(from = 12, to = 13),
         AutoMigration(from = 13, to = 14),
-        AutoMigration(from = 15, to = 16, spec = CryptoPolicyMigration::class),
+        AutoMigration(from = 15, to = 16),
         AutoMigration(from = 16, to = 17, spec = ConnectBotDatabase.KeyboardMigration::class),
-        AutoMigration(from = 17, to = 18, spec = ConnectBotDatabase.FontWeightMigration::class),
+        AutoMigration(from = 17, to = 18),
         AutoMigration(from = 18, to = 19),
+        AutoMigration(from = 20, to = 21, spec = ConnectBotDatabase.LocaleMigration::class),
+        AutoMigration(from = 21, to = 22),
     ],
 )
 @TypeConverters(Converters::class)
 abstract class ConnectBotDatabase : RoomDatabase() {
-    class FontWeightMigration : AutoMigrationSpec {
+    class LocaleMigration : AutoMigrationSpec {
         override fun onPostMigrate(db: SupportSQLiteDatabase) {
-            // Recreated on open so font weight edits participate in profile sync.
-            db.execSQL("DROP TRIGGER IF EXISTS sync_profiles_update")
+            // Normalize the automatic locale setting to an empty string.
+            db.execSQL("UPDATE hosts SET locale = '' WHERE locale = 'en_US.UTF-8'")
         }
     }
 
@@ -147,6 +152,24 @@ abstract class ConnectBotDatabase : RoomDatabase() {
     abstract fun profileDao(): ProfileDao
 
     companion object {
+        // Version 19 shipped both with and without piv_slot. Inspect the table rather than
+        // trusting its version or identity hash so either layout upgrades without losing keys.
+        val MIGRATION_19_20 = object : Migration(19, 20) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                val hasPivSlot = db.query("PRAGMA table_info(`pubkeys`)").use { cursor ->
+                    val nameIndex = cursor.getColumnIndexOrThrow("name")
+                    var found = false
+                    while (cursor.moveToNext()) {
+                        if (cursor.getString(nameIndex) == "piv_slot") found = true
+                    }
+                    found
+                }
+                if (!hasPivSlot) {
+                    db.execSQL("ALTER TABLE pubkeys ADD COLUMN piv_slot INTEGER")
+                }
+            }
+        }
+
         val MIGRATION_10_11 = object : Migration(10, 11) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE port_forwards ADD COLUMN start_enabled INTEGER NOT NULL DEFAULT 1")
@@ -318,12 +341,5 @@ abstract class ConnectBotDatabase : RoomDatabase() {
                 db.execSQL("CREATE INDEX IF NOT EXISTS `index_hosts_protocol_username_hostname_port` ON `hosts` (`protocol`, `username`, `hostname`, `port`)")
             }
         }
-    }
-}
-
-/** Rebuild the portable-column update predicate after adding host configuration columns. */
-class CryptoPolicyMigration : AutoMigrationSpec {
-    override fun onPostMigrate(db: SupportSQLiteDatabase) {
-        db.execSQL("DROP TRIGGER IF EXISTS sync_hosts_update")
     }
 }

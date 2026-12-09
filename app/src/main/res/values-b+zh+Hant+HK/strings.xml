@@ -144,4 +144,34 @@
   <string name="keyboard_apply_key" tools:machine_translated="true">應用變更</string>
   <string name="keyboard_more_layout_actions" tools:machine_translated="true">佈局操作</string>
   <string name="keyboard_immediate_hint" tools:machine_translated="true">當您儲存佈局時，變更將會套用到這個終端機。</string>
+  <string name="settings_search_next" tools:machine_translated="true">跳至下一個相符的設定。</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">正在檢查是否支援產生 SSH 金鑰……</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">在設定檔設定中，選擇終端機使用的字體和字體粗細。</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">調高音量</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">Android 聲音大小調整</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">在「設定」的「鍵盤」中為音量按鈕指定終端機操作。例如，將「調高音量」設為 Ctrl，將「降低音量」設為 Tab。</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">使用後繼續讓 YubiKey PIV 保持連接狀態。</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">一分鐘</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">五分鐘</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">字體：%1$s，字體大小：%2$d點，字體粗細：%3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">正在為金鑰「%1$s」要求 FIDO2 安全金鑰驗證。</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">您的自訂原則已排除這些預設設定啟用的新演算法。</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">檢視 %1$s</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">字體大小：%1$d；%2$d 欄，%3$d 行。</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">僅限於本次會話 · 儲存後將影響使用此設定檔的主機。</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">請輸入保安密鑰的 PIN 碼，以使用「%1$s」驗證身分。</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">輸入您的安全金鑰的 PIN 碼（尚餘 %1$d 次嘗試）。</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">正在等待安全金鑰連接中……</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">選擇連接方式</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">USB 安全金鑰無法使用。請重新連接，允許 USB 存取，然後再試一次。</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A 代表驗證。其他插槽的識別碼為 9C、9D、9E 以及 82 到 95（十六進制）。</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">使用 SSH 登入 %1$s</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">將您的 YubiKey 插上或將其靠近 NFC 讀取器。如果它透過 USB 連接時閃爍，請觸碰 YubiKey。</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">請輸入長度為 6 至 8 個字節的 PIV PIN 碼。</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">請輸入 PIV PIN 才能使用此金鑰。</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">YubiKey 沒有在指定時間內回應。</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">這個插槽中的金鑰類型為 %1$s，ConnectBot 無法將其用於 SSH。支援的類型包括 EC P-256、EC P-384、RSA 2048、3072 和 4096，以及 Ed25519。</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">選定的 PIV 插槽中沒有金鑰。</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">此 PIV 插槽與已儲存的 SSH 金鑰不符。請連接已註冊的 YubiKey。</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">在終端下方顯示按鈕，以便檢閱輸出、搜尋和輸入指令。</string>
 </resources>

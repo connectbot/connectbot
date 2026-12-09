@@ -23,6 +23,7 @@ import android.content.SharedPreferences
 import android.graphics.Typeface
 import android.net.Uri
 import android.os.Build
+import android.provider.OpenableColumns
 import android.provider.Settings
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.biometric.BiometricManager
@@ -34,6 +35,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -43,12 +45,19 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.connectbot.BuildConfig
+import org.connectbot.R
 import org.connectbot.data.EntityIds
 import org.connectbot.data.ProfileRepository
+import org.connectbot.data.entity.HostCryptoConfig
 import org.connectbot.data.entity.Profile
+import org.connectbot.data.keyboard.VolumeButton
+import org.connectbot.data.keyboard.VolumeKeyAction
+import org.connectbot.data.keyboard.volumeKeyAction
 import org.connectbot.di.CoroutineDispatchers
 import org.connectbot.service.ConnectionNotifier
+import org.connectbot.sshlib.SshCryptoPolicy
 import org.connectbot.terminal.ImeShortcutInputMode
+import org.connectbot.util.CryptoProviderState
 import org.connectbot.util.LanguageDownloadState
 import org.connectbot.util.LanguagePackManager
 import org.connectbot.util.LocalFontProvider
@@ -56,15 +65,20 @@ import org.connectbot.util.PreferenceConstants
 import org.connectbot.util.TerminalFontProvider
 import org.connectbot.util.ThemeMode
 import org.connectbot.util.isNotificationPermissionGranted
+import org.connectbot.util.readGlobalCryptoPolicy
+import org.connectbot.util.titleRes
+import org.connectbot.util.writeGlobalCryptoPolicy
 import timber.log.Timber
 import java.util.UUID
 import javax.inject.Inject
 
 data class SettingsUiState(
+    val globalCrypto: HostCryptoConfig = HostCryptoConfig(),
     val zmodem: Boolean = true,
     val authOnLaunch: Boolean = false,
     val canAuthenticate: Boolean = false,
     val memkeys: Boolean = true,
+    val pivSessionIdleSeconds: String = PreferenceConstants.PIV_SESSION_IDLE_SECONDS_DEFAULT,
     val connectionAlerts: Boolean = true,
     val notificationsAvailable: Boolean = true,
     val wifilock: Boolean = true,
@@ -73,9 +87,11 @@ data class SettingsUiState(
     val rotation: String = "Default",
     val titlebarhide: Boolean = false,
     val fullscreen: Boolean = false,
+    val showTerminalAccessibilityControls: Boolean = false,
     val pgupdngesture: Boolean = false,
     val swipeSessions: Boolean = false,
-    val volumefont: Boolean = true,
+    val volumeUpAction: VolumeKeyAction = VolumeButton.UP.fontSizeAction,
+    val volumeDownAction: VolumeKeyAction = VolumeButton.DOWN.fontSizeAction,
     val keepalive: Boolean = true,
     val alwaysvisible: Boolean = true,
     val imeTogglekey: Boolean = true,
@@ -208,10 +224,13 @@ class SettingsViewModel @Inject constructor(
             BiometricManager.BIOMETRIC_SUCCESS
 
         return SettingsUiState(
+            globalCrypto = prefs.readGlobalCryptoPolicy(),
             zmodem = prefs.getBoolean(PreferenceConstants.ZMODEM, true),
             authOnLaunch = prefs.getBoolean(PreferenceConstants.AUTH_ON_LAUNCH, false),
             canAuthenticate = canAuthenticate,
             memkeys = prefs.getBoolean(PreferenceConstants.MEMKEYS, true),
+            pivSessionIdleSeconds = prefs.getString(PreferenceConstants.PIV_SESSION_IDLE_SECONDS, null)
+                ?: PreferenceConstants.PIV_SESSION_IDLE_SECONDS_DEFAULT,
             connectionAlerts = prefs.getBoolean(PreferenceConstants.CONNECTION_ALERTS, true),
             wifilock = prefs.getBoolean(PreferenceConstants.WIFI_LOCK, true),
             backupkeys = prefs.getBoolean(PreferenceConstants.BACKUP_KEYS, false),
@@ -219,9 +238,11 @@ class SettingsViewModel @Inject constructor(
             rotation = prefs.getString(PreferenceConstants.ROTATION, "Default") ?: "Default",
             titlebarhide = prefs.getBoolean(PreferenceConstants.TITLEBARHIDE, false),
             fullscreen = prefs.getBoolean(PreferenceConstants.FULLSCREEN, false),
+            showTerminalAccessibilityControls = prefs.getBoolean(PreferenceConstants.SHOW_TERMINAL_ACCESSIBILITY_CONTROLS, false),
             pgupdngesture = prefs.getBoolean(PreferenceConstants.PG_UPDN_GESTURE, false),
             swipeSessions = prefs.getBoolean(PreferenceConstants.SWIPE_SESSIONS, false),
-            volumefont = prefs.getBoolean(PreferenceConstants.VOLUME_FONT, true),
+            volumeUpAction = prefs.volumeKeyAction(VolumeButton.UP),
+            volumeDownAction = prefs.volumeKeyAction(VolumeButton.DOWN),
             keepalive = prefs.getBoolean(PreferenceConstants.KEEP_ALIVE, true),
             alwaysvisible = prefs.getBoolean(PreferenceConstants.KEY_ALWAYS_VISIBLE, true),
             imeTogglekey = prefs.getBoolean(PreferenceConstants.IME_TOGGLE_KEY, true),
@@ -247,6 +268,25 @@ class SettingsViewModel @Inject constructor(
         )
     }
 
+    internal suspend fun loadCryptoOptions() = withContext(dispatchers.default) {
+        CryptoProviderState.ensureLoaded(context, dispatchers)
+        SshCryptoPolicy.catalog() to SshCryptoPolicy.resolve()
+    }
+
+    internal suspend fun resolveCrypto(policy: HostCryptoConfig) = withContext(dispatchers.default) {
+        CryptoProviderState.ensureLoaded(context, dispatchers)
+        policy.resolve()
+    }
+
+    internal suspend fun saveGlobalCrypto(policy: HostCryptoConfig): String? {
+        val resolved = resolveCrypto(policy)
+        val empty = resolved.algorithms.entries.firstOrNull { it.value.isEmpty() }
+        if (empty != null) return context.getString(R.string.crypto_no_algorithms, context.getString(empty.key.titleRes()))
+        prefs.writeGlobalCryptoPolicy(policy)
+        _uiState.update { it.copy(globalCrypto = policy) }
+        return null
+    }
+
     fun updateAuthOnLaunch(value: Boolean) {
         if (value) {
             val canAuth = BiometricManager.from(context)
@@ -261,6 +301,10 @@ class SettingsViewModel @Inject constructor(
 
     fun updateMemkeys(value: Boolean) {
         updateBooleanPref("memkeys", value) { copy(memkeys = value) }
+    }
+
+    fun updatePivSessionIdle(seconds: String) {
+        updateStringPref(PreferenceConstants.PIV_SESSION_IDLE_SECONDS, seconds) { copy(pivSessionIdleSeconds = seconds) }
     }
 
     fun updateConnectionAlerts(value: Boolean) {
@@ -357,6 +401,10 @@ class SettingsViewModel @Inject constructor(
         updateBooleanPref(PreferenceConstants.TITLEBARHIDE, value) { copy(titlebarhide = value) }
     }
 
+    fun updateTerminalAccessibilityControls(value: Boolean) {
+        updateBooleanPref(PreferenceConstants.SHOW_TERMINAL_ACCESSIBILITY_CONTROLS, value) { copy(showTerminalAccessibilityControls = value) }
+    }
+
     fun updatePgUpDnGesture(value: Boolean) {
         updateBooleanPref(PreferenceConstants.PG_UPDN_GESTURE, value) { copy(pgupdngesture = value) }
     }
@@ -365,8 +413,13 @@ class SettingsViewModel @Inject constructor(
         updateBooleanPref(PreferenceConstants.SWIPE_SESSIONS, value) { copy(swipeSessions = value) }
     }
 
-    fun updateVolumeFont(value: Boolean) {
-        updateBooleanPref(PreferenceConstants.VOLUME_FONT, value) { copy(volumefont = value) }
+    fun updateVolumeKeyAction(button: VolumeButton, action: VolumeKeyAction) {
+        updateStringPref(button.preferenceKey, action.encode()) {
+            when (button) {
+                VolumeButton.UP -> copy(volumeUpAction = action)
+                VolumeButton.DOWN -> copy(volumeDownAction = action)
+            }
+        }
     }
 
     fun updateAlwaysVisible(value: Boolean) {
@@ -537,6 +590,25 @@ class SettingsViewModel @Inject constructor(
                     updateFontFamily("SYSTEM_DEFAULT")
                 }
             }
+        }
+    }
+
+    internal suspend fun suggestLocalFontName(uri: Uri): String = withContext(dispatchers.io) {
+        val fileName = try {
+            context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
+                val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                if (nameIndex >= 0 && cursor.moveToFirst()) cursor.getString(nameIndex) else null
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: RuntimeException) {
+            Timber.d(e, "Could not read local font filename")
+            null
+        }.orEmpty().trim()
+
+        when (fileName.substringAfterLast('.', "").lowercase()) {
+            "ttf", "otf", "ttc" -> fileName.substringBeforeLast('.').trimEnd()
+            else -> fileName
         }
     }
 

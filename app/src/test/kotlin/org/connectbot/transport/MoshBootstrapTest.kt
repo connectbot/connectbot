@@ -17,12 +17,18 @@
 
 package org.connectbot.transport
 
+import android.content.res.Resources
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
+import org.connectbot.R
 import org.connectbot.data.entity.Host
 import org.connectbot.service.DisconnectReason
 import org.connectbot.service.TerminalBridge
+import org.connectbot.service.TerminalManager
+import org.connectbot.sshlib.SessionExit
 import org.connectbot.sshlib.SshClient
 import org.connectbot.sshlib.SshSession
 import org.junit.Assert.assertEquals
@@ -62,14 +68,19 @@ class MoshBootstrapTest {
     @Test
     fun launcher_waitsForCompleteCredentialsAcrossPackets() = runTest {
         prepareSession(
+            "a".repeat(65536) + "\n",
             "MOSH IP 203.0.113.1\nMOSH CONNECT",
             " 60001 abcdef",
             "ghijklmnopqrstuv\n",
         )
 
+        `when`(session.stderr).thenReturn(Channel())
+        `when`(session.exitInfo).thenReturn(CompletableDeferred())
+
         val credentials = mosh.launchMoshServer(host)
 
         assertEquals(Mosh.MoshCredentials("203.0.113.1", "60001", "abcdefghijklmnopqrstuv"), credentials)
+        assertEquals(0L, testScheduler.currentTime)
         verify(session).requestExec(mosh.buildMoshServerCommand(host))
         verify(session, never()).requestShell()
         verify(session).close()
@@ -100,9 +111,10 @@ class MoshBootstrapTest {
 
     @Test
     fun launcher_withIncompleteCredentials_doesNotStartClient() = runTest {
-        prepareSession("MOSH IP 203.0.113.1\nMOSH CONNECT 60001 abcdef")
+        prepareSession("startup diagnostic\nMOSH IP 203.0.113.1\nMOSH CONNECT 60001 abcdef")
 
         assertNull(mosh.launchMoshServer(host))
+        verify(bridge).outputLine("startup diagnostic")
         verify(session).close()
     }
 
@@ -119,14 +131,51 @@ class MoshBootstrapTest {
     @Test
     fun launcher_withStderr_reportsServerDiagnostics() = runTest {
         prepareSession()
-        val stderr = Channel<ByteArray>(Channel.UNLIMITED).apply {
-            trySend("mosh-server: command not found".toByteArray())
-            close()
+        val stderr = Channel<ByteArray>(Channel.UNLIMITED)
+        val exit = CompletableDeferred<SessionExit?>()
+        val resources = mock(Resources::class.java)
+        `when`(resources.getString(R.string.terminal_mosh_server_exit_code, 1L)).thenReturn("Mosh server exit code 1")
+        val manager = mock(TerminalManager::class.java)
+        `when`(manager.res).thenReturn(resources)
+        mosh.setManager(manager)
+        `when`(session.stderr).thenReturn(stderr)
+        `when`(session.exitInfo).thenReturn(exit)
+        launch {
+            val diagnostic = "Ungültige Locale\u001b[2J".encodeToByteArray()
+            stderr.send(diagnostic.copyOfRange(0, 4))
+            stderr.send(diagnostic.copyOfRange(4, diagnostic.size))
+            stderr.close()
+            exit.complete(SessionExit.Status(1))
         }
+
+        assertNull(mosh.launchMoshServer(host))
+        verify(bridge).outputLine("Ungültige Locale\uFFFD[2J")
+        verify(bridge).outputLine("Mosh server exit code 1")
+    }
+
+    @Test
+    fun launcher_limitsBothDiagnosticStreams() = runTest {
+        val stdout = "a".repeat(65536)
+        prepareSession(stdout)
+        val stderr = Channel<ByteArray>(1)
+        stderr.trySend("b".repeat(65536).encodeToByteArray())
+        stderr.close()
         `when`(session.stderr).thenReturn(stderr)
 
         assertNull(mosh.launchMoshServer(host))
-        verify(bridge).outputLine("mosh-server: command not found")
+        verify(bridge).outputLine("a".repeat(8192))
+        verify(bridge).outputLine("b".repeat(8192))
+    }
+
+    @Test
+    fun launcher_atTimeout_reportsPartialStdoutWithoutProtocolRecords() = runTest {
+        prepareSession("MOSH SSH_CONNECTION 192.0.2.1 1234 203.0.113.1 22\nstartup output")
+        `when`(session.stderr).thenReturn(Channel())
+        `when`(session.exitInfo).thenReturn(CompletableDeferred())
+
+        assertNull(mosh.launchMoshServer(host))
+        verify(bridge).outputLine("startup output")
+        verify(session).close()
     }
 
     @Test
@@ -184,6 +233,7 @@ class MoshBootstrapTest {
         `when`(client.openSession()).thenReturn(session)
         `when`(session.requestExec(mosh.buildMoshServerCommand(host))).thenReturn(true)
         `when`(session.stderr).thenReturn(Channel<ByteArray>().apply { close() })
+        `when`(session.exitInfo).thenReturn(CompletableDeferred<SessionExit?>(null))
         val output = ArrayDeque(chunks.map { it.toByteArray() })
         `when`(session.read()).thenAnswer { output.removeFirstOrNull() }
     }

@@ -1093,4 +1093,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">Lukk</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d byte</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">Overføringen avbrytes …</string>
+  <string name="settings_search" tools:machine_translated="true">Søk i innstillinger</string>
+  <string name="settings_search_close" tools:machine_translated="true">Lukk søkefeltet</string>
+  <string name="settings_search_clear" tools:machine_translated="true">Tøm søket</string>
+  <string name="settings_search_previous" tools:machine_translated="true">Forrige treff</string>
+  <string name="settings_search_next" tools:machine_translated="true">Neste treff</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">Ingen treff</string>
+  <string name="settings_search_position" tools:machine_translated="true">Viser resultat %1$d av %2$d.</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">PQ-hybrid</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">Utdatert</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">Sjekker om nøkkelgenerering støttes …</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">Hybridnøkler er ikke tilgjengelige på denne enheten.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">Bruk kvantesikre hybridnøkler når de er tilgjengelige.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">ECDSA P-256 frarådes. Velg P-384 eller en større kurve hvis du trenger ECDSA.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">RSA-nøkler som er kortere enn %1$d bits, anbefales ikke.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">Kunne ikke generere nøkkelen.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">Skrifttyper</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">Velg skrifttype og skrifttykkelse for terminalen i profilinnstillingene.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">Volum opp</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">Volum ned</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">Android-volum</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">Volumknapper</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">I Innstillinger, under Tastatur, kan du tilordne handlinger til volumknappene. For eksempel kan du sette «Volum opp» til Ctrl og «Volum ned» til Tab.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">Hold YubiKey PIV tilkoblet etter bruk.</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">Ikke i det hele tatt (be om PIN-koden hver gang)</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 minutt</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 minutter</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 minutter</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 time</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">Skrifttype: %1$s %2$d punkt, %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">Ber om FIDO2-sikkerhetsnøkkelautentisering for nøkkelen \'%1$s\'.</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">Mosh-serverens avslutningskode: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">FIDO2-maskinvarenøkkel</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">Nye SSH-algoritmer</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">De egendefinerte retningslinjene dine ekskluderer disse nye algoritmene som Standardinnstillingene aktiverer.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">Gjennomgå %1$s</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">Kryptografisk policy for SSH</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">Bruk globale innstillinger.</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">Følger den globale retningslinjen (%1$s).</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">Kunne ikke lagre denne kryptografiske policyen. Kontroller valg av algoritme og minimum nøkkellengde.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">Skrifttypevekt</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">Normal</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">Middels</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">Halvfet</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">Fet</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">Angir standardtykkelsen på teksten i terminalen.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">Størrelse %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">Skriftstørrelse %1$d; %2$d kolonner og %3$d rader.</string>
+  <string name="console_font_size_current" tools:machine_translated="true">Størrelse %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">Skriftstørrelse %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">Kun for denne økten · lagre i profilen for alle verter som bruker den</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">Kun for denne økten; profilen er ikke tilgjengelig.</string>
+  <string name="console_font_size_save" tools:machine_translated="true">Lagre</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">Lagre skriftstørrelsen i profilen. Endringen gjelder alle verter som bruker den.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">Kunne ikke lagre skriftstørrelsen i profilen.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">Koble til sikkerhetsnøkkel</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">Koble sikkerhetsnøkkelen til via USB eller hold den mot baksiden av enheten (NFC) for å autentisere deg med \'%1$s\'.</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">PIN-kode for sikkerhetsnøkkel</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">Skriv inn PIN-koden for sikkerhetsnøkkelen din for å autentisere deg med «%1$s».</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">Skriv inn PIN-koden for sikkerhetsnøkkelen din (%1$d forsøk igjen).</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">PIN-kode for sikkerhetsnøkkel</string>
+  <string name="fido2_cancel" tools:machine_translated="true">Avbryt</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">FIDO2-sikkerhetsnøkkel</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">Importer fra sikkerhetsnøkkel</string>
+  <string name="fido2_import_title" tools:machine_translated="true">Importer sikkerhetsnøkkel</string>
+  <string name="fido2_scanning" tools:machine_translated="true">Søker etter SSH-legitimasjon …</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">Venter på tilkobling av sikkerhetsnøkkel …</string>
+  <string name="fido2_connected" tools:machine_translated="true">Sikkerhetsnøkkel tilkoblet</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">Ingen SSH-legitimasjon funnet på sikkerhetsnøkkelen.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">Bruker: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">Importer</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">Hold sikkerhetsnøkkelen din inntil telefonen</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">Hold telefonen inntil sikkerhetsnøkkelen til operasjonen er fullført.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">Hold sikkerhetsnøkkelen inntil telefonen</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">Trykk NFC-sikkerhetsnøkkelen mot enheten og hold den der til signeringen er fullført.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">Tilkoblingsmetode</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">Velg tilkoblingsmetode</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">Velg hvordan du vil koble til sikkerhetsnøkkelen din.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">Koble til USB-sikkerhetsnøkkelen din.</string>
+  <string name="fido2_continue" tools:machine_translated="true">Fortsett</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">Tilkoblingen til sikkerhetsnøkkelen ble brutt. Fjern nøkkelen, og trykk deretter og hold den mot telefonen igjen til signeringen er fullført.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">Autentiseringen mislyktes.</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">USB-sikkerhetsnøkkelen er ikke tilgjengelig. Koble den til igjen, tillat USB-tilgang, og prøv på nytt.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">Legg til YubiKey PIV</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV (spor %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">YubiKey PIV-spor %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">YubiKey PIV-maskinvarenøkkel</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">PIV-spor</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A er for autentisering. Andre spor er 9C, 9D, 9E og 82–95 (heksadesimalt).</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">Les offentlig nøkkel</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">Signer med %1$s</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">SSH-pålogging til %1$s</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">YubiKey PIV-PIN</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">Fortsett</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">Koble til YubiKey-enheten eller hold den inntil NFC-leseren. Hvis den blinker via USB, berør enheten.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">NFC er slått av. Slå det på for å bruke YubiKey via NFC.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">NFC-innstillinger</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">YubiKey-tilgang er ikke tilgjengelig her.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">Skriv inn en PIV-PIN-kode på 6 til 8 byte.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">Feil PIV-PIN-kode. Antall forsøk igjen: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">YubiKey PIV-PIN-koden er blokkert.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">Skriv inn PIV-PIN-koden for å bruke denne nøkkelen.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">YubiKeyen svarte ikke innen tidsfristen.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">Denne YubiKey-en kan ikke oppgi detaljer om PIV-nøklene sine. ConnectBot krever YubiKey-fastvare versjon 5.3 eller nyere.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">Nøkkelen i denne sloten er %1$s, og ConnectBot kan ikke bruke den for SSH. Følgende nøkkeltyper støttes: EC P-256, EC P-384, RSA 2048, 3072 og 4096, og Ed25519.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">Dette PIV-sporet er tomt.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">Nøkkelen i dette PIV-sporet samsvarer ikke med den lagrede SSH-nøkkelen. Koble til den registrerte YubiKey-en.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">Kunne ikke bruke PIV-sporet. Kontroller at PIV er aktivert, at sporet inneholder en nøkkel, og at eventuell nødvendig berøring er bekreftet.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Vis tilgjengelighetskontroller for terminalen</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Vis knapper under terminalen for å se gjennom utdata, søke og skrive inn kommandoer.</string>
 </resources>
