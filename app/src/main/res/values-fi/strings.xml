@@ -1093,4 +1093,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">Sulje</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d tavua</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">Siirto keskeytetään…</string>
+  <string name="settings_search" tools:machine_translated="true">Hae asetuksista</string>
+  <string name="settings_search_close" tools:machine_translated="true">Sulje haku</string>
+  <string name="settings_search_clear" tools:machine_translated="true">Tyhjennä haku</string>
+  <string name="settings_search_previous" tools:machine_translated="true">Edellinen vastaava asetus</string>
+  <string name="settings_search_next" tools:machine_translated="true">Seuraava vastaava asetus</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">Tuloksia ei löytynyt.</string>
+  <string name="settings_search_position" tools:machine_translated="true">Tuloksia %1$d / %2$d</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">Postkvanttihybridi</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">Vanhentunut</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">Tarkistetaan, tukeeko sovellus SSH-avaimien luomista…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">Tässä laitteessa ei ole mahdollista luoda hybridi-avaimia.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">Jos mahdollista, suositellaan käytettäväksi kvanttivastustuskykyisiä hybridi-avaimia.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">ECDSA P-256:n käyttöä ei suositella. Jos tarvitset ECDSA:ta, valitse P-384 tai suurempi käyrä.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">RSA-avaimien, joiden pituus on alle %1$d bittiä, käyttöä ei suositella.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">Avaimen luonti epäonnistui.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">Fontit</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">Valitse terminaalin fontti ja sen paksuus profiiliasetuksista.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">Äänenvoimakkuus ylös</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">Äänenvoimakkuus pienemmäksi</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">Android-laitteen äänenvoimakkuus</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">Äänenvoimakkuuspainikkeet</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">Asetuksissa, kohdassa Näppäimistö, määritä fyysisten äänenvoimakkuuspainikkeiden toiminnot. Esimerkiksi voit asettaa äänenvoimakkuuden lisäämisen (Volume up) Ctrl-näppäimeksi ja äänenvoimakkuuden vähentämisen (Volume down) Tab-näppäimeksi.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">Pidä YubiKey PIV -laite yhdistettynä käytön jälkeen.</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">Ei lainkaan (pyydä PIN-koodi joka kerta)</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 minuutti</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 minuuttia</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 minuuttia</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 tunti</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">Fontti: %1$s, %2$d pistettä, %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">Pyydetään FIDO2-turva-avaimen tunnistusta avaimelle \'%1$s\'.</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">Etä-Mosh-palvelimen komennon palauttama numeerinen paluukoodi: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">FIDO2-laitteistoavain</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">Uudet SSH-algoritmit</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">Mukautetut käytäntösi eivät sisällä näitä uusia algoritmeja, jotka ovat oletusarvoisesti käytössä.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">Tarkista %1$s</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">SSH-salauspolitiikka</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">Käytä yleistä asetusta.</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">Noudattaa yleistä käytäntöä (%1$s).</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">Tätä salauskäytäntöä ei voitu tallentaa. Tarkista käytetyt algoritmit ja vähimmäisavainkoot.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">Fontin paksuus</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">Normaali</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">Keskitaso</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">Puolilihava</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">Lihavoitu</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">Määrittelee oletusarvoisen tekstin paksuuden terminaali-ikkunassa.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">Koko %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">Fonttikoko %1$d; %2$d saraketta ja %3$d riviä</string>
+  <string name="console_font_size_current" tools:machine_translated="true">Koko %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">Fontin koko: %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">Vain tämän istunnon ajan · tallennetaan profiiliin, jota käyttävät tietyt laitteet</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">Vain tässä istunnossa · profiili ei ole käytettävissä</string>
+  <string name="console_font_size_save" tools:machine_translated="true">Tallenna</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">Tallenna fonttikoko profiiliin. Muutos koskee kaikkia profiilia käyttäviä isäntiä.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">Kirjasimen kokoa ei voitu tallentaa profiiliin.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">Yhdistä tietoturva-avain</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">Liitä turva-avain USB-porttiin tai pidä sitä laitteen takaosaa vasten (NFC), jotta voit tunnistautua avaimella ”%1$s”.</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">Turva-avaimen PIN-koodi</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">Syötä turva-avaimen PIN-koodi tunnistautuaksesi avaimella ”%1$s”.</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">Syötä turva-avaimesi PIN-koodi (%1$d yritystä jäljellä).</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">Turva-avaimen PIN-koodi</string>
+  <string name="fido2_cancel" tools:machine_translated="true">Peruuta</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">FIDO2-turva-avain</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">Tuo tieto turva-avaimesta</string>
+  <string name="fido2_import_title" tools:machine_translated="true">Tuo turva-avain</string>
+  <string name="fido2_scanning" tools:machine_translated="true">Haetaan SSH-tunnistetietoja…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">Odotetaan turva-avaimen yhteyden muodostumista…</string>
+  <string name="fido2_connected" tools:machine_translated="true">Turva-avain on yhdistetty.</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">Turva-avaimesta ei löytynyt SSH-tunnistetietoja.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">Käyttäjä: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">Tuo sisään</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">Pidä turva-avaintasi puhelinta vasten</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">Pidä puhelinta tietoturva-avainta vasten, kunnes toiminto on suoritettu loppuun.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">Pidä turva-avainta puhelinta vasten</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">Napauta NFC-suojausavaintasi ja pidä sitä paikallaan, kunnes allekirjoitus on valmis.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">Yhteyden muodostustapa</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">Valitse yhteystapa</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">Valitse, miten yhdistät tietoturva-avaimesi.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">Liitä USB-turva-avain.</string>
+  <string name="fido2_continue" tools:machine_translated="true">Jatka</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">Yhteys turva-avaimeen katkesi. Irrota avain, aseta se sitten uudelleen puhelimen lähelle ja pidä sitä siinä, kunnes allekirjoitus on valmis.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">Todentaminen epäonnistui.</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">USB-suoja-avainta ei ole saatavilla. Liitä se uudelleen, salli USB-yhteys ja yritä uudelleen.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">Lisää YubiKey PIV</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV (paikka %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">YubiKey PIV -paikka %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">YubiKey-laitteeseen tallennettu PIV-avain</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">PIV-paikka</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A tarkoittaa tunnistusta. Muut käytettävissä olevat korttipaikat ovat 9C, 9D, 9E ja 82–95 (heksadesimaalimuodossa).</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">Lue julkinen avain.</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">Allekirjoita avaimella %1$s</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">SSH-yhteys osoitteeseen %1$s</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">YubiKey PIV -tunnusluku</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">Jatka</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">Liitä YubiKey-avain tai aseta se NFC-lukijan lähelle. Jos avaimen valo vilkkuu USB-liitännän kautta, kosketa avainta.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">NFC-yhteys on pois päältä. Ota se käyttöön, jotta voit käyttää YubiKey-avainta NFC:n kautta.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">NFC-asetukset</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">YubiKey-laitetta ei voida käyttää tässä.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">Syötä 6–8 tavun pituinen PIV-PIN-koodi.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">Virheellinen PIV-PIN-koodi. Yrityksiä jäljellä: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">YubiKey PIV -PIN-koodi on estetty.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">Syötä PIV-sovelluksen PIN-koodi, jotta voit käyttää tätä avainta.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">YubiKey ei reagoinut ajoissa.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">Tämä YubiKey ei voi antaa tietoja PIV-avaimistaan. ConnectBotin käyttö edellyttää laiteohjelmistoversion 5.3:a tai uudempaa.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">Tämän korttipaikan avain on %1$s, eikä ConnectBot voi käyttää sitä SSH-yhteydessä. Tuettuja avaintyyppejä ovat EC P-256, EC P-384, RSA 2048, 3072 ja 4096 sekä Ed25519.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">Tämä PIV-paikka on tyhjä.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">Tämä PIV-korttipaikka ei vastaa tallennettua SSH-avainta. Liitä rekisteröity YubiKey-turva-avain.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">PIV-avainpaikkaa ei voitu käyttää. Varmista, että PIV on käytössä, paikassa on avain ja olet koskettanut YubiKey-avainta, jos sitä pyydettiin.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Näytä päätteen esteettömyyspainikkeet</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Näytä päätteen alla painikkeet tulosteen tarkastelua, hakua ja komentojen kirjoittamista varten.</string>
 </resources>

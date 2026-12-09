@@ -1101,4 +1101,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">Uždaryti</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d baitų</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">Perkeliamosios operacijos atšaukimas…</string>
+  <string name="settings_search" tools:machine_translated="true">Nustatymų paieška</string>
+  <string name="settings_search_close" tools:machine_translated="true">Uždaryti paiešką</string>
+  <string name="settings_search_clear" tools:machine_translated="true">Ištrinti paieškos užklausą.</string>
+  <string name="settings_search_previous" tools:machine_translated="true">Ankstesnis atitikmuo</string>
+  <string name="settings_search_next" tools:machine_translated="true">Kitas atitikmuo</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">Nėra atitikčių.</string>
+  <string name="settings_search_position" tools:machine_translated="true">Atitikmuo %1$d iš %2$d</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">PQ hibridinis</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">Nebenaudojamas</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">Patikrinama, ar palaikomi raktai…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">Šiame įrenginyje negalima sukurti hibridinių raktų.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">Jei įmanoma, rekomenduojama naudoti kvantinėms atakoms atsparius hibridinius raktus.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">Nerekomenduojama naudoti ECDSA P-256. Jei jums reikia ECDSA, pasirinkite P-384 arba aukštesnį.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">Rekomenduojama nenaudoti RSA raktų, kurių ilgis mažesnis nei %1$d bitai.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">Nepavyko sugeneruoti rakto.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">Šriftai</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">Pasirinkite terminalo šriftą ir jo storumą profilio nustatymuose.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">Garsumo didinimas</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">Garsumo mažinimas</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">„Android“ garsumo nustatymas.</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">Garsumo reguliavimo mygtukai</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">Nustatymų skiltyje „Klaviatūra“ priskirkite terminalo veiksmus garsumo mygtukams. Pavyzdžiui, garsinimo mygtukui priskirkite Ctrl, o tylinimo mygtukui – Tab.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">Po naudojimo palikite prijungtą „YubiKey PIV“ įrenginį.</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">Visai ne (kiekvieną kartą prašykite įvesti PIN kodą)</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 minutė</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 minutės</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 minučių</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 valanda</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">Šriftas: %1$s, %2$d taškai, %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">Prašoma atlikti FIDO2 saugos rakto autentifikaciją rakto „%1$s“ atveju.</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">„Mosh“ serverio uždarymo kodas: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">FIDO2 aparatinis raktas</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">Nauji SSH algoritmai</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">Jūsų nustatytos individualios taisyklės neapima šių naujų algoritmų, kuriuos įjungia numatytosios nuostatos.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">Peržiūrėkite %1$s</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">SSH kriptografijos politika</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">Naudokite bendrąjį nustatymą.</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">Taikoma bendroji politika (%1$s).</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">Nepavyko išsaugoti šios kriptografinės politikos. Patikrinkite pasirinktus algoritmus ir minimalų raktų dydį.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">Šrifto storis</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">Įprastas</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">Vidutinis</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">Pusjuodis</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">Paryškintas</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">Nustato numatytąjį terminalo teksto storumą.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">Dydis %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">Šrifto dydis %1$d; %2$d stulpelių ir %3$d eilutės.</string>
+  <string name="console_font_size_current" tools:machine_translated="true">Dydis %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">Šrifto dydis: %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">Tik šiai sesijai · išsaugoti profilio nustatymams priskirtiems kompiuteriams</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">Galima tik per sesiją; profilis šiuo metu neprieinamas.</string>
+  <string name="console_font_size_save" tools:machine_translated="true">Išsaugoti</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">Išsaugokite šrifto dydį profilyje; tai paveiks visus jį naudojančius įrenginius.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">Nepavyko išsaugoti šrifto dydžio profilyje.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">Prijunkite saugos raktą.</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">Norėdami patvirtinti tapatybę raktu „%1$s“, prijunkite saugos raktą per USB arba priglauskite jį prie įrenginio nugarėlės (NFC).</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">Saugumo rakto PIN kodas</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">Norėdami patvirtinti tapatybę raktu „%1$s“, įveskite saugos rakto PIN kodą.</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">Įveskite savo saugos rakto PIN kodą (%1$d bandymų liko).</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">Saugumo rakto PIN kodas</string>
+  <string name="fido2_cancel" tools:machine_translated="true">Atšaukti</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">FIDO2 saugos raktas</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">Importuoti iš saugos rakto.</string>
+  <string name="fido2_import_title" tools:machine_translated="true">Importuoti saugos raktą</string>
+  <string name="fido2_scanning" tools:machine_translated="true">Ieškoma SSH prisijungimo duomenų…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">Laukiama saugos rakto prijungimo…</string>
+  <string name="fido2_connected" tools:machine_translated="true">Apsaugos raktas prijungtas.</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">Saugos rakte nerasta SSH prisijungimo duomenų.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">Vartotojas: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">Importuoti</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">Priglauskite saugos raktą prie telefono ir palaikykite</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">Laikykite telefoną priglaudę prie saugos rakto, kol veiksmas bus baigtas.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">Palaikykite saugos raktą prie telefono</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">Pridėkite savo NFC saugos raktą ir palaikykite, kol pasirašymo procesas bus baigtas.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">Prisijungimo būdas</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">Pasirinkite ryšio tipą.</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">Pasirinkite, kaip prijungsite savo saugos raktą.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">Prijunkite savo USB saugumo raktą.</string>
+  <string name="fido2_continue" tools:machine_translated="true">Tęsti</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">Ryšys su saugos raktu nutrūko. Nuimkite raktą, tada dar kartą prispauskite ir palaikykite jį prie telefono, kol pasirašymo procesas bus baigtas.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">Autentifikacija nepavyko.</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">USB saugos raktas nepasiekiamas. Prijunkite jį iš naujo, leiskite prieigą prie USB įrenginių ir bandykite dar kartą.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">Pridėti „YubiKey“ PIV.</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · „YubiKey“ PIV (lizdas %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">„YubiKey“ PIV lizdas %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">„YubiKey“ PIV aparatinis raktas.</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">PIV lizdas</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A – autentifikavimo funkcija. Kitos lizdų identifikatoriai: 9C, 9D, 9E ir 82–95 (šešioliktainė sistema).</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">Nuskaityti viešąjį raktą.</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">Pasirašyti naudojant %1$s</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">Prisijunkite prie %1$s naudojant SSH.</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">„YubiKey“ PIV PIN kodas</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">Tęsti</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">Įjunkite „YubiKey“ į USB lizdą arba priglauskite jį prie NFC skaitytuvo. Jei „YubiKey“ mirksi, palieskite jį.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">NFC funkcija išjungta. Įjunkite ją, kad galėtumėte naudoti „YubiKey“ per NFC.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">NFC nustatymai</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">Šioje vietoje negalima pasiekti „YubiKey“.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">Įveskite 6–8 baitų ilgio PIV PIN kodą.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">Neteisingas PIV PIN kodas. Likusių bandymų skaičius: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">„YubiKey“ PIV PIN kodas yra užblokuotas.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">Įveskite PIV PIN kodą, kad galėtumėte naudoti šį raktą.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">„YubiKey“ neatsakė per nurodytą laiką.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">Šis „YubiKey“ negali pateikti informacijos apie savo PIV raktus. „ConnectBot“ reikia „YubiKey“ su 5.3 arba naujesnės versijos programine aparatine įranga.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">Šiame lizde esantis raktas yra %1$s, kurio „ConnectBot“ negali naudoti SSH ryšiui. Palaikomi šie raktų tipai: EC P-256, EC P-384, RSA 2048, 3072 ir 4096, bei Ed25519.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">Šioje PIV atminties vietoje nėra rakto.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">Šiame PIV lizde esantis raktas neatitinka išsaugoto SSH rakto. Prijunkite užregistruotą „YubiKey“.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">Nepavyko naudoti PIV lizdo. Patikrinkite, ar PIV įjungtas, ar lizde yra raktas ir ar palietėte „YubiKey“, jei to buvo prašoma.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Rodyti terminalo pritaikymo pagalbos valdiklius.</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Terminalo apačioje rodykite mygtukus, skirtus peržiūrėti išvestį, atlikti paiešką ir kurti komandas.</string>
 </resources>

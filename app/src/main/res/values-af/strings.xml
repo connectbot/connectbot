@@ -1093,4 +1093,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">Maak toe</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d grepe</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">Oordrag word gestaak …</string>
+  <string name="settings_search" tools:machine_translated="true">Soek instellings</string>
+  <string name="settings_search_close" tools:machine_translated="true">Maak soekbalk toe.</string>
+  <string name="settings_search_clear" tools:machine_translated="true">Maak soekterm skoon.</string>
+  <string name="settings_search_previous" tools:machine_translated="true">Vorige ooreenstemming</string>
+  <string name="settings_search_next" tools:machine_translated="true">Volgende ooreenstemming</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">Geen resultate nie.</string>
+  <string name="settings_search_position" tools:machine_translated="true">Resultaat %1$d van %2$d</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">PQ-hibried</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">Verouderd</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">Besig om die sleutelondersteuning na te gaan…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">Hibriedsleutels is nie op hierdie toestel beskikbaar nie.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">Dit word aanbeveel om na-kwantum-hibriedsleutels te gebruik wanneer dit beskikbaar is.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">ECDSA P-256 word nie aanbeveel nie. Kies P-384 of ’n groter kromme as jy ECDSA nodig het.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">RSA-sleutels wat korter as %1$d bisse is, word nie aanbeveel nie.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">Kon nie die sleutel genereer nie.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">Lettertipes</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">Kies die terminallettertipe en -dikheid in die profielinstellings.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">Verhoog volume</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">Verlaag volume</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">Android-volume</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">Volumeknoppies</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">Ken terminalaksies aan die volumeknoppies toe onder Sleutelbord in Instellings. Stel byvoorbeeld “Verhoog volume” op Ctrl en “Verlaag volume” op Tab.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">Hou die YubiKey PIV gekoppel nadat dit gebruik is.</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">Beslis nie (vra elke keer vir die PIN).</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 minuut</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 minute</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 minute</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 uur</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">Lettertipe: %1$s %2$dpt, %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">Besig om FIDO2-sekuriteitsleutelverifikasie vir sleutel \'%1$s\' aan te vra.</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">Mosh-bediener se uitgangskode: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">FIDO2-hardeware-sleutel</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">Nuwe SSH-algoritmes</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">Jou pasgemaakte beleide sluit hierdie nuwe algoritmes uit wat die verstekinstellings aktiveer.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">Beskou %1$s</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">SSH-enkripsiebeleid</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">Gebruik die globale instelling.</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">Volg die globale beleid (%1$s).</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">Kon nie hierdie kriptografiese beleid stoor nie. Gaan die algoritme-keuses en minimum sleutelgroottes na.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">Lettertipe-gewig</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">Normaal</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">Medium</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">Halfvet</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">Vetgedruk</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">Stel die verstekdikte van teks in die terminaal in.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">Grootte %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">Lettergrootte %1$d; %2$d kolomme en %3$d rye.</string>
+  <string name="console_font_size_current" tools:machine_translated="true">Grootte %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">Lettertipegrootte %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">Slegs vir die huidige sessie · stoor vir gasheere wat die profiel gebruik.</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">Slegs vir die huidige sessie; profiel is nie beskikbaar nie.</string>
+  <string name="console_font_size_save" tools:machine_translated="true">Stoor</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">Stoor die lettergrootte in die profiel; dit sal alle gasheere wat dit gebruik, beïnvloed.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">Kon nie die lettergrootte in die profiel stoor nie.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">Koppel jou sekuriteitsleutel.</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">Koppel jou sekuriteitsleutel via USB of hou dit teen die agterkant van jou toestel (NFC) om jou met die sleutel “%1$s” te verifieer.</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">Sekuriteitsleutel-PIN</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">Voer die PIN van jou sekuriteitsleutel in om jou met die sleutel “%1$s” te verifieer.</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">Voer die PIN vir jou sekuriteitsleutel in (%1$d pogings oor).</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">PIN vir die sekuriteitsleutel</string>
+  <string name="fido2_cancel" tools:machine_translated="true">Kanselleer</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">FIDO2-sekuriteitsleutel</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">Invoer vanaf die sekuriteitsleutel.</string>
+  <string name="fido2_import_title" tools:machine_translated="true">Voer sekuriteitsleutel in</string>
+  <string name="fido2_scanning" tools:machine_translated="true">Besig om na SSH-geloofsbriewe te soek…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">Wag vir die verbinding van die sekuriteitsleutel…</string>
+  <string name="fido2_connected" tools:machine_translated="true">Sekuriteitsleutel gekoppel</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">Geen SSH-geloofsbriewe op die sekuriteitsleutel gevind nie.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">Gebruiker: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">Invoer</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">Hou jou sekuriteitsleutel teen die foon</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">Hou jou foon teen die sleutel totdat die bewerking voltooi is.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">Hou die sekuriteitsleutel teen die foon</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">Tik jou NFC-sekuriteitsleutel en hou dit vas totdat die ondertekening voltooi is.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">Verbindingsmetode</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">Kies die verbindingsmetode.</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">Kies hoe jy jou sekuriteitsleutel sal koppel.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">Sluit jou USB-veiligheidstoestel aan.</string>
+  <string name="fido2_continue" tools:machine_translated="true">Gaan voort.</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">Die verbinding met die sekuriteitsleutel is verbreek. Beweeg die sleutel weg van die foon en hou dit dan weer teen die foon totdat die ondertekening voltooi is.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">Verifikasie het misluk.</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">Die USB-sekuriteitsleutel is nie beskikbaar nie. Koppel dit weer aan, aktiveer USB-toegang en probeer weer.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">Voeg YubiKey PIV by.</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV (gleuf %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">YubiKey PIV-gleuf %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">YubiKey PIV-hardeware-sleutel</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">PIV-gleuf</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A is vir verifikasie. Ander gleuwe is 9C, 9D, 9E en 82–95 (heksadesimaal).</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">Lees die publieke sleutel.</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">Onderteken met %1$s</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">Meld aan by SSH op %1$s.</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">YubiKey PIV-PIN</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">Gaan voort.</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">Steek jou YubiKey in of hou dit teen die NFC-leser. As dit via USB knip, raak die sleutel aan.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">NFC is afgeskakel. Skakel dit aan om jou YubiKey via NFC te gebruik.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">NFC-instellings</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">Toegang tot die YubiKey is hier nie beskikbaar nie.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">Voer ’n PIV-PIN van 6 tot 8 grepe in.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">Verkeerde PIV-PIN. Pogings oor: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">Die YubiKey se PIV-PIN is geblokkeer.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">Voer die PIV-PIN in om hierdie sleutel te gebruik.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">Die YubiKey het nie betyds gereageer nie.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">Hierdie YubiKey kan nie besonderhede oor sy PIV-sleutels verskaf nie. ConnectBot vereis YubiKey-firmwareweergawe 5.3 of nuwer.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">Die sleutel in hierdie gleuf is %1$s, en ConnectBot kan dit nie vir SSH gebruik nie. Die volgende sleutelsoorte word ondersteun: EC P-256, EC P-384, RSA 2048, 3072 en 4096, en Ed25519.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">Hierdie PIV-gleuf is leeg.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">Hierdie PIV-gleuf stem nie ooreen met die gestoorde SSH-sleutel nie. Koppel die geregistreerde YubiKey.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">Kon nie die PIV-gleuf gebruik nie. Gaan na of PIV geaktiveer is, of die gleuf ’n sleutel bevat, en of enige vereiste aanraking bevestig is.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Wys terminal se toeganklikheidskontroles</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Wys knoppies onder die terminaal om die uitvoer te hersien, te soek en opdragte te skep.</string>
 </resources>

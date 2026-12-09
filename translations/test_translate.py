@@ -490,8 +490,14 @@ class TestTranslationPipeline:
         assert raw.endswith("</resources>\n")
 
 
-class TestTraditionalChineseInheritance:
-    def test_hong_kong_only_translates_entries_missing_from_both_locales(self, tmp_path):
+class TestRegionalInheritance:
+    @pytest.mark.parametrize(
+        ("parent_suffix", "regional_suffix"),
+        [("b+zh+Hant", "b+zh+Hant+HK"), ("pt", "pt-rBR")],
+    )
+    def test_region_only_translates_entries_missing_from_both_locales(
+        self, tmp_path, parent_suffix, regional_suffix
+    ):
         source = tmp_path / "values" / "strings.xml"
         source.parent.mkdir()
         source.write_text(resources_xml(
@@ -501,7 +507,7 @@ class TestTraditionalChineseInheritance:
             '<plurals name="count"><item quantity="other">%d items</item></plurals>'
             '<string-array name="items"><item>Item</item></string-array>'
         ), encoding="utf-8")
-        inherited = tmp_path / "values-b+zh+Hant" / "strings.xml"
+        inherited = tmp_path / f"values-{parent_suffix}" / "strings.xml"
         inherited.parent.mkdir()
         inherited.write_text(resources_xml(
             '<string name="shared">共用</string>'
@@ -509,15 +515,36 @@ class TestTraditionalChineseInheritance:
             '<plurals name="count"><item quantity="other">%d 個項目</item></plurals>'
             '<string-array name="items"><item>項目</item></string-array>'
         ), encoding="utf-8")
-        target = tmp_path / "values-b+zh+Hant+HK" / "strings.xml"
+        target = tmp_path / f"values-{regional_suffix}" / "strings.xml"
         target.parent.mkdir()
         target.write_text(resources_xml('<string name="regional">端口</string>'), encoding="utf-8")
 
-        work = collect_jobs(source, target, "Traditional Chinese (Hong Kong)", "zh-Hant-HK")
+        work = collect_jobs(source, target, *LOCALE_MAP[regional_suffix])
 
         assert work is not None
         assert [job.name for job, _, _ in work.jobs] == ["new"]
         assert work.target_root.find("string[@name='regional']").text == "端口"
+
+    @pytest.mark.parametrize(
+        ("parent_suffix", "regional_suffix"),
+        [("b+zh+Hant", "b+zh+Hant+HK"), ("pt", "pt-rBR")],
+    )
+    def test_region_inherits_strings_scheduled_for_parent_in_same_run(
+        self, tmp_path, parent_suffix, regional_suffix
+    ):
+        source = tmp_path / "values" / "strings.xml"
+        source.parent.mkdir()
+        source.write_text(resources_xml('<string name="label">Label</string>'), encoding="utf-8")
+        inherited = tmp_path / f"values-{parent_suffix}" / "strings.xml"
+        parent_work = collect_jobs(source, inherited, *LOCALE_MAP[parent_suffix])
+        assert parent_work is not None
+        target = tmp_path / f"values-{regional_suffix}" / "strings.xml"
+
+        work = collect_jobs(
+            source, target, *LOCALE_MAP[regional_suffix], inherited_work=parent_work
+        )
+
+        assert work is None
 
     @pytest.mark.parametrize("parent_exists", [False, True])
     def test_hong_kong_uses_parent_only_for_matching_resource_types(self, tmp_path, parent_exists):
@@ -553,6 +580,10 @@ class TestTraditionalChineseInheritance:
 
 
 class TestLocaleMap:
+    def test_excludes_hand_maintained_english_overrides(self):
+        assert "en-rCA" not in LOCALE_MAP
+        assert "en-rGB" not in LOCALE_MAP
+
     def test_includes_legacy_android_locale_aliases(self):
         assert LOCALE_MAP["in"] == ("Indonesian", "id")
         assert LOCALE_MAP["iw"] == ("Hebrew", "he")

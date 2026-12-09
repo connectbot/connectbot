@@ -1109,4 +1109,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">إغلاق</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d من أصل %3$d بايت.</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">جاري إلغاء عملية النقل…</string>
+  <string name="settings_search" tools:machine_translated="true">بحث في الإعدادات</string>
+  <string name="settings_search_close" tools:machine_translated="true">إغلاق البحث</string>
+  <string name="settings_search_clear" tools:machine_translated="true">مسح البحث</string>
+  <string name="settings_search_previous" tools:machine_translated="true">الإعداد المطابق السابق</string>
+  <string name="settings_search_next" tools:machine_translated="true">الإعداد المطابق التالي</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">لا توجد نتائج.</string>
+  <string name="settings_search_position" tools:machine_translated="true">النتيجة %1$d من %2$d</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">هجين ما بعد الكم</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">متقادم</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">جارٍ التحقق من دعم إنشاء المفاتيح…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">لا يمكن إنشاء مفاتيح هجينة على هذا الجهاز.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">يوصى باستخدام مفاتيح هجينة ما بعد الكم عند توفرها.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">لا يُنصح باستخدام ECDSA P-256. إذا احتجت إلى ECDSA، فاختر المنحنى P-384 أو منحنى أكبر.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">لا يُنصح باستخدام مفاتيح RSA التي يقل طولها عن %1$d بت.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">لم يتمكن النظام من إنشاء المفتاح.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">الخطوط</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">اختر خط الطرفية وسماكته من إعدادات الملف الشخصي.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">رفع مستوى الصوت</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">خفض مستوى الصوت</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">مستوى الصوت في نظام أندرويد</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">أزرار التحكم في مستوى الصوت</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">في قسم لوحة المفاتيح ضمن الإعدادات، عيّن إجراءات الطرفية لأزرار الصوت. مثلًا، عيّن Ctrl لزر رفع الصوت وTab لزر خفض الصوت.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">حافظ على اتصال مفتاح YubiKey PIV بعد الاستخدام.</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">أبدًا (اطلب رمز PIN في كل مرة)</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">دقيقة واحدة</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 دقائق</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 دقيقة</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">ساعة واحدة</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">الخط: %1$s، الحجم: %2$d نقطة، الوزن: %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">جارٍ طلب التحقق من مصادقة مفتاح الأمان FIDO2 للمفتاح \"%1$s\".</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">رمز الخروج الخاص بخادم Mosh: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">مفتاح FIDO2 مادي</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">خوارزميات SSH جديدة</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">تستبعد سياساتك المخصصة هذه الخوارزميات الجديدة التي يتم تفعيلها افتراضيًا.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">راجع %1$s</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">سياسة التشفير الخاصة بـ SSH</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">استخدم الإعداد العام.</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">يتبع السياسة العامة (%1$s).</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">لم يتم حفظ سياسة التشفير هذه. يرجى التحقق من الخيارات المحددة للخوارزمية وأقل أحجام مفاتيح مطلوبة.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">وزن الخط</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">عادي</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">متوسط</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">نصف عريض</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">عريض</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">يحدد السماكة الافتراضية للنص في نافذة الأوامر.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">الحجم %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">حجم الخط: %1$d؛ %2$d عمودًا في %3$d صفوف.</string>
+  <string name="console_font_size_current" tools:machine_translated="true">الحجم: %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">حجم الخط: %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">لهذه الجلسة فقط · احفظ الحجم في الملف الشخصي لتطبيقه على المضيفين الذين يستخدمونه</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">الجلسة فقط؛ الملف الشخصي غير متاح.</string>
+  <string name="console_font_size_save" tools:machine_translated="true">حفظ</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">حفظ حجم الخط في الملف الشخصي؛ يؤثر على جميع الأجهزة التي تستخدمه.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">لم يتم حفظ حجم الخط في ملف التعريف.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">قم بتوصيل مفتاح الأمان.</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">قم بتوصيل مفتاح الأمان الخاص بك عبر منفذ USB أو ضعه على الجزء الخلفي من جهازك (باستخدام تقنية NFC) لإجراء عملية المصادقة مع \"%1$s\".</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">رمز تعريف مفتاح الأمان</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">أدخل رمز PIN الخاص بمفتاح الأمان الخاص بك لإجراء عملية المصادقة مع \"%1$s\".</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">أدخل رمز PIN الخاص بمفتاح الأمان الخاص بك (%1$d محاولات متبقية).</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">رمز تعريف شخصي لمفتاح الأمان</string>
+  <string name="fido2_cancel" tools:machine_translated="true">إلغاء</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">مفتاح الأمان FIDO2</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">استيراد من مفتاح الأمان</string>
+  <string name="fido2_import_title" tools:machine_translated="true">استيراد مفتاح الأمان</string>
+  <string name="fido2_scanning" tools:machine_translated="true">جارٍ البحث عن بيانات اعتماد SSH…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">في انتظار اتصال مفتاح الأمان…</string>
+  <string name="fido2_connected" tools:machine_translated="true">تم توصيل مفتاح الأمان.</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">لم يتم العثور على بيانات اعتماد SSH في مفتاح الأمان.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">المستخدم: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">استيراد</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">ضع مفتاح الأمان على ظهر الهاتف وأبقه هناك</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">أبقِ هاتفك ملاصقًا لمفتاح الأمان حتى تكتمل العملية.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">أبقِ مفتاح الأمان ملاصقًا للهاتف</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">ضع مفتاح الأمان NFC على ظهر الهاتف وأبقه هناك حتى يكتمل التوقيع.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">طريقة الاتصال</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">يو إس بي</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">تقنية الاتصال قريب المدى (NFC)</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">اختر طريقة الاتصال.</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">اختر الطريقة التي ستستخدمها لتوصيل مفتاح الأمان الخاص بك.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">قم بتوصيل مفتاح الأمان الخاص بك عبر منفذ USB.</string>
+  <string name="fido2_continue" tools:machine_translated="true">تابع</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">انقطع الاتصال بمفتاح الأمان. أبعد المفتاح، ثم ضعه مجددًا على ظهر الهاتف وأبقه هناك حتى يكتمل التوقيع.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">فشل التحقق من الهوية.</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">مفتاح الأمان USB غير متوفر. أعد توصيله، وفعّل الوصول إلى USB، وحاول مرة أخرى.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">أضف مفتاح YubiKey PIV.</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · مفتاح يوبيكي PIV (الفتحة %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">منفذ YubiKey PIV رقم %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">مفتاح PIV للأجهزة من نوع يوبيكي.</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">خانة PIV</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">الخانة 9A مخصصة للمصادقة. الخانات الأخرى هي 9C و9D و9E ومن 82 إلى 95 (بالنظام الست عشري).</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">قراءة المفتاح العام.</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">التوقيع باستخدام %1$s</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">تسجيل الدخول عبر SSH إلى %1$s</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">رمز PIN الخاص بـ YubiKey PIV</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">تابع</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">قم بتوصيل جهاز YubiKey أو ضعه بالقرب من قارئ NFC. إذا بدأ الجهاز في الوميض عند توصيله عبر USB، المس الجهاز.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">تم إيقاف تشغيل تقنية الاتصال قريب المدى (NFC). قم بتشغيلها لاستخدام مفتاح YubiKey عبر تقنية NFC.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">إعدادات تقنية الاتصال قريب المدى (NFC)</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">لا يمكن الوصول إلى جهاز YubiKey هنا.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">أدخل رمز PIN لبطاقة PIV بطول يتراوح بين 6 و8 بايت.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">رمز تعريف شخصي غير صحيح. عدد المحاولات المتبقية: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">تم حظر رمز PIN الخاص بـ YubiKey PIV.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">أدخل رمز PIN الخاص بتطبيق PIV لاستخدام هذا المفتاح.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">لم يستجب جهاز \"يوبيكي\" في الوقت المحدد.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">لا يمكن لهذا الـ YubiKey عرض تفاصيل حول مفاتيح PIV الخاصة به. يتطلب ConnectBot إصدار البرنامج الثابت 5.3 أو أحدث.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">المفتاح الموجود في هذا الموضع هو %1$s، ولا يمكن لـ ConnectBot استخدامه للاتصال عبر SSH. الأنواع المدعومة هي EC P-256، وEC P-384، وRSA 2048، و3072، و4096، وEd25519.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">خانة PIV هذه فارغة.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">المفتاح الموجود في خانة PIV هذه لا يطابق مفتاح SSH المحفوظ. صِل جهاز YubiKey المسجّل.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">لم يتمكن النظام من استخدام فتحة PIV. يرجى التأكد من تفعيل PIV، وأن الفتحة تحتوي على مفتاح، وأن أي عملية لمس مطلوبة قد تم تأكيدها.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">عرض عناصر التحكم في إمكانية الوصول إلى نافذة الأوامر</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">اعرض الأزرار أسفل نافذة الطرفية لمراجعة المخرجات، والبحث، وإنشاء الأوامر.</string>
 </resources>

@@ -1093,4 +1093,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">關閉</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s：%2$d / %3$d 位元組</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">正在取消傳輸……</string>
+  <string name="settings_search" tools:machine_translated="true">搜尋設定</string>
+  <string name="settings_search_close" tools:machine_translated="true">關閉搜尋</string>
+  <string name="settings_search_clear" tools:machine_translated="true">清除搜尋內容</string>
+  <string name="settings_search_previous" tools:machine_translated="true">上一個符合的設定</string>
+  <string name="settings_search_next" tools:machine_translated="true">跳至下一個符合的設定。</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">沒有找到符合的結果。</string>
+  <string name="settings_search_position" tools:machine_translated="true">第 %1$d 筆，共 %2$d 筆</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">後量子混合型</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">已棄用</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">正在檢查金鑰支援功能……</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">此裝置無法產生混合式後量子 SSH 金鑰。</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">如果可以使用，建議採用後量子混合式金鑰。</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">不建議使用 ECDSA P-256。如果需要使用 ECDSA，請選擇 P-384 或位元數更高的曲線。</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">不建議使用小於 %1$d 位元的 RSA 金鑰。</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">無法產生金鑰。</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">字體</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">在設定檔設定中，選擇終端機使用的字型和字體粗細。</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">提高音量</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">降低音量</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">Android 系統音量</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">音量按鈕</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">在「設定」的「鍵盤」中為音量按鈕指定終端機操作。例如，將「提高音量」設為 Ctrl，將「降低音量」設為 Tab。</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">使用後，保持 YubiKey PIV 連線狀態。</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">不保持連線（每次都要求輸入 PIN 碼）</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 分鐘</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 分鐘</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 分鐘</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 小時</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">字型：%1$s，字體大小：%2$d點，字重：%3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">正在為金鑰「%1$s」請求 FIDO2 安全金鑰驗證。</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">Mosh 伺服器結束程式碼：%1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">FIDO2 硬體金鑰</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">新的 SSH 演算法</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">您的自訂原則已排除這些新增演算法，而這些演算法是預設設定中已啟用的。</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">檢閱 %1$s</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">SSH 加密策略</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">使用全域設定</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">沿用全域策略（%1$s）。</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">無法儲存此加密策略。請檢查所選演算法和最小金鑰大小。</string>
+  <string name="profile_font_weight" tools:machine_translated="true">字體粗細</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">標準</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">中等</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">半粗體</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">粗體</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">設定終端機文字的預設粗細。</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">大小：%1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">字體大小：%1$d；欄數：%2$d，列數：%3$d</string>
+  <string name="console_font_size_current" tools:machine_translated="true">大小：%1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">字體大小：%1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">僅限於目前會話 · 儲存至設定檔，影響使用該設定檔的主機。</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">僅限本次工作階段，設定檔無法使用。</string>
+  <string name="console_font_size_save" tools:machine_translated="true">儲存</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">將字體大小儲存至設定檔，套用到所有使用此設定檔的主機。</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">無法將字體大小儲存至設定檔。</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">連接安全金鑰</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">請透過 USB 連接安全金鑰，或將它貼近裝置背面（NFC），以使用「%1$s」驗證身分。</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">安全金鑰 PIN 碼</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">請輸入您的安全金鑰的 PIN 碼，以進行與「%1$s」的身份驗證。</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">請輸入您的安全金鑰的 PIN 碼（剩餘嘗試次數：%1$d 次）。</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">安全金鑰 PIN 碼</string>
+  <string name="fido2_cancel" tools:machine_translated="true">取消</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">FIDO2 安全金鑰</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">從安全金鑰匯入</string>
+  <string name="fido2_import_title" tools:machine_translated="true">匯入安全金鑰</string>
+  <string name="fido2_scanning" tools:machine_translated="true">正在搜尋 SSH 憑證……</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">正在等待安全金鑰連線……</string>
+  <string name="fido2_connected" tools:machine_translated="true">安全金鑰已連接。</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">未在安全金鑰中找到 SSH 憑證。</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">使用者：%s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">匯入</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">請將安全金鑰靠近手機並保持不動</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">將手機貼近安全金鑰，直到操作完成。</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">將安全金鑰靠近手機並保持不動</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">請將 NFC 安全金鑰靠近手機，直到簽署完成。</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">連接方式</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">選擇連線方式</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">選擇您要如何連接您的安全金鑰。</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">連接您的 USB 安全金鑰。</string>
+  <string name="fido2_continue" tools:machine_translated="true">繼續</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">與安全金鑰的連線已中斷。請先將金鑰移開，再靠近手機並保持不動，直到簽署完成。</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">驗證失敗。</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">USB 安全金鑰無法使用。請重新連接，允許 USB 存取，然後再次嘗試。</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">新增 YubiKey PIV。</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV（插槽：%2$s）</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">YubiKey PIV 插槽 %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">YubiKey PIV 硬體金鑰</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">PIV 插槽</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A 代表「驗證」。其他插槽的識別碼為 9C、9D、9E 以及 82 到 95（十六進位）。</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">讀取公鑰</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">使用 %1$s 簽署</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">透過 SSH 登入 %1$s</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">YubiKey PIV PIN 碼</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">繼續</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">將您的 YubiKey 插上或靠近 NFC 讀取器。如果 YubiKey 透過 USB 連接時閃爍，請觸碰 YubiKey。</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">已關閉 NFC。請開啟 NFC 以使用您的 YubiKey。</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">NFC 設定</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">目前無法在此存取 YubiKey。</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">請輸入長度為 6 至 8 個位元組的 PIV PIN。</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">PIV 個人識別碼輸入錯誤。剩餘嘗試次數：%1$d。</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">YubiKey PIV 的 PIN 已被鎖定。</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">請輸入 PIV PIN 碼以使用此金鑰。</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">YubiKey 沒有在規定時間內回應。</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">此 YubiKey 無法提供有關其 PIV 金鑰的詳細資訊。ConnectBot 需要韌體 5.3 或更高版本。</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">此插槽中的金鑰類型為 %1$s，ConnectBot 無法將其用於 SSH。支援的類型包括 EC P-256、EC P-384、RSA 2048、3072 和 4096，以及 Ed25519。</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">這個 PIV 插槽是空的。</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">這個 PIV 插槽與已儲存的 SSH 金鑰不符。請連接已註冊的 YubiKey。</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">無法使用 PIV 插槽。請確認 PIV 已啟用、插槽內存有金鑰，並已依提示觸碰 YubiKey。</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">顯示終端機輔助功能控制項</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">在終端下方顯示按鈕，以便檢閱輸出、搜尋和撰寫指令。</string>
 </resources>

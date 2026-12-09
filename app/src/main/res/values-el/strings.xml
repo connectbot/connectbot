@@ -1093,4 +1093,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">Απόρριψη</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d byte</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">Ακύρωση μεταφοράς…</string>
+  <string name="settings_search" tools:machine_translated="true">Αναζήτηση στις ρυθμίσεις</string>
+  <string name="settings_search_close" tools:machine_translated="true">Κλείσιμο αναζήτησης</string>
+  <string name="settings_search_clear" tools:machine_translated="true">Εκκαθάριση αναζήτησης</string>
+  <string name="settings_search_previous" tools:machine_translated="true">Προηγούμενη αντιστοιχία</string>
+  <string name="settings_search_next" tools:machine_translated="true">Επόμενη αντιστοιχία</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">Δεν βρέθηκαν αποτελέσματα.</string>
+  <string name="settings_search_position" tools:machine_translated="true">Αποτέλεσμα %1$d από %2$d</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">Υβριδικό κλειδί μετα-κβαντικής κρυπτογραφίας.</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">Παρωχημένο</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">Ελέγχεται η υποστήριξη για τη δημιουργία κλειδιών…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">Δεν είναι διαθέσιμα υβριδικά κλειδιά σε αυτή τη συσκευή.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">Συνιστάται η χρήση υβριδικών κλειδιών ανθεκτικών στην κβαντική υπολογιστική, εφόσον είναι διαθέσιμα.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">Δεν συνιστάται η χρήση του ECDSA P-256. Αν χρειάζεστε ECDSA, επιλέξτε την καμπύλη P-384 ή μεγαλύτερη.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">Δεν συνιστάται η χρήση κλειδιών RSA με μήκος μικρότερο από %1$d bits.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">Δεν κατέστη δυνατή η δημιουργία του κλειδιού.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">Γραμματοσειρές</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">Επιλέξτε τη γραμματοσειρά και το πάχος της που θα χρησιμοποιηθεί στο τερματικό, στις ρυθμίσεις του προφίλ.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">Αύξηση έντασης</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">Μείωση έντασης ήχου</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">Ένταση ήχου Android</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">Κουμπιά έντασης ήχου</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">Στις Ρυθμίσεις, στην ενότητα Πληκτρολόγιο, αντιστοιχίστε ενέργειες τερματικού στα κουμπιά έντασης. Για παράδειγμα, αντιστοιχίστε το Ctrl στο κουμπί αύξησης έντασης και το Tab στο κουμπί μείωσης.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">Διατηρήστε τη σύνδεση του YubiKey PIV μετά τη χρήση.</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">Όχι, καθόλου (ζητήστε τον κωδικό PIN κάθε φορά)</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 λεπτό</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 λεπτά</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 λεπτά</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 ώρα</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">Γραμματοσειρά: %1$s, μέγεθος: %2$d pt, πάχος: %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">Ζητείται έλεγχος ταυτότητας με το κλειδί ασφαλείας FIDO2 για το κλειδί \'%1$s\'.</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">Κωδικός τερματισμού του διακομιστή Mosh: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">Υλικό κλειδί FIDO2</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">Νέοι αλγόριθμοι SSH</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">Οι προσαρμοσμένες πολιτικές σας αποκλείουν τους νέους αλγορίθμους που ενεργοποιεί η προεπιλεγμένη ρύθμιση.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">Ελέγξτε το %1$s.</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">Κρυπτογραφική πολιτική SSH</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">Χρησιμοποιήστε την καθολική ρύθμιση.</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">Εφαρμόζεται η καθολική πολιτική (%1$s).</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">Δεν κατέστη δυνατή η αποθήκευση αυτής της κρυπτογραφικής πολιτικής. Ελέγξτε τις επιλογές αλγορίθμου και τα ελάχιστα μεγέθη κλειδιού.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">Βάρος γραμματοσειράς</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">Κανονικό</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">Μεσαίο</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">Ημι-έντονη γραφή</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">Έντονη γραφή</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">Καθορίζει το προεπιλεγμένο πάχος του κειμένου στο τερματικό.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">Μέγεθος %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">Μέγεθος γραμματοσειράς %1$d· %2$d στήλες και %3$d γραμμές.</string>
+  <string name="console_font_size_current" tools:machine_translated="true">Μέγεθος %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">Μέγεθος γραμματοσειράς: %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">Μόνο για την τρέχουσα συνεδρία · αποθήκευση για τους υπολογιστές που χρησιμοποιούν το προφίλ.</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">Διαθέσιμο μόνο για την τρέχουσα συνεδρία· το προφίλ δεν είναι διαθέσιμο.</string>
+  <string name="console_font_size_save" tools:machine_translated="true">Αποθήκευση</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">Αποθηκεύστε το μέγεθος γραμματοσειράς στο προφίλ· αυτό θα επηρεάσει όλους τους υπολογιστές που το χρησιμοποιούν.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">Δεν κατέστη δυνατή η αποθήκευση του μεγέθους γραμματοσειράς στο προφίλ.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">Συνδέστε το κλειδί ασφαλείας.</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">Συνδέστε το κλειδί ασφαλείας σας μέσω USB ή ακουμπήστε το στην πίσω πλευρά της συσκευής σας (NFC) για να πραγματοποιήσετε έλεγχο ταυτότητας με το \'%1$s\'.</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">Κωδικός PIN για το κλειδί ασφαλείας</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">Εισαγάγετε τον κωδικό PIN για το κλειδί ασφαλείας σας, ώστε να πραγματοποιηθεί η διαδικασία ταυτοποίησης με το \'%1$s\'.</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">Εισαγάγετε τον κωδικό PIN για το κλειδί ασφαλείας σας (%1$d προσπάθειες παραμένουν).</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">Κωδικός PIN για το κλειδί ασφαλείας</string>
+  <string name="fido2_cancel" tools:machine_translated="true">Ακύρωση</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">Κλειδί ασφαλείας FIDO2</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">Εισαγωγή από το κλειδί ασφαλείας</string>
+  <string name="fido2_import_title" tools:machine_translated="true">Εισαγωγή κλειδιού ασφαλείας</string>
+  <string name="fido2_scanning" tools:machine_translated="true">Ελέγχεται για διαπιστευτήρια SSH…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">Αναμονή για σύνδεση της συσκευής ασφαλείας…</string>
+  <string name="fido2_connected" tools:machine_translated="true">Συνδέθηκε το κλειδί ασφαλείας.</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">Δεν βρέθηκαν διαπιστευτήρια SSH στο κλειδί ασφαλείας.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">Χρήστης: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">Εισαγωγή</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">Κρατήστε το κλειδί ασφαλείας κοντά στο τηλέφωνο</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">Κρατήστε το τηλέφωνό σας κοντά στο κλειδί ασφαλείας μέχρι να ολοκληρωθεί η διαδικασία.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">Κρατήστε το κλειδί ασφαλείας κοντά στο τηλέφωνο</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">Πλησιάστε το κλειδί ασφαλείας NFC στο τηλέφωνο και κρατήστε το εκεί μέχρι να ολοκληρωθεί η υπογραφή.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">Μέθοδος σύνδεσης</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">Επιλέξτε μέθοδο σύνδεσης.</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">Επιλέξτε τον τρόπο με τον οποίο θα συνδέσετε το κλειδί ασφαλείας σας.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">Συνδέστε το κλειδί ασφαλείας USB.</string>
+  <string name="fido2_continue" tools:machine_translated="true">Συνέχεια</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">Χάθηκε η σύνδεση με το κλειδί ασφαλείας. Απομακρύνετε το κλειδί και φέρτε το ξανά κοντά στο τηλέφωνο. Κρατήστε το εκεί μέχρι να ολοκληρωθεί η υπογραφή.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">Η διαδικασία αυθεντικοποίησης απέτυχε.</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">Το κλειδί ασφαλείας USB δεν είναι διαθέσιμο. Συνδέστε το ξανά, επιτρέψτε την πρόσβαση USB και δοκιμάστε ξανά.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">Προσθήκη PIV YubiKey.</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV (υποδοχή %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">Υποδοχή YubiKey PIV %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">Υλικό κλειδί PIV της YubiKey.</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">Θέση PIV</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">Το 9A αντιστοιχεί στην αυθεντικοποίηση. Οι υπόλοιπες υποδοχές είναι οι 9C, 9D, 9E και 82–95 (δεκαεξαδικό σύστημα).</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">Ανάγνωση δημόσιου κλειδιού.</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">Υπογραφή με %1$s</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">Σύνδεση μέσω SSH στον λογαριασμό και τον διακομιστή %1$s.</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">Κωδικός PIN της συσκευής YubiKey PIV.</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">Συνέχεια</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">Συνδέστε το YubiKey σας ή τοποθετήστε το πάνω από τον αναγνώστη NFC. Εάν αναβοσβήνει όταν είναι συνδεδεμένο μέσω USB, αγγίξτε το.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">Η λειτουργία NFC είναι απενεργοποιημένη. Ενεργοποιήστε την για να χρησιμοποιήσετε το YubiKey μέσω NFC.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">Ρυθμίσεις NFC</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">Η πρόσβαση στη συσκευή YubiKey δεν είναι διαθέσιμη εδώ.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">Εισαγάγετε έναν κωδικό PIN PIV μήκους 6 έως 8 byte.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">Λάθος κωδικός PIV. Απομένουσες προσπάθειες: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">Το PIN του YubiKey PIV έχει αποκλειστεί.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">Εισαγάγετε τον κωδικό PIN της εφαρμογής PIV για να χρησιμοποιήσετε αυτό το κλειδί.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">Το YubiKey δεν ανταποκρίθηκε εντός του προβλεπόμενου χρονικού διαστήματος.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">Αυτό το YubiKey δεν μπορεί να παρέχει λεπτομέρειες σχετικά με τα κλειδιά PIV που διαθέτει. Το ConnectBot απαιτεί έκδοση υλικολογισμικού 5.3 ή μεταγενέστερη.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">Το κλειδί σε αυτήν την υποδοχή είναι τύπου %1$s, το οποίο δεν μπορεί να χρησιμοποιήσει το ConnectBot για SSH. Υποστηρίζονται οι τύποι EC P-256, EC P-384, RSA 2048, 3072 και 4096, καθώς και ο Ed25519.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">Αυτή η υποδοχή PIV είναι κενή.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">Αυτή η υποδοχή PIV δεν ταιριάζει με το αποθηκευμένο κλειδί SSH. Συνδέστε το καταχωρημένο YubiKey.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">Δεν ήταν δυνατή η χρήση της υποδοχής PIV. Βεβαιωθείτε ότι το PIV είναι ενεργό, ότι η υποδοχή περιέχει κλειδί και ότι αγγίξατε το YubiKey αν σας ζητήθηκε.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Εμφάνιση των στοιχείων ελέγχου προσβασιμότητας για το τερματικό.</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Εμφανίστε κουμπιά κάτω από το παράθυρο του τερματικού για να εξετάσετε την έξοδο, να πραγματοποιήσετε αναζήτηση και να δημιουργήσετε εντολές.</string>
 </resources>

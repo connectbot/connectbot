@@ -1093,4 +1093,115 @@
   <string name="zmodem_dismiss" tools:machine_translated="true">Loka</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d bæti</string>
   <string name="zmodem_cancelling" tools:machine_translated="true">Hætt við sendingu…</string>
+  <string name="settings_search" tools:machine_translated="true">Leita í stillingum</string>
+  <string name="settings_search_close" tools:machine_translated="true">Loka leit</string>
+  <string name="settings_search_clear" tools:machine_translated="true">Hreinsa leitarinnslátt</string>
+  <string name="settings_search_previous" tools:machine_translated="true">Fyrri samsvarandi stilling</string>
+  <string name="settings_search_next" tools:machine_translated="true">Næsta samsvarandi atriði</string>
+  <string name="settings_search_no_matches" tools:machine_translated="true">Engin niðurstaða</string>
+  <string name="settings_search_position" tools:machine_translated="true">Niðurstaða %1$d af %2$d</string>
+  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">PQ-blönduð gerð</string>
+  <string name="pubkey_badge_deprecated" tools:machine_translated="true">Úrelt</string>
+  <string name="pubkey_checking_key_support" tools:machine_translated="true">Er kannað hvort hægt sé að búa til SSH-lykla…</string>
+  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">Blandaðir lyklar eru ekki tiltækir í þessu tæki.</string>
+  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">Ráðlagt er að nota blandaða lykla sem eru hannaðir til að virka bæði með núverandi og framtíðaröryggistækni, ef þeir eru í boði.</string>
+  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">Ekki er ráðlagt að nota ECDSA P-256. Veldu P-384 eða hærri ef þú þarft að nota ECDSA.</string>
+  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">Ekki er mælt með RSA-lyklum sem eru styttri en %1$d bitar.</string>
+  <string name="pubkey_generation_failed" tools:machine_translated="true">Tókst ekki að búa til lykilinn.</string>
+  <string name="pref_fonts_category" tools:machine_translated="true">Leturgerðir</string>
+  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">Veldu leturgerð og leturþyngd fyrir skjáherminn í stillingum sniðsins.</string>
+  <string name="pref_volume_up_action" tools:machine_translated="true">Hækka hljóðstyrk</string>
+  <string name="pref_volume_down_action" tools:machine_translated="true">Lækka hljóðstyrk</string>
+  <string name="pref_volume_system_action" tools:machine_translated="true">Hljóðstyrkur í Android</string>
+  <string name="hint_volume_keys_title" tools:machine_translated="true">Hnappar til að stýra hljóðstyrk.</string>
+  <string name="hint_volume_keys_description" tools:machine_translated="true">Undir Lyklaborð í stillingum geturðu tengt hljóðstyrkstakkana við aðgerðir í skjáherminum. Láttu til dæmis „Hækka hljóðstyrk“ senda Ctrl og „Lækka hljóðstyrk“ senda Tab.</string>
+  <string name="pref_piv_session_idle_title" tools:machine_translated="true">Haltu YubiKey PIV tengdu eftir notkun.</string>
+  <string name="pref_piv_session_idle_never" tools:machine_translated="true">Ekki alls (beðið um PIN-númerið í hvert skipti)</string>
+  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 mínúta</string>
+  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 mínútur</string>
+  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 mínútur</string>
+  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 klukkustund</string>
+  <string name="profile_summary_font_with_weight" tools:machine_translated="true">Leturgerð: %1$s, stærð: %2$d punkta, þyngd: %3$s</string>
+  <string name="terminal_auth_fido2" tools:machine_translated="true">Beið um FIDO2 öryggislyklavottun fyrir lykilinn \'%1$s\'.</string>
+  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">Lokakóði Mosh-þjónsins: %1$d</string>
+  <string name="pubkey_fido2_description" tools:machine_translated="true">FIDO2 vélbúnaðarlykill</string>
+  <string name="crypto_policy_notice_title" tools:machine_translated="true">Ný SSH-reiknirit</string>
+  <string name="crypto_policy_notice_summary" tools:machine_translated="true">Sérsniðnu reglurnar þínar útiloka þessi nýju reiknirit sem eru virk í sjálfgefnu stillingunum.</string>
+  <string name="crypto_policy_notice_review" tools:machine_translated="true">Skoða %1$s</string>
+  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">Almenn stefna um dulritun í SSH</string>
+  <string name="crypto_policy_use_global" tools:machine_translated="true">Notaðu almenna stillingu.</string>
+  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">Fylgir almennu dulritunarreglunum (%1$s).</string>
+  <string name="crypto_policy_save_failed" tools:machine_translated="true">Tókst ekki að vista þessa dulritunarreglu. Athugaðu valdar dulritunarstillingar og lágmarksstærðir fyrir lykla.</string>
+  <string name="profile_font_weight" tools:machine_translated="true">Leturþyngd</string>
+  <string name="profile_font_weight_normal" tools:machine_translated="true">Venjulegur</string>
+  <string name="profile_font_weight_medium" tools:machine_translated="true">Miðlungs</string>
+  <string name="profile_font_weight_semibold" tools:machine_translated="true">Hálffeitt</string>
+  <string name="profile_font_weight_bold" tools:machine_translated="true">Feitt letur</string>
+  <string name="profile_font_weight_summary" tools:machine_translated="true">Stillir sjálfgefna þykkt textans í skjáherminum.</string>
+  <string name="console_font_size_dimensions" tools:machine_translated="true">Stærð %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description" tools:machine_translated="true">Leturstærð %1$d; %2$d dálkar og %3$d raðir.</string>
+  <string name="console_font_size_current" tools:machine_translated="true">Stærð %1$d</string>
+  <string name="console_font_size_current_description" tools:machine_translated="true">Leturstærð: %1$d</string>
+  <string name="console_font_size_shared_profile" tools:machine_translated="true">Aðeins fyrir þessa lotu · vista fyrir tækin sem nota þetta snið</string>
+  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">Aðeins fyrir þessa lotu; prófílinn er ekki tiltækur.</string>
+  <string name="console_font_size_save" tools:machine_translated="true">Vista</string>
+  <string name="console_font_size_save_description" tools:machine_translated="true">Vista leturstærðina í sniðinu. Breytingin gildir um alla hýsla sem nota það.</string>
+  <string name="console_font_size_save_error" tools:machine_translated="true">Tókst ekki að vista leturstærðina í stillingarsniðinu.</string>
+  <string name="fido2_connect_title" tools:machine_translated="true">Tengdu öryggislykilinn</string>
+  <string name="fido2_connect_message" tools:machine_translated="true">Tengdu öryggislykilinn við USB-tengi eða haltu honum við bakhlið tækisins (NFC) til að auðkenna þig með lyklinum „%1$s“.</string>
+  <string name="fido2_pin_title" tools:machine_translated="true">PIN-númer öryggislykilsins</string>
+  <string name="fido2_pin_message" tools:machine_translated="true">Sláðu inn PIN-númer öryggislykilsins til að auðkenna þig með lyklinum „%1$s“.</string>
+  <string name="fido2_pin_message_retries" tools:machine_translated="true">Sláðu inn PIN-númerið fyrir öryggislyklann þinn (%1$d tilraunir eftir).</string>
+  <string name="fido2_pin_hint" tools:machine_translated="true">PIN-númer fyrir öryggislykil</string>
+  <string name="fido2_cancel" tools:machine_translated="true">Hætta við</string>
+  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">FIDO2 öryggislykill</string>
+  <string name="pubkey_import_fido2" tools:machine_translated="true">Flytja inn frá öryggislykli</string>
+  <string name="fido2_import_title" tools:machine_translated="true">Flytja inn öryggislykil</string>
+  <string name="fido2_scanning" tools:machine_translated="true">Leitað er að SSH-upplýsingum…</string>
+  <string name="fido2_waiting_connection" tools:machine_translated="true">Bíð eftir tengingu við öryggislykil…</string>
+  <string name="fido2_connected" tools:machine_translated="true">Öryggislykill tengdur</string>
+  <string name="fido2_no_credentials" tools:machine_translated="true">Ekki fundist SSH-upplýsingar á öryggislyklinum.</string>
+  <string name="fido2_credential_user" tools:machine_translated="true">Notandi: %s</string>
+  <string name="fido2_import_credential" tools:machine_translated="true">Flytja inn</string>
+  <string name="fido2_tap_and_hold" tools:machine_translated="true">Snertu og haltu á öryggislyklinum þínum.</string>
+  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">Haltu símanum upp við öryggislykilinn þar til aðgerðinni lýkur.</string>
+  <string name="fido2_nfc_tap_title" tools:machine_translated="true">Snertu og haltu á öryggislyklinum.</string>
+  <string name="fido2_nfc_tap_message" tools:machine_translated="true">Haltu NFC-öryggislyklinum upp við tækið þar til undirritun lýkur.</string>
+  <string name="fido2_transport_label" tools:machine_translated="true">Tengingaraðferð</string>
+  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
+  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
+  <string name="fido2_select_transport_title" tools:machine_translated="true">Veldu tengingarleið.</string>
+  <string name="fido2_select_transport_hint" tools:machine_translated="true">Veldu hvernig þú vilt tengja öryggislyklinn þinn.</string>
+  <string name="fido2_connect_usb" tools:machine_translated="true">Tengdu USB öryggislyklinn þinn.</string>
+  <string name="fido2_continue" tools:machine_translated="true">Halda áfram</string>
+  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">Sambandið við öryggislykilinn rofnaði. Færðu lykilinn frá símanum og haltu honum síðan aftur upp við símann þar til undirritun lýkur.</string>
+  <string name="console_authentication_failed_title" tools:machine_translated="true">Staðfesting mistókst.</string>
+  <string name="fido2_usb_unavailable" tools:machine_translated="true">USB-öryggislykillinn er ekki tiltækur. Tengdu hann aftur, leyfðu USB-aðgang og reyndu aftur.</string>
+  <string name="pubkey_piv_add" tools:machine_translated="true">Bæta við YubiKey PIV.</string>
+  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV (staður %2$s)</string>
+  <string name="pubkey_piv_nickname" tools:machine_translated="true">YubiKey PIV-rif %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware" tools:machine_translated="true">YubiKey PIV vélbúnaðarlykill</string>
+  <string name="pubkey_piv_slot" tools:machine_translated="true">PIV-rifa</string>
+  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A stendur fyrir auðkenningu. Önnur tengi eru 9C, 9D, 9E og 82–95 (hex).</string>
+  <string name="pubkey_piv_read" tools:machine_translated="true">Les almenningslykil</string>
+  <string name="pubkey_piv_sign" tools:machine_translated="true">Skrifaðu undir með %1$s</string>
+  <string name="pubkey_piv_destination" tools:machine_translated="true">Notaðu SSH til að tengjast %1$s.</string>
+  <string name="pubkey_piv_pin" tools:machine_translated="true">YubiKey PIV PIN-númer</string>
+  <string name="pubkey_piv_continue" tools:machine_translated="true">Halda áfram</string>
+  <string name="pubkey_piv_connect" tools:machine_translated="true">Settu YubiKey-tækið í USB-tengið eða haldu það upp við NFC-lesandann. Ef það blikkar þegar það er tengt við USB, snertu tækið.</string>
+  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">NFC er slökkt. Kveiktu á því til að nota YubiKey-tækið þitt með NFC.</string>
+  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">NFC-stillingar</string>
+  <string name="pubkey_piv_unavailable" tools:machine_translated="true">Ekki er hægt að fá aðgang að YubiKey hér.</string>
+  <string name="pubkey_piv_pin_length" tools:machine_translated="true">Sláðu inn PIV-PIN-númer sem er 6 til 8 bæti að lengd.</string>
+  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">Rangt PIV-PIN-númer. Tilraunir eftir: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">YubiKey PIV PIN-númerið er læst.</string>
+  <string name="pubkey_piv_pin_required" tools:machine_translated="true">Sláðu inn PIV-PIN-númerið til að nota þennan lykil.</string>
+  <string name="pubkey_piv_timeout" tools:machine_translated="true">YubiKey-tækið svaraði ekki í tæka tíð.</string>
+  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">Þessi YubiKey getur ekki veitt upplýsingar um PIV-lyklana sína. ConnectBot þarf útgáfu 5.3 eða nýrri af fastbúnaði YubiKey.</string>
+  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">Lykillinn í þessu tengigildi er %1$s, en ConnectBot getur ekki notað hann fyrir SSH. Stuðningur er fyrir EC P-256, EC P-384, RSA 2048, 3072 og 4096, og Ed25519.</string>
+  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">Þessi PIV-rás er tóm.</string>
+  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">Þessi PIV-rás samsvarar ekki geymda SSH-lyklinum. Tengdu skráða YubiKey-tækið.</string>
+  <string name="pubkey_piv_failed" tools:machine_translated="true">Ekki tókst að nota PIV-lykilhólfið. Gakktu úr skugga um að PIV sé virkt, að lykill sé í hólfinu og að þú hafir snert YubiKey-tækið ef beðið var um það.</string>
+  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Sýna stýrielementin fyrir aðgengi í tengiglugganum.</string>
+  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Sýndu hnappa neðan við skjáinn til að skoða útprentaðan texta, leita og setja saman skipanir.</string>
 </resources>
