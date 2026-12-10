@@ -26,6 +26,7 @@ import androidx.core.net.toUri
 import com.yubico.yubikit.piv.Slot
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
@@ -208,6 +209,9 @@ open class SSH : AbsTransport {
     private val keyUseDecisions = mutableMapOf<Pair<SshClient, TerminalManager.KeyHolder>, Boolean>()
     private var loginCancelled = false
     private var jumpFailureReason = DisconnectReason.IO_ERROR
+
+    @VisibleForTesting
+    internal var directReachabilityProbe: suspend (Host, CoroutineDispatcher) -> Boolean = { probed, dispatcher -> isDirectlyReachable(probed, dispatcher) }
 
     @Volatile
     private var outputDrained: CompletableDeferred<Unit>? = null
@@ -1191,12 +1195,22 @@ open class SSH : AbsTransport {
         val currentHost = host ?: return
 
         val globalCrypto = manager?.prefs?.readGlobalCryptoPolicy() ?: HostCryptoConfig()
-        val jumpHosts = try {
+        var jumpHosts = try {
             resolveJumpHostChain(currentHost) { manager?.hostRepository?.findHostByIdBlocking(it) }
         } catch (e: JumpHostChainException) {
             bridge?.outputLine(manager?.res?.getString(e.messageResId))
             onDisconnect()
             return
+        }
+        if (currentHost.jumpHostFallback && jumpHosts.isNotEmpty()) {
+            // The probe can take up to the configured timeout, so say what is happening.
+            bridge?.outputLine(manager?.res?.getString(R.string.terminal_jump_checking_direct))
+            if (directReachabilityProbe(currentHost, dispatchers.io)) {
+                bridge?.outputLine(manager?.res?.getString(R.string.terminal_jump_skipped_direct))
+                jumpHosts = emptyList()
+            } else {
+                bridge?.outputLine(manager?.res?.getString(R.string.terminal_jump_fallback_used))
+            }
         }
         var transportFactory: TransportFactory? = null
         for (index in jumpHosts.indices.reversed()) {
