@@ -33,8 +33,10 @@ import org.connectbot.sshlib.AuthResult
 import org.connectbot.sshlib.ConnectResult
 import org.connectbot.sshlib.SshClient
 import org.connectbot.sshlib.SshClientConfig
+import org.connectbot.sshlib.transport.KtorTcpTransport
 import org.connectbot.sshlib.transport.TransportFactory
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.mockito.ArgumentMatchers.any
@@ -45,6 +47,8 @@ import org.mockito.Mockito.mockConstruction
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
 import java.io.IOException
+import java.net.InetAddress
+import java.net.InetSocketAddress
 import java.util.UUID
 
 class SSHJumpHostTest {
@@ -72,6 +76,23 @@ class SSHJumpHostTest {
     }
 
     @Test
+    fun directConnectionReportsLocalIpAddress() = runTest {
+        val endpoint = InetSocketAddress(InetAddress.getByAddress(byteArrayOf(127, 0, 0, 1)), 54321)
+        assertEquals("127.0.0.1", connectDirectly(endpoint))
+    }
+
+    @Test
+    fun directConnectionFallsBackToUnresolvedLocalHost() = runTest {
+        val endpoint = InetSocketAddress.createUnresolved("local.example", 54321)
+        assertEquals("local.example", connectDirectly(endpoint))
+    }
+
+    @Test
+    fun directConnectionCanOmitLocalAddress() = runTest {
+        assertNull(connectDirectly(null))
+    }
+
+    @Test
     fun validChainConnectsAndAuthenticatesOutermostFirst() = runTest {
         val outer = Host(id = UUID(0, 3), nickname = "outer", hostname = "outer.example", username = "alice")
         val inner = Host(id = UUID(0, 2), nickname = "inner", hostname = "inner.example", username = "alice", jumpHostId = UUID(0, 3))
@@ -83,9 +104,13 @@ class SSHJumpHostTest {
         val configs = mutableListOf<SshClientConfig>()
         val tunnels = mutableListOf<TransportFactory>()
         mockConstruction(SshClient::class.java) { client, context ->
-            configs.add(context.arguments()[0] as SshClientConfig)
+            val config = context.arguments()[0] as SshClientConfig
+            configs.add(config)
             runBlocking {
-                `when`(client.connect()).thenReturn(ConnectResult.Success)
+                `when`(client.connect()).thenAnswer {
+                    if (context.count == 1) runBlocking { config.transportFactory.create() }
+                    ConnectResult.Success
+                }
                 `when`(client.authenticate(anyString() ?: "", any(AuthHandler::class.java) ?: fallbackHandler))
                     .thenReturn(AuthResult.Success)
                 val tunnel = mock(TransportFactory::class.java)
@@ -96,7 +121,14 @@ class SSHJumpHostTest {
             }
         }.use { clients ->
             val ssh = SSH(target, bridge, manager)
-            ssh.connect(this, dispatchers(), "UTF-8")
+            val endpoint = InetSocketAddress(InetAddress.getByAddress(byteArrayOf(127, 0, 0, 1)), 54321)
+            mockConstruction(KtorTcpTransport::class.java) { transport, _ ->
+                `when`(transport.getLocalAddress()).thenReturn(endpoint)
+            }.use { transports ->
+                ssh.connect(this, dispatchers(), "UTF-8")
+                assertEquals(1, transports.constructed().size)
+                assertEquals("127.0.0.1", ssh.getLocalIpAddress())
+            }
             val opened = clients.constructed()
             assertEquals(3, opened.size)
             assertEquals(listOf(0L, 0L, 0L), configs.map { it.handshakeTimeoutMs })
@@ -141,6 +173,31 @@ class SSHJumpHostTest {
             assertEquals(2, clients.constructed().size)
             clients.constructed().forEach { verify(it).disconnect() }
             verify(bridge).dispatchDisconnect(DisconnectReason.IO_ERROR)
+        }
+    }
+
+    private suspend fun TestScope.connectDirectly(endpoint: InetSocketAddress?): String? {
+        val target = Host(hostname = "target.example", username = "alice", wantSession = false)
+        val ssh = SSH(target, bridge, manager)
+        mockConstruction(KtorTcpTransport::class.java) { transport, _ ->
+            `when`(transport.getLocalAddress()).thenReturn(endpoint)
+        }.use {
+            mockConstruction(SshClient::class.java) { client, context ->
+                val config = context.arguments()[0] as SshClientConfig
+                runBlocking {
+                    `when`(client.connect()).thenAnswer {
+                        runBlocking { config.transportFactory.create() }
+                        ConnectResult.Success
+                    }
+                    `when`(client.authenticate(anyString() ?: "", any(AuthHandler::class.java) ?: fallbackHandler))
+                        .thenReturn(AuthResult.Success)
+                    `when`(client.disconnectedFlow).thenReturn(MutableSharedFlow())
+                }
+            }.use {
+                ssh.connect(this, dispatchers(), "UTF-8")
+                verify(bridge).onConnected()
+                return ssh.getLocalIpAddress().also { ssh.close() }
+            }
         }
     }
 

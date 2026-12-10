@@ -87,6 +87,8 @@ import org.connectbot.sshlib.SshSession
 import org.connectbot.sshlib.SshSigning
 import org.connectbot.sshlib.sk.SkAlgorithm
 import org.connectbot.sshlib.transport.IpVersion
+import org.connectbot.sshlib.transport.KtorTcpTransport
+import org.connectbot.sshlib.transport.Transport
 import org.connectbot.sshlib.transport.TransportFactory
 import org.connectbot.util.CryptoProviderState
 import org.connectbot.util.HostConstants
@@ -986,21 +988,16 @@ open class SSH : AbsTransport {
 
         val crypto = jumpHost.crypto.effectivePolicy(globalCrypto)
         val policy = resolveCryptoPolicy(jumpHost, dispatchers, crypto) ?: return null
+        val directTransport = if (jumpTransportFactory == null) LocalEndpointTransportFactory(jumpHost) else null
         val config = SshClientConfig {
             // Interactive host-key approval and slow servers must not have a fixed deadline.
             handshakeTimeoutMs = 0L
             cryptoPolicy(policy)
             algorithmWarningHandler = { recordPolicyWarnings(jumpHost, listOf(it)) }
-            if (jumpTransportFactory != null) {
-                this.transportFactory = jumpTransportFactory
-            } else {
-                this.host = jumpHost.hostname
-                this.port = jumpHost.port
-            }
+            this.transportFactory = jumpTransportFactory ?: directTransport
             this.hostKeyAlgorithms = policyHostKeyOrder(jumpHost, policy, crypto)
             this.hostKeyVerifier = ConnectBotHostKeyVerifier(jumpHost)
             this.enableCompression = jumpHost.compression
-            this.ipVersion = parseIpVersion(jumpHost.ipVersion, jumpHost.hostname)
         }
 
         jumpFailureReason = DisconnectReason.IO_ERROR
@@ -1019,7 +1016,7 @@ open class SSH : AbsTransport {
             )
             return null
         }
-        updateLocalIpAddress(jumpClient)
+        localIpAddress = directTransport?.localAddress ?: localIpAddress
 
         bridge?.outputLine(manager?.res?.getString(R.string.terminal_jump_connected, jumpHost.nickname))
 
@@ -1214,21 +1211,16 @@ open class SSH : AbsTransport {
             onDisconnect()
             return
         }
+        val directTransport = if (transportFactory == null) LocalEndpointTransportFactory(currentHost) else null
         val config = SshClientConfig {
             // Interactive host-key approval and slow servers must not have a fixed deadline.
             handshakeTimeoutMs = 0L
             cryptoPolicy(policy)
             algorithmWarningHandler = { recordPolicyWarnings(currentHost, listOf(it)) }
-            if (transportFactory != null) {
-                this.transportFactory = transportFactory
-            } else {
-                this.host = currentHost.hostname
-                this.port = currentHost.port
-            }
+            this.transportFactory = transportFactory ?: directTransport
             this.hostKeyAlgorithms = policyHostKeyOrder(currentHost, policy, crypto)
             this.hostKeyVerifier = ConnectBotHostKeyVerifier(currentHost)
             this.enableCompression = compressionEnabled
-            this.ipVersion = parseIpVersion(currentHost.ipVersion, currentHost.hostname)
             // The bridge owns teardown after the session's output has been read.
             // Mosh also needs its launcher channel to close without ending the handoff.
             this.autoDisconnectOnLastChannelClose = false
@@ -1241,7 +1233,7 @@ open class SSH : AbsTransport {
             when (val connectResult = client?.connect()) {
                 is ConnectResult.Success -> {
                     lastConnectionInfo = client?.connectionInfo
-                    updateLocalIpAddress(client)
+                    localIpAddress = directTransport?.localAddress ?: localIpAddress
                 }
 
                 else -> {
@@ -1840,31 +1832,25 @@ open class SSH : AbsTransport {
         null -> manager?.res?.getString(R.string.terminal_connection_failed).orEmpty()
     }
 
-    private fun updateLocalIpAddress(sshClient: SshClient?) {
-        localIpAddress = extractLocalIpAddress(sshClient) ?: localIpAddress
-    }
+    private class LocalEndpointTransportFactory(host: Host) : TransportFactory {
+        private val hostname = host.hostname
+        private val port = host.port
+        private val ipVersion = parseIpVersion(host.ipVersion, hostname)
 
-    private fun extractLocalIpAddress(sshClient: SshClient?): String? {
-        if (sshClient == null) return null
+        init {
+            require(hostname.isNotBlank()) { "Host must be specified when using default TCP transport" }
+            require(port in 1..65535) { "Port must be between 1 and 65535" }
+        }
 
-        return try {
-            val transport = sshClient.readPrivateField("transport") ?: return null
-            val transportSocket = transport.readPrivateField("socket") ?: return null
-            val ktorSocket = transportSocket.readPrivateField("socket") ?: return null
-            val localAddress = ktorSocket.javaClass.getMethod("getLocalAddress").invoke(ktorSocket)
-            val javaAddress = localAddress.javaClass.getMethod("getAddress\$ktor_network").invoke(localAddress)
-                as? java.net.InetSocketAddress
-            javaAddress?.address?.hostAddress ?: javaAddress?.hostString
-        } catch (e: ReflectiveOperationException) {
-            Timber.d(e, "Could not determine SSH local IP address")
-            null
-        } catch (e: ClassCastException) {
-            Timber.d(e, "Could not parse SSH local IP address")
-            null
+        var localAddress: String? = null
+            private set
+
+        override suspend fun create(): Transport = KtorTcpTransport(hostname, port, ipVersion).apply {
+            connect()
+            val endpoint = getLocalAddress()
+            localAddress = endpoint?.address?.hostAddress ?: endpoint?.hostString
         }
     }
-
-    private fun Any.readPrivateField(name: String): Any? = javaClass.getDeclaredField(name).apply { isAccessible = true }.get(this)
 
     /**
      * Returns the protocol name for this transport instance.
