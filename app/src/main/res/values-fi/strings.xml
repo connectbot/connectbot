@@ -579,7 +579,7 @@
   <string name="editor_save" tools:machine_translated="true">Tallenna</string>
   <string name="import_json_file_too_large" tools:machine_translated="true">Tuotavan JSON-tiedoston koko ylittää sallitun enimmäiskoon (enintään 8 Mt).</string>
   <string name="import_file_unavailable" tools:machine_translated="true">Valittua tiedostoa ei voida avata.</string>
-  <string name="profile_inline_images" tools:machine_translated="true">Rivikuvat</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Näytä tekstiin upotetut kuvat</string>
   <string name="inline_images_off" tools:machine_translated="true">Pois päältä.</string>
   <string name="inline_images_ask" tools:machine_translated="true">Kysy</string>
   <string name="inline_images_on" tools:machine_translated="true">Päällä</string>

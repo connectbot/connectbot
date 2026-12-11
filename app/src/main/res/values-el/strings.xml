@@ -579,7 +579,7 @@
   <string name="editor_save" tools:machine_translated="true">Αποθήκευση</string>
   <string name="import_json_file_too_large" tools:machine_translated="true">Το αρχείο JSON είναι πολύ μεγάλο για να εισαχθεί (μέγιστο μέγεθος: 8 MB).</string>
   <string name="import_file_unavailable" tools:machine_translated="true">Δεν είναι δυνατή η ανάγνωση του επιλεγμένου αρχείου.</string>
-  <string name="profile_inline_images" tools:machine_translated="true">Ενσωματωμένες εικόνες</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Εμφάνιση ενσωματωμένων εικόνων</string>
   <string name="inline_images_off" tools:machine_translated="true">Απενεργοποίηση</string>
   <string name="inline_images_ask" tools:machine_translated="true">Ρωτήστε</string>
   <string name="inline_images_on" tools:machine_translated="true">Ενεργό</string>

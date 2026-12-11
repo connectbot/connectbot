@@ -579,7 +579,7 @@
   <string name="editor_save" tools:machine_translated="true">Lưu</string>
   <string name="import_json_file_too_large" tools:machine_translated="true">Tệp JSON quá lớn, không thể nhập được (tối đa 8MB).</string>
   <string name="import_file_unavailable" tools:machine_translated="true">Không thể mở tệp đã chọn.</string>
-  <string name="profile_inline_images" tools:machine_translated="true">Hiển thị hình ảnh trực tiếp trong dòng lệnh.</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Hiển thị hình ảnh nội tuyến</string>
   <string name="inline_images_off" tools:machine_translated="true">Tắt</string>
   <string name="inline_images_ask" tools:machine_translated="true">Hỏi</string>
   <string name="inline_images_on" tools:machine_translated="true">Đã bật.</string>

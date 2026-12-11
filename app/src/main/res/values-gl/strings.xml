@@ -579,7 +579,7 @@
   <string name="editor_save" tools:machine_translated="true">Gardar</string>
   <string name="import_json_file_too_large" tools:machine_translated="true">O ficheiro JSON é demasiado grande para importalo (o tamaño máximo é de 8 MB).</string>
   <string name="import_file_unavailable" tools:machine_translated="true">Non se pode abrir o ficheiro seleccionado.</string>
-  <string name="profile_inline_images" tools:machine_translated="true">Imaxes en liña</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Mostrar imaxes incrustadas</string>
   <string name="inline_images_off" tools:machine_translated="true">Desactivado</string>
   <string name="inline_images_ask" tools:machine_translated="true">Preguntar</string>
   <string name="inline_images_on" tools:machine_translated="true">Activado</string>

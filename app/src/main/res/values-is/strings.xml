@@ -579,7 +579,7 @@
   <string name="editor_save" tools:machine_translated="true">Vista</string>
   <string name="import_json_file_too_large" tools:machine_translated="true">JSON-skráin er of stór til að flytja inn (hámarkið er 8 MB).</string>
   <string name="import_file_unavailable" tools:machine_translated="true">Ekki tókst að opna valda skrá.</string>
-  <string name="profile_inline_images" tools:machine_translated="true">Innlínmyndir</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Sýna innfelldar myndir</string>
   <string name="inline_images_off" tools:machine_translated="true">Slökkt</string>
   <string name="inline_images_ask" tools:machine_translated="true">Spurðu</string>
   <string name="inline_images_on" tools:machine_translated="true">Í gangi</string>

@@ -579,7 +579,7 @@
   <string name="editor_save" tools:machine_translated="true">Saglabāt</string>
   <string name="import_json_file_too_large" tools:machine_translated="true">Importētā JSON faila izmērs pārsniedz pieļaujamo maksimālo vērtību (maksimums 8 MB).</string>
   <string name="import_file_unavailable" tools:machine_translated="true">Nevar atvērt atlasīto failu.</string>
-  <string name="profile_inline_images" tools:machine_translated="true">Attēli rindā</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Rādīt iegultos attēlus</string>
   <string name="inline_images_off" tools:machine_translated="true">Izslēgt</string>
   <string name="inline_images_ask" tools:machine_translated="true">Pajautāt</string>
   <string name="inline_images_on" tools:machine_translated="true">Ieslēgt</string>

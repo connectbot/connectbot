@@ -579,7 +579,7 @@
   <string name="editor_save" tools:machine_translated="true">Salvează</string>
   <string name="import_json_file_too_large" tools:machine_translated="true">Fișierul JSON este prea mare pentru a fi importat (dimensiunea maximă admisă este de 8 MB).</string>
   <string name="import_file_unavailable" tools:machine_translated="true">Nu se poate deschide fișierul selectat.</string>
-  <string name="profile_inline_images" tools:machine_translated="true">Imagini în linie</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Afișează imagini încorporate</string>
   <string name="inline_images_off" tools:machine_translated="true">Dezactivat</string>
   <string name="inline_images_ask" tools:machine_translated="true">Întreabă</string>
   <string name="inline_images_on" tools:machine_translated="true">Activat</string>

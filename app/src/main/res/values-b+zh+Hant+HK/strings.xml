@@ -91,7 +91,7 @@
   <string name="console_switch_session" tools:machine_translated="true">切換會話。</string>
   <string name="console_next_session" tools:machine_translated="true">切換至下一個活動的終端機會話。</string>
   <string name="terminal_mosh_client_failed" tools:machine_translated="true">無法啟動 Mosh 客戶端。</string>
-  <string name="profile_inline_images" tools:machine_translated="true">內聯式圖片設定。</string>
+  <string name="profile_inline_images" tools:machine_translated="true">顯示內嵌圖片</string>
   <string name="automation_no_session" tools:machine_translated="true">此操作需要開啟一個終端視窗。</string>
   <string name="automation_forward_unsupported" tools:machine_translated="true">此連線不支援端口轉發。</string>
   <string name="automation_disconnect" tools:machine_translated="true">斷開連接。</string>

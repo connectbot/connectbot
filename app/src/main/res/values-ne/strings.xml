@@ -579,7 +579,7 @@
   <string name="editor_save" tools:machine_translated="true">सेभ गर्नुहोस्</string>
   <string name="import_json_file_too_large" tools:machine_translated="true">आयात गरिएको JSON फाइल धेरै ठूलो छ (अधिकतम ८ एमबी)।</string>
   <string name="import_file_unavailable" tools:machine_translated="true">चयन गरिएको फाइल खोल्न सकिएन।</string>
-  <string name="profile_inline_images" tools:machine_translated="true">इनलाइन छविहरू</string>
+  <string name="profile_inline_images" tools:machine_translated="true">इनलाइन छविहरू देखाउनुहोस्</string>
   <string name="inline_images_off" tools:machine_translated="true">बन्द गर्नुहोस्।</string>
   <string name="inline_images_ask" tools:machine_translated="true">पूछनुहोस्।</string>
   <string name="inline_images_on" tools:machine_translated="true">चालू गर्नुहोस्।</string>

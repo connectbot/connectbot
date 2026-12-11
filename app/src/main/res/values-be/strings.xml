@@ -579,7 +579,7 @@
   <string name="editor_save" tools:machine_translated="true">Захаваць</string>
   <string name="import_json_file_too_large" tools:machine_translated="true">Файл у фармаце JSON занадта вялікі для імпарту (макс. 8 МБ).</string>
   <string name="import_file_unavailable" tools:machine_translated="true">Не ўдалося адкрыць абраны файл.</string>
-  <string name="profile_inline_images" tools:machine_translated="true">Убудаваныя выявы</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Паказваць убудаваныя выявы</string>
   <string name="inline_images_off" tools:machine_translated="true">Выкл.</string>
   <string name="inline_images_ask" tools:machine_translated="true">Запытайце</string>
   <string name="inline_images_on" tools:machine_translated="true">Уключана.</string>

@@ -579,7 +579,7 @@
   <string name="editor_save" tools:machine_translated="true">保存</string>
   <string name="import_json_file_too_large" tools:machine_translated="true">导入的 JSON 文件过大（最大限制为 8MB）。</string>
   <string name="import_file_unavailable" tools:machine_translated="true">无法打开所选文件。</string>
-  <string name="profile_inline_images" tools:machine_translated="true">内联图像</string>
+  <string name="profile_inline_images" tools:machine_translated="true">显示内联图像</string>
   <string name="inline_images_off" tools:machine_translated="true">关闭。</string>
   <string name="inline_images_ask" tools:machine_translated="true">询问。</string>
   <string name="inline_images_on" tools:machine_translated="true">开启。</string>

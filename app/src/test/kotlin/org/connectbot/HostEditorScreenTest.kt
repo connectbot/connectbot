@@ -28,6 +28,7 @@ import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -122,6 +123,23 @@ class HostEditorScreenTest {
         val automation = composeTestRule.onNodeWithText(automationTitle, useUnmergedTree = true).getUnclippedBoundsInRoot()
         val preceding = composeTestRule.onNodeWithText(precedingTitle, useUnmergedTree = true).getUnclippedBoundsInRoot()
         assertEquals(preceding.left.value, automation.left.value, 0.5f)
+    }
+
+    @Test
+    fun terminalSectionOpensKeyboardLayoutPicker() {
+        navigateToHostEditorScreen(EntityIds.NONE)
+        val activity = composeTestRule.activity
+        val layoutMatcher = hasText(activity.getString(R.string.keyboard_original_layout)) and hasClickAction()
+        composeTestRule.waitUntil(5_000) { composeTestRule.onAllNodes(layoutMatcher).fetchSemanticsNodes().size == 1 }
+        val layout = composeTestRule.onNode(layoutMatcher)
+        layout.performScrollTo().assertIsDisplayed()
+        val terminal = composeTestRule.onNodeWithText(activity.getString(R.string.profile_editor_section_terminal)).getUnclippedBoundsInRoot()
+        val keyboard = composeTestRule.onNodeWithText(activity.getString(R.string.keyboard_settings_title)).getUnclippedBoundsInRoot()
+        assertTrue(terminal.bottom < keyboard.top)
+        composeTestRule.onNodeWithText(activity.getString(R.string.keyboard_change)).assertDoesNotExist()
+
+        layout.performClick()
+        composeTestRule.onNodeWithContentDescription(activity.getString(R.string.keyboard_add_layout)).assertIsDisplayed()
     }
 
     @Test

@@ -258,6 +258,7 @@ fun ConnectBotNavHost(
                     onNavigateBack = { navController.safePopBackStack() },
                     highlightItem = highlight,
                     onNavigateToKeyboard = { navController.navigateSafely("keyboard_settings") },
+                    onNavigateToProfiles = { navController.navigateSafely(NavDestinations.PROFILES) },
                 )
             }
 
