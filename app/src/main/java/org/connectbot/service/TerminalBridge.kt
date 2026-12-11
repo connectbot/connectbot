@@ -809,6 +809,9 @@ class TerminalBridge {
         }
         notificationSessionId = java.util.UUID.randomUUID().toString()
         authenticationFailure = null
+        // A grace period belongs to the connection being replaced; letting its
+        // timer run would disconnect the new connection when it expires.
+        endNetworkGracePeriod()
         connecting = true
         manager.notifyBridgeStateChanged()
 
@@ -1185,6 +1188,10 @@ class TerminalBridge {
             }
         }
 
+        // The session has ended, so a pending grace period has nothing left to
+        // protect. Its timer would otherwise disconnect a later reconnection.
+        endNetworkGracePeriod()
+
         sessionAttention.onEnded(reason)
         manager.onSessionEnded(this, reason)
 
@@ -1537,7 +1544,9 @@ class TerminalBridge {
         networkGracePeriodJob = scope.launch {
             delay(60_000) // 60 seconds
 
-            // Grace period expired without network restoration
+            // Grace period expired without network restoration. Drop the job
+            // reference first so dispatchDisconnect doesn't cancel this timer.
+            networkGracePeriodJob = null
             inGracePeriod = false
             lastKnownNetworkState = null
             Timber.i("Network grace period expired")
@@ -1590,6 +1599,13 @@ class TerminalBridge {
             lastKnownNetworkState = null
             dispatchDisconnect(DisconnectReason.NETWORK_LOST)
         }
+    }
+
+    private fun endNetworkGracePeriod() {
+        val job = networkGracePeriodJob
+        networkGracePeriodJob = null
+        inGracePeriod = false
+        job?.cancel()
     }
 
     /**
