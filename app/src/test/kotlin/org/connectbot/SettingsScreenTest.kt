@@ -42,6 +42,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -426,6 +427,24 @@ class SettingsScreenTest {
         composeTestRule
             .onNodeWithText(connectionAlertsTitle)
             .assertIsDisplayed()
+    }
+
+    @Test
+    fun settingsScreen_profilesRowOpensProfiles() {
+        var profilesOpened = false
+        val profilesRow = hasText(composeTestRule.activity.getString(R.string.profile_list_title)) and hasClickAction()
+        composeTestRule.setContent {
+            ConnectBotTheme {
+                SettingsScreen(
+                    onNavigateBack = {},
+                    onNavigateToProfiles = { profilesOpened = true },
+                )
+            }
+        }
+
+        composeTestRule.onNode(hasScrollAction()).performScrollToNode(profilesRow)
+        composeTestRule.onNode(profilesRow).performClick()
+        composeTestRule.runOnIdle { assertTrue(profilesOpened) }
     }
 
     @Test

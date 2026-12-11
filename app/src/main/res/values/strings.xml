@@ -1629,12 +1629,12 @@
 
   <!-- Inline images -->
 	<!-- Profile setting controlling Kitty and iTerm inline images. -->
-	<string name="profile_inline_images">InlineImages</string>
-	<!-- InlineImages choice: reject images without prompting. -->
+	<string name="profile_inline_images">Display inline images</string>
+	<!-- Reject inline images without prompting. -->
 	<string name="inline_images_off">Off</string>
-	<!-- InlineImages choice: ask once per terminal session. -->
+	<!-- Ask once per terminal session before displaying inline images. -->
 	<string name="inline_images_ask">Ask</string>
-	<!-- InlineImages choice: allow images without prompting. -->
+	<!-- Allow inline images without prompting. -->
 	<string name="inline_images_on">On</string>
 	<!-- Title of the inline image permission prompt in a terminal session. -->
 	<string name="inline_images_prompt_title">Display inline images?</string>
@@ -2132,6 +2132,8 @@
 	<string name="keyboard_add_layout">Add layout</string>
 	<!-- Terminal keyboard configuration: add macro. -->
 	<string name="keyboard_add_macro">Add macro</string>
+	<!-- Accessibility label for the floating button that opens the shared macro add and import actions. -->
+	<string name="keyboard_macro_actions">Macro actions</string>
 	<!-- Terminal keyboard configuration: edit. -->
 	<string name="keyboard_edit">Edit</string>
 	<!-- Terminal keyboard configuration: duplicate. -->

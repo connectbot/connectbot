@@ -141,16 +141,6 @@ fun ProfileEditorScreen(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                KeyboardLayoutSelector(
-                    selected = uiState.keyboardLayoutId,
-                    onSelect = viewModel::updateKeyboardLayoutId,
-                    ownerName = uiState.name,
-                    pendingDraft = keyboardDraft,
-                    onDraft = viewModel::updateKeyboardDraft,
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
-
                 // Icon Color Section
                 Text(
                     text = stringResource(R.string.profile_editor_section_icon_color),
@@ -273,6 +263,17 @@ fun ProfileEditorScreen(
                     delKey = uiState.delKey,
                     onSelectDelKey = { viewModel.updateDelKey(it) },
                     modifier = Modifier.fillMaxWidth(),
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                KeyboardLayoutSelector(
+                    selected = uiState.keyboardLayoutId,
+                    onSelect = viewModel::updateKeyboardLayoutId,
+                    ownerName = uiState.name,
+                    pendingDraft = keyboardDraft,
+                    onDraft = viewModel::updateKeyboardDraft,
+                    showInCard = false,
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))

@@ -579,7 +579,7 @@
   <string name="editor_save" tools:machine_translated="true">Opslaan</string>
   <string name="import_json_file_too_large" tools:machine_translated="true">Het JSON-bestand is te groot om te importeren (het maximum is 8 MB).</string>
   <string name="import_file_unavailable" tools:machine_translated="true">Het geselecteerde bestand kan niet worden geopend.</string>
-  <string name="profile_inline_images" tools:machine_translated="true">Afbeeldingen in tekstweergave</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Ingesloten afbeeldingen weergeven</string>
   <string name="inline_images_off" tools:machine_translated="true">Uit</string>
   <string name="inline_images_ask" tools:machine_translated="true">Vragen</string>
   <string name="inline_images_on" tools:machine_translated="true">Aan</string>

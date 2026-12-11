@@ -579,7 +579,7 @@
   <string name="editor_save" tools:machine_translated="true">Spara</string>
   <string name="import_json_file_too_large" tools:machine_translated="true">JSON-filen är för stor för att importeras (maximalt 8 MB).</string>
   <string name="import_file_unavailable" tools:machine_translated="true">Kan inte öppna den valda filen.</string>
-  <string name="profile_inline_images" tools:machine_translated="true">Inbäddade bilder</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Visa inbäddade bilder</string>
   <string name="inline_images_off" tools:machine_translated="true">Avstängt</string>
   <string name="inline_images_ask" tools:machine_translated="true">Fråga</string>
   <string name="inline_images_on" tools:machine_translated="true">På</string>

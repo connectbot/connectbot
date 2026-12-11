@@ -579,7 +579,7 @@
   <string name="editor_save" tools:machine_translated="true">Mentés</string>
   <string name="import_json_file_too_large" tools:machine_translated="true">A JSON-fájl túl nagy ahhoz, hogy importálható legyen (a maximális méret 8 MB).</string>
   <string name="import_file_unavailable" tools:machine_translated="true">A kiválasztott fájl nem nyitható meg.</string>
-  <string name="profile_inline_images" tools:machine_translated="true">Befoglaló képek</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Beágyazott képek megjelenítése</string>
   <string name="inline_images_off" tools:machine_translated="true">Ki</string>
   <string name="inline_images_ask" tools:machine_translated="true">Kérdezzen.</string>
   <string name="inline_images_on" tools:machine_translated="true">Bekapcsolva</string>

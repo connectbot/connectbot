@@ -579,7 +579,7 @@
   <string name="editor_save" tools:machine_translated="true">Зачувајте</string>
   <string name="import_json_file_too_large" tools:machine_translated="true">JSON-датотеката е преголема за да се вчита (максимум 8 МБ).</string>
   <string name="import_file_unavailable" tools:machine_translated="true">Не може да се отвори избраниот файл.</string>
-  <string name="profile_inline_images" tools:machine_translated="true">Вградени слики</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Прикажи вградени слики</string>
   <string name="inline_images_off" tools:machine_translated="true">Исклучено</string>
   <string name="inline_images_ask" tools:machine_translated="true">Прашајте</string>
   <string name="inline_images_on" tools:machine_translated="true">Вклучено</string>

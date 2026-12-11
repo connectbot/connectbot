@@ -579,7 +579,7 @@
   <string name="editor_save" tools:machine_translated="true">ບັນທຶກ</string>
   <string name="import_json_file_too_large" tools:machine_translated="true">ໄຟລ໌ JSON ມີຂະໜາດໃຫຍ່ເກີນໄປ, ຈຶ່ງບໍ່ສາມາດນຳເຂົ້າໄດ້ (ຂະໜາດສູງສຸດແມ່ນ 8 MB).</string>
   <string name="import_file_unavailable" tools:machine_translated="true">ບໍ່ສາມາດເປີດໄຟລ໌ທີ່ເລືອກໄດ້</string>
-  <string name="profile_inline_images" tools:machine_translated="true">ຮູບພາບທີ່ສະແດງໃນແຖວเดียวกัน</string>
+  <string name="profile_inline_images" tools:machine_translated="true">ສະແດງຮູບພາບໃນຂໍ້ຄວາມ</string>
   <string name="inline_images_off" tools:machine_translated="true">ປິດ</string>
   <string name="inline_images_ask" tools:machine_translated="true">ຖາມ</string>
   <string name="inline_images_on" tools:machine_translated="true">ເປີດ</string>

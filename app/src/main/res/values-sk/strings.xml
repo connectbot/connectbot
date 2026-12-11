@@ -579,7 +579,7 @@
   <string name="editor_save" tools:machine_translated="true">Uložiť</string>
   <string name="import_json_file_too_large" tools:machine_translated="true">Súbor JSON je príliš veľký na importovanie (maximálna povolená veľkosť je 8 MB).</string>
   <string name="import_file_unavailable" tools:machine_translated="true">Nie je možné otvoriť vybraný súbor.</string>
-  <string name="profile_inline_images" tools:machine_translated="true">Vnorené obrázky</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Zobraziť vložené obrázky</string>
   <string name="inline_images_off" tools:machine_translated="true">Vypnúť.</string>
   <string name="inline_images_ask" tools:machine_translated="true">Opýtajte sa.</string>
   <string name="inline_images_on" tools:machine_translated="true">Zapnuté</string>

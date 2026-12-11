@@ -579,7 +579,7 @@
   <string name="editor_save" tools:machine_translated="true">저장</string>
   <string name="import_json_file_too_large" tools:machine_translated="true">가져온 JSON 파일의 크기가 허용 범위를 초과했습니다(최대 8MB).</string>
   <string name="import_file_unavailable" tools:machine_translated="true">선택한 파일을 열 수 없습니다.</string>
-  <string name="profile_inline_images" tools:machine_translated="true">인라인 이미지</string>
+  <string name="profile_inline_images" tools:machine_translated="true">인라인 이미지 표시</string>
   <string name="inline_images_off" tools:machine_translated="true">끔</string>
   <string name="inline_images_ask" tools:machine_translated="true">묻습니다.</string>
   <string name="inline_images_on" tools:machine_translated="true">켜기</string>

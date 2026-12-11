@@ -579,7 +579,7 @@
   <string name="editor_save" tools:machine_translated="true">Gem</string>
   <string name="import_json_file_too_large" tools:machine_translated="true">JSON-filen er for stor til at blive importeret (maksimum 8 MB).</string>
   <string name="import_file_unavailable" tools:machine_translated="true">Kunne ikke åbne den valgte fil.</string>
-  <string name="profile_inline_images" tools:machine_translated="true">Indlejrede billeder</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Vis indlejrede billeder</string>
   <string name="inline_images_off" tools:machine_translated="true">Slået fra</string>
   <string name="inline_images_ask" tools:machine_translated="true">Spørg</string>
   <string name="inline_images_on" tools:machine_translated="true">Tilslået</string>

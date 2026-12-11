@@ -18,6 +18,7 @@
 package org.connectbot
 
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -27,6 +28,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
@@ -35,7 +37,9 @@ import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.StateRestorationTester
@@ -48,6 +52,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.printToString
@@ -79,6 +84,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mockito
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
@@ -125,6 +131,7 @@ class KeyboardSettingsScreenTest {
                             pendingDraft = pending.value,
                             onDraft = { pending.value = it },
                             viewModel = viewModel,
+                            showInCard = false,
                         )
                     } else {
                         KeyboardSettingsScreen(onNavigateBack = {}, viewModel = viewModel)
@@ -187,7 +194,7 @@ class KeyboardSettingsScreenTest {
 
     @Test fun builtInPresetsAreListedAndSelectionWaitsForParentSave() = runBlocking {
         rule.runOnIdle { selecting.value = true }
-        click(R.string.keyboard_change)
+        click(R.string.keyboard_original_layout)
         listOf(R.string.keyboard_preset_citrus, R.string.keyboard_preset_last_stop, R.string.keyboard_preset_claw, R.string.keyboard_preset_scribe).forEach { resource ->
             rule.onNodeWithText(rule.activity.getString(resource)).assertExists()
         }
@@ -237,7 +244,7 @@ class KeyboardSettingsScreenTest {
             assertEquals(2, db.keyboardDao().layouts().size)
         }
         navigateUp()
-        rule.onNodeWithText(rule.activity.getString(R.string.keyboard_add_layout)).assertExists()
+        rule.onNodeWithContentDescription(rule.activity.getString(R.string.keyboard_add_layout)).assertExists()
         assertTrue(viewModel.repository.sessionSelection(bridge).value != null)
     }
 
@@ -250,11 +257,39 @@ class KeyboardSettingsScreenTest {
         navigateUp()
         click(R.string.editor_discard)
         click(R.string.keyboard_macros)
+        click(R.string.keyboard_macro_actions)
         click(R.string.keyboard_add_macro)
         click(R.string.keyboard_add_text)
         restoration.emulateSavedInstanceStateRestore()
         rule.onNodeWithText(rule.activity.getString(R.string.keyboard_text)).assertExists()
         rule.onNodeWithText(rule.activity.getString(R.string.keyboard_save)).assertIsNotEnabled()
+    }
+
+    @Test fun sharedMacroFabOffersAddAndImport() {
+        click(R.string.keyboard_macros)
+        val add = rule.onNodeWithText(rule.activity.getString(R.string.keyboard_add_macro))
+        val importAction = rule.onNodeWithText(rule.activity.getString(R.string.macro_import))
+        add.assertDoesNotExist()
+        importAction.assertDoesNotExist()
+
+        click(R.string.keyboard_macro_actions)
+        add.assertIsDisplayed()
+        importAction.assertIsDisplayed()
+        rule.runOnIdle { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        add.assertDoesNotExist()
+        importAction.assertDoesNotExist()
+
+        click(R.string.keyboard_macro_actions)
+        click(R.string.keyboard_layouts)
+        click(R.string.keyboard_macros)
+        add.assertDoesNotExist()
+        importAction.assertDoesNotExist()
+
+        click(R.string.keyboard_macro_actions)
+        importAction.performClick()
+        val intent = shadowOf(rule.activity).nextStartedActivityForResult.intent
+        assertEquals(Intent.ACTION_OPEN_DOCUMENT, intent.action)
+        importAction.assertDoesNotExist()
     }
 
     @SdkSuppress(minSdkVersion = 34)
@@ -265,7 +300,10 @@ class KeyboardSettingsScreenTest {
         rule.runOnIdle { selecting.value = true }
         val profileDirectory = File("build/reports/keyboard-editor").apply { mkdirs() }
         File(profileDirectory, "profile-keyboard-selection.png").outputStream().use { rule.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
-        click(R.string.keyboard_edit_copy)
+        val editCopy = rule.activity.getString(R.string.keyboard_edit_copy)
+        rule.onNodeWithText(editCopy).assertDoesNotExist()
+        click(R.string.keyboard_original_layout)
+        rule.onAllNodesWithText(editCopy)[0].performClick()
         click(R.string.keyboard_save)
         rule.waitUntil(5000) { pending.value != null }
         assertEquals(rule.activity.getString(R.string.keyboard_context_name, rule.activity.getString(R.string.keyboard_original_layout), "Production"), pending.value!!.layout.name)
@@ -273,7 +311,11 @@ class KeyboardSettingsScreenTest {
         assertEquals(listOf(KeyboardDefaults.layoutId), db.keyboardDao().layouts().map { it.id })
         val directory = File("build/reports/keyboard-editor").apply { mkdirs() }
         File(directory, "host-keyboard-selection.png").outputStream().use { rule.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
-        click(R.string.keyboard_reset_inherited)
+        rule.onNodeWithText(rule.activity.getString(R.string.keyboard_reset_inherited)).assertDoesNotExist()
+        rule.onNodeWithText(pending.value!!.layout.name).performClick()
+        rule.onNodeWithText(rule.activity.getString(R.string.keyboard_continue_editing)).assertIsDisplayed()
+        click(R.string.keyboard_inherited_selection)
+        rule.waitUntil(5000) { selected.value == null }
         assertEquals(null, selected.value)
         assertEquals(null, pending.value)
         assertEquals(1, db.keyboardDao().layouts().size)
@@ -313,11 +355,11 @@ class KeyboardSettingsScreenTest {
         viewModel.repository.save(layout, KeyboardDefaults.items(layout.id))
         rule.waitUntil(5000) { viewModel.configuration.value.layouts.size == 2 }
         rule.runOnIdle { selecting.value = true }
-        click(R.string.keyboard_change)
+        click(R.string.keyboard_original_layout)
         rule.onNodeWithText("Work keys").performScrollTo().performClick()
         rule.waitUntil(5000) { selected.value == layout.id }
         assertEquals(null, pending.value)
-        click(R.string.keyboard_change)
+        rule.onNodeWithText("Work keys").performClick()
         click(R.string.keyboard_inherited_selection)
         rule.waitUntil(5000) { selected.value == null }
         assertEquals(2, db.keyboardDao().layouts().size)
@@ -392,7 +434,7 @@ class KeyboardSettingsScreenTest {
         rule.waitUntil(5000) { viewModel.configuration.value.layouts.size == 2 }
         val saved = db.keyboardDao().layouts().single { it.id != KeyboardDefaults.layoutId }
         val paste = db.keyboardDao().items().single { it.layoutId == saved.id && it.kind == "app" && it.target == "paste" }
-        rule.waitUntil(5000) { rule.onAllNodesWithText(rule.activity.getString(R.string.keyboard_add_layout)).fetchSemanticsNodes().isNotEmpty() }
+        rule.waitUntil(5000) { rule.onAllNodesWithContentDescription(rule.activity.getString(R.string.keyboard_add_layout)).fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithText(saved.name).performScrollTo().performClick()
         rule.onNodeWithText(rule.activity.getString(R.string.keyboard_canvas_title)).performScrollTo()
         rule.onNodeWithContentDescription("Paste").performClick()
@@ -410,7 +452,7 @@ class KeyboardSettingsScreenTest {
         rule.onAllNodesWithText("Claw").onLast().performClick()
         rule.onNodeWithContentDescription(rule.activity.getString(R.string.button_navigate_up)).performClick()
         rule.onNodeWithText(rule.activity.getString(R.string.editor_discard)).performClick()
-        rule.onNodeWithText(rule.activity.getString(R.string.keyboard_add_layout)).assertIsDisplayed()
+        rule.onNodeWithContentDescription(rule.activity.getString(R.string.keyboard_add_layout)).assertIsDisplayed()
     }
 
     @SdkSuppress(minSdkVersion = 34)
@@ -418,6 +460,13 @@ class KeyboardSettingsScreenTest {
     @GraphicsMode(GraphicsMode.Mode.NATIVE)
     @Test
     fun compactEditorKeepsTheGridAndSaveButtonVisible() {
+        val lastPresetName = rule.activity.getString(R.string.keyboard_preset_scribe)
+        rule.onNode(hasScrollAction() and hasAnyDescendant(hasText(lastPresetName)))
+            .performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 10_000f) }
+        val lastEditCopy = rule.onAllNodesWithText(rule.activity.getString(R.string.keyboard_edit_copy)).onLast()
+        val addLayout = rule.onNodeWithContentDescription(rule.activity.getString(R.string.keyboard_add_layout))
+        lastEditCopy.assertIsDisplayed()
+        assertTrue(lastEditCopy.getUnclippedBoundsInRoot().bottom < addLayout.getUnclippedBoundsInRoot().top)
         click(R.string.keyboard_add_layout)
         rule.onAllNodesWithText("Claw").onLast().performClick()
         rule.onAllNodesWithText("Esc").assertCountEquals(1)

@@ -579,7 +579,7 @@
   <string name="editor_save" tools:machine_translated="true">שמור</string>
   <string name="import_json_file_too_large" tools:machine_translated="true">קובץ ה-JSON גדול מדי מכדי לייבא אותו (הגודל המקסימלי הוא 8 מגה-בייט).</string>
   <string name="import_file_unavailable" tools:machine_translated="true">לא ניתן לפתוח את הקובץ שנבחר.</string>
-  <string name="profile_inline_images" tools:machine_translated="true">תמונות מוטמעות</string>
+  <string name="profile_inline_images" tools:machine_translated="true">הצגת תמונות מוטמעות</string>
   <string name="inline_images_off" tools:machine_translated="true">כבוי</string>
   <string name="inline_images_ask" tools:machine_translated="true">שאל</string>
   <string name="inline_images_on" tools:machine_translated="true">מופעל</string>

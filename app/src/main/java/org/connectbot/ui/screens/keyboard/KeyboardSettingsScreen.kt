@@ -37,6 +37,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.FileOpen
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -45,6 +47,10 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.FloatingActionButtonMenu
+import androidx.compose.material3.FloatingActionButtonMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -61,6 +67,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.ToggleFloatingActionButton
+import androidx.compose.material3.ToggleFloatingActionButtonDefaults.animateIcon
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -75,6 +83,7 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
@@ -148,6 +157,7 @@ internal fun KeyboardLibrary(
     currentReferenceId: UUID? = null,
     onNavigateToUsage: ((KeyboardUsage) -> Unit)? = null,
     applyImmediately: Boolean = false,
+    layoutActions: @Composable ((KeyboardDraft) -> Unit) -> Unit = {},
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -162,6 +172,8 @@ internal fun KeyboardLibrary(
     var managing by rememberSaveable { mutableStateOf(false) }
     var choosingPreset by rememberSaveable { mutableStateOf(false) }
     var libraryTab by rememberSaveable { mutableIntStateOf(if (macrosOnly) 1 else 0) }
+    var macroMenuExpanded by rememberSaveable { mutableStateOf(false) }
+    val isLayoutsTab = libraryTab == 0 && !macrosOnly && onSelectMacro == null
     var discard by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     var confirmation by rememberSaveable { mutableStateOf<String?>(null) }
@@ -172,6 +184,7 @@ internal fun KeyboardLibrary(
     var exportingMacro by rememberSaveable { mutableStateOf<String?>(null) }
     val effectiveConfig = config.copy(macros = (config.macros + pendingMacros + draft?.macros.orEmpty()).associateBy { it.id }.values.toList())
     fun editMacro(value: KeyboardMacro, global: Boolean) {
+        macroMenuExpanded = false
         macro = value
         macroGlobal = global
         macroDirty = false
@@ -206,7 +219,9 @@ internal fun KeyboardLibrary(
     }
     val dirty = if (macro != null) macroDirty || config.macros.none { it.id == macro?.id } else draft != original || (draft != null && config.layouts.none { it.id == draft?.layout?.id })
     val requestBack = {
-        if (!busy) {
+        if (macroMenuExpanded) {
+            macroMenuExpanded = false
+        } else if (!busy) {
             if (dirty) discard = true else leave()
         }
     }
@@ -268,13 +283,37 @@ internal fun KeyboardLibrary(
         }
     }
     Scaffold(modifier = modifier, contentWindowInsets = ScaffoldDefaults.contentWindowInsets.union(WindowInsets.ime), floatingActionButton = {
-        if (draft != null && macro == null) {
-            SaveEditorFab(
-                visible = runCatching { KeyboardDefaults.validate(draft!!.layout, draft!!.items) }.isSuccess,
-                isSaving = busy,
-                contentDescription = stringResource(R.string.keyboard_save),
-                onClick = saveLayout,
-            )
+        if (macro == null) {
+            when {
+                draft != null -> SaveEditorFab(
+                    visible = runCatching { KeyboardDefaults.validate(draft!!.layout, draft!!.items) }.isSuccess,
+                    isSaving = busy,
+                    contentDescription = stringResource(R.string.keyboard_save),
+                    onClick = saveLayout,
+                )
+
+                isLayoutsTab -> FloatingActionButton(onClick = { choosingPreset = true }) {
+                    Icon(Icons.Default.Add, contentDescription = stringResource(R.string.keyboard_add_layout))
+                }
+
+                else -> MacroActionsFab(
+                    expanded = macroMenuExpanded,
+                    onExpandedChange = { macroMenuExpanded = it },
+                    onAdd = {
+                        editMacro(
+                            KeyboardMacro(
+                                name = resources.getString(R.string.keyboard_new_macro),
+                                document = MacroFormat.encode(listOf(MacroAction.Key(key = "enter"))),
+                            ),
+                            global = false,
+                        )
+                    },
+                    onImport = {
+                        macroMenuExpanded = false
+                        importMacro.launch(arrayOf("*/*"))
+                    },
+                )
+            }
         }
     }, topBar = {
         TopAppBar(title = { Text(if (draft != null && macro == null) stringResource(R.string.keyboard_edit_layout_title) else macro?.name ?: stringResource(if (libraryTab == 1) R.string.keyboard_macros else R.string.keyboard_settings_title)) }, navigationIcon = {
@@ -294,7 +333,22 @@ internal fun KeyboardLibrary(
             }
         })
     }) { padding ->
-        Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = if (draft != null && macro == null) 88.dp else 0.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        val layoutsScroll = rememberScrollState()
+        val macrosScroll = rememberScrollState()
+        val scroll = when {
+            macro != null || draft != null -> key(macro?.id, draft?.layout?.id) { rememberScrollState() }
+            isLayoutsTab -> layoutsScroll
+            else -> macrosScroll
+        }
+        val bottomPadding = when {
+            macro != null -> 0.dp
+            draft != null || isLayoutsTab -> 88.dp
+            else -> 104.dp
+        }
+        Column(
+            Modifier.padding(padding).fillMaxSize().verticalScroll(scroll).padding(start = 16.dp, end = 16.dp, bottom = bottomPadding),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             error?.let { Text(stringResource(R.string.keyboard_error, it), color = MaterialTheme.colorScheme.error) }
             when {
                 macro != null -> {
@@ -320,12 +374,19 @@ internal fun KeyboardLibrary(
                     if (!macrosOnly && onSelectMacro == null) {
                         Row {
                             PrimaryScrollableTabRow(selectedTabIndex = libraryTab, edgePadding = 0.dp) {
-                                Tab(selected = libraryTab == 0, onClick = { libraryTab = 0 }, text = { Text(stringResource(R.string.keyboard_layouts)) })
+                                Tab(
+                                    selected = libraryTab == 0,
+                                    onClick = {
+                                        macroMenuExpanded = false
+                                        libraryTab = 0
+                                    },
+                                    text = { Text(stringResource(R.string.keyboard_layouts)) },
+                                )
                                 Tab(selected = libraryTab == 1, onClick = { libraryTab = 1 }, text = { Text(stringResource(R.string.keyboard_macros)) })
                             }
                         }
                     }
-                    if (libraryTab == 0 && !macrosOnly && onSelectMacro == null) {
+                    if (isLayoutsTab) {
                         inheritedLabel?.let { label ->
                             Surface(onClick = { selectExisting(null) }, shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.secondaryContainer) {
                                 Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -337,8 +398,11 @@ internal fun KeyboardLibrary(
                                 }
                             }
                         }
+                        layoutActions { value ->
+                            draft = value
+                            original = value
+                        }
                         if (onSelectLayout != null) TextButton(onClick = { managing = true }) { Text(stringResource(R.string.keyboard_manage_layouts)) }
-                        Button(onClick = { choosingPreset = true }) { Text(stringResource(R.string.keyboard_add_layout)) }
                         config.layouts.forEach { value ->
                             val users by remember(value.id) { library.repository.layoutUsage(value.id) }.collectAsState(emptyList())
                             var actions by remember(value.id) { mutableStateOf(false) }
@@ -437,8 +501,6 @@ internal fun KeyboardLibrary(
                             }
                         }
                     } else {
-                        Button(onClick = { editMacro(KeyboardMacro(name = resources.getString(R.string.keyboard_new_macro), document = MacroFormat.encode(listOf(MacroAction.Key(key = "enter")))), false) }) { Text(stringResource(R.string.keyboard_add_macro)) }
-                        TextButton(onClick = { importMacro.launch(arrayOf("*/*")) }) { Text(stringResource(R.string.macro_import)) }
                         effectiveConfig.macros.forEach { value ->
                             val usage by remember(value.id) { library.repository.macroUsage(value.id) }.collectAsState(initial = null)
                             val users = usage.orEmpty()
@@ -830,6 +892,39 @@ internal fun IntegerField(label: String, value: Int, onChange: (Int) -> Unit, mo
     )
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun MacroActionsFab(
+    expanded: Boolean,
+    onExpandedChange: (Boolean) -> Unit,
+    onAdd: () -> Unit,
+    onImport: () -> Unit,
+) {
+    FloatingActionButtonMenu(
+        expanded = expanded,
+        button = {
+            ToggleFloatingActionButton(checked = expanded, onCheckedChange = onExpandedChange) {
+                Icon(
+                    painter = rememberVectorPainter(if (checkedProgress > 0.5f) Icons.Default.Close else Icons.Default.Add),
+                    contentDescription = if (expanded) stringResource(android.R.string.cancel) else stringResource(R.string.keyboard_macro_actions),
+                    modifier = Modifier.animateIcon({ checkedProgress }),
+                )
+            }
+        },
+    ) {
+        FloatingActionButtonMenuItem(
+            onClick = onAdd,
+            icon = { Icon(Icons.Default.Add, contentDescription = null) },
+            text = { Text(stringResource(R.string.keyboard_add_macro)) },
+        )
+        FloatingActionButtonMenuItem(
+            onClick = onImport,
+            icon = { Icon(Icons.Default.FileOpen, contentDescription = null) },
+            text = { Text(stringResource(R.string.macro_import)) },
+        )
+    }
+}
+
 @Composable
 fun KeyboardLayoutSelector(
     selected: UUID?,
@@ -843,12 +938,13 @@ fun KeyboardLayoutSelector(
     pendingDraft: KeyboardDraft? = null,
     onDraft: (KeyboardDraft?) -> Unit = {},
     onApply: (suspend (UUID?, KeyboardDraft?) -> Unit)? = null,
+    showInCard: Boolean = true,
 ) {
     val library = remember(viewModel) { viewModel.libraryState() }
     KeyboardLayoutSelection(
         selected = selected, onSelect = onSelect, library = library, modifier = modifier,
         inheritedId = inheritedId, source = source, ownerName = ownerName,
-        pendingDraft = pendingDraft, onDraft = onDraft, onApply = onApply,
+        pendingDraft = pendingDraft, onDraft = onDraft, onApply = onApply, showInCard = showInCard,
     )
 }
 
@@ -864,6 +960,7 @@ internal fun KeyboardLayoutSelection(
     pendingDraft: KeyboardDraft? = null,
     onDraft: (KeyboardDraft?) -> Unit = {},
     onApply: (suspend (UUID?, KeyboardDraft?) -> Unit)? = null,
+    showInCard: Boolean = true,
 ) {
     val config by library.configuration.collectAsState()
     val layout = pendingDraft?.takeIf { it.layout.id == selected }?.layout ?: config.layout(selected ?: inheritedId)
@@ -881,8 +978,29 @@ internal fun KeyboardLayoutSelection(
             onSelect(id)
         }
     }
-    Card(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    val editCopy: @Composable ((KeyboardDraft) -> Unit) -> Unit = { onEdit ->
+        val pending = pendingDraft?.takeIf { it.layout.id == selected }
+        val owner = ownerName.ifBlank { stringResource(R.string.keyboard_this_configuration) }
+        if (layout != null) {
+            OutlinedButton(
+                onClick = {
+                    onEdit(
+                        pending ?: KeyboardDraft(layout, items).duplicate(
+                            resources.getString(R.string.keyboard_context_name, layout.name, ownerName.ifBlank { resources.getString(R.string.keyboard_copy_name) }),
+                        ),
+                    )
+                },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(if (pending != null) R.string.keyboard_continue_editing else R.string.keyboard_edit_copy))
+            }
+            if (pending == null) {
+                Text(stringResource(R.string.keyboard_copy_help, owner), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+    }
+    val selectorContent: @Composable (Modifier) -> Unit = { contentModifier ->
+        Column(contentModifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(stringResource(R.string.keyboard_settings_title), style = MaterialTheme.typography.titleMedium)
             KeyboardNavigationRow(layout?.name.orEmpty(), if (selected == null) inheritance else stringResource(R.string.keyboard_own_layout), { open = true })
             layout?.let { value ->
@@ -890,16 +1008,23 @@ internal fun KeyboardLayoutSelection(
                 Text(stringResource(R.string.keyboard_preview_label), style = MaterialTheme.typography.labelSmall)
                 KeyboardGrid(value, items, macros, onPress = {}, interactive = false, modifier = Modifier.fillMaxWidth().heightIn(max = 120.dp).clearAndSetSemantics {})
             }
-            Button(onClick = { open = true }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.keyboard_change)) }
-            OutlinedButton(enabled = layout != null, modifier = Modifier.fillMaxWidth(), onClick = {
-                val value = layout!!
-                customizing = if (pendingDraft != null && pendingDraft.layout.id == selected) pendingDraft else KeyboardDraft(value, items).duplicate(resources.getString(R.string.keyboard_context_name, value.name, ownerName.ifBlank { resources.getString(R.string.keyboard_copy_name) }))
-                open = true
-            }) { Text(stringResource(if (pendingDraft != null && pendingDraft.layout.id == selected) R.string.keyboard_continue_editing else R.string.keyboard_edit_copy)) }
-            Text(stringResource(R.string.keyboard_copy_help, ownerName.ifBlank { resources.getString(R.string.keyboard_this_configuration) }), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (showInCard) {
+                Button(onClick = { open = true }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.keyboard_change)) }
+                editCopy {
+                    customizing = it
+                    open = true
+                }
+                if (selected != null) TextButton(onClick = { library.perform { applySelection(null, null) } }) { Text(stringResource(R.string.keyboard_reset_inherited)) }
+            }
             if (onApply == null) Text(stringResource(R.string.keyboard_parent_save_hint), style = MaterialTheme.typography.bodySmall)
-            if (selected != null) TextButton(onClick = { library.perform { applySelection(null, null) } }) { Text(stringResource(R.string.keyboard_reset_inherited)) }
         }
+    }
+    if (showInCard) {
+        Card(modifier.fillMaxWidth()) {
+            selectorContent(Modifier.padding(16.dp))
+        }
+    } else {
+        selectorContent(modifier.fillMaxWidth())
     }
     if (open) {
         KeyboardWorkflowDialog(onDismiss = {
@@ -916,6 +1041,7 @@ internal fun KeyboardLayoutSelection(
                 inheritedLabel = resources.getString(R.string.keyboard_inherit_named, inheritance, config.layout(inheritedId)?.name.orEmpty()),
                 initialDraft = customizing,
                 applyImmediately = onApply != null,
+                layoutActions = { onEdit -> if (!showInCard) editCopy(onEdit) },
                 onSelectLayout = { id, draft ->
                     applySelection(id, draft)
                     open = false

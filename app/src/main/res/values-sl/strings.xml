@@ -579,7 +579,7 @@
   <string name="editor_save" tools:machine_translated="true">Shrani</string>
   <string name="import_json_file_too_large" tools:machine_translated="true">Datoteka JSON je prevelika za uvoz (največ 8 MB).</string>
   <string name="import_file_unavailable" tools:machine_translated="true">Izbrane datoteke ni mogoče odpreti.</string>
-  <string name="profile_inline_images" tools:machine_translated="true">Slike v vrstici</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Prikaži vdelane slike</string>
   <string name="inline_images_off" tools:machine_translated="true">Izklopljeno.</string>
   <string name="inline_images_ask" tools:machine_translated="true">Vprašaj.</string>
   <string name="inline_images_on" tools:machine_translated="true">Vklopljeno</string>

@@ -579,7 +579,7 @@
   <string name="editor_save" tools:machine_translated="true">حفظ</string>
   <string name="import_json_file_too_large" tools:machine_translated="true">حجم ملف JSON كبير جدًا بحيث لا يمكن استيراده (الحد الأقصى 8 ميجابايت).</string>
   <string name="import_file_unavailable" tools:machine_translated="true">لا يمكن فتح الملف المحدد.</string>
-  <string name="profile_inline_images" tools:machine_translated="true">الصور المضمّنة</string>
+  <string name="profile_inline_images" tools:machine_translated="true">عرض الصور المضمّنة</string>
   <string name="inline_images_off" tools:machine_translated="true">إيقاف التشغيل</string>
   <string name="inline_images_ask" tools:machine_translated="true">اسأل</string>
   <string name="inline_images_on" tools:machine_translated="true">مُفعَّل</string>
