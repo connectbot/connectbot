@@ -14,4 +14,4 @@ permissions:
 jobs:
   verify:
     name: Verify Actions lockfile
-    uses: connectbot/actions/.github/workflows/verify-lockfile.yml@v0.2.2
+    uses: connectbot/actions/.github/workflows/verify-lockfile.yml@v0.2.3
