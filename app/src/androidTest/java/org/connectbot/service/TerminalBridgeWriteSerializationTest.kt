@@ -19,6 +19,8 @@ package org.connectbot.service
 
 import android.content.Context
 import android.content.Intent
+import android.net.ConnectivityManager
+import android.net.Network
 import android.net.Uri
 import android.os.Build
 import android.os.Handler
@@ -38,6 +40,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeout
@@ -57,6 +60,7 @@ import org.connectbot.util.HostConstants
 import org.connectbot.util.waitUntilServiceBound
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -70,8 +74,10 @@ import java.util.UUID
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executor
+import java.util.concurrent.FutureTask
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
+import kotlin.concurrent.thread
 
 /**
  * On-device regression test for GitHub issue #2058 — "ConnectBot loses chars
@@ -434,6 +440,103 @@ class TerminalBridgeWriteSerializationTest {
                 bridge.cleanup()
             }
         }
+    }
+
+    private val addresses = setOf("127.0.0.1")
+
+    private fun withNetworkLoss(test: (TerminalBridge, TestCoroutineScheduler, Network) -> Unit) {
+        val scheduler = TestCoroutineScheduler()
+        val dispatcher = StandardTestDispatcher(scheduler)
+        val network = requireNotNull(context.getSystemService(ConnectivityManager::class.java).activeNetwork)
+        withInputBridge(CoroutineDispatchers(dispatcher, dispatcher, dispatcher)) { bridge ->
+            bridge.transport = RecordingInputTransport()
+            bridge.captureNetworkState()
+            bridge.onNetworkLost(network, addresses)
+            scheduler.runCurrent()
+            assertTrue(bridge.isInGracePeriod())
+            test(bridge, scheduler, network)
+        }
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun whileExpiryIsBlocked(bridge: TerminalBridge, scheduler: TestCoroutineScheduler, action: () -> Unit) {
+        scheduler.advanceTimeBy(60_000)
+        // Hold the bridge lock until the timer has resumed and is trying to disconnect.
+        val expiry = FutureTask { scheduler.runCurrent() }
+        synchronized(bridge) {
+            val worker = thread { expiry.run() }
+            val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5)
+            while (worker.state != Thread.State.BLOCKED && !expiry.isDone && System.nanoTime() < deadline) {
+                Thread.sleep(1)
+            }
+            assertEquals(Thread.State.BLOCKED, worker.state)
+            action()
+        }
+        expiry.get(5, TimeUnit.SECONDS)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun staleExpiryCannotEndReplacementGracePeriod() = withNetworkLoss { bridge, scheduler, network ->
+        whileExpiryIsBlocked(bridge, scheduler) {
+            bridge.onNetworkLost(network, addresses)
+        }
+        assertFalse(bridge.disconnected)
+        assertTrue(bridge.isInGracePeriod())
+
+        scheduler.advanceUntilIdle()
+        assertEquals(120_000L, scheduler.currentTime)
+        assertFalse(bridge.isInGracePeriod())
+        assertEquals(DisconnectReason.NETWORK_LOST, bridge.disconnectReason)
+    }
+
+    @Test
+    fun staleExpiryCannotDisconnectReconnectedSession() = withNetworkLoss { bridge, scheduler, _ ->
+        whileExpiryIsBlocked(bridge, scheduler) {
+            bridge.dispatchDisconnect(DisconnectReason.IO_ERROR)
+            bridge.onConnected()
+        }
+        assertFalse(bridge.disconnected)
+        assertFalse(bridge.isInGracePeriod())
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun secondNetworkLossRestartsFullGracePeriod() = withNetworkLoss { bridge, scheduler, network ->
+        scheduler.advanceTimeBy(30_000)
+        bridge.onNetworkLost(network, addresses)
+        scheduler.advanceTimeBy(30_001)
+        assertFalse(bridge.disconnected)
+        assertTrue(bridge.isInGracePeriod())
+        scheduler.advanceUntilIdle()
+        assertEquals(90_000L, scheduler.currentTime)
+        assertEquals(DisconnectReason.NETWORK_LOST, bridge.disconnectReason)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun restoredNetworkInvalidatesPendingExpiry() = withNetworkLoss { bridge, scheduler, _ ->
+        bridge.onNetworkRestored(ConnectivityMonitor.NetworkInfo(true, addresses, "wifi", 1))
+        scheduler.advanceUntilIdle()
+        assertFalse(bridge.isInGracePeriod())
+        assertFalse(bridge.disconnected)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun changedAddressDisconnectsImmediately() = withNetworkLoss { bridge, _, _ ->
+        bridge.onNetworkRestored(ConnectivityMonitor.NetworkInfo(true, setOf("192.0.2.2"), "wifi", 1))
+        assertFalse(bridge.isInGracePeriod())
+        assertEquals(DisconnectReason.NETWORK_LOST, bridge.disconnectReason)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun disconnectEndsGracePeriodBeforeReconnect() = withNetworkLoss { bridge, scheduler, _ ->
+        bridge.dispatchDisconnect(DisconnectReason.IO_ERROR)
+        bridge.onConnected()
+        scheduler.advanceUntilIdle()
+        assertFalse(bridge.disconnected)
     }
 
     private fun macro(vararg text: String): String = MacroFormat.encode(text.map { MacroAction.Text(it) })

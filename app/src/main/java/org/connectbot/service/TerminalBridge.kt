@@ -48,6 +48,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
@@ -441,8 +442,8 @@ class TerminalBridge {
     )
 
     private var lastKnownNetworkState: NetworkState? = null
-    private var networkGracePeriodJob: Job? = null
-    private var inGracePeriod: Boolean = false
+
+    @Volatile private var networkGracePeriodJob: Job? = null
 
     private val keyListener: TerminalKeyListener
 
@@ -797,6 +798,7 @@ class TerminalBridge {
             Timber.w("No transport found for ${host.protocol}")
             return
         }
+        synchronized(this) { endNetworkGracePeriod() }
         invalidateConfiguredInput()
         connectionJob?.cancel()
         relayJob?.cancel()
@@ -1169,15 +1171,16 @@ class TerminalBridge {
      * IO_ERROR already marked disconnected.
      */
     fun dispatchDisconnect(reason: DisconnectReason) {
-        zmodem.disconnected()
-        invalidateConfiguredInput()
-        cancelAutomation()
-        // We don't need to do this multiple times.
-        synchronized(this) {
-            if (disconnected && reason != DisconnectReason.USER_REQUESTED) {
-                return
-            }
+        dispatchDisconnect(reason, expectedGraceJob = null)
+    }
 
+    private fun dispatchDisconnect(reason: DisconnectReason, expectedGraceJob: Job?) {
+        synchronized(this) {
+            // A cancelled timer may already be waiting for this lock when a new one starts.
+            if (expectedGraceJob != null && networkGracePeriodJob !== expectedGraceJob) return
+            if (disconnected && reason != DisconnectReason.USER_REQUESTED) return
+
+            endNetworkGracePeriod(expectedGraceJob)
             disconnected = true
             connecting = false
             if (disconnectReason == DisconnectReason.UNKNOWN) {
@@ -1185,6 +1188,13 @@ class TerminalBridge {
             }
         }
 
+        if (expectedGraceJob != null) {
+            Timber.i("Network grace period expired")
+            scope.launch { _networkStatusMessages.emit(manager.res.getString(R.string.network_grace_period_expired)) }
+        }
+        zmodem.disconnected()
+        invalidateConfiguredInput()
+        cancelAutomation()
         sessionAttention.onEnded(reason)
         manager.onSessionEnded(this, reason)
 
@@ -1377,9 +1387,7 @@ class TerminalBridge {
     fun cleanup() {
         invalidateConfiguredInput()
         cancelAutomation()
-        // Cancel grace period if active
-        networkGracePeriodJob?.cancel()
-        inGracePeriod = false
+        synchronized(this) { endNetworkGracePeriod() }
 
         profileObservationJob?.cancel()
         configuredInputs.close()
@@ -1507,6 +1515,7 @@ class TerminalBridge {
      * Called by TerminalManager when network is lost.
      * Starts 60-second grace period instead of immediate disconnect.
      */
+    @Synchronized
     fun onNetworkLost(network: Network, lostIpAddresses: Set<String>) {
         if (!isUsingNetwork() || !resetOnConnectionChange() || disconnected) return
 
@@ -1524,28 +1533,13 @@ class TerminalBridge {
             return
         }
 
-        // Cancel any existing grace period (rapid network changes)
         networkGracePeriodJob?.cancel()
-
-        inGracePeriod = true
-        manager.notifyBridgeStateChanged()
-
-        // Show status message to user
-        scope.launch { _networkStatusMessages.emit(manager.res.getString(R.string.network_lost_grace_period)) }
-
-        // Start 60-second timer
         networkGracePeriodJob = scope.launch {
-            delay(60_000) // 60 seconds
-
-            // Grace period expired without network restoration
-            inGracePeriod = false
-            lastKnownNetworkState = null
-            Timber.i("Network grace period expired")
-            _networkStatusMessages.emit(manager.res.getString(R.string.network_grace_period_expired))
-
-            // Trigger normal disconnect flow
-            dispatchDisconnect(DisconnectReason.NETWORK_LOST)
+            delay(60_000)
+            dispatchDisconnect(DisconnectReason.NETWORK_LOST, expectedGraceJob = coroutineContext.job)
         }
+        manager.notifyBridgeStateChanged()
+        scope.launch { _networkStatusMessages.emit(manager.res.getString(R.string.network_lost_grace_period)) }
     }
 
     /**
@@ -1553,49 +1547,39 @@ class TerminalBridge {
      * Checks if IP address changed to decide reconnect vs resume.
      */
     fun onNetworkRestored(newNetworkInfo: ConnectivityMonitor.NetworkInfo) {
-        if (!inGracePeriod) return
-
-        // Cancel grace period timer
-        networkGracePeriodJob?.cancel()
-        inGracePeriod = false
-        manager.notifyBridgeStateChanged()
-
-        val oldState = lastKnownNetworkState
-
-        if (oldState == null) {
-            // No previous state - treat as new connection
-            scope.launch { _networkStatusMessages.emit(manager.res.getString(R.string.network_restored_no_previous_state)) }
-            lastKnownNetworkState = NetworkState(
-                ipAddresses = newNetworkInfo.ipAddresses,
-                networkId = newNetworkInfo.networkId,
-            )
-            // Allow connection to continue
-            return
+        val ipChanged: Boolean
+        val message = synchronized(this) {
+            if (networkGracePeriodJob == null) return
+            val previous = lastKnownNetworkState
+            endNetworkGracePeriod()
+            // Matching any address allows the existing session to resume.
+            ipChanged = previous != null && previous.ipAddresses.intersect(newNetworkInfo.ipAddresses).isEmpty()
+            if (ipChanged) {
+                R.string.network_restored_ip_changed
+            } else {
+                lastKnownNetworkState = NetworkState(newNetworkInfo.ipAddresses, newNetworkInfo.networkId)
+                if (previous == null) R.string.network_restored_no_previous_state else R.string.network_restored_same_ip
+            }
         }
-
-        // Check if ANY IP address matches (lenient - handles IPv4/v6 changes)
-        val ipMatches = oldState.ipAddresses.intersect(newNetworkInfo.ipAddresses).isNotEmpty()
-
-        if (ipMatches) {
-            // Same IP - SSH session should still be alive, resume normally
-            scope.launch { _networkStatusMessages.emit(manager.res.getString(R.string.network_restored_same_ip)) }
-            lastKnownNetworkState = NetworkState(
-                ipAddresses = newNetworkInfo.ipAddresses,
-                networkId = newNetworkInfo.networkId,
-            )
-            // No action needed - connection continues
-        } else {
-            // IP changed - TCP connection is broken, must reconnect
-            scope.launch { _networkStatusMessages.emit(manager.res.getString(R.string.network_restored_ip_changed)) }
-            lastKnownNetworkState = null
+        manager.notifyBridgeStateChanged()
+        scope.launch { _networkStatusMessages.emit(manager.res.getString(message)) }
+        if (ipChanged) {
             dispatchDisconnect(DisconnectReason.NETWORK_LOST)
         }
+    }
+
+    // Called with the bridge lock held.
+    private fun endNetworkGracePeriod(expiredJob: Job? = null) {
+        val job = networkGracePeriodJob
+        networkGracePeriodJob = null
+        lastKnownNetworkState = null
+        if (job !== expiredJob) job?.cancel()
     }
 
     /**
      * @return whether bridge is in network grace period
      */
-    fun isInGracePeriod(): Boolean = inGracePeriod
+    fun isInGracePeriod(): Boolean = networkGracePeriodJob != null
 
     /**
      * @return
