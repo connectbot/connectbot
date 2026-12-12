@@ -1,0 +1,6 @@
+• Clés d’hôte ML-DSA-44/Ed25519 et échange ML-KEM-768/X25519 ou SNTRUP761/X25519 si disponibles
+• Créez des claviers de terminal avec des couches, raccourcis et macros réutilisables
+• Utilisez des clés FIDO2 et YubiKey PIV avec SSH via USB ou NFC
+• Transférez des fichiers avec Z-Modem via SSH et Telnet
+• Choisissez les algorithmes SSH globalement ou par hôte et consultez les détails de connexion
+• Recherchez dans les paramètres et ajustez la graisse du texte et les boutons de volume

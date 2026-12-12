@@ -1,0 +1,6 @@
+• Khóa máy chủ ML-DSA-44/Ed25519 và trao đổi khóa ML-KEM-768/X25519 hoặc SNTRUP761/X25519 trên hệ thống tương thích
+• Tạo bàn phím thiết bị đầu cuối với nhiều lớp, phím tắt và macro dùng lại được
+• Dùng khóa bảo mật FIDO2 và YubiKey PIV cho SSH qua USB hoặc NFC
+• Gửi và nhận tệp bằng Z-Modem qua SSH và Telnet
+• Chọn thuật toán SSH chung hoặc theo từng máy chủ và xem chi tiết kết nối
+• Tìm trong phần cài đặt, chỉnh độ đậm chữ và tùy chỉnh nút âm lượng

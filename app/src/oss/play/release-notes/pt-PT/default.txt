@@ -1,0 +1,6 @@
+• Chaves de anfitrião ML-DSA-44/Ed25519 e troca de chaves ML-KEM-768/X25519 ou SNTRUP761/X25519 em sistemas compatíveis
+• Crie teclados de terminal com camadas, atalhos e macros reutilizáveis
+• Use chaves FIDO2 e YubiKey PIV para SSH por USB ou NFC
+• Envie e receba ficheiros com Z-Modem por SSH e Telnet
+• Escolha algoritmos SSH globais ou por anfitrião e veja detalhes da ligação
+• Pesquise nas definições e ajuste a espessura do tipo de letra e os botões de volume

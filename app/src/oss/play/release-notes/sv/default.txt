@@ -1,0 +1,6 @@
+• ML-DSA-44/Ed25519-värdnycklar och ML-KEM-768/X25519- eller SNTRUP761/X25519-nyckelutbyte på kompatibla system
+• Skapa terminaltangentbord med lager, kortkommandon och återanvändbara makron
+• Använd FIDO2- och YubiKey PIV-nycklar för SSH via USB eller NFC
+• Skicka och ta emot filer med Z-Modem via SSH och Telnet
+• Välj SSH-algoritmer globalt eller per värd och visa anslutningsdetaljer
+• Sök i Inställningar och anpassa textens tjocklek och volymknapparna

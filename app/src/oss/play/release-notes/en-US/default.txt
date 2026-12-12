@@ -1,0 +1,6 @@
+• Verify ML-DSA-44/Ed25519 host keys on supported devices and servers. See ML-KEM-768/X25519 or SNTRUP761/X25519 key exchange in Connection info.
+• Build custom terminal keyboards with layers, shortcuts, and reusable macros
+• Use USB or NFC security keys for SSH with FIDO2 or YubiKey PIV
+• Send and receive files with Z-Modem over SSH and Telnet
+• Choose SSH algorithms globally or per host
+• Search Settings, adjust terminal font weight, and customize volume buttons

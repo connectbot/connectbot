@@ -1,0 +1,6 @@
+• Chei de gazdă ML-DSA-44/Ed25519 și schimb de chei ML-KEM-768/X25519 sau SNTRUP761/X25519 pe sisteme compatibile
+• Creează tastaturi de terminal cu straturi, comenzi rapide și macrocomenzi reutilizabile
+• Folosește chei FIDO2 și YubiKey PIV pentru SSH prin USB sau NFC
+• Transferă fișiere cu Z-Modem prin SSH și Telnet
+• Alege algoritmi SSH globali sau pentru fiecare gazdă și vezi detaliile conexiunii
+• Caută în Setări și ajustează grosimea fontului și butoanele de volum

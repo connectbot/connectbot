@@ -6,6 +6,14 @@ ConnectBot is a [Secure Shell](https://en.wikipedia.org/wiki/Secure_Shell)
 client for Android that lets you connect to remote servers over a
 cryptographically secure link.
 
+### Post-quantum support
+
+ConnectBot supports hybrid ML-KEM-768/X25519 or SNTRUP761/X25519 key exchange.
+Version 1.12 adds ML-DSA-44/Ed25519 host and client authentication keys on
+compatible devices and servers.  Open **Connection info** to check the
+negotiated key exchange and server host key separately. [Learn about
+post-quantum SSH](https://connectbot.org/guides/post-quantum-ssh/).
+
 ## How to install
 
 For details on signing key rotation and how to check APK signatures for

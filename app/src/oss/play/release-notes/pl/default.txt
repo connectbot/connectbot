@@ -1,0 +1,6 @@
+• Klucze hosta ML-DSA-44/Ed25519 i wymiana kluczy ML-KEM-768/X25519 lub SNTRUP761/X25519 na zgodnych systemach
+• Twórz klawiatury terminala z warstwami, skrótami i makrami wielokrotnego użytku
+• Używaj kluczy FIDO2 i YubiKey PIV do SSH przez USB lub NFC
+• Przesyłaj pliki przez SSH i Telnet za pomocą Z-Modem
+• Wybieraj algorytmy SSH globalnie lub dla hosta i sprawdzaj szczegóły połączenia
+• Przeszukuj ustawienia oraz dostosuj grubość czcionki i przyciski głośności

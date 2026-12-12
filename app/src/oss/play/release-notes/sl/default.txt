@@ -1,0 +1,6 @@
+• Ključi gostitelja ML-DSA-44/Ed25519 in izmenjava ključev ML-KEM-768/X25519 ali SNTRUP761/X25519 v združljivih sistemih
+• Ustvarite tipkovnice terminala s plastmi, bližnjicami in makri za večkratno uporabo
+• Uporabite ključe FIDO2 in YubiKey PIV za SSH prek USB ali NFC
+• Prenesite datoteke z Z-Modem prek SSH in Telneta
+• Izberite algoritme SSH za vse gostitelje ali posameznega in si oglejte podrobnosti povezave
+• Iščite v nastavitvah ter prilagodite debelino pisave in gumba za glasnost

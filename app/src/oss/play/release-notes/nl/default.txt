@@ -1,0 +1,6 @@
+• ML-DSA-44/Ed25519-hostsleutels en ML-KEM-768/X25519- of SNTRUP761/X25519-sleuteluitwisseling op compatibele systemen
+• Maak terminaltoetsenborden met lagen, sneltoetsen en herbruikbare macro’s
+• Gebruik FIDO2- en YubiKey PIV-sleutels voor SSH via USB of NFC
+• Verstuur en ontvang bestanden met Z-Modem via SSH en Telnet
+• Kies SSH-algoritmen globaal of per host en bekijk verbindingsdetails
+• Zoek in Instellingen en pas letterdikte en volumeknoppen aan

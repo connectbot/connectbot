@@ -2,4 +2,6 @@ ConnectBot is a secure shell client for Android that lets you connect to remote 
 
 Use ConnectBot to manage SSH sessions from your phone or tablet, keep connections active while you switch apps, and work with the terminal tools you already use. It supports saved hosts, SSH public key authentication, port forwarding, terminal color schemes, custom fonts, and other settings for tailoring each connection.
 
+On compatible devices and servers, ConnectBot supports hybrid post-quantum SSH with ML-KEM-768/X25519 or SNTRUP761/X25519 key exchange and ML-DSA-44/Ed25519 host and login keys. Check the negotiated algorithms in Connection info and choose a cryptographic policy globally or per host.
+
 The F-Droid build uses the open-source ConnectBot flavor. It includes the cryptography provider in the APK and does not depend on Google Play Services.

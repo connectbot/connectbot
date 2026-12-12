@@ -1,0 +1,6 @@
+• Chiavi host ML-DSA-44/Ed25519 e scambio ML-KEM-768/X25519 o SNTRUP761/X25519 sui sistemi compatibili
+• Crea tastiere per il terminale con livelli, scorciatoie e macro riutilizzabili
+• Usa chiavi FIDO2 e YubiKey PIV per SSH tramite USB o NFC
+• Trasferisci file con Z-Modem tramite SSH e Telnet
+• Scegli gli algoritmi SSH a livello globale o per host e visualizza i dettagli della connessione
+• Cerca nelle impostazioni e regola lo spessore dei caratteri e i tasti del volume

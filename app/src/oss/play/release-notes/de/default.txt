@@ -1,0 +1,6 @@
+• ML-DSA-44/Ed25519-Hostschlüssel und ML-KEM-768/X25519- oder SNTRUP761/X25519-Schlüsselaustausch auf kompatiblen Systemen
+• Eigene Terminaltastaturen mit Ebenen, Kürzeln und wiederverwendbaren Makros erstellen
+• FIDO2- und YubiKey-PIV-Sicherheitsschlüssel für SSH per USB oder NFC nutzen
+• Dateien über SSH oder Telnet mit Z-Modem übertragen
+• SSH-Algorithmen global oder pro Host wählen und Verbindungsdetails ansehen
+• In Einstellungen suchen, Schriftstärke und Lautstärketasten anpassen

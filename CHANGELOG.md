@@ -2,6 +2,21 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.12.0][1.12.0]
+
+### Added
+- Verify hybrid ML-DSA-44/Ed25519 SSH host keys and generate hybrid login keys on compatible devices and servers.
+- Check negotiated algorithms in Connection info, including whether the SSH session uses post-quantum key exchange such as ML-KEM-768/X25519 or SNTRUP761/X25519.
+- Configure SSH cryptographic policies globally or per host, including a Future preset requiring hybrid key exchange.
+- Build custom terminal keyboards with layers, shortcuts and reusable macros.
+- Authenticate with FIDO2 security keys and YubiKey PIV over USB or NFC.
+- Send and receive files with Z-Modem over SSH and Telnet.
+- Search Settings, adjust terminal font weight and customize volume buttons.
+
+### Changed
+- Migrate SSH connections to ConnectBot's Kotlin SSH library (sshlib 0.6.13).
+- Suggest names for imported fonts and display the font size while resizing terminal text.
+
 ## [1.11.3][1.11.3]
 
 ### Fixed
@@ -435,6 +450,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Color picker color numbers are now localized
 
 
+[1.12.0]: https://github.com/connectbot/connectbot/compare/v1.11.3...v1.12.0
 [1.11.3]: https://github.com/connectbot/connectbot/compare/v1.11.2...v1.11.3
 [1.11.2]: https://github.com/connectbot/connectbot/compare/v1.11.1...v1.11.2
 [1.11.1]: https://github.com/connectbot/connectbot/compare/v1.11.0...v1.11.1

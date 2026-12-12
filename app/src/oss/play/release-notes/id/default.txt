@@ -1,0 +1,6 @@
+• Kunci host ML-DSA-44/Ed25519 dan pertukaran kunci ML-KEM-768/X25519 atau SNTRUP761/X25519 pada sistem yang kompatibel
+• Buat keyboard terminal dengan lapisan, pintasan, dan makro yang bisa dipakai ulang
+• Gunakan kunci FIDO2 dan YubiKey PIV untuk SSH lewat USB atau NFC
+• Kirim dan terima file dengan Z-Modem lewat SSH dan Telnet
+• Pilih algoritme SSH secara global atau per host dan lihat detail koneksi
+• Telusuri Setelan serta sesuaikan ketebalan font dan tombol volume

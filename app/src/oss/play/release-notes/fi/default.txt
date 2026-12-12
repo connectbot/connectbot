@@ -1,0 +1,6 @@
+• ML-DSA-44/Ed25519-palvelinavaimet ja ML-KEM-768/X25519- tai SNTRUP761/X25519-avaintenvaihto tuetuilla laitteilla
+• Luo päätenäppäimistöjä, joissa on kerroksia, pikanäppäimiä ja uudelleenkäytettäviä makroja
+• Käytä SSH:ssa FIDO2- ja YubiKey PIV -turva-avaimia USB:n tai NFC:n kautta
+• Siirrä tiedostoja Z-Modemilla SSH:n ja Telnetin kautta
+• Valitse SSH-algoritmit yleisesti tai isäntäkohtaisesti ja katso yhteystiedot
+• Hae asetuksista ja säädä fontin paksuutta sekä äänenvoimakkuuspainikkeita

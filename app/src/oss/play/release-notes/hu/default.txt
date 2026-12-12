@@ -1,0 +1,6 @@
+• ML-DSA-44/Ed25519 gépkulcsok és ML-KEM-768/X25519 vagy SNTRUP761/X25519 kulcscsere ha támogatott
+• Hozz létre terminálbillentyűzeteket rétegekkel, gyorsbillentyűkkel és újrahasználható makrókkal
+• Használj FIDO2- és YubiKey PIV-kulcsokat SSH-hoz USB-n vagy NFC-n át
+• Vigyél át fájlokat Z-Modemmel SSH-n és Telneten át
+• Válassz SSH-algoritmusokat globálisan vagy gépenként, és nézd meg a kapcsolat részleteit
+• Keress a beállításokban, és állítsd be a betűvastagságot és a hangerőgombokat

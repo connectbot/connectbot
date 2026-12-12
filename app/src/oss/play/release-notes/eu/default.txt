@@ -1,0 +1,6 @@
+• ML-DSA-44/Ed25519 ostalari-gakoak eta ML-KEM-768/X25519 edo SNTRUP761/X25519 gako-trukea onartzen bada
+• Sortu terminaleko teklatuak geruzekin, lasterbideekin eta makro berrerabilgarriekin
+• Erabili FIDO2 eta YubiKey PIV segurtasun-gakoak SSHn, USB edo NFC bidez
+• Bidali eta jaso fitxategiak Z-Modem bidez SSHn eta Telneten
+• Aukeratu SSH algoritmoak ostalari guztietarako edo banaka, eta ikusi konexioaren xehetasunak
+• Bilatu ezarpenetan, eta doitu letra-lodiera eta bolumen-botoiak

@@ -1,0 +1,6 @@
+• Klíče hostitele ML-DSA-44/Ed25519 a výměna klíčů ML-KEM-768/X25519 nebo SNTRUP761/X25519 na podporovaných systémech
+• Vytvářejte vlastní klávesnice terminálu s vrstvami, zkratkami a sdílenými makry
+• Používejte klíče FIDO2 a YubiKey PIV pro SSH přes USB nebo NFC
+• Přenášejte soubory pomocí Z-Modem přes SSH a Telnet
+• Nastavte algoritmy SSH globálně či pro jednotlivé hostitele a zobrazte údaje o spojení
+• Hledejte v nastavení, upravte tloušťku písma a funkce tlačítek hlasitosti

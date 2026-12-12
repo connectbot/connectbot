@@ -1,0 +1,6 @@
+• Desteklenirse ML-DSA-44/Ed25519 sunucu anahtarları ve ML-KEM-768/X25519 veya SNTRUP761/X25519 anahtar değişimi
+• Katmanlar, kısayollar ve yeniden kullanılabilir makrolarla terminal klavyeleri oluşturun
+• SSH için USB veya NFC üzerinden FIDO2 ve YubiKey PIV anahtarlarını kullanın
+• SSH ve Telnet üzerinden Z-Modem ile dosya aktarın
+• SSH algoritmalarını genel veya sunucu bazında seçin ve bağlantı ayrıntılarını görün
+• Ayarlarda arama yapın, yazı kalınlığını ve ses düğmelerini özelleştirin

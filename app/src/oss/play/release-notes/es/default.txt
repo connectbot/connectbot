@@ -1,0 +1,6 @@
+• Claves de servidor ML-DSA-44/Ed25519 e intercambio ML-KEM-768/X25519 o SNTRUP761/X25519 en sistemas compatibles
+• Crea teclados de terminal con capas, atajos y macros reutilizables
+• Usa llaves de seguridad FIDO2 y YubiKey PIV para SSH por USB o NFC
+• Envía y recibe archivos con Z-Modem por SSH y Telnet
+• Elige algoritmos SSH globales o por host y consulta los detalles de conexión
+• Busca en Configuración y ajusta el grosor de la fuente y los botones de volumen

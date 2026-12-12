@@ -1,0 +1,6 @@
+• ML-DSA-44/Ed25519-vertsnøkler og ML-KEM-768/X25519- eller SNTRUP761/X25519-nøkkelutveksling på kompatible systemer
+• Lag terminaltastaturer med lag, snarveier og gjenbrukbare makroer
+• Bruk FIDO2- og YubiKey PIV-nøkler til SSH over USB eller NFC
+• Send og motta filer med Z-Modem over SSH og Telnet
+• Velg SSH-algoritmer globalt eller per vert, og se tilkoblingsdetaljer
+• Søk i Innstillinger, og tilpass skriftvekt og volumknapper
