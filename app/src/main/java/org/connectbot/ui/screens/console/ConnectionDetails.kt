@@ -31,6 +31,7 @@ data class ConnectionDetails(
     val portForwards: List<PortForwardDetails> = emptyList(),
     val cryptoPolicies: List<SshPolicyDetails> = emptyList(),
     val hostFingerprints: String? = null,
+    val lastRekeyAtEpochMillis: Long? = null,
 )
 
 internal enum class AlgorithmKind { PQ_HYBRID, POST_QUANTUM, CLASSICAL }

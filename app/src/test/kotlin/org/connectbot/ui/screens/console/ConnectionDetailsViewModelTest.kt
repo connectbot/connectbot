@@ -99,11 +99,12 @@ class ConnectionDetailsViewModelTest {
     }
 
     @Test
-    fun switchingToTelnetClearsTheSelectedSshFingerprints() = runTest {
+    fun switchingBetweenSshAndTelnetUpdatesFingerprintsAndRekeyTime() = runTest {
         val ssh = bridge(UUID(0, 1))
         val telnet = bridge(UUID(0, 2))
         val transport = mock(AbsTransport::class.java)
         `when`(transport.getSshHostFingerprints()).thenReturn("SHA256:first")
+        `when`(transport.getSshLastRekeyAtEpochMillis()).thenReturn(1234L)
         `when`(ssh.transport).thenReturn(transport)
         `when`(telnet.host).thenReturn(Host(id = UUID(0, 2), hostname = "server2", protocol = "telnet"))
         `when`(telnet.transport).thenReturn(Telnet())
@@ -111,10 +112,13 @@ class ConnectionDetailsViewModelTest {
         advanceUntilIdle()
 
         assertEquals("SHA256:first", viewModel.connectionDetails()!!.hostFingerprints)
+        assertEquals(1234L, viewModel.connectionDetails()!!.lastRekeyAtEpochMillis)
         viewModel.selectBridge(1)
         assertNull(viewModel.connectionDetails()!!.hostFingerprints)
+        assertNull(viewModel.connectionDetails()!!.lastRekeyAtEpochMillis)
         viewModel.selectBridge(0)
         assertEquals("SHA256:first", viewModel.connectionDetails()!!.hostFingerprints)
+        assertEquals(1234L, viewModel.connectionDetails()!!.lastRekeyAtEpochMillis)
     }
 
     @Test
