@@ -8,6 +8,9 @@ cryptographically secure link.
 
 ## How to install
 
+For details on signing key rotation and how to check APK signatures for
+Google Play and GitHub releases, see [Verify your ConnectBot installation](https://connectbot.org/guides/verify-installation/).
+
 ### Google Play
 
 [![Get it on Google Play][2]][1]
@@ -15,12 +18,7 @@ cryptographically secure link.
   [1]: https://play.google.com/store/apps/details?id=org.connectbot
   [2]: https://developer.android.com/images/brand/en_generic_rgb_wo_60.png
 
-The easiest way to get ConnectBot is to [install from Google Play Store][1].
-If you have installed from a downloaded APK, Google Play Store can upgrade
-your installed version to the latest version. However, once it has upgraded
-*you can't install a version from the releases on GitHub anymore* (due to
-key rotation that upgrades the package signature to a more secure algorithm).
-
+The easiest way to get ConnectBot is to [install it from Google Play][1].
 
 ### Download a release
 
