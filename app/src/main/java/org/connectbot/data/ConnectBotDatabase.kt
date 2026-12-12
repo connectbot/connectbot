@@ -46,6 +46,7 @@ import org.connectbot.data.keyboard.KeyboardLayout
 import org.connectbot.data.keyboard.KeyboardMacro
 import org.connectbot.data.keyboard.KeyboardSettings
 import org.connectbot.data.migration.UuidMigration
+import org.connectbot.util.PubkeyUtils
 import java.util.UUID
 
 /**
@@ -85,6 +86,7 @@ import java.util.UUID
  * - Version 20: Added PIV slot to pubkeys, accepting both shipped version-19 layouts (manual migration)
  * - Version 21: Store automatic Mosh locale selection as an empty string (AutoMigration)
  * - Version 22: Distinguish an explicit Default cryptographic policy from inheritance (AutoMigration)
+ * - Version 23: Add key length field
  * - Future versions: Use Room AutoMigration when possible for simple schema changes
  *
  * Security Considerations:
@@ -106,7 +108,7 @@ import java.util.UUID
         KeyboardMacro::class,
         KeyboardSettings::class,
     ],
-    version = 22,
+    version = 23,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
@@ -126,10 +128,24 @@ import java.util.UUID
         AutoMigration(from = 18, to = 19),
         AutoMigration(from = 20, to = 21, spec = ConnectBotDatabase.LocaleMigration::class),
         AutoMigration(from = 21, to = 22),
+        AutoMigration(from = 22, to = 23, spec = ConnectBotDatabase.KeyLengthMigration::class),
     ],
 )
 @TypeConverters(Converters::class)
 abstract class ConnectBotDatabase : RoomDatabase() {
+    class KeyLengthMigration : AutoMigrationSpec {
+        override fun onPostMigrate(db: SupportSQLiteDatabase) {
+            db.query("SELECT id, type, public_key FROM pubkeys").use { cursor ->
+                while (cursor.moveToNext()) {
+                    db.execSQL(
+                        "UPDATE pubkeys SET bit_length = ? WHERE id = ?",
+                        arrayOf<Any?>(PubkeyUtils.computeBitLength(cursor.getBlob(2), cursor.getString(1)), cursor.getString(0)),
+                    )
+                }
+            }
+        }
+    }
+
     class LocaleMigration : AutoMigrationSpec {
         override fun onPostMigrate(db: SupportSQLiteDatabase) {
             // Normalize the automatic locale setting to an empty string.

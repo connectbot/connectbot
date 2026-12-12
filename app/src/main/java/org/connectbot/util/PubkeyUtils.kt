@@ -26,6 +26,9 @@ import java.security.KeyPair
 import java.security.NoSuchAlgorithmException
 import java.security.PrivateKey
 import java.security.PublicKey
+import java.security.interfaces.DSAPublicKey
+import java.security.interfaces.ECPublicKey
+import java.security.interfaces.RSAPublicKey
 import java.security.spec.InvalidKeySpecException
 import java.security.spec.PKCS8EncodedKeySpec
 import java.security.spec.X509EncodedKeySpec
@@ -145,6 +148,24 @@ object PubkeyUtils {
                 Timber.e(e, "Cannot decode pubkey from database")
                 throw BadPasswordException()
             }
+        }
+    }
+
+    fun computeBitLength(pubkey: ByteArray, keyType: String): Int? {
+        // Security key and Ed25519 keys have one fixed size; their public keys are not decoded.
+        when (keyType) {
+            PubkeyConstants.KEY_TYPE_SK_ECDSA, PubkeyConstants.KEY_TYPE_SK_ED25519 -> return 256
+        }
+        if (SshKeyType.fromStoredType(keyType) == SshKeyType.ED25519) return 256
+        return try {
+            when (val key = decodePublic(pubkey, keyType)) {
+                is RSAPublicKey -> key.modulus.bitLength()
+                is DSAPublicKey -> key.params?.p?.bitLength()
+                is ECPublicKey -> key.params.order.bitLength()
+                else -> null
+            }
+        } catch (_: Exception) {
+            null
         }
     }
 

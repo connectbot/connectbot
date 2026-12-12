@@ -22,6 +22,7 @@ import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import org.connectbot.data.EntityIds
+import org.connectbot.util.PubkeyUtils
 import java.util.UUID
 
 /**
@@ -62,6 +63,9 @@ data class Pubkey(
     @ColumnInfo(name = "public_key", typeAffinity = ColumnInfo.BLOB)
     val publicKey: ByteArray,
 
+    @ColumnInfo(name = "bit_length")
+    val bitLength: Int? = PubkeyUtils.computeBitLength(publicKey, type),
+
     val encrypted: Boolean,
 
     val startup: Boolean,
@@ -96,6 +100,12 @@ data class Pubkey(
     @ColumnInfo(name = "piv_slot")
     val pivSlot: Int? = null,
 ) {
+    val typeDescription: String
+        get() = when (type) {
+            "RSA", "EC", "DSA" -> type + bitLength
+            else -> type
+        }
+
     /** Whether this key is stored in Android Keystore with biometric protection */
     val isBiometric: Boolean
         get() = storageType == KeyStorageType.ANDROID_KEYSTORE
