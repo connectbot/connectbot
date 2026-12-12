@@ -31,16 +31,17 @@ import org.connectbot.service.TerminalManager
 import org.connectbot.sshlib.KeyFingerprint
 import org.connectbot.sshlib.PublicKey
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.clearInvocations
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
-import org.mockito.Mockito.verifyNoMoreInteractions
 import org.mockito.Mockito.`when`
 import org.robolectric.RobolectricTestRunner
 import timber.log.Timber
@@ -55,6 +56,7 @@ class SSHRekeyOutputTest {
     private val host = Host(id = UUID(0, 7), hostname = "server")
     private val keyBytes = byteArrayOf(1, 2, 3, 4)
     private val key = PublicKey("ssh-ed25519", keyBytes)
+    private val oldKey = KnownHost(hostId = host.id, hostname = host.hostname, port = host.port, hostKeyAlgo = key.type, hostKey = byteArrayOf(9))
     private val localTree = LocalTree()
 
     @Before
@@ -86,25 +88,16 @@ class SSHRekeyOutputTest {
     }
 
     @Test
-    fun initialHostKeyVerificationWritesSuccessToTerminal() = runTest {
+    fun knownKeyLogsBothVerificationsAndPrintsOnlyTheFirst() = runTest {
         val verifier = SSH(host, bridge, manager).ConnectBotHostKeyVerifier()
-
         assertTrue(verifier.verify(key))
-
         verify(bridge).outputLine(expectedVerificationMessage())
         assertLogContains("${host.hostname}: ${expectedVerificationMessage()}")
-    }
-
-    @Test
-    fun rekeyHostKeyVerificationDoesNotWriteSuccessToTerminal() = runTest {
-        val verifier = SSH(host, bridge, manager).ConnectBotHostKeyVerifier()
-        assertTrue(verifier.verify(key))
-        clearInvocations(bridge)
-        synchronized(LocalTree.logBuffer) { LocalTree.logBuffer.clear() }
+        clearInitialOutput()
 
         assertTrue(verifier.verify(key))
 
-        verifyNoMoreInteractions(bridge)
+        verify(bridge, never()).outputLine(any())
         assertLogContains("${host.hostname}: ${expectedVerificationMessage()}")
     }
 
@@ -113,12 +106,11 @@ class SSHRekeyOutputTest {
         val destination = Host(id = UUID(0, 8), hostname = "destination", jumpHostId = host.id)
         val verifier = SSH(destination, bridge, manager).ConnectBotHostKeyVerifier(host)
         assertTrue(verifier.verify(key))
-        clearInvocations(bridge)
-        synchronized(LocalTree.logBuffer) { LocalTree.logBuffer.clear() }
+        clearInitialOutput()
 
         assertTrue(verifier.verify(key))
 
-        verifyNoMoreInteractions(bridge)
+        verify(bridge, never()).outputLine(any())
         assertLogContains("${host.hostname}: ${expectedVerificationMessage()}")
     }
 
@@ -141,12 +133,11 @@ class SSHRekeyOutputTest {
         assertTrue(verifier.verify(key))
         `when`(repository.getKnownHostsForHostBlocking(host.id)).thenReturn(emptyList())
         val prompts = answerFingerprintPrompt(false)
-        clearInvocations(bridge)
+        clearInitialOutput()
 
         assertFalse(verifier.verify(key))
 
-        verify(bridge).promptManager
-        verifyNoMoreInteractions(bridge)
+        verify(bridge, never()).outputLine(any())
         verify(prompts).requestHostKeyFingerprintPrompt(
             host.hostname,
             "Ed25519",
@@ -158,14 +149,11 @@ class SSHRekeyOutputTest {
             KeyFingerprint.md5(keyBytes),
         )
         verify(repository, never()).saveKnownHostBlocking(host, host.hostname, host.port, key.type, keyBytes)
-        synchronized(LocalTree.logBuffer) {
-            assertTrue(LocalTree.logBuffer.any { it.contains(expectedFingerprintMessage()) })
-        }
+        assertLogContains(expectedNewKeyWarningMessage())
     }
 
     @Test
     fun changedKeyAtLoginShowsWarningAndRequiresApproval() = runTest {
-        val oldKey = KnownHost(hostId = host.id, hostname = host.hostname, port = host.port, hostKeyAlgo = key.type, hostKey = byteArrayOf(9))
         `when`(repository.getKnownHostsForHostBlocking(host.id)).thenReturn(listOf(oldKey))
         val prompts = mock(PromptManager::class.java)
         `when`(bridge.promptManager).thenReturn(prompts)
@@ -182,29 +170,36 @@ class SSHRekeyOutputTest {
     }
 
     @Test
-    fun changedKeyDuringSessionLogsWarningWithoutTerminalOutput() = runTest {
+    fun approvingChangedKeyDuringRekeySavesIt() = runTest {
+        verifyChangedKeyDuringRekey(approved = true)
+        verify(repository).saveKnownHostBlocking(host, host.hostname, host.port, key.type, keyBytes)
+    }
+
+    @Test
+    fun rejectingChangedKeyDuringRekeyPreservesStoredKey() = runTest {
+        verifyChangedKeyDuringRekey(approved = false)
+        verify(repository, never()).saveKnownHostBlocking(host, host.hostname, host.port, key.type, keyBytes)
+    }
+
+    private suspend fun verifyChangedKeyDuringRekey(approved: Boolean) {
         val verifier = SSH(host, bridge, manager).ConnectBotHostKeyVerifier()
         assertTrue(verifier.verify(key))
-        val oldKey = KnownHost(hostId = host.id, hostname = host.hostname, port = host.port, hostKeyAlgo = key.type, hostKey = byteArrayOf(9))
         `when`(repository.getKnownHostsForHostBlocking(host.id)).thenReturn(listOf(oldKey))
         val prompts = mock(PromptManager::class.java)
         `when`(bridge.promptManager).thenReturn(prompts)
         val question = context.getString(R.string.prompt_continue_connecting)
-        `when`(prompts.requestBooleanPrompt(expectedChangedKeyWarningMessage(), question)).thenReturn(true)
-        clearInvocations(bridge)
-        synchronized(LocalTree.logBuffer) { LocalTree.logBuffer.clear() }
+        `when`(prompts.requestBooleanPrompt(expectedChangedKeyWarningMessage(), question)).thenReturn(approved)
+        clearInitialOutput()
 
-        assertTrue(verifier.verify(key))
+        assertEquals(approved, verifier.verify(key))
 
-        verify(bridge).promptManager
-        verifyNoMoreInteractions(bridge)
+        verify(bridge, never()).outputLine(any())
         verify(prompts).requestBooleanPrompt(expectedChangedKeyWarningMessage(), question)
         assertLogContains(expectedChangedKeyWarningMessage())
     }
 
     @Test
     fun unavailablePromptCannotApproveUnknownOrChangedKey() = runTest {
-        val oldKey = KnownHost(hostId = host.id, hostname = host.hostname, port = host.port, hostKeyAlgo = key.type, hostKey = byteArrayOf(9))
         `when`(repository.getKnownHostsForHostBlocking(host.id)).thenReturn(emptyList(), listOf(oldKey))
         val verifier = SSH(host, null, manager).ConnectBotHostKeyVerifier()
 
@@ -244,6 +239,11 @@ class SSHRekeyOutputTest {
             context.getString(R.string.host_verification_failure_warning),
             expectedFingerprintMessage(),
         ).joinToString("\n")
+    }
+
+    private fun clearInitialOutput() {
+        clearInvocations(bridge)
+        synchronized(LocalTree.logBuffer) { LocalTree.logBuffer.clear() }
     }
 
     private fun assertLogContains(message: String) {

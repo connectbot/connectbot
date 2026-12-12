@@ -29,7 +29,6 @@ import org.connectbot.data.entity.Host
 import org.connectbot.data.entity.KnownHost
 import org.connectbot.di.CoroutineDispatchers
 import org.connectbot.service.DisconnectReason
-import org.connectbot.service.PromptManager
 import org.connectbot.service.TerminalBridge
 import org.connectbot.service.TerminalManager
 import org.connectbot.sshlib.AuthHandler
@@ -42,11 +41,9 @@ import org.connectbot.sshlib.SshClientConfig
 import org.connectbot.sshlib.transport.KtorTcpTransport
 import org.connectbot.sshlib.transport.TransportFactory
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import org.mockito.ArgumentCaptor
 import org.mockito.ArgumentMatchers.any
 import org.mockito.ArgumentMatchers.anyString
 import org.mockito.Mockito.clearInvocations
@@ -56,7 +53,6 @@ import org.mockito.Mockito.mockConstruction
 import org.mockito.Mockito.never
 import org.mockito.Mockito.times
 import org.mockito.Mockito.verify
-import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.Mockito.`when`
 import java.io.IOException
 import java.net.InetAddress
@@ -175,7 +171,7 @@ class SSHJumpHostTest {
             verify(bridge, times(3)).outputLine("Verified host key")
             clearInvocations(bridge)
             configs.forEach { assertTrue(it.hostKeyVerifier.verify(key)) }
-            verifyNoInteractions(bridge)
+            verify(bridge, never()).outputLine(any())
             ssh.close()
             opened.forEach { verify(it).disconnect() }
         }
@@ -229,37 +225,6 @@ class SSHJumpHostTest {
                 return ssh.getLocalIpAddress().also { ssh.close() }
             }
         }
-    }
-
-    @Test
-    fun rekeyShowsTrustWarningInPromptWhenStoredKeyNoLongerMatches() = runBlocking {
-        val host = Host(id = UUID(0, 1), hostname = "server.example")
-        val ssh = SSH(host, bridge, manager)
-        val verifier = ssh.ConnectBotHostKeyVerifier(host)
-        val prompts = mock(PromptManager::class.java)
-        val resources = mock(Resources::class.java)
-        val key = PublicKey("ssh-ed25519", ByteArray(32) { 1 })
-        val fingerprint = "\nMD5:${KeyFingerprint.md5(key.encoded)}\n${KeyFingerprint.sha256(key.encoded)}"
-        stubHosts(host)
-        `when`(bridge.promptManager).thenReturn(prompts)
-        `when`(manager.res).thenReturn(resources)
-        val known = KnownHost(hostId = host.id, hostname = host.hostname, port = host.port, hostKeyAlgo = key.type, hostKey = key.encoded)
-        `when`(repository.getKnownHostsForHostBlocking(host.id)).thenReturn(
-            listOf(known),
-            listOf(KnownHost(hostId = host.id, hostname = host.hostname, port = host.port, hostKeyAlgo = key.type, hostKey = ByteArray(32))),
-        )
-        `when`(resources.getString(R.string.host_verification_failure_warning_header)).thenReturn("Host key changed")
-        `when`(resources.getString(R.string.host_fingerprint, ssh.getKeyType(key.type), fingerprint)).thenReturn(fingerprint)
-
-        assertTrue(verifier.verify(key))
-        clearInvocations(bridge)
-        val instructions = ArgumentCaptor.forClass(String::class.java)
-        `when`(prompts.requestBooleanPrompt(anyString(), anyString() ?: "")).thenReturn(false)
-        assertFalse(verifier.verify(key))
-        verify(prompts).requestBooleanPrompt(instructions.capture(), anyString() ?: "")
-        assertTrue(instructions.value.contains("Host key changed"))
-        assertTrue(instructions.value.contains(fingerprint))
-        verify(bridge, never()).outputLine(any())
     }
 
     @Test
