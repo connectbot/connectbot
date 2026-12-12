@@ -18,9 +18,12 @@
 package org.connectbot
 
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertRangeInfoEquals
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -36,6 +39,7 @@ import org.connectbot.ui.screens.generatepubkey.GeneratePubkeyScreenContent
 import org.connectbot.ui.screens.generatepubkey.GeneratePubkeyUiState
 import org.connectbot.ui.screens.generatepubkey.KeyType
 import org.connectbot.ui.theme.ConnectBotTheme
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -202,5 +206,73 @@ class GeneratePubkeyScreenTest {
 
         slider.performSemanticsAction(SemanticsActions.SetProgress) { it(2048f) }
         composeTestRule.onNodeWithText(warning).assertDoesNotExist()
+    }
+
+    @Test
+    fun generatePubkeyScreen_rsaSliderSnapsTo1024BitSteps() {
+        composeTestRule.setContent {
+            ConnectBotTheme {
+                GeneratePubkeyScreen(onNavigateBack = {})
+            }
+        }
+
+        val bitsLabel = composeTestRule.activity.getString(R.string.prompt_bits)
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pubkey_type_rsa))
+            .performScrollTo().performClick()
+        val slider = composeTestRule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress))
+        composeTestRule.onNodeWithText("$bitsLabel 2048").assertIsDisplayed()
+
+        listOf(
+            4104 to 4096,
+            3072 to 3072,
+            4096 to 4096,
+            8192 to 8192,
+            1024 to 1024,
+            16384 to 16384,
+            1032 to 1024,
+            16376 to 16384,
+        ).forEach { (requested, expected) ->
+            slider.performSemanticsAction(SemanticsActions.SetProgress) { it(requested.toFloat()) }
+            composeTestRule.onNodeWithText("$bitsLabel $expected").assertIsDisplayed()
+            slider.assertRangeInfoEquals(ProgressBarRangeInfo(expected.toFloat(), 1024f..16384f, 14))
+        }
+    }
+
+    @Test
+    fun generatePubkeyScreen_sliderUsesSelectedKeyTypeConfiguration() {
+        composeTestRule.setContent {
+            ConnectBotTheme {
+                GeneratePubkeyScreen(onNavigateBack = {})
+            }
+        }
+
+        val bitsLabel = composeTestRule.activity.getString(R.string.prompt_bits)
+        val slider = composeTestRule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress))
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pubkey_type_ecdsa))
+            .performScrollTo().performClick()
+        val ecRange = slider.fetchSemanticsNode().config[SemanticsProperties.ProgressBarRangeInfo]
+        assertEquals(256f..521f, ecRange.range)
+        assertEquals(32, ecRange.steps)
+        slider.performSemanticsAction(SemanticsActions.SetProgress) { it(384f) }
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pubkey_curve_nist, 384))
+            .performScrollTo().assertIsDisplayed()
+
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pubkey_type_rsa))
+            .performScrollTo().performClick()
+        slider.assertRangeInfoEquals(ProgressBarRangeInfo(2048f, 1024f..16384f, 14))
+        composeTestRule.onNodeWithText("$bitsLabel 2048").assertIsDisplayed()
+
+        listOf(R.string.pubkey_type_dsa, R.string.pubkey_type_ed25519).forEach { keyTypeLabel ->
+            composeTestRule.onNodeWithText(composeTestRule.activity.getString(keyTypeLabel))
+                .performScrollTo().performClick()
+            slider.assertDoesNotExist()
+        }
+
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pubkey_type_rsa))
+            .performScrollTo().performClick()
+        slider.assertRangeInfoEquals(ProgressBarRangeInfo(2048f, 1024f..16384f, 14))
+        slider.performSemanticsAction(SemanticsActions.SetProgress) { it(4104f) }
+        composeTestRule.onNodeWithText("$bitsLabel 4096").assertIsDisplayed()
+        slider.assertRangeInfoEquals(ProgressBarRangeInfo(4096f, 1024f..16384f, 14))
     }
 }

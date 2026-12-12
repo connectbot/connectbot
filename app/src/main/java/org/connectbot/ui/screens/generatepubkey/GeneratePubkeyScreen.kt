@@ -223,11 +223,13 @@ fun GeneratePubkeyScreenContent(
 
             // Bit Strength
             if (!uiState.checkingKeySupport && uiState.allowBitStrengthChange) {
-                val sliderState = key(uiState.keyType) {
+                val stepSize = if (uiState.keyType == KeyType.RSA) 1024 else 8
+                val steps = ((uiState.maxBits - uiState.minBits) / stepSize) - 1
+                val sliderState = key(uiState.keyType, uiState.minBits, uiState.maxBits, steps) {
                     rememberSliderState(
                         value = uiState.bits.toFloat(),
                         trackRange = uiState.minBits.toFloat()..uiState.maxBits.toFloat(),
-                        steps = ((uiState.maxBits - uiState.minBits) / 8) - 1,
+                        steps = steps,
                     )
                 }
                 sliderState.value = uiState.bits.toFloat()
