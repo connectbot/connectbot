@@ -136,6 +136,13 @@ open class SSH : AbsTransport {
 
     @Volatile
     private var lastConnectionInfo: ConnectionInfo? = null
+
+    // Only the destination verifier belongs to the displayed session. Jump hosts have their own.
+    @Volatile
+    private var destinationVerifier: ConnectBotHostKeyVerifier? = null
+
+    override fun getSshHostFingerprints(): String? = destinationVerifier?.fingerprints
+
     private val policyDetails = ConcurrentHashMap<UUID, SshPolicyDetails>()
     private val policyClients = ConcurrentHashMap<SshClient, Host>()
 
@@ -291,6 +298,10 @@ open class SSH : AbsTransport {
     }
 
     inner class ConnectBotHostKeyVerifier(private val verifyHost: Host? = host) : HostKeyVerifier {
+        @Volatile
+        var fingerprints: String? = null
+            private set
+
         override suspend fun verify(key: org.connectbot.sshlib.PublicKey): Boolean {
             val hostId = verifyHost?.id ?: return false
             val knownHostsList = manager?.hostRepository?.getKnownHostsForHostBlocking(hostId) ?: emptyList()
@@ -314,7 +325,7 @@ open class SSH : AbsTransport {
                 it.hostKeyAlgo == serverHostKeyAlgorithm && it.hostKey.contentEquals(serverHostKey)
             }
 
-            return if (matchingKey != null) {
+            val accepted = if (matchingKey != null) {
                 bridge?.outputLine(manager?.res?.getString(R.string.terminal_sucess, algorithmName, fingerprint))
                 true
             } else if (knownHostsList.none { it.hostKeyAlgo == serverHostKeyAlgorithm }) {
@@ -384,6 +395,8 @@ open class SSH : AbsTransport {
                     false
                 }
             }
+            if (accepted) fingerprints = "$sha256\nMD5:$md5"
+            return accepted
         }
 
         override suspend fun addKeys(keys: List<org.connectbot.sshlib.PublicKey>) {
@@ -1179,6 +1192,7 @@ open class SSH : AbsTransport {
         policyClients.clear()
         manager?.let { CryptoProviderState.ensureLoaded(it, dispatchers) }
         lastConnectionInfo = null
+        destinationVerifier = null
         connectionLossCause = null
         outputDrained = null
         savedPasswordsTried.clear()
@@ -1211,6 +1225,7 @@ open class SSH : AbsTransport {
             onDisconnect()
             return
         }
+        val verifier = ConnectBotHostKeyVerifier(currentHost)
         val directTransport = if (transportFactory == null) LocalEndpointTransportFactory(currentHost) else null
         val config = SshClientConfig {
             // Interactive host-key approval and slow servers must not have a fixed deadline.
@@ -1219,7 +1234,7 @@ open class SSH : AbsTransport {
             algorithmWarningHandler = { recordPolicyWarnings(currentHost, listOf(it)) }
             this.transportFactory = transportFactory ?: directTransport
             this.hostKeyAlgorithms = policyHostKeyOrder(currentHost, policy, crypto)
-            this.hostKeyVerifier = ConnectBotHostKeyVerifier(currentHost)
+            this.hostKeyVerifier = verifier
             this.enableCompression = compressionEnabled
             // The bridge owns teardown after the session's output has been read.
             // Mosh also needs its launcher channel to close without ending the handoff.
@@ -1232,6 +1247,7 @@ open class SSH : AbsTransport {
         try {
             when (val connectResult = client?.connect()) {
                 is ConnectResult.Success -> {
+                    destinationVerifier = verifier
                     lastConnectionInfo = client?.connectionInfo
                     localIpAddress = directTransport?.localAddress ?: localIpAddress
                 }

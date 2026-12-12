@@ -772,9 +772,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">Integritas: dari klien ke server</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">Integritas: dari server ke klien</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">Terintegrasi dengan enkripsi.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">Pertukaran kunci pasca-kuantum</string>
-  <string name="connection_info_yes" tools:machine_translated="true">Ya</string>
-  <string name="connection_info_no" tools:machine_translated="true">Tidak</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">Pengalihan port</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">Sumber telah dikonfigurasi.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">Port yang ditetapkan</string>
@@ -1204,4 +1201,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">Tidak dapat menggunakan slot PIV. Pastikan PIV diaktifkan, slot berisi kunci, dan semua tindakan sentuh yang diperlukan telah dikonfirmasi.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Tampilkan kontrol aksesibilitas terminal</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Tampilkan tombol di bawah terminal untuk meninjau hasil, melakukan pencarian, dan menyusun perintah.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">Sidik jari kunci host server</string>
+  <string name="connection_info_pq" tools:machine_translated="true">Pascakuantum</string>
+  <string name="connection_info_classical" tools:machine_translated="true">Klasik</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">Aksi makro</string>
 </resources>

@@ -772,9 +772,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">Tietojen eheys: asiakkaan ja palvelimen välinen tiedonsiirto</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">Tietojen eheys: palvelimesta asiakkaaseen</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">Integroitu salaukseen</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">Kvanteettiturvallinen avaintenvaihto</string>
-  <string name="connection_info_yes" tools:machine_translated="true">Kyllä.</string>
-  <string name="connection_info_no" tools:machine_translated="true">Ei</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">Porttien uudelleenohjaukset</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">Määritetty lähde.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">Määrätty portti</string>
@@ -1204,4 +1201,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">PIV-avainpaikkaa ei voitu käyttää. Varmista, että PIV on käytössä, paikassa on avain ja olet koskettanut YubiKey-avainta, jos sitä pyydettiin.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Näytä päätteen esteettömyyspainikkeet</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Näytä päätteen alla painikkeet tulosteen tarkastelua, hakua ja komentojen kirjoittamista varten.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">Palvelimen isäntäavaimen sormenjäljet</string>
+  <string name="connection_info_pq" tools:machine_translated="true">Postkvanttinen</string>
+  <string name="connection_info_classical" tools:machine_translated="true">Perinteinen</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">Makrotoiminnot</string>
 </resources>

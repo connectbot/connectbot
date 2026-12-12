@@ -780,9 +780,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">Integriteta: odjemalec do strežnika</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">Integriteta: od strežnika do odjemalca.</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">Integrirano s šifriranjem.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">Izmenjava ključev, ki je odporna proti napadom kvantnih računalnikov.</string>
-  <string name="connection_info_yes" tools:machine_translated="true">Da.</string>
-  <string name="connection_info_no" tools:machine_translated="true">Ne.</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">Preusmeritve vrat</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">Nastavljen vir.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">Dodeljena vrata</string>
@@ -1212,4 +1209,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">Reže PIV ni bilo mogoče uporabiti. Preverite, ali je PIV omogočen, ali reža vsebuje ključ in ali ste se na poziv dotaknili ključa YubiKey.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Prikaži nadzorne elemente za dostopnost terminala.</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Pod terminalom prikaže gumbe za pregled izpisa, iskanje in sestavljanje ukazov.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">Prstni odtisi gostiteljskega ključa strežnika</string>
+  <string name="connection_info_pq" tools:machine_translated="true">Postkvantni</string>
+  <string name="connection_info_classical" tools:machine_translated="true">Klasičen</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">Dejanja za makre</string>
 </resources>

@@ -776,9 +776,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">שלמות: מהלקוח לשרת.</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">שלמות: מהשרת ללקוח.</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">משולב עם הצפנה.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">חילופי מפתחות עמידים בפני התקפות מחשוב קוונטי</string>
-  <string name="connection_info_yes" tools:machine_translated="true">כן</string>
-  <string name="connection_info_no" tools:machine_translated="true">לא</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">העברת פורטים</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">מקור מוגדר.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">יציאה מוגדרת</string>
@@ -1208,4 +1205,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">לא ניתן להשתמש בחריץ ה־PIV. ודאו ש־PIV מופעל, שיש מפתח בחריץ ושנגעתם ב־YubiKey אם התבקשתם לעשות זאת.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">הצג את פקדי הנגישות של הטרמינל.</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">הצג כפתורים מתחת למסך הפקודות כדי לעיין בפלט, לבצע חיפוש ולהרכיב פקודות.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">טביעות אצבע של מפתח המארח של השרת</string>
+  <string name="connection_info_pq" tools:machine_translated="true">פוסט-קוונטי</string>
+  <string name="connection_info_classical" tools:machine_translated="true">קלאסי</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">פעולות מאקרו</string>
 </resources>

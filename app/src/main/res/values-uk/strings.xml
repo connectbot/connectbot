@@ -780,9 +780,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">Цілісність: від клієнта до сервера.</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">Цілісність: від сервера до клієнта.</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">Інтегровано з шифруванням.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">Обмін ключами, стійкий до атак квантових комп’ютерів.</string>
-  <string name="connection_info_yes" tools:machine_translated="true">Так</string>
-  <string name="connection_info_no" tools:machine_translated="true">Ні</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">Налаштування перенаправлення портів</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">Налаштовано джерело.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">Призначений порт</string>
@@ -1212,4 +1209,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">Не вдалося використати слот PIV. Перевірте, чи ввімкнено PIV і чи збережено ключ у слоті. Якщо з’явиться запит, торкніться YubiKey.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Показати елементи керування для забезпечення доступності термінала.</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Відображайте кнопки під вікном термінала, щоб переглядати вивід, здійснювати пошук і створювати команди.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">Відбитки ключа хоста сервера</string>
+  <string name="connection_info_pq" tools:machine_translated="true">Післяквантовий</string>
+  <string name="connection_info_classical" tools:machine_translated="true">Класичний</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">Дії макросу</string>
 </resources>

@@ -34,6 +34,7 @@ import org.connectbot.service.TerminalBridge
 import org.connectbot.service.TerminalManager
 import org.connectbot.sshlib.PortForwarder
 import org.connectbot.transport.AbsTransport
+import org.connectbot.transport.Telnet
 import org.connectbot.util.HostConstants
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -95,6 +96,25 @@ class ConnectionDetailsViewModelTest {
         viewModel.selectBridge(1)
         assertEquals("server2", viewModel.connectionDetails()!!.host.hostname)
         assertEquals("192.0.2.2", viewModel.connectionDetails()!!.localAddress)
+    }
+
+    @Test
+    fun switchingToTelnetClearsTheSelectedSshFingerprints() = runTest {
+        val ssh = bridge(UUID(0, 1))
+        val telnet = bridge(UUID(0, 2))
+        val transport = mock(AbsTransport::class.java)
+        `when`(transport.getSshHostFingerprints()).thenReturn("SHA256:first")
+        `when`(ssh.transport).thenReturn(transport)
+        `when`(telnet.host).thenReturn(Host(id = UUID(0, 2), hostname = "server2", protocol = "telnet"))
+        `when`(telnet.transport).thenReturn(Telnet())
+        bridges.value = listOf(ssh, telnet)
+        advanceUntilIdle()
+
+        assertEquals("SHA256:first", viewModel.connectionDetails()!!.hostFingerprints)
+        viewModel.selectBridge(1)
+        assertNull(viewModel.connectionDetails()!!.hostFingerprints)
+        viewModel.selectBridge(0)
+        assertEquals("SHA256:first", viewModel.connectionDetails()!!.hostFingerprints)
     }
 
     @Test

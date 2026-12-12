@@ -776,9 +776,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">Integritāte: no klienta uz serveri.</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">Integritāte: no servera uz klientu.</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">Integrēts ar šifrēšanas funkciju.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">Pēckvantas atslēgu apmaiņa</string>
-  <string name="connection_info_yes" tools:machine_translated="true">Jā</string>
-  <string name="connection_info_no" tools:machine_translated="true">Nē</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">Portu pāradresācija</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">Ir konfigurēts avots.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">Pieskaitīts ports</string>
@@ -1208,4 +1205,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">Neizdevās izmantot PIV slotu. Pārbaudiet, vai PIV ir ieslēgts, vai slotā ir atslēga un vai pieskārāties YubiKey, ja tas tika prasīts.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Rādīt termināļa piekļūstamības vadības elementus.</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Rādiet pogas zem termināļa, lai pārskatītu izvadi, veiktu meklēšanu un sastādītu komandas.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">Servera resursdatora atslēgas nospiedumi</string>
+  <string name="connection_info_pq" tools:machine_translated="true">Pēckvantisks</string>
+  <string name="connection_info_classical" tools:machine_translated="true">Klasisks</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">Makro darbības</string>
 </resources>

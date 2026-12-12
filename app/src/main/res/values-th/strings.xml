@@ -772,9 +772,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">ความสมบูรณ์: จากไคลเอนต์ไปยังเซิร์ฟเวอร์</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">ความสมบูรณ์: จากเซิร์ฟเวอร์ไปยังไคลเอนต์</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">รวมเข้ากับระบบการเข้ารหัส</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">การแลกเปลี่ยนคีย์ที่รองรับระบบรักษาความปลอดภัยแบบโพสต์ควอนตัม</string>
-  <string name="connection_info_yes" tools:machine_translated="true">ใช่</string>
-  <string name="connection_info_no" tools:machine_translated="true">ไม่มี</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">การส่งต่อพอร์ต</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">กำหนดค่าแหล่งที่มา</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">พอร์ตที่ถูกกำหนดให้ใช้งาน</string>
@@ -1204,4 +1201,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">ไม่สามารถใช้งานช่องเสียบ PIV ได้ โปรดตรวจสอบว่าได้เปิดใช้งาน PIV แล้ว มีคีย์อยู่ในช่องเสียบ และมีการยืนยันการสัมผัสตามที่กำหนด</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">แสดงตัวเลือกการเข้าถึงสำหรับเทอร์มินัล</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">แสดงปุ่มด้านล่างหน้าต่างเทอร์มินัล เพื่อใช้ดูผลลัพธ์ ค้นหา และสร้างคำสั่ง</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">ค่าแฮชของคีย์โฮสต์ของเซิร์ฟเวอร์</string>
+  <string name="connection_info_pq" tools:machine_translated="true">หลังควอนตัม</string>
+  <string name="connection_info_classical" tools:machine_translated="true">แบบดั้งเดิม</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">การดำเนินการกับมาโคร</string>
 </resources>

@@ -19,22 +19,36 @@ package org.connectbot.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.text.selection.DisableSelection
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import org.connectbot.R
+import org.connectbot.ui.screens.console.AlgorithmKind
 import org.connectbot.ui.screens.console.ConnectionDetails
 import org.connectbot.ui.screens.console.ConnectionStatus
+import org.connectbot.ui.screens.console.hostKeyKind
+import org.connectbot.ui.screens.console.keyExchangeKind
 import org.connectbot.util.HostConstants
 import org.connectbot.util.cryptoPolicyTitleRes
 import org.connectbot.util.titleRes
@@ -73,6 +87,26 @@ fun ConnectionInfoDialog(details: ConnectionDetails, onDismiss: () -> Unit) {
                         item { ConnectionInfoField(stringResource(R.string.connection_info_local_address), address) }
                     }
                     if (details.host.protocol == "ssh" || details.host.protocol == "mosh") {
+                        item {
+                            Text(
+                                stringResource(if (details.host.protocol == "mosh") R.string.connection_info_ssh_bootstrap else R.string.connection_info_ssh_negotiation),
+                                style = MaterialTheme.typography.titleSmall,
+                            )
+                        }
+                        val ssh = details.ssh
+                        if (ssh == null) {
+                            item { Text(stringResource(R.string.connection_info_unavailable)) }
+                        } else {
+                            item { ConnectionInfoField(stringResource(R.string.connection_info_key_exchange), ssh.kexAlgorithm, ssh.keyExchangeKind) }
+                            item { ConnectionInfoField(stringResource(R.string.connection_info_host_key), ssh.serverHostKeyAlgorithm, ssh.hostKeyKind) }
+                            details.hostFingerprints?.let { fingerprints ->
+                                item { ConnectionInfoField(stringResource(R.string.connection_info_host_fingerprints), fingerprints) }
+                            }
+                            item { ConnectionInfoField(stringResource(R.string.connection_info_cipher_outbound), ssh.encryptionAlgorithmC2S) }
+                            item { ConnectionInfoField(stringResource(R.string.connection_info_cipher_inbound), ssh.encryptionAlgorithmS2C) }
+                            item { ConnectionInfoField(stringResource(R.string.connection_info_mac_outbound), ssh.macAlgorithmC2S ?: stringResource(R.string.connection_info_integrated_mac)) }
+                            item { ConnectionInfoField(stringResource(R.string.connection_info_mac_inbound), ssh.macAlgorithmS2C ?: stringResource(R.string.connection_info_integrated_mac)) }
+                        }
                         details.cryptoPolicies.forEach { policy ->
                             item { ConnectionInfoField(stringResource(R.string.crypto_policy_host, policy.host), cryptoPolicyTitleRes(policy.preset)?.let { stringResource(it) } ?: policy.preset) }
                             if (policy.minimumRsaBits != null && policy.minimumDhBits != null) {
@@ -104,29 +138,6 @@ fun ConnectionInfoDialog(details: ConnectionDetails, onDismiss: () -> Unit) {
                                 }
                             }
                         }
-                        item {
-                            Text(
-                                stringResource(if (details.host.protocol == "mosh") R.string.connection_info_ssh_bootstrap else R.string.connection_info_ssh_negotiation),
-                                style = MaterialTheme.typography.titleSmall,
-                            )
-                        }
-                        val ssh = details.ssh
-                        if (ssh == null) {
-                            item { Text(stringResource(R.string.connection_info_unavailable)) }
-                        } else {
-                            item { ConnectionInfoField(stringResource(R.string.connection_info_key_exchange), ssh.kexAlgorithm) }
-                            item { ConnectionInfoField(stringResource(R.string.connection_info_host_key), ssh.serverHostKeyAlgorithm) }
-                            item { ConnectionInfoField(stringResource(R.string.connection_info_cipher_outbound), ssh.encryptionAlgorithmC2S) }
-                            item { ConnectionInfoField(stringResource(R.string.connection_info_cipher_inbound), ssh.encryptionAlgorithmS2C) }
-                            item { ConnectionInfoField(stringResource(R.string.connection_info_mac_outbound), ssh.macAlgorithmC2S ?: stringResource(R.string.connection_info_integrated_mac)) }
-                            item { ConnectionInfoField(stringResource(R.string.connection_info_mac_inbound), ssh.macAlgorithmS2C ?: stringResource(R.string.connection_info_integrated_mac)) }
-                            item {
-                                ConnectionInfoField(
-                                    stringResource(R.string.connection_info_post_quantum),
-                                    stringResource(if (ssh.isPostQuantumSecure) R.string.connection_info_yes else R.string.connection_info_no),
-                                )
-                            }
-                        }
                     }
                 }
             }
@@ -138,9 +149,48 @@ fun ConnectionInfoDialog(details: ConnectionDetails, onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun ConnectionInfoField(label: String, value: String) {
+private fun ConnectionInfoField(label: String, value: String, kind: AlgorithmKind? = null) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(value, style = MaterialTheme.typography.bodyMedium)
+        if (kind == null) {
+            Text(value, style = MaterialTheme.typography.bodyMedium)
+        } else {
+            FlowRow(
+                modifier = Modifier.semantics(mergeDescendants = true) {},
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(value, style = MaterialTheme.typography.bodyMedium)
+                DisableSelection { AlgorithmChip(kind) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AlgorithmChip(kind: AlgorithmKind) {
+    val label = when (kind) {
+        AlgorithmKind.PQ_HYBRID -> R.string.pubkey_badge_pq_hybrid
+        AlgorithmKind.POST_QUANTUM -> R.string.connection_info_pq
+        AlgorithmKind.CLASSICAL -> R.string.connection_info_classical
+    }
+    val pq = kind != AlgorithmKind.CLASSICAL
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        shape = MaterialTheme.shapes.small,
+        color = if (pq) colors.primaryContainer else colors.surfaceVariant,
+        contentColor = if (pq) colors.onPrimaryContainer else colors.onSurfaceVariant,
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(stringResource(label), style = MaterialTheme.typography.labelSmall)
+            if (pq) {
+                Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(14.dp))
+            }
+        }
     }
 }

@@ -263,6 +263,8 @@ abstract class AbsTransport {
     /** Negotiated SSH details, retained after disconnect or Mosh handoff. */
     open fun getSshConnectionInfo(): ConnectionInfo? = null
 
+    open fun getSshHostFingerprints(): String? = null
+
     open fun getSshPolicyDetails(): List<SshPolicyDetails> = emptyList()
 
     /**

@@ -776,9 +776,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">Integridad: del cliente al servidor.</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">Integridad: del servidor al cliente.</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">Integrado con el cifrado.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">Intercambio de claves postcuántico.</string>
-  <string name="connection_info_yes" tools:machine_translated="true">Sí.</string>
-  <string name="connection_info_no" tools:machine_translated="true">No.</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">Reenvío de puertos</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">Origen configurado.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">Puerto asignado.</string>
@@ -1208,4 +1205,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">No se pudo utilizar la ranura PIV. Compruebe que PIV está habilitado, que la ranura contiene una clave y que se confirmó cualquier interacción táctil necesaria.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Mostrar los controles de accesibilidad del terminal.</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Muestra los botones debajo del terminal para revisar la salida, realizar búsquedas y crear comandos.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">Huellas digitales de la clave del host del servidor</string>
+  <string name="connection_info_pq" tools:machine_translated="true">Postcuántico</string>
+  <string name="connection_info_classical" tools:machine_translated="true">Clásico</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">Acciones de macro</string>
 </resources>

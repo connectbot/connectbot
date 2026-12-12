@@ -63,6 +63,53 @@ class ConnectionInfoDialogTest {
         compose.onNodeWithText(text).assertIsDisplayed()
     }
 
+    private fun assertChip(algorithm: String, badge: String) {
+        scrollTo(algorithm)
+        compose.onNode(hasText(algorithm) and hasText(badge)).assertIsDisplayed()
+    }
+
+    @Test
+    fun mixedConnection_labelsEachAlgorithmIndependently() {
+        show(details)
+        assertChip(ssh.kexAlgorithm, "PQ Hybrid")
+        assertChip(ssh.serverHostKeyAlgorithm, "Classical")
+    }
+
+    @Test
+    fun hybridHostKey_doesNotDependOnKeyExchange() {
+        val negotiated = ssh.copy(kexAlgorithm = "curve25519-sha256", serverHostKeyAlgorithm = "ssh-mldsa44-ed25519")
+        show(details.copy(ssh = negotiated))
+        assertChip(negotiated.kexAlgorithm, "Classical")
+        assertChip(negotiated.serverHostKeyAlgorithm, "PQ Hybrid")
+    }
+
+    @Test
+    fun moshBootstrap_showsBothHybridChips() {
+        val negotiated = ssh.copy(kexAlgorithm = "sntrup761x25519-sha512@openssh.com", serverHostKeyAlgorithm = "ssh-mldsa87-p384")
+        show(details.copy(host = details.host.copy(protocol = "mosh"), ssh = negotiated))
+        assertChip(negotiated.kexAlgorithm, "PQ Hybrid")
+        assertChip(negotiated.serverHostKeyAlgorithm, "PQ Hybrid")
+    }
+
+    @Test
+    fun purePostQuantumAlgorithms_areNotLabeledHybrid() {
+        val negotiated = ssh.copy(kexAlgorithm = "mlkem768-sha256", serverHostKeyAlgorithm = "ssh-mldsa-65")
+        show(details.copy(ssh = negotiated))
+        assertChip(negotiated.kexAlgorithm, "Post-quantum")
+        assertChip(negotiated.serverHostKeyAlgorithm, "Post-quantum")
+    }
+
+    @Test
+    fun unknownAlgorithms_showNamesWithoutChips() {
+        val negotiated = ssh.copy(kexAlgorithm = "mlkem-future@example.com", serverHostKeyAlgorithm = "ssh-mldsa-unknown")
+        show(details.copy(ssh = negotiated))
+        scrollTo(negotiated.kexAlgorithm)
+        scrollTo(negotiated.serverHostKeyAlgorithm)
+        compose.onNodeWithText("PQ Hybrid").assertDoesNotExist()
+        compose.onNodeWithText("Post-quantum").assertDoesNotExist()
+        compose.onNodeWithText("Classical").assertDoesNotExist()
+    }
+
     @Test
     fun showsHostAndNegotiatedAlgorithmsWithIntegratedMac() {
         show(details)
@@ -71,14 +118,23 @@ class ConnectionInfoDialogTest {
         scrollTo("chacha20-poly1305@openssh.com")
         scrollTo("Integrated with encryption")
         scrollTo("hmac-sha2-256")
-        scrollTo("Post-quantum key exchange")
-        compose.onNodeWithText("Yes").assertIsDisplayed()
+        compose.onNodeWithText("Post-quantum key exchange").assertDoesNotExist()
+        compose.onNodeWithText("Yes").assertDoesNotExist()
+    }
+
+    @Test
+    fun retainedFingerprintsAreShownWithTheHostKey() {
+        val fingerprints = "SHA256:abcdefghijklmnopqrstuvwxyz0123456789abcdefg\nMD5:00:11:22:33:44:55:66:77:88:99:aa:bb:cc:dd:ee:ff"
+        show(details.copy(status = ConnectionStatus.DISCONNECTED, hostFingerprints = fingerprints))
+        scrollTo("Server host key fingerprints")
+        scrollTo(fingerprints)
     }
 
     @Test
     fun missingNegotiation_isExplained() {
         show(details.copy(ssh = null))
         scrollTo("SSH negotiation details are not available.")
+        compose.onNodeWithText("Server host key fingerprints").assertDoesNotExist()
     }
 
     @Test

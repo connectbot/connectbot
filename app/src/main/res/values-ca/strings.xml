@@ -776,9 +776,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">Integritat: del client al servidor.</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">Integritat: del servidor al client.</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">Integrat amb el xifratge.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">Intercanvi de claus postquàntic</string>
-  <string name="connection_info_yes" tools:machine_translated="true">Sí.</string>
-  <string name="connection_info_no" tools:machine_translated="true">No.</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">Reenviaments de ports</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">S\'ha configurat l\'origen.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">Port assignat</string>
@@ -1208,4 +1205,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">No s’ha pogut utilitzar la ranura PIV. Comproveu que PIV estigui activat, que la ranura contingui una clau i que s’hagi confirmat qualsevol interacció tàctil necessària.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Mostra els controls d’accessibilitat del terminal.</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Mostra els botons a sota del terminal per revisar la sortida, fer cerques i redactar ordres.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">Empremtes digitals de la clau de l\'amfitrió del servidor</string>
+  <string name="connection_info_pq" tools:machine_translated="true">Postquàntic</string>
+  <string name="connection_info_classical" tools:machine_translated="true">Clàssic</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">Accions de macro</string>
 </resources>
