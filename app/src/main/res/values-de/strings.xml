@@ -772,9 +772,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">Integrität: vom Client zum Server</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">Integrität: vom Server zum Client</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">In die Verschlüsselung integriert.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">Post-quanten-Schlüsselvereinbarung</string>
-  <string name="connection_info_yes" tools:machine_translated="true">Ja</string>
-  <string name="connection_info_no" tools:machine_translated="true">Nein</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">Portweiterleitungen</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">Konfigurierte Quelle</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">Zugewiesener Port</string>
@@ -1204,4 +1201,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">Der PIV-Slot konnte nicht verwendet werden. Prüfen Sie, ob PIV aktiviert ist, ob der Slot einen Schlüssel enthält und ob Sie den YubiKey bei Aufforderung berührt haben.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Bedienungshilfen für das Terminal anzeigen</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Zeigen Sie unterhalb des Terminalfensters Schaltflächen an, mit denen Sie die Ausgabe überprüfen, suchen und Befehle erstellen können.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">Fingerabdrücke des Host-Schlüssels des Servers</string>
+  <string name="connection_info_pq" tools:machine_translated="true">Post-Quanten</string>
+  <string name="connection_info_classical" tools:machine_translated="true">Klassisch</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">Makroaktionen</string>
 </resources>

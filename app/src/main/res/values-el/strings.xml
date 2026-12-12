@@ -772,9 +772,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">Ακεραιότητα: από τον πελάτη προς τον διακομιστή.</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">Ακεραιότητα: από τον διακομιστή προς τον πελάτη.</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">Ενσωματωμένο με κρυπτογράφηση.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">Ανταλλαγή κλειδιών με ανθεκτικότητα στην κβαντική υπολογιστική</string>
-  <string name="connection_info_yes" tools:machine_translated="true">Ναι</string>
-  <string name="connection_info_no" tools:machine_translated="true">Όχι</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">Ενεργοποίηση προώθησης θυρών</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">Διαμορφωμένη πηγή.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">Θύρα στην οποία έχει συνδεθεί η υπηρεσία.</string>
@@ -1204,4 +1201,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">Δεν ήταν δυνατή η χρήση της υποδοχής PIV. Βεβαιωθείτε ότι το PIV είναι ενεργό, ότι η υποδοχή περιέχει κλειδί και ότι αγγίξατε το YubiKey αν σας ζητήθηκε.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Εμφάνιση των στοιχείων ελέγχου προσβασιμότητας για το τερματικό.</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Εμφανίστε κουμπιά κάτω από το παράθυρο του τερματικού για να εξετάσετε την έξοδο, να πραγματοποιήσετε αναζήτηση και να δημιουργήσετε εντολές.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">Αποτυπώματα του κλειδιού του διακομιστή</string>
+  <string name="connection_info_pq" tools:machine_translated="true">Μετακβαντικός</string>
+  <string name="connection_info_classical" tools:machine_translated="true">Κλασικός</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">Ενέργειες μακροεντολής</string>
 </resources>

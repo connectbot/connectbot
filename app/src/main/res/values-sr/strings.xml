@@ -776,9 +776,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">Целост: од клијента до сервера.</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">Целост: од сервера do клијента.</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">Интегрисано са шифровањем.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">Размена кључева за постквантни период</string>
-  <string name="connection_info_yes" tools:machine_translated="true">Да.</string>
-  <string name="connection_info_no" tools:machine_translated="true">Не.</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">Прослеђивање портова</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">Конфигурисан извор.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">Додељени порт</string>
@@ -1208,4 +1205,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">Није могуће користити PIV слот. Проверите да ли је PIV омогућен, да ли слот садржи кључ и да ли је потврђен било који неопходни додир.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Прикажи контроле за приступачност терминала.</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Прикажите дугмиће испод терминала за преглед излаза, претрагу и унос наредби.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">Отисци кључа хоста сервера</string>
+  <string name="connection_info_pq" tools:machine_translated="true">Постквантни</string>
+  <string name="connection_info_classical" tools:machine_translated="true">Класичан</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">Макро акције</string>
 </resources>

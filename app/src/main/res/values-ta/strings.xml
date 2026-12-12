@@ -772,9 +772,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">ஒருமைப்பாடு: வாடிக்கையாளர் முதல் சேவையகம் வரை</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">ஒருமைப்பாடு: சேவையகம் முதல் வாடிக்கையாளர் வரை</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">குறியாக்கத்துடன் ஒருங்கிணைக்கப்பட்டது.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">குவாண்டம்-க்குட்பட்ட பாதுகாப்பற்ற முக்கிய பரிமாற்றம்</string>
-  <string name="connection_info_yes" tools:machine_translated="true">ஆம்</string>
-  <string name="connection_info_no" tools:machine_translated="true">இல்லை</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">போர்ட் ஃபார்வர்டிங் (போர்ட் திசைமாற்றம்)</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">மூலத்தை அமைத்தது.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">ஒதுக்கப்பட்ட துறை எண்</string>
@@ -1204,4 +1201,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">PIV ஸ்லாட்டைப் பயன்படுத்த முடியவில்லை. PIV இயக்கப்பட்டுள்ளதா, ஸ்லாட்டில் ஒரு விசை உள்ளதா, தேவைப்பட்டபோது YubiKey-ஐத் தொட்டு உறுதிப்படுத்தினீர்களா என்பதைச் சரிபார்க்கவும்.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">டெர்மினலுக்கான அணுகல்தன்மை கட்டுப்பாடுகளைக் காட்டு.</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">வெளியீட்டைப் பார்க்கவும், தேடவும், கட்டளைகளை உருவாக்கவும் டெர்மினலுக்குக் கீழே உள்ள பொத்தான்களைக் காட்டவும்.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">சேவையகத்தின் ஹோஸ்ட் கீ கைரேகைகள்</string>
+  <string name="connection_info_pq" tools:machine_translated="true">குவாண்டத்திற்குப் பிந்தைய</string>
+  <string name="connection_info_classical" tools:machine_translated="true">பாரம்பரிய</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">மேக்ரோ செயல்பாடுகள்</string>
 </resources>

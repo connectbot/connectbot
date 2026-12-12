@@ -772,9 +772,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">Integriteit: van die kliënt na die bediener.</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">Integriteit: van die bediener na die kliënt.</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">Geïntegreer met enkripsie.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">Ná-kwantum sleuteluitruil</string>
-  <string name="connection_info_yes" tools:machine_translated="true">Ja</string>
-  <string name="connection_info_no" tools:machine_translated="true">Nee</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">Poort-herleiding</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">Bron is gekonfigureer.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">Toegewese poort</string>
@@ -1204,4 +1201,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">Kon nie die PIV-gleuf gebruik nie. Gaan na of PIV geaktiveer is, of die gleuf ’n sleutel bevat, en of enige vereiste aanraking bevestig is.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Wys terminal se toeganklikheidskontroles</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Wys knoppies onder die terminaal om die uitvoer te hersien, te soek en opdragte te skep.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">Bedienersleutelvingerafdrukke</string>
+  <string name="connection_info_pq" tools:machine_translated="true">Na-kwantum</string>
+  <string name="connection_info_classical" tools:machine_translated="true">Klassiek</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">Makro-aksies</string>
 </resources>

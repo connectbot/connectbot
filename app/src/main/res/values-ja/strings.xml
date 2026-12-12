@@ -772,9 +772,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">完全性：クライアントからサーバーへ</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">完全性：サーバーからクライアントへ</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">暗号化と統合</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">量子コンピュータ耐性のある鍵交換</string>
-  <string name="connection_info_yes" tools:machine_translated="true">はい</string>
-  <string name="connection_info_no" tools:machine_translated="true">いいえ</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">ポート転送</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">送信元を設定しました。</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">割り当てられたポート</string>
@@ -1204,4 +1201,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">PIV スロットを使用できません。PIV が有効で、スロットに鍵が保存されていることを確認してください。タッチを求められた場合は YubiKey に触れてください。</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">ターミナルで使用できるアクセシビリティ機能を表示</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">ターミナルの下にボタンを表示し、出力内容を確認したり、検索したり、コマンドを作成したりできるようにします。</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">サーバーのホストキーフィンガープリント</string>
+  <string name="connection_info_pq" tools:machine_translated="true">耐量子</string>
+  <string name="connection_info_classical" tools:machine_translated="true">従来型</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">マクロ操作</string>
 </resources>

@@ -772,9 +772,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">Bütinlik: klientden serwera.</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">Bütinlik: serwerden kliende</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">Gurnama ulgamy bilen birleşdirilen.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">Kwantdan soňky açar çalşyşy</string>
-  <string name="connection_info_yes" tools:machine_translated="true">Hawa</string>
-  <string name="connection_info_no" tools:machine_translated="true">Ýok</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">Port ýöneldirmeleri</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">Çeşme gurnaldy.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">Bellenen port</string>
@@ -1204,4 +1201,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">PIV ulgamyny ulanmak başartmady. PIV ulgamynyň işläýändigini, ulgamda açar bardygyny we gerek bolan dokunylýan ýerleriň tassyklandygyny barlap geçiň.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Terminal üçin ulanylýan ýeňilleşdirilýän ulgamlar</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Terminalyň aşagynda çykarylan maglumatlara seredip geçmek, gözlemek we buýruklar düzmek üçin düwmeleri görkeziň.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">Serweriň host açarynyň barmak yzlary</string>
+  <string name="connection_info_pq" tools:machine_translated="true">Post-kwantum</string>
+  <string name="connection_info_classical" tools:machine_translated="true">Klassiki</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">Makro hereketleri</string>
 </resources>

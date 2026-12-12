@@ -772,9 +772,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">무결성: 클라이언트에서 서버로</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">무결성: 서버에서 클라이언트로</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">암호화와 통합됨</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">양자 내성 키 교환</string>
-  <string name="connection_info_yes" tools:machine_translated="true">네</string>
-  <string name="connection_info_no" tools:machine_translated="true">아니요</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">포트 포워딩</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">소스 구성 완료.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">할당된 포트</string>
@@ -1204,4 +1201,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">PIV 슬롯을 사용할 수 없습니다. PIV가 활성화되어 있고 슬롯에 키가 저장되어 있는지 확인하세요. 터치 요청이 있으면 YubiKey를 터치하세요.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">터미널 접근성 컨트롤 표시</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">터미널 아래에 버튼을 표시하여 출력 내용을 확인하고, 검색하고, 명령을 작성할 수 있도록 합니다.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">서버 호스트 키 지문</string>
+  <string name="connection_info_pq" tools:machine_translated="true">양자 내성</string>
+  <string name="connection_info_classical" tools:machine_translated="true">기존 방식</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">매크로 작업</string>
 </resources>

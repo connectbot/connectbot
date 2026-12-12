@@ -772,9 +772,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">完整性：從用戶端到伺服器</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">完整性：從伺服器到用戶端</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">已整合加密功能。</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">後量子密鑰交換</string>
-  <string name="connection_info_yes" tools:machine_translated="true">是。</string>
-  <string name="connection_info_no" tools:machine_translated="true">沒有</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">轉發埠口</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">已設定來源。</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">已繫結的埠口</string>
@@ -1204,4 +1201,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">無法使用 PIV 插槽。請確認 PIV 已啟用、插槽內存有金鑰，並已依提示觸碰 YubiKey。</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">顯示終端機輔助功能控制項</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">在終端下方顯示按鈕，以便檢閱輸出、搜尋和撰寫指令。</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">伺服器主機金鑰指紋</string>
+  <string name="connection_info_pq" tools:machine_translated="true">後量子</string>
+  <string name="connection_info_classical" tools:machine_translated="true">傳統</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">巨集動作</string>
 </resources>

@@ -28,7 +28,9 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.connectbot.R
+import org.connectbot.data.HostRepository
 import org.connectbot.data.entity.Host
+import org.connectbot.data.entity.KnownHost
 import org.connectbot.service.DisconnectReason
 import org.connectbot.service.PromptManager
 import org.connectbot.service.PromptResponse
@@ -37,7 +39,9 @@ import org.connectbot.service.TerminalManager
 import org.connectbot.sshlib.AuthHandler
 import org.connectbot.sshlib.AuthResult
 import org.connectbot.sshlib.ConnectionInfo
+import org.connectbot.sshlib.KeyFingerprint
 import org.connectbot.sshlib.KeyboardInteractiveCallback
+import org.connectbot.sshlib.PublicKey
 import org.connectbot.sshlib.SessionExit
 import org.connectbot.sshlib.SshClient
 import org.connectbot.sshlib.SshSession
@@ -99,6 +103,22 @@ class SSHMigrationTest {
         override suspend fun finishConnection() {
             starts++
         }
+    }
+
+    @Test
+    fun verifierRecordsOnlyTheAcceptedKeyEvenWhenOtherKeysAreKnown() = runTest {
+        val manager = mock(TerminalManager::class.java)
+        val repository = mock(HostRepository::class.java)
+        `when`(manager.hostRepository).thenReturn(repository)
+        val ssh = TestSSH().apply { setManager(manager) }
+        val host = Host(id = UUID(0, 2), hostname = "jump")
+        val key = PublicKey("ssh-ed25519", byteArrayOf(1, 2, 3))
+        val known = KnownHost(hostId = host.id, hostname = host.hostname, port = 22, hostKeyAlgo = key.type, hostKey = key.encoded)
+        `when`(repository.getKnownHostsForHostBlocking(host.id)).thenReturn(listOf(known.copy(hostKey = byteArrayOf(4)), known))
+        val verifier = ssh.ConnectBotHostKeyVerifier(host)
+        assertTrue(verifier.verify(key))
+        assertEquals("${KeyFingerprint.sha256(key.encoded)}\nMD5:${KeyFingerprint.md5(key.encoded)}", verifier.fingerprints)
+        assertEquals(null, ssh.getSshHostFingerprints())
     }
 
     @Test

@@ -780,9 +780,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">Integralność: od klienta do serwera.</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">Integralność: od serwera do klienta.</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">Zintegrowane z funkcją szyfrowania.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">Wymiana kluczy zgodna z algorytmami odpornymi na ataki kwantowe.</string>
-  <string name="connection_info_yes" tools:machine_translated="true">Tak.</string>
-  <string name="connection_info_no" tools:machine_translated="true">Nie.</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">Przekierowania portów</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">Skonfigurowano źródło.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">Przypisany port.</string>
@@ -1212,4 +1209,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">Nie można było użyć gniazda PIV. Sprawdź, czy funkcja PIV jest włączona, czy w gnieździe znajduje się klucz oraz czy potwierdzono wymagane dotknięcie.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Wyświetl elementy sterujące dostępnością terminala.</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Wyświetl przyciski pod oknem terminala, aby przeglądać wyniki, wyszukiwać i tworzyć polecenia.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">Odciski klucza serwera</string>
+  <string name="connection_info_pq" tools:machine_translated="true">Postkwantowy</string>
+  <string name="connection_info_classical" tools:machine_translated="true">Klasyczny</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">Akcje makr</string>
 </resources>

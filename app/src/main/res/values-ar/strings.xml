@@ -788,9 +788,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">النزاهة: من العميل إلى الخادم.</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">النزاهة: من الخادم إلى العميل.</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">مدمج مع التشفير.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">تبادل المفاتيح المقاوم للحوسبة الكمومية</string>
-  <string name="connection_info_yes" tools:machine_translated="true">نعم</string>
-  <string name="connection_info_no" tools:machine_translated="true">لا</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">إعادة توجيه المنافذ</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">تم تكوين المصدر.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">المنفذ المخصص</string>
@@ -1220,4 +1217,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">لم يتمكن النظام من استخدام فتحة PIV. يرجى التأكد من تفعيل PIV، وأن الفتحة تحتوي على مفتاح، وأن أي عملية لمس مطلوبة قد تم تأكيدها.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">عرض عناصر التحكم في إمكانية الوصول إلى نافذة الأوامر</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">اعرض الأزرار أسفل نافذة الطرفية لمراجعة المخرجات، والبحث، وإنشاء الأوامر.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">بصمات مفتاح المضيف الخاص بالخادم</string>
+  <string name="connection_info_pq" tools:machine_translated="true">ما بعد الكم</string>
+  <string name="connection_info_classical" tools:machine_translated="true">تقليدي</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">إجراءات الماكرو</string>
 </resources>

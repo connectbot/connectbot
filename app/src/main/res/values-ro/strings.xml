@@ -776,9 +776,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">Integritate: de la client la server.</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">Integritate: de la server la client.</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">Integrat cu funcția de criptare.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">Schimb de chei post-cuantic</string>
-  <string name="connection_info_yes" tools:machine_translated="true">Da.</string>
-  <string name="connection_info_no" tools:machine_translated="true">Nu.</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">Redirecționări de porturi</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">Sursă configurată.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">Portul alocat</string>
@@ -1208,4 +1205,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">Nu s-a putut utiliza slotul PIV. Verificați dacă PIV este activat, dacă slotul conține o cheie și dacă orice acțiune necesară a fost confirmată.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Afișează comenzile pentru accesibilitate ale terminalului.</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Afișează butoanele sub fereastra terminalului pentru a vizualiza rezultatele, a efectua căutări și a crea comenzi.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">Amprentele cheii de gazdă a serverului</string>
+  <string name="connection_info_pq" tools:machine_translated="true">Post-cuantic</string>
+  <string name="connection_info_classical" tools:machine_translated="true">Clasic</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">Acțiuni macro</string>
 </resources>

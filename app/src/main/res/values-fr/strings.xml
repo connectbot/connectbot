@@ -776,9 +776,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">Intégrité : du client au serveur</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">Intégrité : du serveur vers le client</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">Intégré au chiffrement.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">Échange de clés post-quantique</string>
-  <string name="connection_info_yes" tools:machine_translated="true">Oui</string>
-  <string name="connection_info_no" tools:machine_translated="true">Non</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">Redirection de ports</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">Source configurée.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">Port attribué</string>
@@ -1208,4 +1205,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">Impossible d’utiliser cet emplacement PIV. Vérifiez que la fonction PIV est activée, que l’emplacement contient une clé et que vous avez bien touché la clé si nécessaire.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Afficher les commandes d’accessibilité du terminal</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Affiche des boutons sous le terminal pour consulter sa sortie, rechercher du texte et rédiger des commandes.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">Empreintes de la clé d’hôte du serveur</string>
+  <string name="connection_info_pq" tools:machine_translated="true">Post-quantique</string>
+  <string name="connection_info_classical" tools:machine_translated="true">Classique</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">Actions de macro</string>
 </resources>

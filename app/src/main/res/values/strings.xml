@@ -1865,6 +1865,12 @@
 	<string name="connection_info_key_exchange">Key exchange</string>
 	<!-- Connection information field showing the SSH server host key algorithm. -->
 	<string name="connection_info_host_key">Server host key</string>
+	<!-- SSH server key fingerprints shown together in SHA-256 and MD5 formats in Connection info. -->
+	<string name="connection_info_host_fingerprints">Server host key fingerprints</string>
+	<!-- Badge for a post-quantum algorithm used without a classical component. -->
+	<string name="connection_info_pq">Post-quantum</string>
+	<!-- Neutral badge for a traditional SSH algorithm without a post-quantum component. -->
+	<string name="connection_info_classical">Classical</string>
 	<!-- Connection information field showing the outbound SSH cipher. -->
 	<string name="connection_info_cipher_outbound">Encryption: client to server</string>
 	<!-- Connection information field showing the inbound SSH cipher. -->
@@ -1875,12 +1881,6 @@
 	<string name="connection_info_mac_inbound">Integrity: server to client</string>
 	<!-- Displayed when an SSH authenticated encryption cipher needs no separate message authentication algorithm. -->
 	<string name="connection_info_integrated_mac">Integrated with encryption</string>
-	<!-- Connection information field indicating whether the negotiated SSH key exchange is post-quantum secure. -->
-	<string name="connection_info_post_quantum">Post-quantum key exchange</string>
-	<!-- Positive value for the post-quantum key exchange field in connection information. -->
-	<string name="connection_info_yes">Yes</string>
-	<!-- Negative value for the post-quantum key exchange field in connection information. -->
-	<string name="connection_info_no">No</string>
 	<!-- Section heading for forwarding details in the connection information panel. -->
 	<string name="connection_info_port_forwards">Port forwards</string>
 	<!-- Saved bind address and port for a port forward. -->

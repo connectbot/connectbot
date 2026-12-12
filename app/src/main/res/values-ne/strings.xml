@@ -772,9 +772,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">अखण्डता: क्लाइन्टदेखि सर्भरसम्म</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">अखण्डता: सर्भरदेखि क्लाइन्टसम्म</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">एन्क्रिप्शनसँग एकीकृत।</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">पोस्ट-क्वांटम कुञ्जी आदानप्रदान</string>
-  <string name="connection_info_yes" tools:machine_translated="true">हो।</string>
-  <string name="connection_info_no" tools:machine_translated="true">होइन।</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">पोर्ट अग्रेषण</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">स्रोत सेट गरियो।</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">निर्दिष्ट गरिएको पोर्ट</string>
@@ -1204,4 +1201,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">पीआईभी स्लट प्रयोग गर्न सकिएन। कृपया जाँच गर्नुहोस् कि पीआईभी सक्रिय छ, स्लटमा कुञ्जी छ, र आवश्यक पर्ने टच पुष्टि गरिएको छ।</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">टर्मिनल पहुँच नियन्त्रणहरू देखाउनुहोस्।</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">आउटपुट समीक्षा गर्न, खोजी गर्न, र आदेशहरू तयार गर्न टर्मिनल मुनि बटनहरू देखाउनुहोस्।</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">सर्भर होस्ट कुञ्जीका फिंगरप्रिन्टहरू</string>
+  <string name="connection_info_pq" tools:machine_translated="true">पोस्ट-क्वांटम</string>
+  <string name="connection_info_classical" tools:machine_translated="true">परम्परागत</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">म्याक्रो कार्यहरू</string>
 </resources>

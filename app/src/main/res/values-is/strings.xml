@@ -772,9 +772,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">Heilleika: frá viðtakanda til þjónustu.</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">Heilleika: frá netþjóni til notanda</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">Samþætt við dulkóðun.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">Skráaskipti sem er öruggt gegn árásum kvikreikniritanna.</string>
-  <string name="connection_info_yes" tools:machine_translated="true">Já</string>
-  <string name="connection_info_no" tools:machine_translated="true">Nei</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">Umstafanir á tengiliðum</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">Stillt uppsendingarheimild.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">Port sem er úthlutað við umrætt tengi.</string>
@@ -1204,4 +1201,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">Ekki tókst að nota PIV-lykilhólfið. Gakktu úr skugga um að PIV sé virkt, að lykill sé í hólfinu og að þú hafir snert YubiKey-tækið ef beðið var um það.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Sýna stýrielementin fyrir aðgengi í tengiglugganum.</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Sýndu hnappa neðan við skjáinn til að skoða útprentaðan texta, leita og setja saman skipanir.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">Fingraför hýsillykils þjónsins</string>
+  <string name="connection_info_pq" tools:machine_translated="true">Skammtaþolið</string>
+  <string name="connection_info_classical" tools:machine_translated="true">Hefðbundið</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">Aðgerðir fyrir fjölva</string>
 </resources>

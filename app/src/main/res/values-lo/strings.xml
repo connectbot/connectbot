@@ -772,9 +772,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">ຄວາມຖືກຕ້ອງ: ຈາກຜູ້ໃຊ້ໄປຫາເຄື່ອງແມ່ຂ່າຍ</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">ຄວາມຖືກຕ້ອງ: ຈາກເຄື່ອງແມ່ຂ່າຍໄປຫາຜູ້ໃຊ້</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">ເຊື່ອມໂຍງກັບການເຂົ້າລະຫັດ</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">ການແລກປ່ຽນລະຫັດລັບແບບຫຼັງຍຸກຄວນຕຳ</string>
-  <string name="connection_info_yes" tools:machine_translated="true">ແມ່ນແລ້ວ</string>
-  <string name="connection_info_no" tools:machine_translated="true">ບໍ່ມີ</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">ການສົ່ງຕໍ່ພອດ</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">ໄດ້ກຳນົດແຫຼ່ງຂໍ້ມູນ</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">ພອດທີ່ຖືກກຳນົດ</string>
@@ -1204,4 +1201,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">ບໍ່ສາມາດໃຊ້ຊ່ອງ PIV ໄດ້. ກະລຸນາຕວດສອບວ່າ PIV ຖືກເປີດໃຊ້ແລ້ວ, ຊ່ອງມີກະແຈ, ແລະການສຳພັດທີ່ຈຳເປັນທຸກຢ່າງໄດ້ຖືກຢືນຢັນແລ້ວ.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">ສະແດງຕົວຄວບຄຸມການເຂົ້າເຖິງຂອງປ່ອງຢ້ອນ</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">ສະແດງປຸ່ມຢູ່ດ້ານລຸ່ມຂອງໜ້າຈໍເພື່ອເບິ່ງຜົນລັບ, ຄົ້ນຫາ, ແລະສ້າງຄຳສັ່ງ.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">ລາຍນິ້ວມືຂອງຄີໂຮສຕ໌ຂອງເຊີເວີ</string>
+  <string name="connection_info_pq" tools:machine_translated="true">ຫຼັງຄວອນຕຳ</string>
+  <string name="connection_info_classical" tools:machine_translated="true">ແບບດັ້ງເດີມ</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">ການກະທຳຂອງແມກໂຣ</string>
 </resources>

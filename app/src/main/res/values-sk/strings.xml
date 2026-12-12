@@ -780,9 +780,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">Integrita: od klienta k serveru</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">Integrita: od servera k klientovi</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">Integrované so šifrovaním.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">Výmena kľúčov s postkvantovou bezpečnosťou</string>
-  <string name="connection_info_yes" tools:machine_translated="true">Áno.</string>
-  <string name="connection_info_no" tools:machine_translated="true">Nie.</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">Presmerovanie portov</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">Konfigurovaný zdroj.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">Priradený port</string>
@@ -1212,4 +1209,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">Slot PIV sa nepodarilo použiť. Skontrolujte, či je PIV povolené a či je v slote uložený kľúč. Ak sa zobrazila výzva na dotyk, dotknite sa kľúča YubiKey.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Zobraziť ovládacie prvky pre prístupnosť terminálu.</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Zobrazte tlačidlá pod terminálom, aby ste mohli prezerať výstup, vyhľadávať a vytvárať príkazy.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">Otlačky hostiteľského kľúča servera</string>
+  <string name="connection_info_pq" tools:machine_translated="true">Postkvantový</string>
+  <string name="connection_info_classical" tools:machine_translated="true">Klasický</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">Makroakcie</string>
 </resources>

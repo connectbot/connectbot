@@ -772,9 +772,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">Osotasuna: bezeroetik zerbitzaria</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">Osotasuna: zerbitzarietik bezeroari.</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">Enkriptazioarekin integratuta.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">Post-kuantiko gako-trukea</string>
-  <string name="connection_info_yes" tools:machine_translated="true">Bai</string>
-  <string name="connection_info_no" tools:machine_translated="true">Ez</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">Portuen birzuzenketa</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">Konfiguratutako iturburu.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">Esleitutako portua</string>
@@ -1204,4 +1201,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">Ezin izan da PIV-ren slot-a erabili. Egiaztatu PIV gaituta dagoela, slotak gako bat duela eta beharrezko ukitze guztiak egiaztatu direla.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Erakutsi terminalaren irisgarritasun-kontrolak.</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Erakutsi botoiak terminalaren azpian, emaitzak berrikusteko, bilatzeko eta komandoak sortzeko.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">Zerbitzariaren ostalaren gakoaren hatz-markak</string>
+  <string name="connection_info_pq" tools:machine_translated="true">Post-kuantiko</string>
+  <string name="connection_info_classical" tools:machine_translated="true">Klasikoa</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">Makro-ekintzak</string>
 </resources>

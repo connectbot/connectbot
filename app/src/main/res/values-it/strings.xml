@@ -776,9 +776,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">Integrità: dal client al server.</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">Integrità: dal server al client.</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">Integrato con la crittografia.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">Scambio di chiavi post-quantistico</string>
-  <string name="connection_info_yes" tools:machine_translated="true">Sì</string>
-  <string name="connection_info_no" tools:machine_translated="true">No</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">Inoltro porte</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">Origine configurata.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">Porta assegnata</string>
@@ -1208,4 +1205,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">Impossibile utilizzare lo slot PIV. Verificare che la funzione PIV sia abilitata, che lo slot contenga una chiave e che sia stata confermata l’eventuale interazione tramite tocco richiesta.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Mostra i comandi di accessibilità del terminale.</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Mostra i pulsanti sotto la finestra del terminale per visualizzare l’output, effettuare ricerche e creare comandi.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">Impronte digitali della chiave host del server</string>
+  <string name="connection_info_pq" tools:machine_translated="true">Post-quantistico</string>
+  <string name="connection_info_classical" tools:machine_translated="true">Classico</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">Azioni macro</string>
 </resources>

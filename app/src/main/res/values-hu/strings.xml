@@ -772,9 +772,6 @@
   <string name="connection_info_mac_outbound" tools:machine_translated="true">Integritás: a kliens és a szerver közötti kommunikáció.</string>
   <string name="connection_info_mac_inbound" tools:machine_translated="true">Integritás: a szerverről az ügyfél felé.</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">Integrálva a titkosítással.</string>
-  <string name="connection_info_post_quantum" tools:machine_translated="true">A tárgyalás során alkalmazott SSH-kulcs-csereposzt-kvantum biztonságot nyújt.</string>
-  <string name="connection_info_yes" tools:machine_translated="true">Igen.</string>
-  <string name="connection_info_no" tools:machine_translated="true">Nincs.</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">Porttovábbítás</string>
   <string name="connection_info_configured_source" tools:machine_translated="true">A forrás beállítása megtörtént.</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">A hozzárendelt port.</string>
@@ -1204,4 +1201,8 @@
   <string name="pubkey_piv_failed" tools:machine_translated="true">Nem sikerült használni a PIV-kulcshelyet. Ellenőrizze, hogy a PIV engedélyezve van-e, van-e kulcs a kulcshelyen, és megérintette-e a YubiKey-t, ha a rendszer kérte.</string>
   <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">A terminálhoz tartozó akadálymentesítési vezérlők megjelenítése.</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">A terminál alatt jelenítse meg a gombokat, hogy áttekinthesse a kimenetet, kereshessen, és új parancsokat állíthat össze.</string>
+  <string name="connection_info_host_fingerprints" tools:machine_translated="true">A szerver hosztkulcsának ujjlenyomatai</string>
+  <string name="connection_info_pq" tools:machine_translated="true">Posztkvantumos</string>
+  <string name="connection_info_classical" tools:machine_translated="true">Klasszikus</string>
+  <string name="keyboard_macro_actions" tools:machine_translated="true">Makró-műveletek</string>
 </resources>
