@@ -110,7 +110,11 @@ class CryptoPolicyNavigationTest {
         rule.onNodeWithText(picker).performScrollTo().performClick()
         rule.onNodeWithText(text(R.string.crypto_policy_default_subtitle), substring = false).performClick()
         rule.onNodeWithText(text(R.string.crypto_policy_default_summary), substring = false).assertIsDisplayed()
-        rule.onNodeWithText(picker).performClick()
+        rule.waitUntil(10_000) {
+            rule.onAllNodesWithText(text(R.string.crypto_policy_default_subtitle), substring = false).fetchSemanticsNodes().isEmpty()
+        }
+        rule.onNodeWithText(picker).performScrollTo().performClick()
+        awaitText(text(R.string.crypto_policy_use_global))
         rule.onNodeWithText(text(R.string.crypto_policy_use_global), substring = false).performClick()
         rule.onNodeWithText(text(R.string.crypto_policy_inherited_summary, text(R.string.crypto_policy_future))).assertIsDisplayed()
         rule.onNodeWithContentDescription(text(R.string.hostpref_save_host)).performClick()
