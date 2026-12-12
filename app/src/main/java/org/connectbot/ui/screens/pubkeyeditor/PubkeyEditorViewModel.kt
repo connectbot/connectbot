@@ -102,7 +102,7 @@ class PubkeyEditorViewModel @Inject constructor(
                     _uiState.update {
                         it.copy(
                             nickname = pubkey.nickname,
-                            keyType = if (pubkey.isPiv) YubiKeyPiv.algorithmLabel(pubkey.type, pubkey.publicKey).orEmpty() else pubkey.type,
+                            keyType = if (pubkey.isPiv) YubiKeyPiv.algorithmLabel(pubkey.type, pubkey.publicKey).orEmpty() else pubkey.typeDescription,
                             isEncrypted = pubkey.encrypted,
                             isPiv = pubkey.isPiv,
                             pivSlot = pubkey.pivSlot,
