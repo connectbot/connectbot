@@ -25,15 +25,18 @@ import org.connectbot.data.entity.PortForward
 import org.connectbot.data.entity.Profile
 import org.connectbot.di.CoroutineDispatchers
 import org.connectbot.sshlib.PortForwarder
+import org.connectbot.terminal.TerminalDimensions
 import org.connectbot.transport.SSH
 import org.connectbot.util.HostConstants
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mockito.RETURNS_DEEP_STUBS
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.mockConstruction
+import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -48,16 +51,43 @@ class TerminalBridgePortForwardTest {
 
     @Test
     fun cleanupBeforeCloseStartsReleasesListeningPort() {
-        checkPortReleased(startCloseBeforeCleanup = false)
+        checkPortReleased { bridge, _ ->
+            bridge.dispatchDisconnect(DisconnectReason.USER_REQUESTED)
+        }
     }
 
     @Test
     fun cleanupWhileForwarderIsStoppingReleasesListeningPort() {
-        checkPortReleased(startCloseBeforeCleanup = true)
+        checkPortReleased { bridge, forward ->
+            bridge.dispatchDisconnect(DisconnectReason.USER_REQUESTED)
+            io.scheduler.runCurrent()
+            assertFalse(forward.isEnabled())
+        }
     }
 
-    // Issue #2771. Run the disconnect listener and transport shutdown in either order.
-    private fun checkPortReleased(startCloseBeforeCleanup: Boolean) {
+    @Test
+    fun reconnectThenImmediateDisconnectReleasesPreviousListener() {
+        checkPortReleased { bridge, _ ->
+            val previous = bridge.transport
+            bridge.startConnection()
+            assertNotSame(previous, bridge.transport)
+            // Cancel the queued connection before it opens a network connection.
+            bridge.dispatchDisconnect(DisconnectReason.USER_REQUESTED)
+        }
+    }
+
+    @Test
+    fun disconnectBeforeTransportCreationStillNotifiesManager() {
+        val bridge = createBridge()
+        bridge.dispatchDisconnect(DisconnectReason.USER_REQUESTED)
+        main.scheduler.runCurrent()
+        io.scheduler.advanceUntilIdle()
+
+        assertTrue(bridge.isDisconnected)
+        verify(bridge.manager).onDisconnected(bridge)
+    }
+
+    private fun createBridge(): TerminalBridge {
         val manager = mock(TerminalManager::class.java, RETURNS_DEEP_STUBS)
         val profile = Profile(name = "test")
         `when`(manager.profileRepository.getByIdOrDefaultBlocking(null)).thenReturn(profile)
@@ -69,14 +99,21 @@ class TerminalBridgePortForwardTest {
             TerminalBridge(manager, host, CoroutineDispatchers(io, io, main))
         }
         bridge.setOnDisconnectedListener(manager)
-        val ssh = SSH()
-        bridge.transport = ssh
+        return bridge
+    }
+
+    // Issue #2771. Keep connection work queued while the test controls shutdown order.
+    private fun checkPortReleased(disconnect: (TerminalBridge, PortForward) -> Unit) {
+        val bridge = createBridge()
+        `when`(bridge.terminalEmulator.dimensions).thenReturn(TerminalDimensions(24, 80))
+        bridge.startConnection()
+        val ssh = bridge.transport as SSH
 
         val loopback = InetAddress.getLoopbackAddress()
         ServerSocket(0, 1, loopback).use { listener ->
             val port = listener.localPort
             val forward = PortForward(
-                hostId = host.id,
+                hostId = bridge.host.id,
                 nickname = "local",
                 type = HostConstants.PORTFORWARD_LOCAL,
                 sourcePort = port,
@@ -87,11 +124,7 @@ class TerminalBridgePortForwardTest {
             forward.setEnabled(true)
             ssh.addPortForward(forward)
 
-            bridge.dispatchDisconnect(DisconnectReason.USER_REQUESTED)
-            if (startCloseBeforeCleanup) {
-                io.scheduler.runCurrent()
-                assertFalse(forward.isEnabled())
-            }
+            disconnect(bridge, forward)
             assertFalse(listener.isClosed)
             main.scheduler.runCurrent()
             io.scheduler.advanceUntilIdle()
