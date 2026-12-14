@@ -30,7 +30,10 @@ import org.connectbot.data.PubkeyRepository
 import org.connectbot.data.entity.Pubkey
 import org.connectbot.di.CoroutineDispatchers
 import org.connectbot.sshlib.SshKeys
+import org.connectbot.util.SshKeyType
+import org.conscrypt.Conscrypt
 import org.junit.After
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -48,6 +51,7 @@ import org.mockito.kotlin.whenever
 import org.robolectric.RobolectricTestRunner
 import timber.log.Timber
 import java.security.KeyPairGenerator
+import java.security.Security
 
 /**
  * Tests for PubkeyListViewModel, focusing on the encrypted key import functionality.
@@ -460,6 +464,28 @@ class PubkeyListViewModelTest {
         verify(repository).save(captor.capture())
         assertEquals("Saved key should use confirmed nickname", "confirmed-name", captor.firstValue.nickname)
         assertNull("pendingNicknameConfirmation should be cleared", viewModel.uiState.value.pendingNicknameConfirmation)
+    }
+
+    @Test
+    fun importP384CompositePreservesBothKeyComponents() = runTest {
+        val provider = Conscrypt.newProviderBuilder().setName("ConnectBotTestConscrypt").build()
+        Security.insertProviderAt(provider, 1)
+        try {
+            val pair = KeyPairGenerator.getInstance("MLDSA87-ECDSA-P384-SHA512", provider).generateKeyPair()
+            viewModel = createViewModel()
+            viewModel.importKeyFromText(SshKeys.encodeOpenSshPrivateKey(pair), "hybrid")
+            advanceUntilIdle()
+            viewModel.confirmImportNickname("hybrid")
+            advanceUntilIdle()
+            val captor = argumentCaptor<Pubkey>()
+            verify(repository).save(captor.capture())
+            val saved = captor.firstValue
+            assertEquals(SshKeyType.MLDSA87_P384.storedName, saved.type)
+            assertArrayEquals(pair.public.encoded, saved.publicKey)
+            assertArrayEquals(pair.private.encoded, saved.privateKey)
+        } finally {
+            Security.removeProvider(provider.name)
+        }
     }
 
     /**

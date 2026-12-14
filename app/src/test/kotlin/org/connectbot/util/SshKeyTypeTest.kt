@@ -92,6 +92,19 @@ class SshKeyTypeTest {
     }
 
     @Test
+    fun p384CompositeMapsStoredNamesProviderNamesAndWireType() {
+        val hybrid = SshKeyType.MLDSA87_P384
+        val oid = "1.3.6.1.5.5.7.6.49"
+        for (name in listOf("ML-DSA-87/P-384", "MLDSA87-ECDSA-P384-SHA512", "MLDSA87-P384", "ssh-mldsa87-p384", oid)) {
+            assertThat(SshKeyType.fromStoredType(name)).isEqualTo(hybrid)
+        }
+        assertThat(SshKeyType.fromJavaAlgorithm("MLDSA87-ECDSA-P384-SHA512")).isEqualTo(hybrid)
+        assertThat(SshKeyType.fromJavaAlgorithm(oid)).isEqualTo(hybrid)
+        assertThat(SshKeyType.fromOpenSshType("ssh-mldsa87-p384")).isEqualTo(hybrid)
+        assertThat(SshKeyType.fromOpenSshType("SSH-MLDSA87-P384")).isNull()
+    }
+
+    @Test
     fun unknownType_returnsNull() {
         assertThat(SshKeyType.fromStoredType("sk-ecdsa-sha2-nistp256@openssh.com")).isNull()
     }

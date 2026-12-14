@@ -58,11 +58,26 @@ enum class KeyType(
     EC(SshKeyType.EC, 256, 521, 384),
     ED25519(SshKeyType.ED25519, 255, 255, 255),
     MLDSA44_ED25519(SshKeyType.MLDSA44_ED25519, 0, 0, 0),
+    MLDSA87_P384(SshKeyType.MLDSA87_P384, 0, 0, 0),
     ;
+
+    val isHybrid: Boolean
+        get() = this == MLDSA44_ED25519 || this == MLDSA87_P384
 
     internal val jcaAlgorithm: String
         get() = checkNotNull(sshKeyType.keyFactoryAlgorithm)
 }
+
+internal fun findHybridProviders(providers: Array<Provider>): Map<KeyType, Provider> = KeyType.entries
+    .filter { it.isHybrid }
+    .mapNotNull { type ->
+        val provider = providers.firstOrNull { candidate ->
+            candidate.getService("KeyPairGenerator", type.jcaAlgorithm) != null &&
+                candidate.getService("KeyFactory", type.jcaAlgorithm) != null &&
+                candidate.getService("Signature", type.jcaAlgorithm) != null
+        }
+        provider?.let { type to it }
+    }.toMap()
 
 data class GeneratePubkeyUiState(
     val nickname: String = "",
@@ -79,7 +94,7 @@ data class GeneratePubkeyUiState(
     val isGenerating: Boolean = false,
     val ecdsaAvailable: Boolean = true,
     val checkingKeySupport: Boolean = false,
-    val hybridAvailable: Boolean = false,
+    val availableHybrids: Set<KeyType> = emptySet(),
     val generationFailed: Boolean = false,
     val nicknameExists: Boolean = false,
     // Biometric authentication options
@@ -121,27 +136,24 @@ class GeneratePubkeyViewModel @Inject constructor(
     val uiState: StateFlow<GeneratePubkeyUiState> = _uiState.asStateFlow()
 
     private var pendingEntropy: ByteArray? = null
-    private var hybridProvider: Provider? = null
+    private var hybridProviders: Map<KeyType, Provider> = emptyMap()
 
     init {
         viewModelScope.launch {
             CryptoProviderState.ensureLoaded(context, dispatchers)
-            val algorithm = KeyType.MLDSA44_ED25519.jcaAlgorithm
-            hybridProvider = Security.getProviders().firstOrNull { provider ->
-                provider.getService("KeyPairGenerator", algorithm) != null &&
-                    provider.getService("KeyFactory", algorithm) != null &&
-                    provider.getService("Signature", algorithm) != null
+            hybridProviders = withContext(dispatchers.default) {
+                findHybridProviders(Security.getProviders())
             }
             val ecdsaAvailable = Security.getProviders("KeyPairGenerator.${KeyType.EC.jcaAlgorithm}") != null
             val defaultKeyType = when {
-                hybridProvider != null -> KeyType.MLDSA44_ED25519
+                KeyType.MLDSA44_ED25519 in hybridProviders -> KeyType.MLDSA44_ED25519
                 ecdsaAvailable -> KeyType.EC
                 else -> KeyType.RSA
             }
             _uiState.update {
                 it.withKeyType(defaultKeyType).copy(
                     checkingKeySupport = false,
-                    hybridAvailable = hybridProvider != null,
+                    availableHybrids = hybridProviders.keys,
                     ecdsaAvailable = ecdsaAvailable,
                 )
             }
@@ -175,7 +187,7 @@ class GeneratePubkeyViewModel @Inject constructor(
         _uiState.update { state ->
             when {
                 state.checkingKeySupport -> state
-                keyType == KeyType.MLDSA44_ED25519 && !state.hybridAvailable -> state
+                keyType.isHybrid && keyType !in state.availableHybrids -> state
                 keyType == KeyType.EC && !state.ecdsaAvailable -> state
                 else -> state.withKeyType(keyType)
             }
@@ -216,7 +228,7 @@ class GeneratePubkeyViewModel @Inject constructor(
 
         val finalBits = when (currentState.keyType) {
             KeyType.EC -> getClosestEcdsaSize(clampedBits)
-            KeyType.ED25519, KeyType.MLDSA44_ED25519 -> clampedBits
+            KeyType.ED25519, KeyType.MLDSA44_ED25519, KeyType.MLDSA87_P384 -> clampedBits
             else -> clampedBits - (clampedBits % 8) // Keep divisible by 8
         }
 
@@ -339,8 +351,8 @@ class GeneratePubkeyViewModel @Inject constructor(
 
         Timber.d("Starting generation of $keyType of strength $bits")
 
-        val keyPairGen = if (keyType == KeyType.MLDSA44_ED25519) {
-            KeyPairGenerator.getInstance(keyType.jcaAlgorithm, checkNotNull(hybridProvider)).apply {
+        val keyPairGen = if (keyType.isHybrid) {
+            KeyPairGenerator.getInstance(keyType.jcaAlgorithm, hybridProviders.getValue(keyType)).apply {
                 initialize(null as AlgorithmParameterSpec?, random)
             }
         } else {

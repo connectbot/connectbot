@@ -18,6 +18,7 @@
 package org.connectbot.transport
 
 import org.connectbot.sshlib.AgentSignatureFlags
+import org.conscrypt.Conscrypt
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.math.BigInteger
@@ -28,6 +29,14 @@ import java.security.interfaces.RSAKey
 import java.security.interfaces.RSAPublicKey
 
 class SSHAgentAlgorithmTest {
+    @Test
+    fun compositeKeyUsesHybridSignatureInsteadOfPlainP384() {
+        val pair = KeyPairGenerator.getInstance("MLDSA87-ECDSA-P384-SHA512", Conscrypt.newProvider()).generateKeyPair()
+        val ssh = SSH()
+        assertEquals("ssh-mldsa87-p384", ssh.determineAlgorithm(pair, 0))
+        assertEquals("ML-DSA-87/P-384", ssh.getKeyType("ssh-mldsa87-p384"))
+    }
+
     @Test
     fun keystoreRsa_honorsRequestedDigestWithoutExportablePrivateKey() {
         val pair = KeyPairGenerator.getInstance("RSA").apply { initialize(2048) }.generateKeyPair()

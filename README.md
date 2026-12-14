@@ -9,9 +9,10 @@ cryptographically secure link.
 ### Post-quantum support
 
 ConnectBot supports hybrid ML-KEM-768/X25519 or SNTRUP761/X25519 key exchange.
-Version 1.12 adds ML-DSA-44/Ed25519 host and client authentication keys on
-compatible devices and servers.  Open **Connection info** to check the
-negotiated key exchange and server host key separately. [Learn about
+ML-DSA-44/Ed25519 and ML-DSA-87/P-384 are available for host and client
+authentication with a compatible provider and server. These exportable software
+keys support optional passphrase encryption. Open **Connection info** to check
+the negotiated key exchange and server host key separately. [Learn about
 post-quantum SSH](https://connectbot.org/guides/post-quantum-ssh/).
 
 ## How to install

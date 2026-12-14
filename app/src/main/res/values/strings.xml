@@ -137,6 +137,8 @@
 	<string name="pubkey_unlock">"Unlock key"</string>
 	<!-- Dialog message prompting the user to enter password to unlock an encrypted key. -->
 	<string name="pubkey_unlock_message">"Enter password to unlock key '%1$s'"</string>
+	<!-- Label for the P-384 composite key in the key generation screen -->
+	<string name="pubkey_type_mldsa87_p384" translatable="false">ML-DSA-87/P-384</string>
 	<!-- Label for the post-quantum hybrid SSH key type -->
 	<string name="pubkey_type_mldsa44_ed25519" translatable="false">ML-DSA-44/Ed25519</string>
 	<!-- Short badge identifying a post-quantum hybrid SSH key. PQ stands for post-quantum. -->
