@@ -803,12 +803,7 @@ class TerminalBridge {
         connectionJob?.cancel()
         relayJob?.cancel()
         relay = null
-        val previousTransport = transport
-        if (previousTransport != null) {
-            scope.launch(dispatchers.io) {
-                previousTransport.close()
-            }
-        }
+        transport?.let { closeTransportAsync(it) }
         notificationSessionId = java.util.UUID.randomUUID().toString()
         authenticationFailure = null
         connecting = true
@@ -1162,6 +1157,16 @@ class TerminalBridge {
         }
     }
 
+    private fun closeTransportAsync(endingTransport: AbsTransport) {
+        // Enter the protected block before cleanup() can cancel queued IO work.
+        // SSH must finish stopping its listeners even if the bridge is already gone.
+        scope.launch(start = CoroutineStart.UNDISPATCHED) {
+            withContext(NonCancellable + dispatchers.io) {
+                endingTransport.close()
+            }
+        }
+    }
+
     /**
      * Force disconnection of this terminal bridge.
      *
@@ -1202,12 +1207,7 @@ class TerminalBridge {
         promptManager.cancelPrompt()
 
         connectionJob?.cancel()
-        val endingTransport = transport
-        // disconnection request hangs if we havent really connected to a host yet
-        // temporary fix is to just spawn disconnection into a thread
-        scope.launch(dispatchers.io) {
-            endingTransport?.close()
-        }
+        transport?.let { closeTransportAsync(it) }
 
         when (
             DisconnectPolicy.decide(
