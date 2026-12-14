@@ -112,12 +112,12 @@ class GeneratePubkeyScreenTest {
             .assertIsDisplayed()
 
         val resources = composeTestRule.activity.resources
-        composeTestRule.onNodeWithText(resources.getString(R.string.pubkey_badge_pq_hybrid)).assertIsDisplayed()
+        composeTestRule.onAllNodesWithText(resources.getString(R.string.pubkey_badge_pq_hybrid))[0].assertIsDisplayed()
         composeTestRule.onNodeWithText(resources.getString(R.string.pubkey_badge_deprecated)).performScrollTo().assertIsDisplayed()
     }
 
     @Test
-    fun providerStatusTransitionsFromCheckingToUnavailable() {
+    fun providerStatusAndP384OptionFollowHybridAvailability() {
         val state = mutableStateOf(GeneratePubkeyUiState(checkingKeySupport = true))
         composeTestRule.setContent {
             ConnectBotTheme {
@@ -140,6 +140,7 @@ class GeneratePubkeyScreenTest {
         }
 
         val resources = composeTestRule.activity.resources
+        val p384 = composeTestRule.onNodeWithText(resources.getString(R.string.pubkey_type_mldsa87_p384))
         val checking = composeTestRule.onNodeWithText(resources.getString(R.string.pubkey_checking_key_support))
         val unavailable = composeTestRule.onNodeWithText(resources.getString(R.string.pubkey_hybrid_unavailable))
         val recommendation = composeTestRule.onNodeWithText(resources.getString(R.string.pubkey_recommend_hybrid))
@@ -154,8 +155,28 @@ class GeneratePubkeyScreenTest {
 
         checking.assertDoesNotExist()
         unavailable.assertIsDisplayed()
+        p384.assertDoesNotExist()
         recommendation.performScrollTo().assertIsDisplayed()
         composeTestRule.onNodeWithText("NIST P-384").performScrollTo().assertIsDisplayed()
+
+        composeTestRule.runOnIdle {
+            state.value = GeneratePubkeyUiState(
+                keyType = KeyType.MLDSA87_P384,
+                availableHybrids = setOf(KeyType.MLDSA44_ED25519, KeyType.MLDSA87_P384),
+                allowBitStrengthChange = false,
+            )
+        }
+        p384.performScrollTo().assertIsDisplayed()
+        unavailable.assertDoesNotExist()
+        recommendation.assertDoesNotExist()
+        composeTestRule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress)).assertDoesNotExist()
+    }
+
+    private fun waitForKeySupport() {
+        val checking = composeTestRule.activity.getString(R.string.pubkey_checking_key_support)
+        composeTestRule.waitUntil(timeoutMillis = 5_000) {
+            composeTestRule.onAllNodesWithText(checking).fetchSemanticsNodes().isEmpty()
+        }
     }
 
     @Test
@@ -166,8 +187,9 @@ class GeneratePubkeyScreenTest {
             }
         }
 
-        composeTestRule.onNodeWithText("RSA").performClick()
-        composeTestRule.onNodeWithText("ECDSA").performClick()
+        waitForKeySupport()
+        composeTestRule.onNodeWithText("RSA").performScrollTo().performClick()
+        composeTestRule.onNodeWithText("ECDSA").performScrollTo().performClick()
         val resources = composeTestRule.activity.resources
         val warning = resources.getString(R.string.pubkey_warn_ecdsa_p256)
         composeTestRule.onNodeWithText("NIST P-384").performScrollTo().assertIsDisplayed()
@@ -192,6 +214,7 @@ class GeneratePubkeyScreenTest {
             }
         }
 
+        waitForKeySupport()
         composeTestRule.onNodeWithText("RSA").performScrollTo().performClick()
         val warning = composeTestRule.activity.getString(R.string.pubkey_warn_rsa_size, 2048)
         composeTestRule.onNodeWithText(warning).assertDoesNotExist()

@@ -33,7 +33,6 @@ import org.connectbot.sshlib.SshSigning
 import org.connectbot.util.BiometricAvailability
 import org.connectbot.util.BiometricKeyManager
 import org.connectbot.util.PubkeyUtils
-import org.connectbot.util.SshKeyType
 import org.conscrypt.Conscrypt
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
@@ -153,14 +152,37 @@ class GeneratePubkeyViewModelTest {
     }
 
     @Test
-    fun hybridIsDefaultAndGeneratedKeyRoundTripsThroughOpenSsh() = runTest {
+    fun hybridAvailabilityIsCheckedIndependently() {
+        val partial = Conscrypt.newProvider()
+        partial.remove("Signature.MLDSA87-ECDSA-P384-SHA512")
+        assertEquals(setOf(KeyType.MLDSA44_ED25519), findHybridProviders(arrayOf(partial)).keys)
+
+        val complete = Conscrypt.newProvider()
+        val providers = findHybridProviders(arrayOf(partial, complete))
+        assertTrue(providers[KeyType.MLDSA44_ED25519] === partial)
+        assertTrue(providers[KeyType.MLDSA87_P384] === complete)
+    }
+
+    @Test
+    fun hybridIsDefaultAndGeneratedKeyRoundTripsThroughOpenSsh() = checkHybridRoundTrip(KeyType.MLDSA44_ED25519, "ssh-mldsa44-ed25519", null)
+
+    @Test
+    fun encryptedP384CompositeRoundTripsThroughStorageAndOpenSsh() = checkHybridRoundTrip(KeyType.MLDSA87_P384, "ssh-mldsa87-p384", "test-passphrase")
+
+    private fun checkHybridRoundTrip(type: KeyType, sshName: String, passphrase: String?) = runTest {
         val provider = Conscrypt.newProviderBuilder().setName("ConnectBotTestConscrypt").build()
         Security.insertProviderAt(provider, 1)
         try {
             val viewModel = createViewModel()
             advanceUntilIdle()
-            assertTrue(viewModel.uiState.value.hybridAvailable)
+            assertTrue(type in viewModel.uiState.value.availableHybrids)
             assertEquals(KeyType.MLDSA44_ED25519, viewModel.uiState.value.keyType)
+            viewModel.updateKeyType(type)
+            assertEquals(type, viewModel.uiState.value.keyType)
+            if (passphrase != null) {
+                viewModel.updatePassword1(passphrase)
+                viewModel.updatePassword2(passphrase)
+            }
             assertFalse(viewModel.uiState.value.allowBitStrengthChange)
             assertFalse(viewModel.uiState.value.keyTypeSupportsBiometric)
 
@@ -172,10 +194,13 @@ class GeneratePubkeyViewModelTest {
             val captor = argumentCaptor<Pubkey>()
             verify(repository).save(captor.capture())
             val saved = captor.firstValue
-            assertEquals(SshKeyType.MLDSA44_ED25519.storedName, saved.type)
-            val pair = checkNotNull(PubkeyUtils.convertToKeyPair(saved, null))
-            val restored = SshKeys.decodePemPrivateKey(SshKeys.encodeOpenSshPrivateKey(pair))
-            assertEquals("ssh-mldsa44-ed25519", SshSigning.encodePublicKey(restored).algorithmName)
+            assertEquals(type.sshKeyType.storedName, saved.type)
+            assertEquals(KeyStorageType.EXPORTABLE, saved.storageType)
+            assertEquals(passphrase != null, saved.encrypted)
+            val pair = checkNotNull(PubkeyUtils.convertToKeyPair(saved, passphrase))
+            val restored = SshKeys.decodePemPrivateKey(SshKeys.encodeOpenSshPrivateKey(pair, passphrase), passphrase)
+            assertEquals(sshName, SshSigning.encodePublicKey(restored).algorithmName)
+            assertTrue(SshSigning.signWithKeyPair(sshName, restored, byteArrayOf(1)).isNotEmpty())
             assertArrayEquals(
                 SshSigning.encodePublicKeyBlob(pair.public),
                 SshSigning.encodePublicKeyBlob(restored.public),

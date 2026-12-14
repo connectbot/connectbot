@@ -173,10 +173,18 @@ fun GeneratePubkeyScreenContent(
                 label = stringResource(R.string.pubkey_type_mldsa44_ed25519),
                 selected = uiState.keyType == KeyType.MLDSA44_ED25519,
                 onClick = { onKeyTypeChange(KeyType.MLDSA44_ED25519) },
-                enabled = uiState.hybridAvailable,
+                enabled = KeyType.MLDSA44_ED25519 in uiState.availableHybrids,
                 badge = stringResource(R.string.pubkey_badge_pq_hybrid),
             )
-            if (uiState.checkingKeySupport || !uiState.hybridAvailable) {
+            if (KeyType.MLDSA87_P384 in uiState.availableHybrids) {
+                KeyTypeOption(
+                    label = stringResource(R.string.pubkey_type_mldsa87_p384),
+                    selected = uiState.keyType == KeyType.MLDSA87_P384,
+                    onClick = { onKeyTypeChange(KeyType.MLDSA87_P384) },
+                    badge = stringResource(R.string.pubkey_badge_pq_hybrid),
+                )
+            }
+            if (uiState.checkingKeySupport || uiState.availableHybrids.isEmpty()) {
                 val status = if (uiState.checkingKeySupport) {
                     R.string.pubkey_checking_key_support
                 } else {
@@ -214,7 +222,7 @@ fun GeneratePubkeyScreenContent(
             )
 
             KeyGenerationAdvice(
-                visible = !uiState.checkingKeySupport && uiState.keyType != KeyType.MLDSA44_ED25519,
+                visible = !uiState.checkingKeySupport && !uiState.keyType.isHybrid,
                 message = stringResource(R.string.pubkey_recommend_hybrid),
                 modifier = Modifier.padding(top = 8.dp),
             )

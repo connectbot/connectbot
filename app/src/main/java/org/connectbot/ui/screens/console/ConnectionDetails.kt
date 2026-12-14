@@ -20,7 +20,6 @@ package org.connectbot.ui.screens.console
 import org.connectbot.data.entity.Host
 import org.connectbot.sshlib.ConnectionInfo
 import org.connectbot.transport.SshPolicyDetails
-import org.connectbot.util.SshKeyType
 
 /** A snapshot of the selected connection for display in the console. */
 data class ConnectionDetails(
@@ -57,20 +56,24 @@ internal val ConnectionInfo.keyExchangeKind: AlgorithmKind?
     }
 
 internal val ConnectionInfo.hostKeyKind: AlgorithmKind?
-    get() = when (serverHostKeyAlgorithm) {
-        SshKeyType.MLDSA44_ED25519_SSH_NAME, "ssh-mldsa87-p384" -> AlgorithmKind.PQ_HYBRID
+    get() {
+        if (isServerHostKeyPostQuantum) {
+            return when (serverHostKeyAlgorithm) {
+                "ssh-mldsa-44", "ssh-mldsa-65", "ssh-mldsa-87" -> AlgorithmKind.POST_QUANTUM
+                else -> AlgorithmKind.PQ_HYBRID
+            }
+        }
+        return when (serverHostKeyAlgorithm) {
+            "ssh-ed448", "sk-ssh-ed25519@openssh.com", "sk-ecdsa-sha2-nistp256@openssh.com" -> AlgorithmKind.CLASSICAL
 
-        "ssh-mldsa-44", "ssh-mldsa-65", "ssh-mldsa-87" -> AlgorithmKind.POST_QUANTUM
+            else -> when (serverHostKeyAlgorithm.removeSuffix("-cert-v01@openssh.com")) {
+                "ssh-ed25519", "ssh-rsa", "rsa-sha2-256", "rsa-sha2-512",
+                "ecdsa-sha2-nistp256", "ecdsa-sha2-nistp384", "ecdsa-sha2-nistp521",
+                "sk-ssh-ed25519", "sk-ecdsa-sha2-nistp256",
+                -> AlgorithmKind.CLASSICAL
 
-        "ssh-ed448", "sk-ssh-ed25519@openssh.com", "sk-ecdsa-sha2-nistp256@openssh.com" -> AlgorithmKind.CLASSICAL
-
-        else -> when (serverHostKeyAlgorithm.removeSuffix("-cert-v01@openssh.com")) {
-            "ssh-ed25519", "ssh-rsa", "rsa-sha2-256", "rsa-sha2-512",
-            "ecdsa-sha2-nistp256", "ecdsa-sha2-nistp384", "ecdsa-sha2-nistp521",
-            "sk-ssh-ed25519", "sk-ecdsa-sha2-nistp256",
-            -> AlgorithmKind.CLASSICAL
-
-            else -> null
+                else -> null
+            }
         }
     }
 
