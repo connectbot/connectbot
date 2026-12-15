@@ -120,7 +120,7 @@ object PubkeyUtils {
         return kf.generatePublic(pubKeySpec)
     }
 
-    @Throws(BadPasswordException::class)
+    @Throws(BadPasswordException::class, InvalidKeySpecException::class)
     fun convertToKeyPair(pubkey: Pubkey, password: String?): KeyPair? {
         if ("IMPORTED" == pubkey.type) {
             // load specific key using pem format
@@ -142,6 +142,7 @@ object PubkeyUtils {
 
                 return KeyPair(pubKey, privKey)
             } catch (e: Exception) {
+                if (!pubkey.encrypted) throw InvalidKeySpecException("Cannot decode stored key", e)
                 Timber.e(e, "Cannot decode pubkey from database")
                 throw BadPasswordException()
             }

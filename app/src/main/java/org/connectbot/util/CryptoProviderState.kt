@@ -20,10 +20,9 @@ package org.connectbot.util
 import android.content.Context
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import org.connectbot.di.CoroutineDispatchers
+import org.connectbot.sshlib.SshKeys
 import timber.log.Timber
 
 /** One provider installation per application process, shared by host editing and connections. */
@@ -35,27 +34,41 @@ object CryptoProviderState {
             installation?.let { it to false } ?: CompletableDeferred<Unit>().also { installation = it }.let { it to true }
         }
         if (start) {
-            try {
-                withContext(NonCancellable + dispatchers.main) {
-                    ProviderLoader.load(
-                        context.applicationContext,
-                        object : ProviderLoaderListener {
-                            override fun onProviderLoaderSuccess() {
-                                completion.complete(Unit)
-                            }
-                            override fun onProviderLoaderError() {
-                                Timber.w("Crypto provider installation failed; using installed providers")
-                                completion.complete(Unit)
-                            }
-                        },
-                    )
+            withContext(NonCancellable + dispatchers.default) {
+                try {
+                    loadPlatformProvider(context, dispatchers)
+                    SshKeys.ensureEd25519Support()
+                } catch (e: Exception) {
+                    Timber.w(e, "Could not enable software Ed25519 support")
+                } finally {
+                    completion.complete(Unit)
                 }
-            } catch (e: Exception) {
-                completion.complete(Unit)
-                currentCoroutineContext().ensureActive()
-                Timber.w(e, "Crypto provider installation failed; using installed providers")
             }
         }
         completion.await()
+    }
+
+    private suspend fun loadPlatformProvider(context: Context, dispatchers: CoroutineDispatchers) {
+        val loaded = CompletableDeferred<Unit>()
+        try {
+            withContext(dispatchers.main) {
+                ProviderLoader.load(
+                    context.applicationContext,
+                    object : ProviderLoaderListener {
+                        override fun onProviderLoaderSuccess() {
+                            loaded.complete(Unit)
+                        }
+
+                        override fun onProviderLoaderError() {
+                            Timber.w("Crypto provider installation failed; using installed providers")
+                            loaded.complete(Unit)
+                        }
+                    },
+                )
+            }
+            loaded.await()
+        } catch (e: Exception) {
+            Timber.w(e, "Crypto provider installation failed; using installed providers")
+        }
     }
 }
