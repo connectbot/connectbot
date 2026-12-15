@@ -18,11 +18,14 @@
 package org.connectbot.util
 
 import org.assertj.core.api.Assertions.assertThat
+import org.assertj.core.api.Assertions.assertThatThrownBy
+import org.connectbot.data.entity.Pubkey
 import org.connectbot.sshlib.SshSigning
 import org.junit.Test
 import java.security.KeyPair
 import java.security.KeyPairGenerator
 import java.security.spec.ECGenParameterSpec
+import java.security.spec.InvalidKeySpecException
 
 class PubkeyUtilsTest {
     @Test
@@ -35,6 +38,34 @@ class PubkeyUtilsTest {
     }
 
     private val ed25519KeyPair = KeyPairGenerator.getInstance("Ed25519").generateKeyPair()
+
+    private fun storedEd25519(password: String?) = Pubkey(
+        nickname = "legacy",
+        type = "Ed25519",
+        privateKey = PubkeyUtils.getEncodedPrivate(ed25519KeyPair.private, password),
+        publicKey = ed25519KeyPair.public.encoded,
+        encrypted = !password.isNullOrEmpty(),
+        startup = true,
+        confirmation = false,
+        createdDate = 0L,
+    )
+
+    @Test
+    fun storedEd25519UnlocksWithAndWithoutEncryption() {
+        for (password in listOf(null, "passphrase")) {
+            val restored = checkNotNull(PubkeyUtils.convertToKeyPair(storedEd25519(password), password))
+            assertThat(restored.public.encoded).isEqualTo(ed25519KeyPair.public.encoded)
+        }
+        assertThatThrownBy { PubkeyUtils.convertToKeyPair(storedEd25519("passphrase"), "wrong") }
+            .isInstanceOf(PubkeyUtils.BadPasswordException::class.java)
+    }
+
+    @Test
+    fun malformedUnencryptedKeyIsNotAPasswordError() {
+        val broken = storedEd25519(null).copy(privateKey = byteArrayOf(1))
+        assertThatThrownBy { PubkeyUtils.convertToKeyPair(broken, null) }
+            .isInstanceOf(InvalidKeySpecException::class.java)
+    }
 
     @Test
     fun decodePrivate_ed25519StoredType_returnsSshlibKey() {
