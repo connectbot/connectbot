@@ -90,13 +90,8 @@ object TransportFactory {
      */
     fun getFormatHint(protocol: String, context: Context): String = Transport.fromProtocol(protocol)?.getFormatHint(context) ?: "???"
 
-    /**
-     * Find a host in the repository that matches the given URI.
-     * @param hostRepository Repository to search
-     * @param uri URI to match
-     * @return Matching host or null
-     */
-    suspend fun findHost(hostRepository: HostRepository, uri: Uri): Host? {
+    /** Resolve a saved connection or build a host from the same connection details. */
+    suspend fun findOrCreateHost(hostRepository: HostRepository, uri: Uri): Host {
         uri.getQueryParameter("hostId")?.let { value ->
             val id = EntityIds.parse(value)
             hostRepository.findHostById(id)?.let { return it }
@@ -106,14 +101,39 @@ object TransportFactory {
             throw IllegalStateException("Unknown transport scheme: ${uri.scheme}")
         }
 
+        val connectionUri = uri.normalizeShortcutAuthority()
         val selection = mutableMapOf<String, String>()
-        transport.getSelectionArgs(uri, selection)
+        transport.getSelectionArgs(connectionUri, selection)
 
         if (selection.isEmpty()) {
             Timber.e("Transport ${uri.scheme} failed to do something useful with URI=$uri")
             throw IllegalStateException("Failed to get needed selection arguments")
         }
 
-        return hostRepository.findHost(selection)
+        return hostRepository.findHost(selection) ?: transport.createHost(connectionUri)
+    }
+
+    // Host.getUri() used Uri.Builder.authority(), escaping the separators along with
+    // the values. Android then sees the entire authority as a hostname.
+    private fun Uri.normalizeShortcutAuthority(): Uri {
+        val encoded = encodedAuthority ?: return this
+        if (fragment == null || '@' in encoded || ':' in encoded) return this
+
+        val address = authority ?: return this
+        val port = address.substringAfterLast(':', "").toIntOrNull() ?: return this
+        if (port !in 1..65535) return this
+
+        val userHost = address.substringBeforeLast(':')
+        val separator = userHost.lastIndexOf('@')
+        val normalized = buildString {
+            if (separator >= 0) {
+                append(Uri.encode(userHost.substring(0, separator)))
+                append('@')
+            }
+            append(Uri.encode(userHost.substring(separator + 1)))
+            append(':')
+            append(port)
+        }
+        return buildUpon().encodedAuthority(normalized).build()
     }
 }

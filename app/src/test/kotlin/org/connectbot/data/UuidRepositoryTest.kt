@@ -138,14 +138,39 @@ class UuidRepositoryTest {
     }
 
     @Test
+    fun legacyShortcutFindsSavedHostOnCustomPort() = runBlocking {
+        val pi = hosts.saveHost(Host(nickname = "My Pi", hostname = "192.168.1.42", username = "pi", port = 2222))
+        // ConnectBot 1.10 and 1.11 passed the entire authority to Uri.Builder.authority().
+        val shortcut = Uri.parse("ssh://pi%40192.168.1.42%3A2222#My%20Pi")
+        assertEquals(pi, TransportFactory.findOrCreateHost(hosts, shortcut))
+        assertEquals(pi, TransportFactory.findOrCreateHost(hosts, pi.getUri()))
+    }
+
+    @Test
+    fun legacyShortcutWithoutSavedHostKeepsUsernameAndPort() = runBlocking {
+        val shortcut = Uri.parse("ssh://pi%40home%40192.168.1.42%3A2222#My%20Pi")
+        val host = TransportFactory.findOrCreateHost(hosts, shortcut)
+        assertEquals("pi@home", host.username)
+        assertEquals("192.168.1.42", host.hostname)
+        assertEquals(2222, host.port)
+    }
+
+    @Test
+    fun legacyTelnetShortcutKeepsCustomPortWithoutUsername() = runBlocking {
+        val host = TransportFactory.findOrCreateHost(hosts, Uri.parse("telnet://router%3A2323#Router"))
+        assertEquals("router", host.hostname)
+        assertEquals(2323, host.port)
+    }
+
+    @Test
     fun uuidHostLinksPreferIdentityAndFallBackToConnectionDetails() = runBlocking {
         val selected = hosts.saveHost(Host(nickname = "Selected", hostname = "selected.example", username = "alice"))
         val fallback = hosts.saveHost(Host(nickname = "Fallback", hostname = "fallback.example", username = "bob"))
-        assertEquals(selected, TransportFactory.findHost(hosts, Uri.parse("ssh://bob@fallback.example:22?hostId=${selected.id}")))
+        assertEquals(selected, TransportFactory.findOrCreateHost(hosts, Uri.parse("ssh://bob@fallback.example:22?hostId=${selected.id}")))
         for (id in listOf(UUID.randomUUID().toString(), "invalid")) {
-            assertEquals(fallback, TransportFactory.findHost(hosts, Uri.parse("ssh://bob@fallback.example:22?hostId=$id")))
+            assertEquals(fallback, TransportFactory.findOrCreateHost(hosts, Uri.parse("ssh://bob@fallback.example:22?hostId=$id")))
         }
-        assertEquals(fallback, TransportFactory.findHost(hosts, Uri.parse("ssh://bob@fallback.example:22")))
+        assertEquals(fallback, TransportFactory.findOrCreateHost(hosts, Uri.parse("ssh://bob@fallback.example:22")))
     }
 
     @Test
