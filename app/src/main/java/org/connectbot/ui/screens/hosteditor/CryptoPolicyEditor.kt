@@ -18,6 +18,7 @@
 package org.connectbot.ui.screens.hosteditor
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -35,6 +36,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -497,7 +500,12 @@ private fun AlgorithmEditorDialog(
                                         enter = expandVertically(tween(ALGORITHM_EXPANSION_DURATION_MILLIS), expandFrom = Alignment.Top) + fadeIn(tween(ALGORITHM_EXPANSION_DURATION_MILLIS)),
                                         exit = shrinkVertically(tween(ALGORITHM_EXPANSION_DURATION_MILLIS), shrinkTowards = Alignment.Top) + fadeOut(tween(ALGORITHM_EXPANSION_DURATION_MILLIS)),
                                     ) {
-                                        Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        val choices = remember { BringIntoViewRequester() }
+                                        // Wait for the full height so the list can scroll past the last row.
+                                        if (transition.currentState == EnterExitState.Visible) {
+                                            LaunchedEffect(choices) { choices.bringIntoView() }
+                                        }
+                                        Row(Modifier.fillMaxWidth().bringIntoViewRequester(choices).padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                             listOf('^', '+', null, '-').forEach { operation ->
                                                 val label = stringResource(algorithmOperationTitleRes(operation))
                                                 OutlinedButton(

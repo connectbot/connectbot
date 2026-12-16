@@ -26,6 +26,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -112,6 +113,23 @@ class CryptoPolicyEditorTest {
         compose.onNodeWithText("Algorithm expression").assertTextContains("+future@example.com")
         compose.onNodeWithText("Apply").performClick()
         assertEquals("+future@example.com", config.value.kex)
+    }
+
+    @Test
+    fun expandingLastAlgorithmRevealsAllStateChoices() {
+        config.value = config.value.copy(kex = "^first")
+        show(listOf("first") + List(20) { "algorithm-$it" })
+        compose.onNodeWithText("Key exchange algorithms").performClick()
+        val list = compose.onNodeWithTag("algorithm-list")
+        val last = "Change state for algorithm-19"
+        list.performScrollToNode(hasContentDescription(last))
+        compose.onNodeWithContentDescription(last).performClick()
+
+        val viewport = list.getUnclippedBoundsInRoot()
+        for (label in listOf("Prefer first", "Append", "Follow Default", "Exclude")) {
+            val bounds = compose.onNodeWithContentDescription(label).getUnclippedBoundsInRoot()
+            assertTrue("$label is clipped", bounds.top >= viewport.top && bounds.bottom <= viewport.bottom)
+        }
     }
 
     @Test
