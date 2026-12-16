@@ -99,8 +99,9 @@ class CryptoPolicyNavigationTest {
         rule.onNodeWithText(picker).performClick()
         rule.onNodeWithText(text(R.string.crypto_policy_future), substring = false).performClick()
         rule.onNodeWithText(save, substring = false).performClick()
+        // The picker already shows Future while the asynchronous save is in progress.
+        rule.waitUntil(10_000) { preferences.readGlobalCryptoPolicy().preset == "FUTURE" }
         awaitText(text(R.string.crypto_policy_future))
-        assertEquals("FUTURE", preferences.readGlobalCryptoPolicy().preset)
         rule.runOnIdle { navigation.popBackStack() }
 
         val hostReview = text(R.string.crypto_policy_notice_review, host.hostname)
