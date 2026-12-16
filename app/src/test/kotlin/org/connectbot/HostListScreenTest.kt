@@ -18,12 +18,15 @@
 package org.connectbot
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
@@ -56,6 +59,37 @@ class HostListScreenTest {
     @Before
     fun setUp() {
         hiltRule.inject()
+    }
+
+    @Test
+    fun searchFiltersHostsByNicknameHostnameUsernameAndPort() {
+        val target = testHost(UUID(0, 1), "Production").copy(hostname = "gateway.net", username = "Alice", port = 8123)
+        val other = testHost(UUID(0, 2), "Personal")
+        var connected: Host? = null
+        setHostListContent(HostListUiState(hosts = listOf(other, target)), onNavigateToConsole = { connected = it })
+
+        val search = composeTestRule.onNodeWithContentDescription(composeTestRule.activity.getString(R.string.host_list_search))
+        search.performClick()
+        val field = composeTestRule.onNode(hasSetTextAction()).assertIsFocused()
+        val targetRow = composeTestRule.onNodeWithTag(HostListTestTags.itemRow(target.id))
+        val otherRow = composeTestRule.onNodeWithTag(HostListTestTags.itemRow(other.id))
+        for (term in listOf("  DUCT  ", "Gate", "LIC", "812")) {
+            field.performTextReplacement(term)
+            targetRow.assertIsDisplayed()
+            otherRow.assertDoesNotExist()
+        }
+        targetRow.performClick()
+        assertTrue(connected == target)
+
+        field.performTextReplacement("ssh")
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.settings_search_no_matches)).assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription(composeTestRule.activity.getString(R.string.settings_search_clear)).performClick()
+        otherRow.assertIsDisplayed()
+        field.performTextReplacement("Alice")
+        composeTestRule.runOnIdle { composeTestRule.activity.onBackPressedDispatcher.onBackPressed() }
+        search.assertIsDisplayed()
+        otherRow.assertIsDisplayed()
+        openTopMenu()
     }
 
     @Test

@@ -24,23 +24,17 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
@@ -57,7 +51,6 @@ import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.LockOpen
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -70,14 +63,11 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.ToggleFloatingActionButton
 import androidx.compose.material3.ToggleFloatingActionButtonDefaults.animateIcon
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -109,6 +99,7 @@ import org.connectbot.piv.YubiKeyPiv
 import org.connectbot.ui.LocalTerminalManager
 import org.connectbot.ui.PreviewScreen
 import org.connectbot.ui.components.FocusableAlertDialog
+import org.connectbot.ui.components.SearchableListScaffold
 import org.connectbot.ui.components.TextInputAlertDialog
 import org.connectbot.ui.components.YubiKeyPivDialog
 import org.connectbot.ui.components.rememberBiometricPromptState
@@ -347,20 +338,26 @@ fun PubkeyListScreenContent(
 ) {
     var fabMenuExpanded by rememberSaveable { mutableStateOf(false) }
 
-    BackHandler(fabMenuExpanded) { fabMenuExpanded = false }
+    val keyItems = remember(uiState.pubkeys, uiState.loadedKeyNicknames, uiState.pivLabels) { uiState.items }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.title_pubkey_list)) },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.button_navigate_up))
-                    }
-                },
-            )
+    SearchableListScaffold(
+        modifier = modifier,
+        isLoading = uiState.isLoading,
+        snackbarHostState = snackbarHostState,
+        title = stringResource(R.string.title_pubkey_list),
+        searchLabel = stringResource(R.string.pubkey_list_search),
+        emptyMessage = stringResource(R.string.empty_pubkeys_message),
+        items = keyItems,
+        key = { it.pubkey.id },
+        matches = { item, term ->
+            item.pubkey.nickname.contains(term, ignoreCase = true) ||
+                item.pubkey.type.contains(term, ignoreCase = true) ||
+                item.typeLabel.contains(term, ignoreCase = true)
         },
+        onSearchChange = { fabMenuExpanded = false },
+        onNavigateBack = onNavigateBack,
         floatingActionButton = {
+            BackHandler(fabMenuExpanded) { fabMenuExpanded = false }
             FloatingActionButtonMenu(
                 expanded = fabMenuExpanded,
                 button = {
@@ -426,80 +423,35 @@ fun PubkeyListScreenContent(
                 }
             }
         },
-        snackbarHost = {
-            SnackbarHost(hostState = snackbarHostState)
-        },
-        modifier = modifier,
-    ) { padding ->
-        Box(
-            modifier = Modifier
-                .padding(padding)
-                .fillMaxSize(),
-        ) {
-            when {
-                uiState.isLoading -> {
-                    CircularProgressIndicator(
-                        modifier = Modifier.align(Alignment.Center),
-                    )
-                }
-
-                uiState.pubkeys.isEmpty() -> {
-                    Text(
-                        text = stringResource(R.string.empty_pubkeys_message),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.align(Alignment.Center),
-                    )
-                }
-
-                else -> {
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(
-                            start = 16.dp,
-                            end = 16.dp,
-                            top = 16.dp,
-                            bottom = 104.dp, // Extra padding to avoid FAB menu overlap (88dp + 16dp for menu padding)
-                        ),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        items(
-                            items = uiState.items,
-                            key = { it.pubkey.id },
-                        ) { item ->
-                            val pubkey = item.pubkey
-                            PubkeyListItem(
-                                item = item,
-                                onDelete = { onDeletePubkey(pubkey) },
-                                onToggleLoad = { onToggleKeyLoad(pubkey, it) },
-                                onCopyPublicKey = { onCopyPublicKey(pubkey) },
-                                onCopyPrivateKeyOpenSSH = { onPasswordRequired ->
-                                    onCopyPrivateKeyOpenSSH(pubkey, onPasswordRequired)
-                                },
-                                onCopyPrivateKeyPem = { onPasswordRequired ->
-                                    onCopyPrivateKeyPem(pubkey, onPasswordRequired)
-                                },
-                                onCopyEncryptedPrivateKey = { onPasswordRequired, onExportPassphraseRequired ->
-                                    onCopyEncryptedPrivateKey(pubkey, onPasswordRequired, onExportPassphraseRequired)
-                                },
-                                onExportPublicKey = { onExportPublicKey(pubkey) },
-                                onExportPrivateKeyOpenSSH = { onPasswordRequired ->
-                                    onExportPrivateKeyOpenSSH(pubkey, onPasswordRequired)
-                                },
-                                onExportPrivateKeyPem = { onPasswordRequired ->
-                                    onExportPrivateKeyPem(pubkey, onPasswordRequired)
-                                },
-                                onExportEncryptedPrivateKey = { onPasswordRequired, onExportPassphraseRequired ->
-                                    onExportEncryptedPrivateKey(pubkey, onPasswordRequired, onExportPassphraseRequired)
-                                },
-                                onEdit = { onNavigateToEdit(pubkey) },
-                                onClick = { onToggleKeyLoad(pubkey, it) },
-                            )
-                        }
-                    }
-                }
-            }
-        }
+    ) { item ->
+        val pubkey = item.pubkey
+        PubkeyListItem(
+            item = item,
+            onDelete = { onDeletePubkey(pubkey) },
+            onToggleLoad = { onToggleKeyLoad(pubkey, it) },
+            onCopyPublicKey = { onCopyPublicKey(pubkey) },
+            onCopyPrivateKeyOpenSSH = { onPasswordRequired ->
+                onCopyPrivateKeyOpenSSH(pubkey, onPasswordRequired)
+            },
+            onCopyPrivateKeyPem = { onPasswordRequired ->
+                onCopyPrivateKeyPem(pubkey, onPasswordRequired)
+            },
+            onCopyEncryptedPrivateKey = { onPasswordRequired, onExportPassphraseRequired ->
+                onCopyEncryptedPrivateKey(pubkey, onPasswordRequired, onExportPassphraseRequired)
+            },
+            onExportPublicKey = { onExportPublicKey(pubkey) },
+            onExportPrivateKeyOpenSSH = { onPasswordRequired ->
+                onExportPrivateKeyOpenSSH(pubkey, onPasswordRequired)
+            },
+            onExportPrivateKeyPem = { onPasswordRequired ->
+                onExportPrivateKeyPem(pubkey, onPasswordRequired)
+            },
+            onExportEncryptedPrivateKey = { onPasswordRequired, onExportPassphraseRequired ->
+                onExportEncryptedPrivateKey(pubkey, onPasswordRequired, onExportPassphraseRequired)
+            },
+            onEdit = { onNavigateToEdit(pubkey) },
+            onClick = { onToggleKeyLoad(pubkey, it) },
+        )
     }
 }
 
@@ -536,7 +488,7 @@ private fun PubkeyListItem(
                     if (pubkey.isPiv) {
                         stringResource(
                             R.string.pubkey_piv_type,
-                            remember(pubkey.type, pubkey.publicKey) { YubiKeyPiv.algorithmLabel(pubkey.type, pubkey.publicKey).orEmpty() },
+                            item.typeLabel,
                             pubkey.pivSlot?.toString(16)?.uppercase().orEmpty(),
                         )
                     } else {

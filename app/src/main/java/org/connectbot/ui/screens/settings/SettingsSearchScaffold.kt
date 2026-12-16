@@ -17,7 +17,6 @@
 
 package org.connectbot.ui.screens.settings
 
-import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
@@ -31,14 +30,9 @@ import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -46,32 +40,24 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import org.connectbot.R
+import org.connectbot.ui.components.SearchableTopAppBar
 
 internal class SettingsRow(
     @param:StringRes val label: Int,
@@ -98,15 +84,11 @@ internal fun SettingsSearchScaffold(
     modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
-    var expanded by rememberSaveable { mutableStateOf(false) }
-    var query by rememberSaveable { mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf<String?>(null) }
     var selectedLabel by rememberSaveable { mutableStateOf<Int?>(null) }
-    var focusOnOpen by remember { mutableStateOf(false) }
-    val focusRequester = remember { FocusRequester() }
-    val focusManager = LocalFocusManager.current
-    val keyboard = LocalSoftwareKeyboardController.current
     val resources = LocalResources.current
-    val searchTerm = query.trim()
+    val expanded = query != null
+    val searchTerm = query.orEmpty().trim()
     val matches = if (expanded && searchTerm.isNotEmpty()) {
         rows.filter { row ->
             row.searchable && (
@@ -120,17 +102,6 @@ internal fun SettingsSearchScaffold(
     val matchIndex = matches.indexOfFirst { it.label == selectedLabel }.coerceAtLeast(0)
     val activeLabel = matches.getOrNull(matchIndex)?.label
     val activeRowIndex = rows.indexOfFirst { it.label == activeLabel }
-
-    fun closeSearch() {
-        keyboard?.hide()
-        focusManager.clearFocus()
-        expanded = false
-        focusOnOpen = false
-        query = ""
-        selectedLabel = null
-    }
-
-    BackHandler(enabled = expanded, onBack = ::closeSearch)
 
     LaunchedEffect(searchTerm, activeLabel, activeRowIndex) {
         if (activeRowIndex >= 0) listState.scrollToItem(activeRowIndex)
@@ -162,64 +133,15 @@ internal fun SettingsSearchScaffold(
         contentWindowInsets = ScaffoldDefaults.contentWindowInsets.union(WindowInsets.ime),
         topBar = {
             Column {
-                TopAppBar(
-                    title = {
-                        if (expanded) {
-                            val searchLabel = stringResource(R.string.settings_search)
-                            TextField(
-                                value = query,
-                                onValueChange = {
-                                    if (query.trim() != it.trim()) selectedLabel = null
-                                    query = it
-                                },
-                                modifier = Modifier.fillMaxWidth().focusRequester(focusRequester)
-                                    .semantics { contentDescription = searchLabel },
-                                placeholder = { Text(searchLabel) },
-                                singleLine = true,
-                                trailingIcon = if (query.isNotEmpty()) {
-                                    {
-                                        IconButton(onClick = {
-                                            query = ""
-                                            selectedLabel = null
-                                        }) {
-                                            Icon(Icons.Default.Close, stringResource(R.string.settings_search_clear))
-                                        }
-                                    }
-                                } else {
-                                    null
-                                },
-                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                                keyboardActions = KeyboardActions(onDone = { keyboard?.hide() }),
-                            )
-                            LaunchedEffect(focusOnOpen) {
-                                if (focusOnOpen) {
-                                    focusRequester.requestFocus()
-                                    keyboard?.show()
-                                    focusOnOpen = false
-                                }
-                            }
-                        } else {
-                            Text(stringResource(R.string.title_settings))
-                        }
+                SearchableTopAppBar(
+                    title = stringResource(R.string.title_settings),
+                    searchLabel = stringResource(R.string.settings_search),
+                    query = query,
+                    onQueryChange = {
+                        if (it == null || searchTerm != it.trim()) selectedLabel = null
+                        query = it
                     },
-                    navigationIcon = {
-                        IconButton(onClick = if (expanded) ::closeSearch else onNavigateBack) {
-                            Icon(
-                                Icons.AutoMirrored.Filled.ArrowBack,
-                                stringResource(if (expanded) R.string.settings_search_close else R.string.button_navigate_up),
-                            )
-                        }
-                    },
-                    actions = {
-                        if (!expanded) {
-                            IconButton(onClick = {
-                                focusOnOpen = true
-                                expanded = true
-                            }) {
-                                Icon(Icons.Default.Search, stringResource(R.string.settings_search))
-                            }
-                        }
-                    },
+                    onNavigateBack = onNavigateBack,
                 )
                 if (expanded && searchTerm.isNotEmpty()) {
                     Row(
