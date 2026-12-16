@@ -415,6 +415,41 @@ class HostRepository @Inject constructor(
      */
     suspend fun importHostsFromJson(jsonString: String): ImportCounts = HostConfigJson.importFromJson(context, database, jsonString)
 
+    /**
+     * Import portable host profiles ("connectbot-ssh-profiles").
+     *
+     * Parsing is strict: if any profile is invalid the whole document is rejected,
+     * so a partially imported document cannot happen. Hosts whose nickname already
+     * exists locally are skipped; nothing is overwritten or merged.
+     *
+     * @param jsonString The portable profile document
+     * @return Counts of imported, skipped and total profiles
+     * @throws SshProfileException when the document is invalid
+     */
+    suspend fun importSshProfiles(jsonString: String): SshProfileImportCounts = withContext(dispatchers.io) {
+        val profiles = SshProfileJson.parse(jsonString)
+        database.withTransaction {
+            val existingNicknames = hostDao.getAll()
+                .asSequence()
+                .filter { it.repositoryId == EntityIds.LOCAL }
+                .map { it.nickname }
+                .toMutableSet()
+
+            var imported = 0
+            var skipped = 0
+            profiles.forEach { profile ->
+                val host = SshProfileJson.toHost(profile)
+                if (!existingNicknames.add(host.nickname)) {
+                    skipped++
+                } else {
+                    hostDao.insert(host)
+                    imported++
+                }
+            }
+            SshProfileImportCounts(imported = imported, skipped = skipped, total = profiles.size)
+        }
+    }
+
     // ============================================================================
     // Blocking Methods for Java Interop
     // ============================================================================
