@@ -20,6 +20,7 @@ package org.connectbot
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -27,6 +28,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
@@ -56,6 +58,54 @@ class PubkeyListScreenTest {
     @Before
     fun setUp() {
         hiltRule.inject()
+    }
+
+    @Test
+    fun searchFiltersKeysByNicknameAndTypeAndClosesBeforeNavigating() {
+        val target = testPubkey("Production", type = "Ed25519", encrypted = false)
+        val other = testPubkey("Personal")
+        var toggled: Pubkey? = null
+        var navigatedBack = false
+        setPubkeyListContent(
+            PubkeyListUiState(pubkeys = listOf(other, target)),
+            onToggleKeyLoad = { key, _ -> toggled = key },
+            onNavigateBack = { navigatedBack = true },
+        )
+
+        val search = composeTestRule.onNodeWithContentDescription(composeTestRule.activity.getString(R.string.pubkey_list_search))
+        search.performClick()
+        val field = composeTestRule.onNode(hasSetTextAction()).assertIsFocused()
+        val targetRow = composeTestRule.onNodeWithTag(PubkeyListTestTags.itemRow(target.id))
+        val otherRow = composeTestRule.onNodeWithTag(PubkeyListTestTags.itemRow(other.id))
+        for (term in listOf("  DUCT  ", "eD25")) {
+            field.performTextReplacement(term)
+            targetRow.assertIsDisplayed()
+            otherRow.assertDoesNotExist()
+        }
+        targetRow.performClick()
+        assertTrue(toggled == target)
+
+        field.performTextReplacement("no such key")
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.settings_search_no_matches)).assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription(composeTestRule.activity.getString(R.string.settings_search_clear)).performClick()
+        otherRow.assertIsDisplayed()
+        field.performTextReplacement("Ed25519")
+        composeTestRule.onNodeWithContentDescription(composeTestRule.activity.getString(R.string.settings_search_close)).performClick()
+        assertTrue(!navigatedBack)
+        search.assertIsDisplayed()
+        otherRow.assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription(composeTestRule.activity.getString(R.string.button_navigate_up)).performClick()
+        assertTrue(navigatedBack)
+    }
+
+    @Test
+    fun searchMatchesDisplayedPivAlgorithm() {
+        val key = testPubkey("Token", type = "EC").copy(storageType = KeyStorageType.PIV, pivSlot = 0x9C, privateKey = null)
+        setPubkeyListContent(PubkeyListUiState(pubkeys = listOf(key, testPubkey("Other")), pivLabels = mapOf(key.id to "EC P-256")))
+        composeTestRule.onNodeWithContentDescription(composeTestRule.activity.getString(R.string.pubkey_list_search)).performClick()
+        composeTestRule.onNode(hasSetTextAction()).performTextReplacement("p-256")
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pubkey_piv_type, "EC P-256", "9C")).assertIsDisplayed()
+        composeTestRule.onNodeWithText("Other").assertDoesNotExist()
     }
 
     @Test

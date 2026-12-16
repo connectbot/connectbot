@@ -27,6 +27,7 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.connectbot.data.PubkeyRepository
+import org.connectbot.data.entity.KeyStorageType
 import org.connectbot.data.entity.Pubkey
 import org.connectbot.di.CoroutineDispatchers
 import org.connectbot.sshlib.SshKeys
@@ -112,6 +113,27 @@ class PubkeyListViewModelTest {
     }
 
     private fun createViewModel(): PubkeyListViewModel = PubkeyListViewModel(context, repository, dispatchers, mock())
+
+    @Test
+    fun observedPivKeyUsesPublicKeyAlgorithmLabel() {
+        val model = createViewModel()
+        val key = Pubkey(
+            nickname = "Token",
+            type = "RSA",
+            storageType = KeyStorageType.PIV,
+            privateKey = null,
+            publicKey = testKeyPair.public.encoded,
+            encrypted = false,
+            startup = false,
+            confirmation = false,
+            createdDate = 0L,
+        )
+        pubkeysFlow.value = listOf(key)
+        assertEquals("RSA 2048", model.uiState.value.items.single().typeLabel)
+
+        pubkeysFlow.value = listOf(key.copy(publicKey = byteArrayOf()))
+        assertEquals("RSA", model.uiState.value.items.single().typeLabel)
+    }
 
     // ========== Tests for encrypted key import with re-encryption ==========
 

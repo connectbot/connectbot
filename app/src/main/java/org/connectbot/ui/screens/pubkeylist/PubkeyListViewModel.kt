@@ -87,6 +87,7 @@ sealed class ImportResult {
 data class PubkeyListItemUiState(
     val pubkey: Pubkey,
     private val loaded: Boolean,
+    val typeLabel: String = pubkey.type,
 ) {
     val canToggleLoaded: Boolean get() = pubkey.canLoadIntoMemory
     val canExportPrivateKey: Boolean get() = pubkey.canExportPrivateKey
@@ -110,9 +111,10 @@ data class PubkeyListUiState(
     val pendingNicknameConfirmation: Pubkey? = null,
     val isSavingImportNickname: Boolean = false,
     val importNicknameError: String? = null,
+    val pivLabels: Map<UUID, String> = emptyMap(),
 ) {
     val items: List<PubkeyListItemUiState>
-        get() = pubkeys.map { PubkeyListItemUiState(it, it.nickname in loadedKeyNicknames) }
+        get() = pubkeys.map { PubkeyListItemUiState(it, it.nickname in loadedKeyNicknames, pivLabels[it.id] ?: it.type) }
 }
 
 @HiltViewModel
@@ -139,8 +141,13 @@ class PubkeyListViewModel @Inject constructor(
     private fun observePubkeys() {
         viewModelScope.launch {
             repository.observeAll().collect { pubkeys ->
+                val pivLabels = withContext(dispatchers.default) {
+                    pubkeys.filter { it.isPiv }.associate { key ->
+                        key.id to (YubiKeyPiv.algorithmLabel(key.type, key.publicKey) ?: key.type)
+                    }
+                }
                 _uiState.update {
-                    it.copy(pubkeys = pubkeys, isLoading = false, error = null)
+                    it.copy(pubkeys = pubkeys, pivLabels = pivLabels, isLoading = false, error = null)
                 }
             }
         }

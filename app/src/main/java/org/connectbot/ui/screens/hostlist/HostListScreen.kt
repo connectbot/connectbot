@@ -23,16 +23,11 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
@@ -51,7 +46,6 @@ import androidx.compose.material.icons.filled.LinkOff
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -62,12 +56,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -103,6 +94,7 @@ import org.connectbot.service.descriptionResource
 import org.connectbot.ui.LocalTerminalManager
 import org.connectbot.ui.PreviewScreen
 import org.connectbot.ui.components.DisconnectAllDialog
+import org.connectbot.ui.components.SearchableListScaffold
 import org.connectbot.ui.components.ShortcutCustomizationDialog
 import org.connectbot.ui.components.TextInputAlertDialog
 import org.connectbot.ui.theme.ConnectBotTheme
@@ -340,90 +332,103 @@ fun HostListScreenContent(
         }
     }
 
-    Scaffold(
-        snackbarHost = { SnackbarHost(snackbarHostState) },
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.app_name)) },
-                actions = {
-                    if (!makingShortcut) {
-                        IconButton(onClick = { showMenu = true }) {
-                            Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.button_more_options))
-                        }
-                        DropdownMenu(
-                            expanded = showMenu,
-                            onDismissRequest = { showMenu = false },
-                        ) {
-                            DropdownMenuItem(
-                                text = {
-                                    Text(
-                                        stringResource(
-                                            if (uiState.sortedByColor) {
-                                                R.string.list_menu_sortname
-                                            } else {
-                                                R.string.list_menu_sortcolor
-                                            },
-                                        ),
-                                    )
-                                },
-                                onClick = {
-                                    showMenu = false
-                                    onToggleSortOrder()
-                                },
+    SearchableListScaffold(
+        modifier = modifier,
+        isLoading = uiState.isLoading,
+        snackbarHostState = snackbarHostState,
+        title = stringResource(R.string.app_name),
+        searchLabel = stringResource(R.string.host_list_search),
+        emptyMessage = stringResource(R.string.empty_hosts_message),
+        items = uiState.hosts,
+        key = { it.id },
+        matches = { host, term ->
+            host.nickname.contains(term, ignoreCase = true) ||
+                host.hostname.contains(term, ignoreCase = true) ||
+                host.username.contains(term, ignoreCase = true) ||
+                host.port.toString().contains(term)
+        },
+        emptyAction = {
+            TextButton(onClick = { onNavigateToEditHost(null) }) {
+                Text(stringResource(R.string.hostpref_add_host))
+            }
+        },
+        actions = {
+            if (!makingShortcut) {
+                IconButton(onClick = { showMenu = true }) {
+                    Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.button_more_options))
+                }
+                DropdownMenu(
+                    expanded = showMenu,
+                    onDismissRequest = { showMenu = false },
+                ) {
+                    DropdownMenuItem(
+                        text = {
+                            Text(
+                                stringResource(
+                                    if (uiState.sortedByColor) {
+                                        R.string.list_menu_sortname
+                                    } else {
+                                        R.string.list_menu_sortcolor
+                                    },
+                                ),
                             )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.list_menu_settings)) },
-                                onClick = {
-                                    showMenu = false
-                                    onNavigateToSettings()
-                                },
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.profile_list_title)) },
-                                onClick = {
-                                    showMenu = false
-                                    onNavigateToProfiles()
-                                },
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.list_menu_pubkeys)) },
-                                onClick = {
-                                    showMenu = false
-                                    onNavigateToPubkeys()
-                                },
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.list_menu_export_hosts)) },
-                                onClick = {
-                                    showMenu = false
-                                    onExportHosts()
-                                },
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.list_menu_import_hosts)) },
-                                onClick = {
-                                    showMenu = false
-                                    onImportHosts()
-                                },
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.list_menu_disconnect)) },
-                                onClick = {
-                                    showMenu = false
-                                    showDisconnectAllDialog = true
-                                },
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.title_help)) },
-                                onClick = {
-                                    showMenu = false
-                                    onNavigateToHelp()
-                                },
-                            )
-                        }
-                    }
-                },
-            )
+                        },
+                        onClick = {
+                            showMenu = false
+                            onToggleSortOrder()
+                        },
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.list_menu_settings)) },
+                        onClick = {
+                            showMenu = false
+                            onNavigateToSettings()
+                        },
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.profile_list_title)) },
+                        onClick = {
+                            showMenu = false
+                            onNavigateToProfiles()
+                        },
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.list_menu_pubkeys)) },
+                        onClick = {
+                            showMenu = false
+                            onNavigateToPubkeys()
+                        },
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.list_menu_export_hosts)) },
+                        onClick = {
+                            showMenu = false
+                            onExportHosts()
+                        },
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.list_menu_import_hosts)) },
+                        onClick = {
+                            showMenu = false
+                            onImportHosts()
+                        },
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.list_menu_disconnect)) },
+                        onClick = {
+                            showMenu = false
+                            showDisconnectAllDialog = true
+                        },
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.title_help)) },
+                        onClick = {
+                            showMenu = false
+                            onNavigateToHelp()
+                        },
+                    )
+                }
+            }
         },
         floatingActionButton = {
             if (!makingShortcut) {
@@ -436,76 +441,26 @@ fun HostListScreenContent(
                 }
             }
         },
-        modifier = modifier,
-    ) { padding ->
-        Box(
-            modifier = Modifier
-                .padding(padding)
-                .fillMaxSize(),
-        ) {
-            when {
-                uiState.isLoading -> {
-                    CircularProgressIndicator(
-                        modifier = Modifier.align(Alignment.Center),
-                    )
+    ) { host ->
+        HostListItem(
+            host = host,
+            connectionState = uiState.connectionStates[host.id] ?: ConnectionState.UNKNOWN,
+            disconnectReason = uiState.disconnectReasons[host.id],
+            onClick = {
+                if (makingShortcut) {
+                    onSelectShortcut(host)
+                } else {
+                    onNavigateToConsole(host)
                 }
-
-                uiState.hosts.isEmpty() -> {
-                    Column(
-                        modifier = Modifier.align(Alignment.Center),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.empty_hosts_message),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(bottom = 8.dp),
-                        )
-                        TextButton(onClick = { onNavigateToEditHost(null) }) {
-                            Text(stringResource(R.string.hostpref_add_host))
-                        }
-                    }
-                }
-
-                else -> {
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(
-                            start = 16.dp,
-                            end = 16.dp,
-                            top = 16.dp,
-                            bottom = 104.dp, // Extra padding to avoid FAB menu overlap (88dp + 16dp for menu padding)
-                        ),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        items(
-                            items = uiState.hosts,
-                            key = { it.id },
-                        ) { host ->
-                            HostListItem(
-                                host = host,
-                                connectionState = uiState.connectionStates[host.id] ?: ConnectionState.UNKNOWN,
-                                disconnectReason = uiState.disconnectReasons[host.id],
-                                onClick = {
-                                    if (makingShortcut) {
-                                        onSelectShortcut(host)
-                                    } else {
-                                        onNavigateToConsole(host)
-                                    }
-                                },
-                                onEdit = { onNavigateToEditHost(host) },
-                                onPortForwards = { onNavigateToPortForwards(host) },
-                                onDuplicate = { onDuplicateHost(host) },
-                                onForgetHostKeys = { onForgetHostKeys(host) },
-                                onDisconnect = { onDisconnectHost(host) },
-                                onDelete = { onDeleteHost(host) },
-                                makingShortcut = makingShortcut,
-                            )
-                        }
-                    }
-                }
-            }
-        }
+            },
+            onEdit = { onNavigateToEditHost(host) },
+            onPortForwards = { onNavigateToPortForwards(host) },
+            onDuplicate = { onDuplicateHost(host) },
+            onForgetHostKeys = { onForgetHostKeys(host) },
+            onDisconnect = { onDisconnectHost(host) },
+            onDelete = { onDeleteHost(host) },
+            makingShortcut = makingShortcut,
+        )
     }
 
     if (showDisconnectAllDialog) {
