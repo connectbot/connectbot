@@ -2,6 +2,19 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.12.1][1.12.1]
+
+### Added
+- Search hosts by nickname, hostname, username or port and public keys by nickname or key type.
+- Generate, import and use hybrid ML-DSA-87/P-384 keys for SSH authentication on compatible devices and servers.
+
+### Fixed
+- Restore Ed25519 key loading and generation and fix key export on older Android versions.
+- Distinguish unreadable unencrypted keys from incorrect passwords.
+- Release forwarded ports when disconnecting or reconnecting.
+- Handle attempts to open an SSH session while the connection is closing.
+- Scroll expanded SSH algorithm controls into view.
+
 ## [1.12.0][1.12.0]
 
 ### Added
@@ -450,6 +463,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Color picker color numbers are now localized
 
 
+[1.12.1]: https://github.com/connectbot/connectbot/compare/v1.12.0...v1.12.1
 [1.12.0]: https://github.com/connectbot/connectbot/compare/v1.11.3...v1.12.0
 [1.11.3]: https://github.com/connectbot/connectbot/compare/v1.11.2...v1.11.3
 [1.11.2]: https://github.com/connectbot/connectbot/compare/v1.11.1...v1.11.2
