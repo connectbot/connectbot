@@ -37,6 +37,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -152,8 +153,14 @@ class TerminalBridge {
     private sealed class TransportOperation {
         var target: AbsTransport? = null
         var inputGeneration: Long? = null
-        data class WriteData(val data: ByteArray, val completion: CompletableDeferred<Unit>? = null, val keyboard: Boolean = false, val transfer: Boolean = false, val abort: Boolean = false) : TransportOperation()
-        data class Barrier(val completion: CompletableDeferred<Unit>) : TransportOperation()
+        open val completion: CompletableDeferred<Unit>? = null
+
+        fun discard() {
+            completion?.completeExceptionally(IOException("Transport operation queue closed"))
+        }
+
+        data class WriteData(val data: ByteArray, override val completion: CompletableDeferred<Unit>? = null, val keyboard: Boolean = false, val transfer: Boolean = false, val abort: Boolean = false) : TransportOperation()
+        data class Barrier(override val completion: CompletableDeferred<Unit>) : TransportOperation()
         data class SetDimensions(val columns: Int, val rows: Int, val width: Int, val height: Int) : TransportOperation()
         class Flush : TransportOperation()
     }
@@ -171,7 +178,7 @@ class TerminalBridge {
         completion.await()
     }
 
-    private val transportOperations = Channel<TransportOperation>(Channel.UNLIMITED)
+    private val transportOperations = Channel<TransportOperation>(Channel.UNLIMITED, onUndeliveredElement = TransportOperation::discard)
     private data class InputConnection(val transport: AbsTransport?, val generation: Long)
     private val inputGeneration = AtomicLong()
     private var configuredInputJob: Job? = null
@@ -217,9 +224,7 @@ class TerminalBridge {
         val completion = CompletableDeferred<Unit>()
         try {
             val operation = if (data != null) TransportOperation.WriteData(data, completion) else TransportOperation.Barrier(completion)
-            operation.target = connection.transport
-            operation.inputGeneration = connection.generation
-            transportOperations.send(operation)
+            enqueueTransportOperation(operation, connection)
             completion.await()
         } catch (e: CancellationException) {
             completion.cancel()
@@ -646,31 +651,20 @@ class TerminalBridge {
                             operationTransport?.flush()
                         }
                     }
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: IOException) {
+                } catch (e: Exception) {
+                    // A transport can cancel its own write without cancelling this processor.
+                    val failure = if (e is CancellationException) IOException("Transport operation cancelled", e) else e
+                    operation.completion?.completeExceptionally(failure)
+                    ensureActive()
                     if (transport === operationTransport && operation.inputGeneration?.let { it != inputGeneration.get() } != true) {
-                        transportFailure = if (operation is TransportOperation.WriteData && operation.completion == null) e else null
-                        operationTransport?.userMessageForError(e)?.let { message ->
-                            _transportMessages.tryEmit(manager.res.getString(message))
+                        transportFailure = if (operation is TransportOperation.WriteData && operation.completion == null) failure else null
+                        if (failure is IOException) {
+                            operationTransport?.userMessageForError(failure)?.let { message ->
+                                _transportMessages.tryEmit(manager.res.getString(message))
+                            }
                         }
                     }
-                    when (operation) {
-                        is TransportOperation.WriteData -> operation.completion?.completeExceptionally(e)
-                        is TransportOperation.Barrier -> operation.completion.completeExceptionally(e)
-                        else -> Unit
-                    }
-                    Timber.e(e, "Error processing transport operation")
-                } catch (e: Exception) {
-                    if (transport === operationTransport && operation.inputGeneration?.let { it != inputGeneration.get() } != true) {
-                        transportFailure = if (operation is TransportOperation.WriteData && operation.completion == null) e else null
-                    }
-                    when (operation) {
-                        is TransportOperation.WriteData -> operation.completion?.completeExceptionally(e)
-                        is TransportOperation.Barrier -> operation.completion.completeExceptionally(e)
-                        else -> Unit
-                    }
-                    Timber.e(e, "Unexpected error processing transport operation")
+                    Timber.e(failure, "Error processing transport operation")
                 }
             }
         }
@@ -683,7 +677,7 @@ class TerminalBridge {
         }
         operation.target = if (connection != null) connection.transport else transport
         operation.inputGeneration = connection?.generation ?: inputGeneration.get()
-        transportOperations.trySend(operation)
+        if (transportOperations.trySend(operation).isFailure) operation.discard()
     }
 
     internal fun displayLocalEcho(source: AbsTransport, bytes: ByteArray) {
@@ -1391,7 +1385,7 @@ class TerminalBridge {
 
         profileObservationJob?.cancel()
         configuredInputs.close()
-        transportOperations.close()
+        transportOperations.cancel()
         scope.cancel()
     }
 
