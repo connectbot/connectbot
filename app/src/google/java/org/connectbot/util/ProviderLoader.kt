@@ -19,6 +19,7 @@ package org.connectbot.util
 
 import android.content.Context
 import android.content.Intent
+import com.google.android.gms.common.GoogleApiAvailabilityLight
 import com.google.android.gms.security.ProviderInstaller
 import com.google.android.gms.security.ProviderInstaller.ProviderInstallListener
 
@@ -36,8 +37,9 @@ object ProviderLoader {
             mListener.onProviderLoaderSuccess()
         }
 
-        override fun onProviderInstallFailed(i: Int, intent: Intent?) {
-            mListener.onProviderLoaderError()
+        override fun onProviderInstallFailed(errorCode: Int, intent: Intent?) {
+            val status = GoogleApiAvailabilityLight.getInstance().getErrorString(errorCode)
+            mListener.onProviderLoaderError("Google Play services $status ($errorCode)")
         }
     }
 }

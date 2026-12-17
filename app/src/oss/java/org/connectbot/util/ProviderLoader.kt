@@ -28,11 +28,10 @@ import java.security.Security
 object ProviderLoader {
     @JvmStatic
     fun load(context: Context, listener: ProviderLoaderListener) {
-        try {
-            Security.insertProviderAt(OpenSSLProvider(), 1)
+        if (Security.insertProviderAt(OpenSSLProvider(), 1) == -1) {
+            listener.onProviderLoaderError("A provider with the same name is already installed")
+        } else {
             listener.onProviderLoaderSuccess()
-        } catch (e: Exception) {
-            listener.onProviderLoaderError()
         }
     }
 }

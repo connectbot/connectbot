@@ -59,8 +59,8 @@ object CryptoProviderState {
                             loaded.complete(Unit)
                         }
 
-                        override fun onProviderLoaderError() {
-                            Timber.w("Crypto provider installation failed; using installed providers")
+                        override fun onProviderLoaderError(reason: String) {
+                            Timber.w("Conscrypt installation failed (%s); using installed providers", reason)
                             loaded.complete(Unit)
                         }
                     },
@@ -68,7 +68,9 @@ object CryptoProviderState {
             }
             loaded.await()
         } catch (e: Exception) {
-            Timber.w(e, "Crypto provider installation failed; using installed providers")
+            Timber.w(e, "Conscrypt installation failed; using installed providers")
+        } catch (e: LinkageError) {
+            Timber.w(e, "Conscrypt initialization failed; using installed providers")
         }
     }
 }
