@@ -17,8 +17,11 @@
 
 package org.connectbot.transport
 
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withTimeout
 import org.connectbot.data.entity.PortForward
 import org.connectbot.sshlib.PortForwarder
 import org.connectbot.sshlib.SshClient
@@ -36,6 +39,9 @@ import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.coroutines.Continuation
+import kotlin.coroutines.intrinsics.COROUTINE_SUSPENDED
+import kotlin.coroutines.resume
 
 class SSHCloseTest {
     @Test
@@ -71,6 +77,45 @@ class SSHCloseTest {
         ssh.close()
 
         verify(target, times(1)).disconnect()
+    }
+
+    @Test
+    fun shutdownDoesNotWaitForRemoteForwardAndDiscardsLateReply() = runTest {
+        val ssh = object : SSH() {
+            init {
+                authenticated = true
+            }
+        }
+        val client = mock(SshClient::class.java)
+        val late = mock(PortForwarder::class.java)
+        val forward = PortForward(
+            hostId = UUID.randomUUID(),
+            nickname = "remote",
+            type = HostConstants.PORTFORWARD_REMOTE,
+            sourcePort = 8022,
+            destAddr = "localhost",
+            destPort = 22,
+        )
+        SSH::class.java.getDeclaredField("client").apply { isAccessible = true }.set(ssh, client)
+        ssh.addPortForward(forward)
+        lateinit var reply: Continuation<PortForwarder?>
+        doAnswer { invocation ->
+            @Suppress("UNCHECKED_CAST")
+            reply = invocation.rawArguments.last() as Continuation<PortForwarder?>
+            COROUTINE_SUSPENDED
+        }.`when`(client).remotePortForward(forward.sourceAddr, 8022, "localhost", 22)
+
+        val opening = async(start = CoroutineStart.UNDISPATCHED) { ssh.enablePortForward(forward) }
+        try {
+            withTimeout(1_000) { ssh.close() }
+            verify(client).disconnect()
+        } finally {
+            reply.resume(late)
+        }
+        assertFalse(opening.await())
+        verify(late).stop()
+        assertFalse(forward.isEnabled())
+        assertNull(forward.getIdentifier())
     }
 
     @Test

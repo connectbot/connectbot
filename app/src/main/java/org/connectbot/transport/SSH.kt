@@ -112,6 +112,7 @@ import java.security.interfaces.RSAPublicKey
 import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.CopyOnWriteArrayList
 import java.util.regex.Pattern
 
 /**
@@ -246,7 +247,10 @@ open class SSH : AbsTransport {
     private var readBuffer: ByteArray? = null
     private var readBufferOffset: Int = 0
 
-    private val portForwards = mutableListOf<PortForward>()
+    private val portForwards = CopyOnWriteArrayList<PortForward>()
+
+    // Serialize user operations, but never make shutdown wait for an SSH reply.
+    private val portForwardState = Any()
     private val portForwardMutex = Mutex()
 
     protected var columns: Int = 0
@@ -1393,7 +1397,7 @@ open class SSH : AbsTransport {
         localIpAddress = null
 
         // Detach ownership before suspending: callbacks can re-enter close().
-        val (resources, forwarders) = portForwardMutex.withLock {
+        val (resources, forwarders) = synchronized(portForwardState) {
             authenticated = false
             val resources = synchronized(jumpClients) {
                 Triple(session, client, jumpClients.asReversed().toList()).also {
@@ -1588,22 +1592,19 @@ open class SSH : AbsTransport {
     }
 
     override suspend fun enablePortForward(portForward: PortForward): Boolean = portForwardMutex.withLock {
-        if (!portForwards.contains(portForward)) {
-            Timber.e("Attempt to enable port forward not in list")
-            return@withLock false
-        }
-
-        if (!authenticated) {
-            return@withLock false
+        val owner = synchronized(portForwardState) {
+            if (!authenticated || !portForwards.contains(portForward)) return@withLock false
+            if (portForward.isEnabled() && portForward.getIdentifier() != null) return@withLock true
+            client ?: return@withLock false
         }
 
         val forwarder: PortForwarder? = try {
             when (portForward.type) {
                 HostConstants.PORTFORWARD_LOCAL ->
-                    client?.localPortForward(portForward.sourcePort, portForward.destAddr ?: "", portForward.destPort)
+                    owner.localPortForward(portForward.sourcePort, portForward.destAddr ?: "", portForward.destPort)
 
                 HostConstants.PORTFORWARD_REMOTE ->
-                    client?.remotePortForward(
+                    owner.remotePortForward(
                         portForward.sourceAddr,
                         portForward.sourcePort,
                         portForward.destAddr ?: "",
@@ -1611,13 +1612,15 @@ open class SSH : AbsTransport {
                     )
 
                 HostConstants.PORTFORWARD_DYNAMIC5 ->
-                    client?.dynamicPortForward(portForward.sourcePort)
+                    owner.dynamicPortForward(portForward.sourcePort)
 
                 else -> {
                     Timber.e("attempt to forward unknown type %s", portForward.type)
                     null
                 }
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Timber.e(e, "Could not create port forward")
             return@withLock false
@@ -1627,32 +1630,35 @@ open class SSH : AbsTransport {
             return@withLock false
         }
 
-        portForward.setIdentifier(forwarder)
-        portForward.setEnabled(true)
-        return@withLock true
+        synchronized(portForwardState) {
+            if (client === owner && authenticated && portForwards.contains(portForward)) {
+                portForward.setIdentifier(forwarder)
+                portForward.setEnabled(true)
+                return@withLock true
+            }
+        }
+
+        // A late reply belongs to the old connection. Never publish it on a reconnect.
+        withContext(NonCancellable) {
+            try {
+                forwarder.stop()
+            } catch (e: Exception) {
+                Timber.w(e, "Failed to stop stale port forward")
+            }
+        }
+        false
     }
 
     override suspend fun disablePortForward(portForward: PortForward): Boolean = portForwardMutex.withLock {
-        if (!portForwards.contains(portForward)) {
-            Timber.e("Attempt to disable port forward not in list")
-            return@withLock false
+        val forwarder = synchronized(portForwardState) {
+            if (!authenticated || !portForwards.contains(portForward) || !portForward.isEnabled()) return@withLock false
+            val active = portForward.getIdentifier() as? PortForwarder ?: return@withLock false
+            portForward.setEnabled(false)
+            portForward.setIdentifier(null)
+            active
         }
-
-        if (!authenticated) {
-            return@withLock false
-        }
-
-        val forwarder = portForward.getIdentifier() as? PortForwarder
-
-        if (!portForward.isEnabled() || forwarder == null) {
-            Timber.d("Could not disable %s; it appears to be not enabled or have no handler", portForward.nickname)
-            return@withLock false
-        }
-
-        portForward.setEnabled(false)
-        portForward.setIdentifier(null)
         forwarder.stop()
-        return@withLock true
+        true
     }
 
     override fun setInitialDimensions(columns: Int, rows: Int, width: Int, height: Int) {
