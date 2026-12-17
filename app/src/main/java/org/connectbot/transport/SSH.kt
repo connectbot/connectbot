@@ -1415,23 +1415,22 @@ open class SSH : AbsTransport {
             resources to forwarders
         }
         val (closingSession, closingClient, closingJumps) = resources
-        for (forwarder in forwarders) {
-            try {
-                forwarder.stop()
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                Timber.w(e, "Failed to stop port forward during SSH shutdown")
+        // Each detached resource has just one chance at cleanup, even when an
+        // earlier resource reports cancellation from its own worker.
+        withContext(NonCancellable) {
+            suspend fun release(name: String, close: suspend () -> Unit) {
+                try {
+                    close()
+                } catch (failure: Exception) {
+                    Timber.w(failure, "Failed to close %s during SSH shutdown", name)
+                }
             }
+            forwarders.forEach { release("port forward") { it.stop() } }
+            closingSession?.let { release("session") { it.close() } }
+            closingClient?.let { release("client") { it.disconnect() } }
+            closingJumps.forEach { release("jump host") { it.disconnect() } }
         }
-        closingSession?.close()
-        closingClient?.disconnect()
-        closingJumps.forEach {
-            try {
-                it.disconnect()
-            } catch (ignored: Exception) {
-            }
-        }
+        currentCoroutineContext().ensureActive()
     }
 
     protected open fun onDisconnect(reason: DisconnectReason = DisconnectReason.IO_ERROR) {
