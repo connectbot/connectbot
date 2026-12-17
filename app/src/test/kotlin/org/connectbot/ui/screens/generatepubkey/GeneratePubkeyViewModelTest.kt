@@ -24,10 +24,12 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import org.connectbot.data.LogRepository
 import org.connectbot.data.PubkeyRepository
 import org.connectbot.data.entity.KeyStorageType
 import org.connectbot.data.entity.Pubkey
 import org.connectbot.di.CoroutineDispatchers
+import org.connectbot.logging.LocalTree
 import org.connectbot.sshlib.SshKeys
 import org.connectbot.sshlib.SshSigning
 import org.connectbot.util.BiometricAvailability
@@ -57,6 +59,7 @@ import java.security.Security
 @OptIn(ExperimentalCoroutinesApi::class)
 class GeneratePubkeyViewModelTest {
 
+    private val logMessages = mutableListOf<String>()
     private val testDispatcher = UnconfinedTestDispatcher()
     private val dispatchers = CoroutineDispatchers(
         default = testDispatcher,
@@ -71,7 +74,7 @@ class GeneratePubkeyViewModelTest {
         Dispatchers.setMain(testDispatcher)
         Timber.plant(object : Timber.Tree() {
             override fun log(priority: Int, tag: String?, message: String, t: Throwable?) {
-                // No-op for tests
+                logMessages.add(message)
             }
         })
         repository = mock()
@@ -152,15 +155,62 @@ class GeneratePubkeyViewModelTest {
     }
 
     @Test
+    fun noInstalledProvidersExplainsBothUnavailableHybridKeys() {
+        Timber.plant(LocalTree())
+        val logs = LogRepository()
+        val before = logs.getLogs()
+
+        assertTrue(findHybridProviders(emptyArray()).isEmpty())
+
+        val warning = logs.getLogs().removePrefix(before)
+        assertTrue(warning.contains("MLDSA44-Ed25519-SHA512: no installed providers"))
+        assertTrue(warning.contains("MLDSA87-ECDSA-P384-SHA512: no installed providers"))
+    }
+
+    @Test
     fun hybridAvailabilityIsCheckedIndependently() {
-        val partial = Conscrypt.newProvider()
+        Timber.plant(LocalTree())
+        val logs = LogRepository()
+        val before = logs.getLogs()
+        val partial = Conscrypt.newProviderBuilder().setName("PartialConscrypt").build()
         partial.remove("Signature.MLDSA87-ECDSA-P384-SHA512")
         assertEquals(setOf(KeyType.MLDSA44_ED25519), findHybridProviders(arrayOf(partial)).keys)
+
+        val after = logs.getLogs()
+        val warning = after.removePrefix(before)
+        assertTrue(warning.contains("MLDSA87-ECDSA-P384-SHA512"))
+        assertTrue(warning.contains("PartialConscrypt missing Signature"))
+        assertFalse(warning.contains("MLDSA44"))
 
         val complete = Conscrypt.newProvider()
         val providers = findHybridProviders(arrayOf(partial, complete))
         assertTrue(providers[KeyType.MLDSA44_ED25519] === partial)
         assertTrue(providers[KeyType.MLDSA87_P384] === complete)
+        assertEquals(after, logs.getLogs())
+    }
+
+    @Test
+    fun hybridGeneratorFailureLogsSelectedAlgorithm() = runTest {
+        val provider = Conscrypt.newProviderBuilder().setName("FailingTestConscrypt").build()
+        Security.insertProviderAt(provider, 1)
+        try {
+            val viewModel = createViewModel()
+            advanceUntilIdle()
+            assertEquals(KeyType.MLDSA44_ED25519, viewModel.uiState.value.keyType)
+            viewModel.updateNickname("unavailable")
+
+            // Simulate a generator that disappears after the capability check.
+            provider.remove("KeyPairGenerator.MLDSA44-Ed25519-SHA512")
+            viewModel.generateKey { throw AssertionError("Unexpected key generation") }
+            viewModel.onEntropyGathered(ByteArray(32))
+            advanceUntilIdle()
+
+            assertTrue(viewModel.uiState.value.generationFailed)
+            assertFalse(viewModel.uiState.value.isGenerating)
+            assertTrue(logMessages.any { it.contains("Failed to generate MLDSA44-Ed25519-SHA512 key pair") })
+        } finally {
+            Security.removeProvider(provider.name)
+        }
     }
 
     @Test

@@ -68,13 +68,25 @@ enum class KeyType(
         get() = checkNotNull(sshKeyType.keyFactoryAlgorithm)
 }
 
+private val hybridServices = listOf("KeyPairGenerator", "KeyFactory", "Signature")
+
 internal fun findHybridProviders(providers: Array<Provider>): Map<KeyType, Provider> = KeyType.entries
     .filter { it.isHybrid }
     .mapNotNull { type ->
+        val missing = mutableListOf<String>()
         val provider = providers.firstOrNull { candidate ->
-            candidate.getService("KeyPairGenerator", type.jcaAlgorithm) != null &&
-                candidate.getService("KeyFactory", type.jcaAlgorithm) != null &&
-                candidate.getService("Signature", type.jcaAlgorithm) != null
+            val unavailable = hybridServices.filter { candidate.getService(it, type.jcaAlgorithm) == null }
+            if (unavailable.isNotEmpty()) {
+                missing.add("${candidate.name} missing ${unavailable.joinToString()}")
+            }
+            unavailable.isEmpty()
+        }
+        if (provider == null) {
+            Timber.w(
+                "ML-DSA key generation unavailable for %s: %s",
+                type.jcaAlgorithm,
+                missing.joinToString("; ").ifEmpty { "no installed providers" },
+            )
         }
         provider?.let { type to it }
     }.toMap()
@@ -311,7 +323,7 @@ class GeneratePubkeyViewModel @Inject constructor(
 
                 saveKeyPair(keyPair, currentState, callback)
             } catch (e: Exception) {
-                Timber.e(e, "Failed to generate key pair")
+                Timber.e(e, "Failed to generate %s key pair", currentState.keyType.jcaAlgorithm)
                 _uiState.update { it.copy(isGenerating = false, generationFailed = true) }
             }
         }

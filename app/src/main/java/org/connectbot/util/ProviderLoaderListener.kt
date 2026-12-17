@@ -22,5 +22,5 @@ package org.connectbot.util
  */
 interface ProviderLoaderListener {
     fun onProviderLoaderSuccess()
-    fun onProviderLoaderError()
+    fun onProviderLoaderError(reason: String)
 }
