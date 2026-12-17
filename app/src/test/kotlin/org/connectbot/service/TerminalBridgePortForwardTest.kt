@@ -18,8 +18,13 @@
 package org.connectbot.service
 
 import android.app.Application
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withTimeout
 import org.connectbot.data.entity.Host
 import org.connectbot.data.entity.PortForward
 import org.connectbot.data.entity.Profile
@@ -28,6 +33,7 @@ import org.connectbot.sshlib.PortForwarder
 import org.connectbot.terminal.TerminalDimensions
 import org.connectbot.transport.SSH
 import org.connectbot.util.HostConstants
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertTrue
@@ -40,6 +46,7 @@ import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.io.IOException
 import java.net.InetAddress
 import java.net.ServerSocket
 
@@ -85,6 +92,61 @@ class TerminalBridgePortForwardTest {
 
         assertTrue(bridge.isDisconnected)
         verify(bridge.manager).onDisconnected(bridge)
+    }
+
+    @Test
+    fun transportCancellationDoesNotStrandLaterWrites() {
+        val bridge = createBridge()
+        var writes = 0
+        bridge.transport = object : SSH() {
+            override suspend fun write(buffer: ByteArray) {
+                writes++
+                if (writes == 1) throw CancellationException("old writer cancelled")
+            }
+        }
+        bridge.writeToTransport(1)
+        io.scheduler.runCurrent()
+        repeat(32) { bridge.writeToTransport(it) }
+        io.scheduler.runCurrent()
+        assertEquals(33, writes)
+        bridge.cleanup()
+    }
+
+    @Test
+    fun transferAfterCleanupReturnsFailure() {
+        val bridge = createBridge()
+        bridge.cleanup()
+        runTest(io) {
+            val result = runCatching {
+                withTimeout(500) { bridge.writeTransfer(byteArrayOf(1)) }
+            }
+            assertTrue("Unexpected result $result", result.exceptionOrNull() is IOException)
+        }
+    }
+
+    @Test
+    fun cleanupFailsBothInFlightAndQueuedTransfers() = runTest(io) {
+        val bridge = createBridge()
+        var writes = 0
+        bridge.transport = object : SSH() {
+            override suspend fun write(buffer: ByteArray) {
+                writes++
+                awaitCancellation()
+            }
+        }
+        val transfers = List(2) {
+            async { runCatching { bridge.writeTransfer(byteArrayOf(1)) } }
+        }
+        io.scheduler.runCurrent()
+        assertEquals(1, writes)
+
+        bridge.cleanup()
+
+        for (transfer in transfers) {
+            val result = withTimeout(500) { transfer.await() }
+            assertTrue("Unexpected result $result", result.exceptionOrNull() is IOException)
+        }
+        assertEquals(1, writes)
     }
 
     private fun createBridge(): TerminalBridge {
