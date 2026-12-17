@@ -17,6 +17,7 @@
 
 package org.connectbot.transport
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
@@ -25,6 +26,7 @@ import kotlinx.coroutines.withTimeout
 import org.connectbot.data.entity.PortForward
 import org.connectbot.sshlib.PortForwarder
 import org.connectbot.sshlib.SshClient
+import org.connectbot.sshlib.SshSession
 import org.connectbot.util.HostConstants
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -175,6 +177,27 @@ class SSHCloseTest {
         verify(forwarder).stop()
         assertFalse(forward.isEnabled())
         assertNull(forward.getIdentifier())
+    }
+
+    @Test
+    fun closeReleasesJumpHostsAfterSessionCancellationAndClientFailure() = runTest {
+        val ssh = SSH()
+        val session = mock(SshSession::class.java)
+        val client = mock(SshClient::class.java)
+        val jump = mock(SshClient::class.java)
+        SSH::class.java.getDeclaredField("session").apply { isAccessible = true }.set(ssh, session)
+        SSH::class.java.getDeclaredField("client").apply { isAccessible = true }.set(ssh, client)
+        jumps(ssh).add(jump)
+        doAnswer { throw CancellationException("writer stopped") }.`when`(session).close()
+        doAnswer { throw IllegalStateException("already disconnected") }.`when`(client).disconnect()
+
+        ssh.close()
+        ssh.close()
+
+        verify(session).close()
+        verify(client).disconnect()
+        verify(jump).disconnect()
+        assertTrue(jumps(ssh).isEmpty())
     }
 
     @Test
