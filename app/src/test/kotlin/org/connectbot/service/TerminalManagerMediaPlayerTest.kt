@@ -20,6 +20,7 @@ package org.connectbot.service
 import android.content.Context
 import android.media.MediaPlayer
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -82,7 +83,31 @@ class TerminalManagerMediaPlayerTest {
         assertEquals(ShadowMediaPlayer.State.STARTED, replacementShadow.state)
     }
 
+    @Test
+    fun mediaErrorReleasesPlayerAndDropsPendingStart() {
+        enableMediaPlayer()
+        val failingPlayer = createdPlayers.single()
+        val failingShadow = shadowOfPlayer(failingPlayer)
+
+        manager.playBeep()
+        failingShadow.invokeErrorListener(1, 0)
+
+        assertEquals(ShadowMediaPlayer.State.END, failingShadow.state)
+        assertNull(currentMediaPlayer())
+
+        enableMediaPlayer()
+        val replacementShadow = shadowOfPlayer(createdPlayers[1])
+        replacementShadow.invokePreparedListener()
+        assertEquals(ShadowMediaPlayer.State.PREPARED, replacementShadow.state)
+    }
+
     private fun shadowOfPlayer(player: MediaPlayer): ShadowMediaPlayer = Shadow.extract(player)
+
+    private fun currentMediaPlayer(): MediaPlayer? {
+        val field = TerminalManager::class.java.getDeclaredField("mediaPlayer")
+        field.isAccessible = true
+        return field.get(manager) as MediaPlayer?
+    }
 
     private fun enableMediaPlayer() {
         val method = TerminalManager::class.java.getDeclaredMethod("enableMediaPlayer")
