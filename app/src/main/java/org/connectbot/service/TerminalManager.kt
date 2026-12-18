@@ -929,11 +929,7 @@ class TerminalManager :
             val wantAudible = sharedPreferences.getBoolean(PreferenceConstants.BELL, true)
             bellMediaPlayer.setEnabled(wantAudible, res, sharedPreferences)
         } else if (PreferenceConstants.BELL_VOLUME == key) {
-            val volume = sharedPreferences.getFloat(
-                PreferenceConstants.BELL_VOLUME,
-                PreferenceConstants.DEFAULT_BELL_VOLUME,
-            )
-            bellMediaPlayer.setVolume(volume)
+            bellMediaPlayer.updateVolume(sharedPreferences)
         } else if (PreferenceConstants.BELL_VIBRATE == key) {
             wantBellVibration = sharedPreferences.getBoolean(PreferenceConstants.BELL_VIBRATE, true)
         } else if (PreferenceConstants.BUMPY_ARROWS == key) {

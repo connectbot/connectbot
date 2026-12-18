@@ -114,6 +114,14 @@ internal class BellMediaPlayer {
         }
     }
 
+    fun updateVolume(prefs: SharedPreferences) {
+        val volume = prefs.getFloat(
+            PreferenceConstants.BELL_VOLUME,
+            PreferenceConstants.DEFAULT_BELL_VOLUME,
+        )
+        setVolume(volume)
+    }
+
     fun setVolume(volume: Float) {
         mediaPlayer?.setVolume(volume, volume)
     }

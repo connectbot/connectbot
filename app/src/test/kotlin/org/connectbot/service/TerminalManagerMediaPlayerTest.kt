@@ -19,6 +19,7 @@ package org.connectbot.service
 
 import android.content.Context
 import android.media.MediaPlayer
+import org.connectbot.util.PreferenceConstants
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -177,13 +178,14 @@ class TerminalManagerMediaPlayerTest {
         val shadow = shadowOfPlayer(createdPlayers.single())
         assertTrue(manager.bellMediaPlayer.isEnabled)
 
-        manager.bellMediaPlayer.setVolume(0.4f)
+        manager.prefs.edit().putFloat(PreferenceConstants.BELL_VOLUME, 0.4f).apply()
+        manager.bellMediaPlayer.updateVolume(manager.prefs)
         assertEquals(0.4f, shadow.leftVolume, 0.001f)
         assertEquals(0.4f, shadow.rightVolume, 0.001f)
 
         disableMediaPlayer()
         assertFalse(manager.bellMediaPlayer.isEnabled)
-        manager.bellMediaPlayer.setVolume(0.7f)
+        manager.bellMediaPlayer.updateVolume(manager.prefs)
     }
 
     private fun shadowOfPlayer(player: MediaPlayer): ShadowMediaPlayer = Shadow.extract(player)
