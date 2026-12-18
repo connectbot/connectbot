@@ -23,8 +23,6 @@ import android.content.SharedPreferences
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.content.res.Configuration
 import android.content.res.Resources
-import android.media.AudioAttributes
-import android.media.MediaPlayer
 import android.net.Network
 import android.net.Uri
 import android.os.Binder
@@ -69,7 +67,6 @@ import org.connectbot.util.CryptoProviderState
 import org.connectbot.util.PreferenceConstants
 import org.connectbot.util.PubkeyUtils
 import timber.log.Timber
-import java.io.IOException
 import java.lang.ref.WeakReference
 import java.security.KeyPair
 import java.util.UUID
@@ -167,9 +164,7 @@ class TerminalManager :
 
     internal lateinit var connectivityMonitor: ConnectivityMonitor
 
-    private var mediaPlayer: MediaPlayer? = null
-    private var mediaPlayerPrepared = false
-    private var mediaPlayerStartPending = false
+    internal val bellMediaPlayer = BellMediaPlayer()
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -315,7 +310,7 @@ class TerminalManager :
         wantKeyVibration = prefs.getBoolean(PreferenceConstants.BUMPY_ARROWS, true)
 
         wantBellVibration = prefs.getBoolean(PreferenceConstants.BELL_VIBRATE, true)
-        enableMediaPlayer()
+        bellMediaPlayer.enable(res, prefs)
 
         hardKeyboardHidden = (
             res.configuration.hardKeyboardHidden ==
@@ -346,7 +341,7 @@ class TerminalManager :
         connectionNotifier.updateSessions(this, emptyList())
         connectionNotifier.hideRunningNotification(this)
 
-        disableMediaPlayer()
+        bellMediaPlayer.disable()
 
         connectivityMonitor.cleanup()
 
@@ -870,92 +865,8 @@ class TerminalManager :
         }
     }
 
-    private fun enableMediaPlayer() {
-        disableMediaPlayer()
-
-        val player = MediaPlayer()
-        mediaPlayer = player
-        mediaPlayerPrepared = false
-        mediaPlayerStartPending = false
-
-        player.setOnPreparedListener { preparedPlayer ->
-            if (mediaPlayer === preparedPlayer) {
-                mediaPlayerPrepared = true
-                if (mediaPlayerStartPending) {
-                    mediaPlayerStartPending = false
-                    startMediaPlayer(preparedPlayer)
-                }
-            }
-        }
-        player.setOnErrorListener { errorPlayer, what, extra ->
-            Timber.w("Bell media player error: what=%d extra=%d", what, extra)
-            releaseMediaPlayer(errorPlayer)
-            true
-        }
-
-        val volume = prefs.getFloat(
-            PreferenceConstants.BELL_VOLUME,
-            PreferenceConstants.DEFAULT_BELL_VOLUME,
-        )
-
-        val audioAttributes = AudioAttributes.Builder()
-            // Use USAGE_NOTIFICATION for sounds that signal an event
-            .setUsage(AudioAttributes.USAGE_NOTIFICATION)
-            // Use CONTENT_TYPE_SONIFICATION for non-music/non-speech sounds (like notifications or alarms)
-            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-            .build()
-        player.setAudioAttributes(audioAttributes)
-
-        try {
-            player.isLooping = false
-            res.openRawResourceFd(R.raw.bell).use { file ->
-                player.setDataSource(
-                    file.fileDescriptor,
-                    file.startOffset,
-                    file.length,
-                )
-            }
-            player.setVolume(volume, volume)
-            player.prepareAsync()
-        } catch (e: IOException) {
-            Timber.e(e, "Error setting up bell media player")
-            releaseMediaPlayer(player)
-        }
-    }
-
-    private fun startMediaPlayer(player: MediaPlayer) {
-        try {
-            player.seekTo(0)
-            player.start()
-        } catch (e: IllegalStateException) {
-            Timber.e(e, "Error starting bell media player")
-            releaseMediaPlayer(player)
-        }
-    }
-
-    private fun releaseMediaPlayer(player: MediaPlayer) {
-        if (mediaPlayer !== player) return
-
-        mediaPlayer = null
-        mediaPlayerPrepared = false
-        mediaPlayerStartPending = false
-        player.setOnPreparedListener(null)
-        player.setOnErrorListener(null)
-        player.release()
-    }
-
-    private fun disableMediaPlayer() {
-        mediaPlayer?.let(::releaseMediaPlayer)
-    }
-
     fun playBeep() {
-        mediaPlayer?.let { player ->
-            if (mediaPlayerPrepared) {
-                startMediaPlayer(player)
-            } else {
-                mediaPlayerStartPending = true
-            }
-        }
+        bellMediaPlayer.play()
 
         if (wantBellVibration) {
             vibrate()
@@ -1016,19 +927,13 @@ class TerminalManager :
     ) {
         if (PreferenceConstants.BELL == key) {
             val wantAudible = sharedPreferences.getBoolean(PreferenceConstants.BELL, true)
-            if (wantAudible && mediaPlayer == null) {
-                enableMediaPlayer()
-            } else if (!wantAudible && mediaPlayer != null) {
-                disableMediaPlayer()
-            }
+            bellMediaPlayer.setEnabled(wantAudible, res, sharedPreferences)
         } else if (PreferenceConstants.BELL_VOLUME == key) {
-            if (mediaPlayer != null) {
-                val volume = sharedPreferences.getFloat(
-                    PreferenceConstants.BELL_VOLUME,
-                    PreferenceConstants.DEFAULT_BELL_VOLUME,
-                )
-                mediaPlayer!!.setVolume(volume, volume)
-            }
+            val volume = sharedPreferences.getFloat(
+                PreferenceConstants.BELL_VOLUME,
+                PreferenceConstants.DEFAULT_BELL_VOLUME,
+            )
+            bellMediaPlayer.setVolume(volume)
         } else if (PreferenceConstants.BELL_VIBRATE == key) {
             wantBellVibration = sharedPreferences.getBoolean(PreferenceConstants.BELL_VIBRATE, true)
         } else if (PreferenceConstants.BUMPY_ARROWS == key) {

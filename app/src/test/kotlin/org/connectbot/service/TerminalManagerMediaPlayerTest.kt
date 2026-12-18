@@ -104,20 +104,16 @@ class TerminalManagerMediaPlayerTest {
     private fun shadowOfPlayer(player: MediaPlayer): ShadowMediaPlayer = Shadow.extract(player)
 
     private fun currentMediaPlayer(): MediaPlayer? {
-        val field = TerminalManager::class.java.getDeclaredField("mediaPlayer")
+        val field = BellMediaPlayer::class.java.getDeclaredField("mediaPlayer")
         field.isAccessible = true
-        return field.get(manager) as MediaPlayer?
+        return field.get(manager.bellMediaPlayer) as MediaPlayer?
     }
 
     private fun enableMediaPlayer() {
-        val method = TerminalManager::class.java.getDeclaredMethod("enableMediaPlayer")
-        method.isAccessible = true
-        method.invoke(manager)
+        manager.bellMediaPlayer.enable(manager.res, manager.prefs)
     }
 
     private fun disableMediaPlayer() {
-        val method = TerminalManager::class.java.getDeclaredMethod("disableMediaPlayer")
-        method.isAccessible = true
-        method.invoke(manager)
+        manager.bellMediaPlayer.disable()
     }
 }
