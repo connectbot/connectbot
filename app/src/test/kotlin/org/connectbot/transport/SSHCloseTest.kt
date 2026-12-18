@@ -31,6 +31,7 @@ import org.connectbot.util.HostConstants
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.mockito.Mockito.doAnswer
@@ -46,6 +47,127 @@ import kotlin.coroutines.intrinsics.COROUTINE_SUSPENDED
 import kotlin.coroutines.resume
 
 class SSHCloseTest {
+    private class ForwardingSSH(owner: SshClient?) : SSH() {
+        init {
+            client = owner
+            authenticated = true
+        }
+
+        fun loseAuthentication() {
+            authenticated = false
+        }
+    }
+
+    private fun localForward() = PortForward(
+        hostId = UUID.randomUUID(),
+        nickname = "local",
+        type = HostConstants.PORTFORWARD_LOCAL,
+        sourcePort = 8022,
+        destAddr = "localhost",
+        destPort = 22,
+    )
+
+    @Test
+    fun localForwardRequiresRegistrationAndReusesTheActiveListener() = runTest {
+        val client = mock(SshClient::class.java)
+        val listener = mock(PortForwarder::class.java)
+        val ssh = ForwardingSSH(client)
+        val forward = localForward()
+        `when`(client.localPortForward(8022, "localhost", 22)).thenReturn(listener)
+
+        assertFalse(ssh.enablePortForward(forward))
+        assertFalse(ssh.disablePortForward(forward))
+        ssh.addPortForward(forward)
+        assertTrue(ssh.enablePortForward(forward))
+        assertTrue(ssh.enablePortForward(forward))
+        assertSame(listener, forward.getIdentifier())
+        verify(client).localPortForward(8022, "localhost", 22)
+
+        assertTrue(ssh.disablePortForward(forward))
+        assertFalse(ssh.disablePortForward(forward))
+        verify(listener).stop()
+    }
+
+    @Test
+    fun enabledFlagWithoutAListenerCannotMakeForwardingSucceed() = runTest {
+        val ssh = ForwardingSSH(null)
+        val forward = localForward()
+        ssh.addPortForward(forward)
+        forward.setEnabled(true)
+
+        assertFalse(ssh.enablePortForward(forward))
+        assertFalse(ssh.disablePortForward(forward))
+        forward.setIdentifier("invalid handler")
+        assertFalse(ssh.disablePortForward(forward))
+    }
+
+    @Test
+    fun cancelledLocalOpenPropagatesAndAllowsRetry() = runTest {
+        val client = mock(SshClient::class.java)
+        val listener = mock(PortForwarder::class.java)
+        val ssh = ForwardingSSH(client)
+        val forward = localForward()
+        ssh.addPortForward(forward)
+        val cancelled = CancellationException("open cancelled")
+        `when`(client.localPortForward(8022, "localhost", 22)).thenThrow(cancelled).thenReturn(listener)
+
+        assertSame(cancelled, runCatching { ssh.enablePortForward(forward) }.exceptionOrNull())
+        assertFalse(forward.isEnabled())
+        assertNull(forward.getIdentifier())
+        assertTrue(ssh.enablePortForward(forward))
+        ssh.close()
+        verify(listener).stop()
+    }
+
+    @Test
+    fun staleListenerStopFailureDoesNotPublishTheForward() = runTest {
+        val client = mock(SshClient::class.java)
+        val listener = mock(PortForwarder::class.java)
+        val ssh = ForwardingSSH(client)
+        val forward = localForward()
+        ssh.addPortForward(forward)
+        doAnswer {
+            ssh.loseAuthentication()
+            listener
+        }.`when`(client).localPortForward(8022, "localhost", 22)
+        doAnswer { throw IllegalStateException("listener closed") }.`when`(listener).stop()
+
+        assertFalse(ssh.enablePortForward(forward))
+        assertFalse(forward.isEnabled())
+        assertNull(forward.getIdentifier())
+        ssh.close()
+        verify(listener).stop()
+        verify(client).disconnect()
+    }
+
+    @Test
+    fun cancellingCloseDuringClientDisconnectStillReleasesJumpHost() = runTest {
+        val client = mock(SshClient::class.java)
+        val ssh = ForwardingSSH(client)
+        val session = mock(SshSession::class.java)
+        val jump = mock(SshClient::class.java)
+        jumps(ssh).add(jump)
+        SSH::class.java.getDeclaredField("session").apply { isAccessible = true }.set(ssh, session)
+        lateinit var closing: Continuation<Unit>
+        doAnswer { invocation ->
+            @Suppress("UNCHECKED_CAST")
+            closing = invocation.rawArguments.last() as Continuation<Unit>
+            COROUTINE_SUSPENDED
+        }.`when`(client).disconnect()
+
+        val shutdown = async(start = CoroutineStart.UNDISPATCHED) { ssh.close() }
+        shutdown.cancel()
+        closing.resume(Unit)
+        withTimeout(1_000) { shutdown.join() }
+
+        assertTrue(shutdown.isCancelled)
+        ssh.close()
+        val order = inOrder(session, client, jump)
+        order.verify(session).close()
+        order.verify(client).disconnect()
+        order.verify(jump).disconnect()
+    }
+
     @Test
     fun reentrantCloseDrainsJumpHostsOnlyOnce() = runTest {
         val ssh = SSH()

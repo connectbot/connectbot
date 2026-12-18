@@ -113,6 +113,35 @@ class TerminalBridgePortForwardTest {
     }
 
     @Test
+    fun failedTransfersReportTheirCauseAndAllowTheNextWrite() = runTest(io) {
+        val bridge = createBridge()
+        val brokenPipe = IOException("broken pipe")
+        val closedSession = IllegalStateException("session closed")
+        var writes = 0
+        bridge.transport = object : SSH() {
+            override suspend fun write(buffer: ByteArray) {
+                when (++writes) {
+                    1 -> throw brokenPipe
+                    2 -> throw closedSession
+                }
+            }
+        }
+
+        withTimeout(500) {
+            for (failure in listOf(brokenPipe, closedSession)) {
+                val reported = runCatching { bridge.writeTransfer(byteArrayOf(1)) }.exceptionOrNull()
+                assertEquals(failure.javaClass, reported?.javaClass)
+                assertEquals(failure.message, reported?.message)
+            }
+            bridge.writeTransfer(byteArrayOf(2))
+        }
+        bridge.cleanup()
+        bridge.writeToTransport(3)
+        io.scheduler.runCurrent()
+        assertEquals(3, writes)
+    }
+
+    @Test
     fun transferAfterCleanupReturnsFailure() {
         val bridge = createBridge()
         bridge.cleanup()
