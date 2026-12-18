@@ -168,6 +168,8 @@ class TerminalManager :
     internal lateinit var connectivityMonitor: ConnectivityMonitor
 
     private var mediaPlayer: MediaPlayer? = null
+    private var mediaPlayerPrepared = false
+    private var mediaPlayerStartPending = false
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -869,7 +871,27 @@ class TerminalManager :
     }
 
     private fun enableMediaPlayer() {
-        mediaPlayer = MediaPlayer()
+        disableMediaPlayer()
+
+        val player = MediaPlayer()
+        mediaPlayer = player
+        mediaPlayerPrepared = false
+        mediaPlayerStartPending = false
+
+        player.setOnPreparedListener { preparedPlayer ->
+            if (mediaPlayer === preparedPlayer) {
+                mediaPlayerPrepared = true
+                if (mediaPlayerStartPending) {
+                    mediaPlayerStartPending = false
+                    startMediaPlayer(preparedPlayer)
+                }
+            }
+        }
+        player.setOnErrorListener { errorPlayer, what, extra ->
+            Timber.w("Bell media player error: what=%d extra=%d", what, extra)
+            releaseMediaPlayer(errorPlayer)
+            true
+        }
 
         val volume = prefs.getFloat(
             PreferenceConstants.BELL_VOLUME,
@@ -882,36 +904,57 @@ class TerminalManager :
             // Use CONTENT_TYPE_SONIFICATION for non-music/non-speech sounds (like notifications or alarms)
             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
             .build()
-        mediaPlayer?.setAudioAttributes(audioAttributes)
+        player.setAudioAttributes(audioAttributes)
 
-        val file = res.openRawResourceFd(R.raw.bell)
         try {
-            mediaPlayer!!.isLooping = false
-            mediaPlayer!!.setDataSource(
-                file.fileDescriptor,
-                file
-                    .startOffset,
-                file.length,
-            )
-            file.close()
-            mediaPlayer!!.setVolume(volume, volume)
-            mediaPlayer!!.prepare()
+            player.isLooping = false
+            res.openRawResourceFd(R.raw.bell).use { file ->
+                player.setDataSource(
+                    file.fileDescriptor,
+                    file.startOffset,
+                    file.length,
+                )
+            }
+            player.setVolume(volume, volume)
+            player.prepareAsync()
         } catch (e: IOException) {
             Timber.e(e, "Error setting up bell media player")
+            releaseMediaPlayer(player)
         }
+    }
+
+    private fun startMediaPlayer(player: MediaPlayer) {
+        try {
+            player.seekTo(0)
+            player.start()
+        } catch (e: IllegalStateException) {
+            Timber.e(e, "Error starting bell media player")
+            releaseMediaPlayer(player)
+        }
+    }
+
+    private fun releaseMediaPlayer(player: MediaPlayer) {
+        if (mediaPlayer !== player) return
+
+        mediaPlayer = null
+        mediaPlayerPrepared = false
+        mediaPlayerStartPending = false
+        player.setOnPreparedListener(null)
+        player.setOnErrorListener(null)
+        player.release()
     }
 
     private fun disableMediaPlayer() {
-        if (mediaPlayer != null) {
-            mediaPlayer!!.release()
-            mediaPlayer = null
-        }
+        mediaPlayer?.let(::releaseMediaPlayer)
     }
 
     fun playBeep() {
-        if (mediaPlayer != null) {
-            mediaPlayer!!.seekTo(0)
-            mediaPlayer!!.start()
+        mediaPlayer?.let { player ->
+            if (mediaPlayerPrepared) {
+                startMediaPlayer(player)
+            } else {
+                mediaPlayerStartPending = true
+            }
         }
 
         if (wantBellVibration) {
