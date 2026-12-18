@@ -25,6 +25,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.connectbot.R
@@ -226,54 +227,88 @@ class SSHMigrationTest {
     }
 
     @Test
-    fun authentication_advertisedMethodsWithoutChallenge_stopsImmediately() = runTest {
+    fun authentication_interactiveRejectedWithoutChallenge_fallsBackToPassword() = runTest {
+        val prompts = PromptManager()
+        `when`(bridge.promptManager).thenReturn(prompts)
         `when`(client.authenticate(eq("user") ?: "user", matchingHandler())).thenReturn(
             AuthResult.Failure(setOf("publickey", "password", "keyboard-interactive")),
         )
-        TestSSH().authenticateConnection()
-        verify(client).authenticate(eq("user") ?: "user", matchingHandler())
-        verify(bridge).dispatchDisconnect(DisconnectReason.AUTH_FAIL)
-        assertEquals(0, testScheduler.currentTime)
+        `when`(client.authenticatePassword(eq("user") ?: "user", eq("correct") ?: "correct")).thenReturn(AuthResult.Success)
+
+        val ssh = TestSSH()
+        val authentication = launch { ssh.authenticateConnection() }
+        runCurrent()
+        prompts.respond(PromptResponse.StringResponse("correct"))
+        runCurrent()
+        authentication.join()
+
+        verify(client).authenticatePassword(eq("user") ?: "user", eq("correct") ?: "correct")
+        assertEquals(1, ssh.starts)
     }
 
     @Test
-    fun authentication_emptyInteractiveChallenge_stopsImmediately() = runTest {
+    fun authentication_emptyInteractiveChallenge_doesNotFallBackToPassword() = runTest {
         `when`(client.authenticate(eq("user") ?: "user", matchingHandler())).thenAnswer {
             runBlocking { it.getArgument<AuthHandler>(1).onKeyboardInteractivePrompt("", "", emptyList()) }
-            AuthResult.Failure(setOf("keyboard-interactive"))
+            AuthResult.Failure(setOf("password", "keyboard-interactive"))
         }
-        TestSSH().authenticateConnection()
+
+        val authentication = launch { TestSSH().authenticateConnection() }
+        runCurrent()
+
+        assertTrue(authentication.isCompleted)
+        authentication.join()
         verify(client).authenticate(eq("user") ?: "user", matchingHandler())
+        verify(client, never()).authenticatePassword(eq("user") ?: "user", any(String::class.java) ?: "")
         verify(bridge).dispatchDisconnect(DisconnectReason.AUTH_FAIL)
         assertEquals(0, testScheduler.currentTime)
     }
 
     @Test
-    fun authentication_noChallengeAfterRejectedPassword_stopsRetrying() = runTest {
+    fun authentication_interactiveFallbackRejectedPassword_retriesPassword() = runTest {
         val prompts = PromptManager()
         `when`(bridge.promptManager).thenReturn(prompts)
-        `when`(client.authenticate(eq("user") ?: "user", matchingHandler())).thenAnswer {
-            runBlocking {
-                val response = async(start = CoroutineStart.UNDISPATCHED) { it.getArgument<AuthHandler>(1).onPasswordNeeded() }
-                prompts.respond(PromptResponse.StringResponse("incorrect"))
-                response.await()
-            }
-            AuthResult.Failure(setOf("password", "keyboard-interactive"))
-        }.thenReturn(AuthResult.Failure(setOf("password", "keyboard-interactive")))
-        TestSSH().authenticateConnection()
+        `when`(client.authenticate(eq("user") ?: "user", matchingHandler())).thenReturn(
+            AuthResult.Failure(setOf("password", "keyboard-interactive")),
+        )
+        `when`(client.authenticatePassword(eq("user") ?: "user", eq("incorrect") ?: "incorrect"))
+            .thenReturn(AuthResult.Failure(setOf("password", "keyboard-interactive")))
+        `when`(client.authenticatePassword(eq("user") ?: "user", eq("correct") ?: "correct")).thenReturn(AuthResult.Success)
+
+        val ssh = TestSSH()
+        val authentication = launch { ssh.authenticateConnection() }
+        runCurrent()
+        prompts.respond(PromptResponse.StringResponse("incorrect"))
+        runCurrent()
+        advanceTimeBy(1000)
+        runCurrent()
+        prompts.respond(PromptResponse.StringResponse("correct"))
+        runCurrent()
+        authentication.join()
+
         verify(client, times(2)).authenticate(eq("user") ?: "user", matchingHandler())
-        verify(bridge).dispatchDisconnect(DisconnectReason.AUTH_FAIL)
+        verify(client).authenticatePassword(eq("user") ?: "user", eq("incorrect") ?: "incorrect")
+        verify(client).authenticatePassword(eq("user") ?: "user", eq("correct") ?: "correct")
+        assertEquals(1, ssh.starts)
         assertEquals(1000, testScheduler.currentTime)
     }
 
     @Test
-    fun jumpAuthentication_keyboardInteractiveWithoutChallenge_stopsImmediately() = runTest {
+    fun jumpAuthentication_interactiveRejectedWithoutChallenge_fallsBackToPassword() = runTest {
+        val prompts = PromptManager()
+        `when`(bridge.promptManager).thenReturn(prompts)
         `when`(client.authenticate(eq("user") ?: "user", matchingHandler())).thenReturn(
             AuthResult.Failure(setOf("publickey", "password", "keyboard-interactive")),
         )
-        assertFalse(TestSSH().authenticateJumpHost(client, Host(username = "user")))
-        verify(client).authenticate(eq("user") ?: "user", matchingHandler())
-        assertEquals(0, testScheduler.currentTime)
+        `when`(client.authenticatePassword(eq("user") ?: "user", eq("correct") ?: "correct")).thenReturn(AuthResult.Success)
+
+        val authentication = async { TestSSH().authenticateJumpHost(client, Host(username = "user")) }
+        runCurrent()
+        prompts.respond(PromptResponse.StringResponse("correct"))
+        runCurrent()
+
+        assertTrue(authentication.await())
+        verify(client).authenticatePassword(eq("user") ?: "user", eq("correct") ?: "correct")
     }
 
     @Test
