@@ -459,9 +459,11 @@ open class SSH : AbsTransport {
         val currentHost = host ?: return null
         val authBannerSourceName = currentHost.authBannerSourceName()
         var keyboardInteractiveStarted = false
+        var keyboardInteractiveChallengeSeen = false
+        var authHandler: AuthHandler? = null
 
         val loadedKeys = manager?.loadedKeypairs?.entries?.sortedBy { it.key }?.map { it.key to it.value }.orEmpty()
-        val result = try {
+        val initialResult = try {
             client?.authenticate(
                 currentHost.username,
                 object : AuthHandler {
@@ -554,6 +556,7 @@ open class SSH : AbsTransport {
                         instruction: String,
                         prompts: List<KeyboardInteractiveCallback.Prompt>,
                     ): List<String>? {
+                        keyboardInteractiveChallengeSeen = true
                         if (!keyboardInteractiveStarted) {
                             keyboardInteractiveStarted = true
                             bridge?.outputLine(manager?.res?.getString(R.string.terminal_auth_ki))
@@ -595,10 +598,26 @@ open class SSH : AbsTransport {
                     override suspend fun onBanner(message: String) {
                         handleAuthBanner(authBannerSourceName, message, null)
                     }
-                },
+                }.also { authHandler = it },
             )
         } finally {
             bridge?.dismissAuthBannersFrom(authBannerSourceName)
+        }
+
+        val passwordHandler = authHandler
+        val sshClient = client
+        val result = if (sshClient == null || initialResult == null || passwordHandler == null) {
+            initialResult
+        } else {
+            authenticatePasswordFallback(
+                sshClient,
+                currentHost.username,
+                initialResult,
+                keyboardInteractiveChallengeSeen,
+                credentialMethods,
+            ) {
+                passwordHandler.onPasswordNeeded()
+            }
         }
 
         currentCoroutineContext().ensureActive()
@@ -608,6 +627,30 @@ open class SSH : AbsTransport {
         }
         reportAuthResult(result)
         return result
+    }
+
+    private suspend fun authenticatePasswordFallback(
+        sshClient: SshClient,
+        username: String,
+        result: AuthResult,
+        keyboardInteractiveChallengeSeen: Boolean,
+        credentialMethods: Set<String>,
+        passwordProvider: suspend () -> String?,
+    ): AuthResult {
+        if (
+            result !is AuthResult.Failure ||
+            keyboardInteractiveChallengeSeen ||
+            "keyboard-interactive" !in result.allowedMethods ||
+            "password" !in result.allowedMethods ||
+            "password" in credentialMethods
+        ) {
+            return result
+        }
+
+        // cbssh prefers keyboard-interactive and does not fall through when the
+        // server rejects it before sending a challenge.
+        val password = passwordProvider() ?: return result
+        return sshClient.authenticatePassword(username, password)
     }
 
     private fun reportAuthResult(result: AuthResult?) {
@@ -1078,7 +1121,9 @@ open class SSH : AbsTransport {
             }
             repeat(AUTH_TRIES) { attempt ->
                 val credentialMethods = mutableSetOf<String>()
-                val result = jumpClient.authenticate(
+                var keyboardInteractiveChallengeSeen = false
+                lateinit var authHandler: AuthHandler
+                val initialResult = jumpClient.authenticate(
                     username,
                     object : AuthHandler {
                         private var uncachedKey: UncachedAuthenticationKey? = null
@@ -1146,23 +1191,26 @@ open class SSH : AbsTransport {
                             name: String,
                             instruction: String,
                             prompts: List<KeyboardInteractiveCallback.Prompt>,
-                        ): List<String>? = prompts.map { prompt ->
-                            credentialMethods.add("keyboard-interactive")
-                            val isPassword = !prompt.echo
-                            if (isPassword && jumpHost.id !in savedPasswordsTried) {
-                                val savedPassword = manager?.securePasswordStorage?.getPassword(jumpHost.id)
-                                if (savedPassword != null) {
-                                    savedPasswordsTried.add(jumpHost.id)
-                                    bridge?.outputLine(manager?.res?.getString(R.string.terminal_auth_saved_password))
-                                    return@map savedPassword
+                        ): List<String>? {
+                            keyboardInteractiveChallengeSeen = true
+                            return prompts.map { prompt ->
+                                credentialMethods.add("keyboard-interactive")
+                                val isPassword = !prompt.echo
+                                if (isPassword && jumpHost.id !in savedPasswordsTried) {
+                                    val savedPassword = manager?.securePasswordStorage?.getPassword(jumpHost.id)
+                                    if (savedPassword != null) {
+                                        savedPasswordsTried.add(jumpHost.id)
+                                        bridge?.outputLine(manager?.res?.getString(R.string.terminal_auth_saved_password))
+                                        return@map savedPassword
+                                    }
                                 }
+                                val promptPrefix = manager?.res?.getString(R.string.terminal_jump_prompt, jumpHost.nickname) ?: ""
+                                requestLoginPrompt(
+                                    instruction,
+                                    "$promptPrefix ${prompt.text}",
+                                    isPassword,
+                                )
                             }
-                            val promptPrefix = manager?.res?.getString(R.string.terminal_jump_prompt, jumpHost.nickname) ?: ""
-                            requestLoginPrompt(
-                                instruction,
-                                "$promptPrefix ${prompt.text}",
-                                isPassword,
-                            )
                         }
 
                         override suspend fun onPasswordNeeded(): String? {
@@ -1180,8 +1228,17 @@ open class SSH : AbsTransport {
                         override suspend fun onBanner(message: String) {
                             handleAuthBanner(authBannerSourceName, message, null)
                         }
-                    },
+                    }.also { authHandler = it },
                 )
+                val result = authenticatePasswordFallback(
+                    jumpClient,
+                    username,
+                    initialResult,
+                    keyboardInteractiveChallengeSeen,
+                    credentialMethods,
+                ) {
+                    authHandler.onPasswordNeeded()
+                }
 
                 capturePolicyWarnings(jumpClient, jumpHost)
                 currentCoroutineContext().ensureActive()
