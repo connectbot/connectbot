@@ -319,8 +319,14 @@ class Mosh : SSH {
             val ip = MOSH_IP_PATTERN.matcher(record)
             val connection = MOSH_SSH_CONNECTION_PATTERN.matcher(record)
             when {
-                connect == null && credentials.matches() -> connect = credentials.group(1) to credentials.group(2)
+                connect == null && credentials.matches() -> {
+                    val port = credentials.group(1) ?: return
+                    val key = credentials.group(2) ?: return
+                    connect = port to key
+                }
+
                 explicitIp == null && ip.matches() -> explicitIp = ip.group(1)
+
                 sshConnectionIp == null && connection.matches() -> sshConnectionIp = connection.group(1)
             }
         }

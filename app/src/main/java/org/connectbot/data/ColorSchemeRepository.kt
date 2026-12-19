@@ -179,7 +179,7 @@ class ColorSchemeRepository @Inject constructor(
             // Custom scheme UUIDs identify rows stored in the database.
             else -> {
                 val colors = ColorSchemePresets.default.colors.clone()
-                colorSchemeDao.getColors(schemeId).map { colors[it.colorIndex] = it.color }
+                colorSchemeDao.getColors(schemeId).forEach { colors[it.colorIndex] = it.color }
                 colors
             }
         }
