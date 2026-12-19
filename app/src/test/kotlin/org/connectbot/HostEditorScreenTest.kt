@@ -26,12 +26,15 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onChild
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -316,6 +319,8 @@ class HostEditorScreenTest {
         val timeoutLabel = composeTestRule.activity.getString(R.string.hostpref_mosh_network_timeout_title)
         val localeLabel = composeTestRule.activity.getString(R.string.hostpref_locale_title)
         composeTestRule.onNodeWithText("Username").performScrollTo().assertIsDisplayed()
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.hostpref_pubkeyid_title)).assertExists()
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.hostpref_authagent_title)).assertExists()
         composeTestRule.onNodeWithText(commandLabel).assertDoesNotExist()
         composeTestRule.onNodeWithText(moshPortLabel).assertDoesNotExist()
         composeTestRule.onNodeWithText(localeLabel).assertDoesNotExist()
@@ -335,6 +340,39 @@ class HostEditorScreenTest {
         composeTestRule.onNodeWithText("Show advanced options").performScrollTo().performClick()
         composeTestRule.onNodeWithText(commandLabel).performScrollTo().assert(hasText("custom-mosh-server"))
         composeTestRule.onNodeWithText(timeoutLabel).performScrollTo().assert(hasText("0"))
+    }
+
+    @Test
+    fun hostEditorScreen_keyAuthenticationHiddenForTelnetAndLocal() {
+        fun pubkey() = composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.hostpref_pubkeyid_title))
+        fun agent() = composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.hostpref_authagent_title))
+
+        navigateToHostEditorScreen(EntityIds.NONE)
+        val confirmation = composeTestRule.activity.getString(R.string.hostpref_authagent_with_confirmation)
+        pubkey().assertExists()
+        composeTestRule.onNodeWithText(confirmation).assertDoesNotExist()
+        agent().performScrollTo().performClick()
+        composeTestRule.onNodeWithText(confirmation).performScrollTo().performClick()
+        composeTestRule.onNodeWithText(confirmation).onChild().assertIsOn()
+
+        composeTestRule.onNodeWithText("ssh").performScrollTo().performClick()
+        composeTestRule.onNodeWithText("telnet").performClick()
+        pubkey().assertDoesNotExist()
+        agent().assertDoesNotExist()
+        composeTestRule.onNodeWithText(confirmation).assertDoesNotExist()
+        composeTestRule.onNodeWithText("telnet").performClick()
+        composeTestRule.onNodeWithText("local").performClick()
+        pubkey().assertDoesNotExist()
+        agent().assertDoesNotExist()
+        composeTestRule.onNodeWithText(confirmation).assertDoesNotExist()
+        composeTestRule.onNodeWithText("local").performClick()
+        composeTestRule.onNodeWithText("ssh").performClick()
+        pubkey().assertExists()
+        composeTestRule.onNodeWithText(confirmation).onChild().assertIsOn()
+        composeTestRule.onNodeWithText(confirmation).performScrollTo().performClick()
+        composeTestRule.onNodeWithText(confirmation).onChild().assertIsOff()
+        agent().performScrollTo().performClick()
+        composeTestRule.onNodeWithText(confirmation).assertDoesNotExist()
     }
 
     @Test

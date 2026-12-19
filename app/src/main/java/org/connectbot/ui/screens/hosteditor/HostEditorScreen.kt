@@ -260,6 +260,7 @@ fun HostEditorScreenContent(
         }
     }
     val protocols = listOf("ssh", "mosh", "telnet", "local")
+    val usesSsh = uiState.protocol == "ssh" || uiState.protocol == "mosh"
     val canSave = (uiState.protocol == "local" || uiState.hostname.isNotBlank()) &&
         (uiState.protocol != "mosh" || uiState.isMoshNetworkTimeoutValid)
 
@@ -341,7 +342,7 @@ fun HostEditorScreenContent(
             // Only show username, hostname, and port for non-local protocols
             if (uiState.protocol != "local") {
                 // Show username field for SSH and Mosh protocols
-                if (uiState.protocol == "ssh" || uiState.protocol == "mosh") {
+                if (usesSsh) {
                     OutlinedTextField(
                         value = uiState.username,
                         onValueChange = onUsernameChange,
@@ -391,13 +392,14 @@ fun HostEditorScreenContent(
                 onEditProfile = onNavigateToProfile,
             )
 
-            // Pubkey selector
-            HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
-            PubkeySelector(
-                pubkeyId = uiState.pubkeyId,
-                availablePubkeys = uiState.availablePubkeys,
-                onPubkeySelect = onPubkeyChange,
-            )
+            if (usesSsh) {
+                HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
+                PubkeySelector(
+                    pubkeyId = uiState.pubkeyId,
+                    availablePubkeys = uiState.availablePubkeys,
+                    onPubkeySelect = onPubkeyChange,
+                )
+            }
 
             if (uiState.protocol != "local") {
                 HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
@@ -535,7 +537,7 @@ fun HostEditorScreenContent(
                     }
 
                     // Save password section (SSH and Mosh)
-                    if (uiState.protocol == "ssh" || uiState.protocol == "mosh") {
+                    if (usesSsh) {
                         OutlinedTextField(
                             value = uiState.password,
                             onValueChange = onPasswordChange,
@@ -572,7 +574,7 @@ fun HostEditorScreenContent(
             }
 
             // SSH policy and host identity follow the authentication key selection.
-            if (showAdvancedOptions && (uiState.protocol == "ssh" || uiState.protocol == "mosh")) {
+            if (showAdvancedOptions && usesSsh) {
                 HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
                 Column(Modifier.bringIntoViewRequester(cryptoPosition)) {
                     CryptoPolicyEditor(
@@ -613,7 +615,7 @@ fun HostEditorScreenContent(
             }
 
             // Jump host selector (advanced SSH and Mosh settings)
-            if (showAdvancedOptions && (uiState.protocol == "ssh" || uiState.protocol == "mosh")) {
+            if (showAdvancedOptions && usesSsh) {
                 HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
                 JumpHostSelector(
                     jumpHostId = uiState.jumpHostId,
@@ -622,24 +624,25 @@ fun HostEditorScreenContent(
                 )
             }
 
-            // SSH Auth agent
-            HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
-            SwitchPreference(
-                title = stringResource(R.string.hostpref_authagent_title),
-                checked = uiState.useAuthAgent != "no",
-                onCheckedChange = { checked ->
-                    onUseAuthAgentChange(if (checked) "yes" else "no")
-                },
-            )
-
-            if (uiState.useAuthAgent != "no") {
+            if (usesSsh) {
+                HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
                 SwitchPreference(
-                    title = stringResource(R.string.hostpref_authagent_with_confirmation),
-                    checked = uiState.useAuthAgent == "confirm",
+                    title = stringResource(R.string.hostpref_authagent_title),
+                    checked = uiState.useAuthAgent != "no",
                     onCheckedChange = { checked ->
-                        onUseAuthAgentChange(if (checked) "confirm" else "yes")
+                        onUseAuthAgentChange(if (checked) "yes" else "no")
                     },
                 )
+
+                if (uiState.useAuthAgent != "no") {
+                    SwitchPreference(
+                        title = stringResource(R.string.hostpref_authagent_with_confirmation),
+                        checked = uiState.useAuthAgent == "confirm",
+                        onCheckedChange = { checked ->
+                            onUseAuthAgentChange(if (checked) "confirm" else "yes")
+                        },
+                    )
+                }
             }
 
             // Compression
@@ -652,7 +655,7 @@ fun HostEditorScreenContent(
             )
 
             // Address-family overrides are less common than authentication and routing settings.
-            if (showAdvancedOptions && (uiState.protocol == "ssh" || uiState.protocol == "mosh")) {
+            if (showAdvancedOptions && usesSsh) {
                 // IP version selector (disabled for literal IP addresses)
                 IpVersionSelector(
                     ipVersion = uiState.ipVersion,
