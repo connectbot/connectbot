@@ -485,7 +485,6 @@ fun HostListScreenContent(
             },
         )
     }
-
 }
 
 @OptIn(ExperimentalFoundationApi::class)
