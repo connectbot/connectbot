@@ -175,8 +175,8 @@ class ConsoleViewModel @Inject constructor(
         }
 
         bridges.forEach { bridge ->
-            jobs.getOrPut(bridge.host.id) {
-                createJob(bridge)
+            if (bridge.host.id !in jobs) {
+                jobs[bridge.host.id] = createJob(bridge)
             }
         }
     }
