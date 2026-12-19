@@ -187,7 +187,7 @@ class TerminalBridgePortForwardTest {
         val host = Host(nickname = "test", isTemporary = true, profileId = null)
         // Avoid loading the native terminal renderer on the JVM.
         val bridge = mockConstruction(Class.forName("org.connectbot.terminal.TerminalEmulatorImpl")).use {
-            TerminalBridge(manager, host, CoroutineDispatchers(io, io, main))
+            TerminalBridge(manager, host, sessionId = 1L, dispatchers = CoroutineDispatchers(io, io, main))
         }
         bridge.setOnDisconnectedListener(manager)
         return bridge
