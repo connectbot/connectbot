@@ -1209,4 +1209,7 @@
   <string name="connection_info_pq" tools:machine_translated="true">Postkvantni</string>
   <string name="connection_info_classical" tools:machine_translated="true">Klasični</string>
   <string name="keyboard_macro_actions" tools:machine_translated="true">Radnje s makronaredbama</string>
+  <string name="host_list_search" tools:machine_translated="true">Pretraži hostove</string>
+  <string name="pubkey_list_search" tools:machine_translated="true">Pretraži javne ključeve</string>
+  <string name="connection_info_last_rekey" tools:machine_translated="true">Zadnja razmjena ključeva</string>
 </resources>
