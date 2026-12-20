@@ -18,7 +18,6 @@
 package org.connectbot.data.keyboard
 
 import android.content.SharedPreferences
-import org.connectbot.util.PreferenceConstants
 
 enum class VolumeButton(val preferenceKey: String, val fontSizeAction: VolumeKeyAction.Preset) {
     UP("volume_up_action", VolumeKeyAction.Preset.INCREASE_FONT_SIZE),
@@ -56,5 +55,5 @@ fun SharedPreferences.volumeKeyAction(button: VolumeButton): VolumeKeyAction {
         val action = runCatching { MacroFormat.decode(stored).singleOrNull() as? MacroAction.Key }.getOrNull()
         action?.key?.let { return VolumeKeyAction.Key(it, action.modifiers) }
     }
-    return if (getBoolean(PreferenceConstants.VOLUME_FONT, true)) button.fontSizeAction else VolumeKeyAction.Preset.SYSTEM_VOLUME
+    return button.fontSizeAction
 }
