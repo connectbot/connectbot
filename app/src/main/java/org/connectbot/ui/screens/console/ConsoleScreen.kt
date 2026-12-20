@@ -1215,10 +1215,10 @@ fun ConsoleScreen(
         }
     }
 
-    fun handleVolumeShortcut(event: KeyEvent): Boolean {
-        val bridge = currentBridge ?: return false
-        if (anyModalActive || promptState != null) return false
-        return handleVolumeKey(
+    val handleShortcut: (KeyEvent) -> Boolean = shortcut@{ event ->
+        val bridge = currentBridge ?: return@shortcut false
+        if (anyModalActive || promptState != null) return@shortcut false
+        handleVolumeKey(
             event = event,
             actionFor = { button ->
                 val action = if (button == VolumeButton.UP) volumeUpAction else volumeDownAction
@@ -1247,6 +1247,12 @@ fun ConsoleScreen(
                     }
                 }
             },
+        ) || handleConsoleShortcut(
+            keyEvent = event,
+            copySelection = { selectionController?.copySelection() },
+            pasteClipboardContents = ::pasteClipboardContents,
+            increaseFontSize = { adjustFontSize(increase = true) },
+            decreaseFontSize = { adjustFontSize(increase = false) },
         )
     }
 
@@ -1256,21 +1262,11 @@ fun ConsoleScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         modifier = modifier
             .fillMaxSize()
-            .onPreviewKeyEvent { handleVolumeShortcut(it) }
+            .onPreviewKeyEvent(handleShortcut)
             .then(if (keepScreenOn) Modifier.keepScreenOn() else Modifier),
         contentWindowInsets = ScaffoldDefaults.contentWindowInsets
             .union(WindowInsets.imeAnimationTarget),
     ) { innerPadding ->
-        val handleShortcut: (KeyEvent) -> Boolean = { keyEvent ->
-            handleConsoleShortcut(
-                keyEvent = keyEvent,
-                copySelection = { selectionController?.copySelection() },
-                pasteClipboardContents = { pasteClipboardContents() },
-                increaseFontSize = { adjustFontSize(increase = true) },
-                decreaseFontSize = { adjustFontSize(increase = false) },
-            )
-        }
-
         // Terminal content with keyboard overlay
         val layoutDirection = LocalLayoutDirection.current
         Column(
@@ -1283,8 +1279,7 @@ fun ConsoleScreen(
                     top = if (!titleBarHide) titleBarHeight else innerPadding.calculateTopPadding(),
                     bottom = innerPadding.calculateBottomPadding(),
                 )
-                .windowInsetsPadding(WindowInsets.imeAnimationTarget)
-                .onPreviewKeyEvent(handleShortcut),
+                .windowInsetsPadding(WindowInsets.imeAnimationTarget),
         ) {
             if (automationState.running || automationState.error != null) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
@@ -1367,7 +1362,7 @@ fun ConsoleScreen(
                                 onComposeControllerChange = { composeController = it },
                                 onOpenUrl = ::openUrl,
                                 onPasteRequest = ::pasteClipboardContents,
-                                onInterceptKey = { handleVolumeShortcut(it) || handleShortcut(it) },
+                                onInterceptKey = handleShortcut,
                                 onReconnect = { viewModel.reconnect(bridge) },
                                 snackbarHostState = snackbarHostState,
                                 showImeToggleKey = showImeToggleKey,
