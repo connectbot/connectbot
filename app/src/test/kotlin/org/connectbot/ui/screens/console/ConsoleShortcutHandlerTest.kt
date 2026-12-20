@@ -24,7 +24,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.connectbot.data.keyboard.VolumeButton
 import org.connectbot.data.keyboard.VolumeKeyAction
 import org.connectbot.data.keyboard.volumeKeyAction
-import org.connectbot.util.PreferenceConstants
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -89,19 +88,15 @@ class ConsoleShortcutHandlerTest {
     }
 
     @Test
-    fun unsetBindingsUseLegacyPreferenceAndEachButtonCanBeSavedIndependently() {
+    fun unsetBindingsDefaultToFontSizingAndEachButtonCanBeSavedIndependently() {
         val prefs = ApplicationProvider.getApplicationContext<Context>().getSharedPreferences("volume-key-actions-test", Context.MODE_PRIVATE)
-        prefs.edit().clear().commit()
+        prefs.edit().clear().putBoolean("volumefont", false).commit()
         assertEquals(VolumeKeyAction.Preset.INCREASE_FONT_SIZE, prefs.volumeKeyAction(VolumeButton.UP))
         assertEquals(VolumeKeyAction.Preset.DECREASE_FONT_SIZE, prefs.volumeKeyAction(VolumeButton.DOWN))
 
-        prefs.edit().putBoolean(PreferenceConstants.VOLUME_FONT, false).commit()
-        assertEquals(VolumeKeyAction.Preset.SYSTEM_VOLUME, prefs.volumeKeyAction(VolumeButton.UP))
-        assertEquals(VolumeKeyAction.Preset.SYSTEM_VOLUME, prefs.volumeKeyAction(VolumeButton.DOWN))
-
         val shiftTab = VolumeKeyAction.Key("tab", listOf("shift"))
         prefs.edit().putString(VolumeButton.DOWN.preferenceKey, shiftTab.encode()).commit()
-        assertEquals(VolumeKeyAction.Preset.SYSTEM_VOLUME, prefs.volumeKeyAction(VolumeButton.UP))
+        assertEquals(VolumeKeyAction.Preset.INCREASE_FONT_SIZE, prefs.volumeKeyAction(VolumeButton.UP))
         assertEquals(shiftTab, prefs.volumeKeyAction(VolumeButton.DOWN))
         prefs.edit().putString(VolumeButton.UP.preferenceKey, VolumeKeyAction.Preset.CTRL.encode()).commit()
         assertEquals(VolumeKeyAction.Preset.CTRL, prefs.volumeKeyAction(VolumeButton.UP))

@@ -26,9 +26,9 @@ import kotlinx.coroutines.test.runTest
 import org.connectbot.data.ProfileRepository
 import org.connectbot.data.keyboard.VolumeButton
 import org.connectbot.data.keyboard.VolumeKeyAction
+import org.connectbot.data.migration.migrateVolumeKeys
 import org.connectbot.di.CoroutineDispatchers
 import org.connectbot.di.FakeLanguagePackManager
-import org.connectbot.util.PreferenceConstants
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -44,7 +44,8 @@ class SettingsViewModelVolumeKeysTest {
     fun restoresLegacyDefaultsAndPersistsEachAssignment() = runTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val prefs = context.getSharedPreferences(UUID.randomUUID().toString(), Context.MODE_PRIVATE)
-        prefs.edit().putBoolean(PreferenceConstants.VOLUME_FONT, false).apply()
+        prefs.edit().putBoolean("volumefont", false).apply()
+        prefs.migrateVolumeKeys()
         val repository = mock(ProfileRepository::class.java)
         `when`(repository.getAll()).thenReturn(emptyList())
         val dispatcher = StandardTestDispatcher(testScheduler)

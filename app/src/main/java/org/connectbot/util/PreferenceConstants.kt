@@ -87,7 +87,6 @@ object PreferenceConstants {
 
     const val SHIFT_FKEYS: String = "shiftfkeys"
     const val CTRL_FKEYS: String = "ctrlfkeys"
-    const val VOLUME_FONT: String = "volumefont"
     const val STICKY_MODIFIERS: String = "stickymodifiers"
     const val YES: String = "yes"
     const val NO: String = "no"

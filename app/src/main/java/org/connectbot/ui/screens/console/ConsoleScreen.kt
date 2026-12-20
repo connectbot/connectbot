@@ -755,10 +755,10 @@ fun ConsoleScreen(
     DisposableEffect(prefs) {
         val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { preferences, key ->
             if (key == controlsKey || key == null) showTerminalAccessibilityControls = preferences.getBoolean(controlsKey, false)
-            if (key == VolumeButton.UP.preferenceKey || key == PreferenceConstants.VOLUME_FONT || key == null) {
+            if (key == VolumeButton.UP.preferenceKey || key == null) {
                 volumeUpAction = preferences.volumeKeyAction(VolumeButton.UP)
             }
-            if (key == VolumeButton.DOWN.preferenceKey || key == PreferenceConstants.VOLUME_FONT || key == null) {
+            if (key == VolumeButton.DOWN.preferenceKey || key == null) {
                 volumeDownAction = preferences.volumeKeyAction(VolumeButton.DOWN)
             }
         }
@@ -1256,12 +1256,13 @@ fun ConsoleScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         modifier = modifier
             .fillMaxSize()
+            .onPreviewKeyEvent { handleVolumeShortcut(it) }
             .then(if (keepScreenOn) Modifier.keepScreenOn() else Modifier),
         contentWindowInsets = ScaffoldDefaults.contentWindowInsets
             .union(WindowInsets.imeAnimationTarget),
     ) { innerPadding ->
         val handleShortcut: (KeyEvent) -> Boolean = { keyEvent ->
-            handleVolumeShortcut(keyEvent) || handleConsoleShortcut(
+            handleConsoleShortcut(
                 keyEvent = keyEvent,
                 copySelection = { selectionController?.copySelection() },
                 pasteClipboardContents = { pasteClipboardContents() },
@@ -1366,7 +1367,7 @@ fun ConsoleScreen(
                                 onComposeControllerChange = { composeController = it },
                                 onOpenUrl = ::openUrl,
                                 onPasteRequest = ::pasteClipboardContents,
-                                onInterceptKey = handleShortcut,
+                                onInterceptKey = { handleVolumeShortcut(it) || handleShortcut(it) },
                                 onReconnect = { viewModel.reconnect(bridge) },
                                 snackbarHostState = snackbarHostState,
                                 showImeToggleKey = showImeToggleKey,

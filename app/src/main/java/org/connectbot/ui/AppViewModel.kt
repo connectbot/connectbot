@@ -31,9 +31,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.connectbot.data.migration.DatabaseMigrator
 import org.connectbot.data.migration.MigrationResult
 import org.connectbot.data.migration.MigrationState
+import org.connectbot.data.migration.migrateVolumeKeys
 import org.connectbot.di.CoroutineDispatchers
 import org.connectbot.service.TerminalManager
 import org.connectbot.util.NotificationPermissionHelper
@@ -145,6 +147,7 @@ class AppViewModel @Inject constructor(
     private fun checkAndMigrate() {
         viewModelScope.launch {
             try {
+                withContext(dispatchers.io) { prefs.migrateVolumeKeys() }
                 Timber.d("Checking if migration is needed")
                 val needsMigration = migrator.isMigrationNeeded()
 
