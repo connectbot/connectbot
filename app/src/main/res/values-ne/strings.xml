@@ -1205,4 +1205,7 @@
   <string name="connection_info_pq" tools:machine_translated="true">पोस्ट-क्वांटम</string>
   <string name="connection_info_classical" tools:machine_translated="true">परम्परागत</string>
   <string name="keyboard_macro_actions" tools:machine_translated="true">म्याक्रो कार्यहरू</string>
+  <string name="host_list_search" tools:machine_translated="true">होस्टहरू खोज्नुहोस्</string>
+  <string name="pubkey_list_search" tools:machine_translated="true">सार्वजनिक कुञ्जीहरू खोज्नुहोस्</string>
+  <string name="connection_info_last_rekey" tools:machine_translated="true">पछिल्लो कुञ्जी आदानप्रदान</string>
 </resources>

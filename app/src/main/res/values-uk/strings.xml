@@ -1213,4 +1213,7 @@
   <string name="connection_info_pq" tools:machine_translated="true">Післяквантовий</string>
   <string name="connection_info_classical" tools:machine_translated="true">Класичний</string>
   <string name="keyboard_macro_actions" tools:machine_translated="true">Дії макросу</string>
+  <string name="host_list_search" tools:machine_translated="true">Пошук хостів</string>
+  <string name="pubkey_list_search" tools:machine_translated="true">Пошук відкритих ключів</string>
+  <string name="connection_info_last_rekey" tools:machine_translated="true">Остання зміна ключів</string>
 </resources>

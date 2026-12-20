@@ -1205,4 +1205,7 @@
   <string name="connection_info_pq" tools:machine_translated="true">Постквантен</string>
   <string name="connection_info_classical" tools:machine_translated="true">Класичен</string>
   <string name="keyboard_macro_actions" tools:machine_translated="true">Макро-акции</string>
+  <string name="host_list_search" tools:machine_translated="true">Пребарај хостови</string>
+  <string name="pubkey_list_search" tools:machine_translated="true">Пребарај јавни клучови</string>
+  <string name="connection_info_last_rekey" tools:machine_translated="true">Последна размена на клучеви</string>
 </resources>

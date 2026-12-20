@@ -1205,4 +1205,7 @@
   <string name="connection_info_pq" tools:machine_translated="true">Post-kwantum</string>
   <string name="connection_info_classical" tools:machine_translated="true">Klassiki</string>
   <string name="keyboard_macro_actions" tools:machine_translated="true">Makro hereketleri</string>
+  <string name="host_list_search" tools:machine_translated="true">Serwerleri gözläň</string>
+  <string name="pubkey_list_search" tools:machine_translated="true">Açyk açarlary gözläň</string>
+  <string name="connection_info_last_rekey" tools:machine_translated="true">Açarlaryň soňky gezek çalşylan wagty</string>
 </resources>
