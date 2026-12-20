@@ -17,6 +17,7 @@
 
 package org.connectbot
 
+import android.app.Activity
 import android.content.Context
 import android.content.pm.ActivityInfo.SCREEN_ORIENTATION_BEHIND
 import android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
@@ -232,7 +233,7 @@ class ConsoleScreenTest {
 
     private fun pressVolumeButton(keyCode: Int) {
         composeTestRule.runOnIdle {
-            val activity = composeTestRule.activity
+            val activity: Activity = composeTestRule.activity
             activity.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, keyCode))
             activity.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, keyCode))
         }
