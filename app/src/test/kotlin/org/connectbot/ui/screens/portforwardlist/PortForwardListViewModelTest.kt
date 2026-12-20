@@ -47,6 +47,7 @@ import org.mockito.kotlin.argumentCaptor
 import org.mockito.kotlin.capture
 import org.mockito.kotlin.eq
 import org.mockito.kotlin.mock
+import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 import timber.log.Timber
@@ -436,6 +437,46 @@ class PortForwardListViewModelTest {
 
         assertEquals("example.com", captor.firstValue.destAddr)
         assertEquals(443, captor.firstValue.destPort)
+    }
+
+    @Test
+    fun parseDestination_WithBracketedIpv6() = runTest {
+        viewModel = createViewModel()
+        advanceUntilIdle()
+
+        viewModel.addPortForward(
+            nickname = "test",
+            type = "local",
+            sourcePort = "8080",
+            sourceAddr = "localhost",
+            destination = "[2001:db8::5]:80",
+        )
+        advanceUntilIdle()
+
+        val captor = argumentCaptor<PortForward>()
+        verify(repository).savePortForward(captor.capture())
+
+        assertEquals("2001:db8::5", captor.firstValue.destAddr)
+        assertEquals(80, captor.firstValue.destPort)
+    }
+
+    @Test
+    fun parseDestination_WithUnbracketedIpv6_SetsError() = runTest {
+        viewModel = createViewModel()
+        advanceUntilIdle()
+
+        viewModel.addPortForward(
+            nickname = "test",
+            type = "local",
+            sourcePort = "8080",
+            sourceAddr = "localhost",
+            destination = "2001:db8::5:80",
+        )
+        advanceUntilIdle()
+
+        verify(repository, never()).savePortForward(any())
+        val state = viewModel.uiState.value
+        assertTrue("Should have error for ambiguous IPv6", state.error?.contains("[IPv6]:port") == true)
     }
 
     @Test

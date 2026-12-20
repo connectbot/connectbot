@@ -326,7 +326,7 @@ private fun PortForwardListItem(
                             portForward.type,
                         ),
                     )
-                    Text("${portForward.sourcePort} → ${portForward.destAddr}:${portForward.destPort}")
+                    Text("${portForward.sourcePort} → ${formatDestination(portForward.destAddr, portForward.destPort)}")
                 }
             },
             leadingContent = {

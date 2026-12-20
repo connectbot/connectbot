@@ -26,13 +26,18 @@ import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
+import org.connectbot.data.entity.PortForward
 import org.connectbot.ui.screens.portforwardlist.PortForwardListScreen
+import org.connectbot.ui.screens.portforwardlist.PortForwardListScreenContent
+import org.connectbot.ui.screens.portforwardlist.PortForwardListUiState
 import org.connectbot.ui.theme.ConnectBotTheme
+import org.connectbot.util.HostConstants
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.util.UUID
 
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
@@ -88,6 +93,33 @@ class PortForwardListScreenTest {
 
         composeTestRule
             .onNodeWithContentDescription("Create port forward")
+            .assertIsDisplayed()
+    }
+
+    @Test
+    fun portForwardListScreen_showsIpv6DestinationInBrackets() {
+        val forward = PortForward(
+            hostId = UUID(0, 1),
+            nickname = "SSH over IPv6",
+            type = HostConstants.PORTFORWARD_LOCAL,
+            sourcePort = 2222,
+            destAddr = "::1",
+            destPort = 22,
+        )
+        composeTestRule.setContent {
+            ConnectBotTheme {
+                PortForwardListScreenContent(
+                    uiState = PortForwardListUiState(portForwards = listOf(forward)),
+                    onNavigateBack = {},
+                    onDeletePortForward = {},
+                    onEnablePortForward = {},
+                    onDisablePortForward = {},
+                )
+            }
+        }
+
+        composeTestRule
+            .onNodeWithText("2222 → [::1]:22")
             .assertIsDisplayed()
     }
 

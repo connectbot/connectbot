@@ -51,6 +51,7 @@ import org.connectbot.ui.screens.console.ConnectionDetails
 import org.connectbot.ui.screens.console.ConnectionStatus
 import org.connectbot.ui.screens.console.hostKeyKind
 import org.connectbot.ui.screens.console.keyExchangeKind
+import org.connectbot.ui.screens.portforwardlist.formatDestination
 import org.connectbot.util.HostConstants
 import org.connectbot.util.cryptoPolicyTitleRes
 import org.connectbot.util.titleRes
@@ -148,7 +149,7 @@ fun ConnectionInfoDialog(details: ConnectionDetails, onDismiss: () -> Unit) {
                                 item { ConnectionInfoField(stringResource(R.string.connection_info_bound_port), forward.boundPort?.toString() ?: stringResource(R.string.connection_info_not_bound)) }
                                 item { ConnectionInfoField(stringResource(R.string.connection_info_forward_status), stringResource(if (forward.isActive) R.string.connection_info_forward_active else R.string.connection_info_forward_inactive)) }
                                 forward.destinationAddress?.let { address ->
-                                    item { ConnectionInfoField(stringResource(R.string.connection_info_forward_destination), "$address:${forward.destinationPort}") }
+                                    item { ConnectionInfoField(stringResource(R.string.connection_info_forward_destination), formatDestination(address, forward.destinationPort)) }
                                 }
                             }
                         }
