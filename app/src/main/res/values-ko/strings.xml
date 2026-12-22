@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-  <string name="app_desc">간단하고, 강력한, 오픈소스 SSH 클라이언트.</string>
-  <string name="service_desc">SSH 연결을 유지하고 로드된 공개 키를 관리합니다</string>
+  <string name="app_desc">간편하고 강력한 오픈 소스 SSH 클라이언트입니다.</string>
+  <string name="service_desc">SSH 연결을 유지하고 불러온 공개 키를 관리합니다.</string>
   <string name="app_copyright">Copyright © Kenny Root</string>
-  <string name="title_pubkey_list">공개키</string>
+  <string name="title_pubkey_list">공개 키</string>
   <string name="title_port_forwards_list">포트 포워딩</string>
   <string name="title_help">도움말</string>
   <string name="title_eula">라이선스</string>
@@ -14,143 +14,143 @@
   <string name="hints">힌트</string>
   <string name="keyboard_shortcuts">키보드 단축키</string>
   <string name="increase_font_size">글꼴 크기 확대</string>
-  <string name="increase_font_shortcut">컨트롤과 더하기</string>
+  <string name="increase_font_shortcut">Ctrl + Shift + =</string>
   <string name="decrease_font_size">글꼴 크기 축소</string>
-  <string name="decrease_font_shortcut">컨트롤과 하이픈</string>
-  <string name="paste_shortcut">Ctrl-Shift-V</string>
+  <string name="decrease_font_shortcut">Ctrl + Shift + -</string>
+  <string name="paste_shortcut">Ctrl + Shift + V</string>
   <string name="pubkey_generate">생성</string>
   <string name="pubkey_delete">키 삭제</string>
   <string name="pubkey_gather_entropy">엔트로피 수집 중</string>
-  <string name="pubkey_touch_prompt">이 사각형의 랜덤으로 터치하세요: %1$d%% 완료</string>
-  <string name="pubkey_touch_hint">키 생성시 랜덤을 보장하기 위해 아래의 사각형 안에서 손가락을 랜덤으로 이동하십시오.</string>
+  <string name="pubkey_touch_prompt">무작위 데이터를 모으려면 이 영역을 터치하세요. %1$d%% 완료</string>
+  <string name="pubkey_touch_hint">키 생성에 필요한 무작위 데이터를 모으려면 아래 영역에서 손가락을 이리저리 움직이세요.</string>
   <string name="pubkey_generating">키 쌍 생성 중…</string>
   <string name="pubkey_copy_private">개인 키 복사</string>
-  <string name="pubkey_copy_private_openssh">개인 키 복사 OpenSSH</string>
-  <string name="pubkey_copy_private_pem">개인 키 복사 PEM</string>
+  <string name="pubkey_copy_private_openssh">개인 키 복사 (OpenSSH)</string>
+  <string name="pubkey_copy_private_pem">개인 키 복사 (PEM)</string>
   <string name="pubkey_copy_private_encrypted">암호화된 개인 키 복사</string>
   <string name="pubkey_copy_public">공개 키 복사</string>
   <string name="pubkey_export_public">공개 키 내보내기</string>
   <string name="pubkey_export_private">개인 키 내보내기</string>
-  <string name="pubkey_export_private_openssh">개인 키 내보내기 OpenSSH</string>
-  <string name="pubkey_export_private_pem">개인 키 내보내기 PEM</string>
+  <string name="pubkey_export_private_openssh">개인 키 내보내기 (OpenSSH)</string>
+  <string name="pubkey_export_private_pem">개인 키 내보내기 (PEM)</string>
   <string name="pubkey_export_private_encrypted">암호화된 개인 키 내보내기</string>
-  <string name="pubkey_export_set_passphrase">암호구문 설정하기</string>
-  <string name="pubkey_export_passphrase_message">수출된 키를 암호화하기 위해 패스프레이스를 입력하십시오</string>
-  <string name="pubkey_export_confirm_passphrase">확인 비밀번호</string>
-  <string name="pubkey_export_passphrase_mismatch">비밀번호구절이 일치하지 않습니다</string>
+  <string name="pubkey_export_set_passphrase">내보내기용 암호 설정</string>
+  <string name="pubkey_export_passphrase_message">내보낼 키를 암호화하는 데 사용할 암호를 입력하세요.</string>
+  <string name="pubkey_export_confirm_passphrase">암호 확인</string>
+  <string name="pubkey_export_passphrase_mismatch">암호가 일치하지 않습니다.</string>
   <string name="pubkey_import_encrypted_title">암호화된 키 가져오기</string>
-  <string name="pubkey_import_encrypted_message">암호를 입력하여 키 \'%1$s\'(%2$s) 를 해독하세요</string>
-  <string name="pubkey_import_button">수입</string>
-  <string name="pubkey_import_encrypt_key">저장용 키 암호화</string>
-  <string name="pubkey_import_reuse_password">\"암호화에 동일한 비밀번호를 사용하세요.\"</string>
+  <string name="pubkey_import_encrypted_message">키 \'%1$s\'(%2$s)를 복호화하려면 비밀번호를 입력하세요.</string>
+  <string name="pubkey_import_button">가져오기</string>
+  <string name="pubkey_import_encrypt_key">키를 암호화하여 저장</string>
+  <string name="pubkey_import_reuse_password">같은 비밀번호로 암호화</string>
   <string name="pubkey_import_new_password">새 비밀번호</string>
   <string name="pubkey_import_confirm_password">비밀번호 확인</string>
-  <string name="pubkey_change_password">암호 바꾸기</string>
+  <string name="pubkey_change_password">비밀번호 변경</string>
   <string name="pubkey_unlock">키 잠금 해제</string>
-  <string name="pubkey_unlock_message">비밀번호를 입력하여 키 \'%1$s\'를 해제하세요</string>
-  <string name="pubkey_nickname_exists">이 별명으로 키가 이미 존재합니다</string>
-  <string name="pubkey_load_on_start">시작할 때 키를 올리기</string>
+  <string name="pubkey_unlock_message">키 \'%1$s\'의 잠금을 해제하려면 비밀번호를 입력하세요.</string>
+  <string name="pubkey_nickname_exists">이 별칭으로 저장된 키가 이미 있습니다.</string>
+  <string name="pubkey_load_on_start">시작할 때 키 불러오기</string>
   <string name="pubkey_confirm_use">사용 전에 확인</string>
   <string name="portforward_edit">포트 포워딩 편집</string>
-  <string name="portforward_delete">포트 포워딩을 삭제</string>
-  <string name="prompt_nickname">대화명:</string>
-  <string name="prompt_source_port">원본 포트:</string>
-  <string name="prompt_destination">설명:</string>
-  <string name="prompt_old_password">이전 암호:</string>
+  <string name="portforward_delete">포트 포워딩 삭제</string>
+  <string name="prompt_nickname">별칭:</string>
+  <string name="prompt_source_port">출발지 포트:</string>
+  <string name="prompt_destination">대상:</string>
+  <string name="prompt_old_password">이전 비밀번호:</string>
   <string name="prompt_username">사용자 이름:</string>
-  <string name="prompt_password">암호:</string>
+  <string name="prompt_password">비밀번호:</string>
   <string name="prompt_again">(다시)</string>
   <string name="prompt_type">종류:</string>
-  <string name="prompt_password_can_be_blank">참고: 암호는 비워둘 수 있습니다.</string>
+  <string name="prompt_password_can_be_blank">참고: 비밀번호는 비워 둘 수 있습니다.</string>
   <string name="prompt_bits">비트:</string>
   <string name="prompt_pubkey_password">키 \'%1$s\'에 대한 비밀번호</string>
   <string name="prompt_allow_agent_to_use_key">원격 호스트가 키 \'%1$s\'를 사용하도록 허용합니까?</string>
-  <string name="host_verification_failure_warning_header">경고: 원격 호스트의 식별이 바뀌었습니다!</string>
-  <string name="host_verification_failure_warning">누군가가 나쁜 짓을 하고 있는 것일 수 있습니다!\n지금 누군가가 당신을 도청하고 있을 수도 있습니다 (중간자 공격)!\n또는, 단순히 호스트 키가 바뀐 것일 수도 있습니다.</string>
-  <string name="prompt_continue_connecting">정말로 연결을 진행하기\n바랍니까?</string>
-  <string name="host_authenticity_warning">호스트 \'%1$s\'의 인증서가 확인할 수 없습니다.</string>
-  <string name="host_fingerprint">호스트 %1$s 키 지문은 %2$s</string>
+  <string name="host_verification_failure_warning_header">경고: 원격 호스트 식별 정보가 변경되었습니다!</string>
+  <string name="host_verification_failure_warning">공격이 진행 중일 수 있습니다!\n누군가 지금 통신을 도청하고 있을 수 있습니다(중간자 공격)!\n단순히 호스트 키가 바뀐 것일 수도 있습니다.</string>
+  <string name="prompt_continue_connecting">계속 연결하시겠습니까?</string>
+  <string name="host_authenticity_warning">호스트 \'%1$s\'의 신원을 확인할 수 없습니다.</string>
+  <string name="host_fingerprint">호스트 %1$s의 키 지문: %2$s</string>
   <string name="host_key_verification_title">호스트 키 확인</string>
   <string name="fingerprint_format_header">지문 형식</string>
   <string name="host_key_type_and_size">%1$s %2$d 비트</string>
   <string name="fingerprint_copy_description">클립보드에 지문 복사</string>
-  <string name="alert_passwords_do_not_match_msg">암호가 맞지 않습니다!</string>
-  <string name="alert_wrong_password_msg">잘못된 암호입니다!</string>
+  <string name="alert_passwords_do_not_match_msg">비밀번호가 일치하지 않습니다.</string>
+  <string name="alert_wrong_password_msg">비밀번호가 올바르지 않습니다.</string>
   <string name="button_resize">크기 조정</string>
   <string name="alert_disconnect_msg">연결이 끊어짐</string>
-  <string name="network_lost_grace_period">네트워크 연결이 끊어졌습니다 재연결을 기다리는 중…</string>
-  <string name="network_grace_period_expired">네트워크가 복원되지 않아 연결을 종료합니다…</string>
-  <string name="network_restored_same_ip">네트워크가 복원되었습니다 연결이 유지됩니다</string>
-  <string name="network_restored_ip_changed">네트워크가 복원되었지만 IP가 변경되어 재연결중…</string>
-  <string name="network_restored_no_previous_state">네트워크가 복원되었습니다 연결을 확인하는 중…</string>
+  <string name="network_lost_grace_period">네트워크 연결이 끊겼습니다. 재연결을 기다리는 중…</string>
+  <string name="network_grace_period_expired">네트워크가 복구되지 않아 연결을 종료합니다…</string>
+  <string name="network_restored_same_ip">네트워크가 복구되었습니다. 기존 연결이 유지됩니다.</string>
+  <string name="network_restored_ip_changed">네트워크가 복구되었지만 IP 주소가 바뀌어 다시 연결하는 중…</string>
+  <string name="network_restored_no_previous_state">네트워크가 복구되었습니다. 연결을 확인하는 중…</string>
   <string name="pref_emulation_category">터미널 에뮬레이션</string>
   <string name="pref_emulation_title">에뮬레이션 모드</string>
-  <string name="pref_scrollback_title">스크롤 크기</string>
-  <string name="pref_scrollback_summary">각 콘솔별로 메모리에 담아 둘 스크롤 버퍼의 크기</string>
+  <string name="pref_scrollback_title">스크롤백 버퍼 크기</string>
+  <string name="pref_scrollback_summary">콘솔마다 이전 출력을 메모리에 보관하는 데 사용할 버퍼의 크기입니다.</string>
   <string name="pref_fontfamily_title">글꼴</string>
   <string name="pref_customfont_title">사용자 지정 글꼴 추가</string>
-  <string name="pref_customfont_summary">구글 폰트에서 이름으로 글꼴 추가</string>
+  <string name="pref_customfont_summary">Google Fonts에서 이름으로 글꼴을 찾아 추가합니다.</string>
   <string name="dialog_customfont_title">사용자 지정 글꼴 추가</string>
-  <string name="dialog_customfont_hint">구글 폰트 이름 예를 들어 캐스카디아 코드</string>
-  <string name="button_add">추가하다</string>
+  <string name="dialog_customfont_hint">Google Fonts 글꼴 이름 (예: Cascadia Code)</string>
+  <string name="button_add">추가</string>
   <string name="button_remove">삭제</string>
-  <string name="font_validating">글꼴 유효성 검사중…</string>
-  <string name="font_downloading">폰트 다운로드 중…</string>
+  <string name="font_validating">글꼴 확인 중…</string>
+  <string name="font_downloading">글꼴 다운로드 중…</string>
   <string name="pref_localfont_title">로컬 글꼴 가져오기</string>
-  <string name="pref_localfont_summary">저장소에서 글꼴 파일을 가져옵니다 TTF OTF</string>
-  <string name="dialog_localfont_title">폰트 가져오기</string>
-  <string name="dialog_localfont_hint">폰트에 대한 표시 이름</string>
-  <string name="button_import">수입</string>
-  <string name="font_importing">폰트 가져오는 중…</string>
-  <string name="pref_backupkeys_title">공개키 백업</string>
-  <string name="pref_backupkeys_summary">Android의 백업 메커니즘을 사용하여 비공개 키 백업 유지</string>
+  <string name="pref_localfont_summary">저장소에서 글꼴 파일(TTF, OTF)을 가져옵니다.</string>
+  <string name="dialog_localfont_title">글꼴 가져오기</string>
+  <string name="dialog_localfont_hint">글꼴 표시 이름</string>
+  <string name="button_import">가져오기</string>
+  <string name="font_importing">글꼴 가져오는 중…</string>
+  <string name="pref_backupkeys_title">SSH 키 백업</string>
+  <string name="pref_backupkeys_summary">Android 백업 기능으로 개인 키를 백업합니다.</string>
   <string name="pref_ui_category">사용자 인터페이스</string>
   <string name="pref_language_title">언어</string>
   <string name="pref_language_system_default">시스템 기본값</string>
   <string name="pref_theme_title">테마</string>
   <string name="pref_theme_system">시스템 기본값</string>
-  <string name="pref_theme_light">가벼운</string>
-  <string name="pref_theme_dark">어둡다</string>
-  <string name="pref_titlebarhide_title">제목 표시 줄 자동 숨기기</string>
-  <string name="pref_titlebarhide_summary">제목 표시 줄과 액세스 메뉴를 표시하려면 콘솔을 누르십시오.</string>
+  <string name="pref_theme_light">밝은 테마</string>
+  <string name="pref_theme_dark">어두운 테마</string>
+  <string name="pref_titlebarhide_title">제목 표시줄 자동 숨기기</string>
+  <string name="pref_titlebarhide_summary">콘솔을 탭하면 제목 표시줄이 나타나고 메뉴를 열 수 있습니다.</string>
   <string name="pref_alwaysvisible_title">특수 키 항상 보이기</string>
-  <string name="pref_pg_updn_gesture_title">페이지 업 / 다운 동작</string>
-  <string name="pref_pg_updn_gesture_summary">화면의 왼쪽 세번째 지점을 스와이프 하여 페이지 업 / 다운을 터미널로 보냅니다.</string>
+  <string name="pref_pg_updn_gesture_title">Page Up/Down 제스처</string>
+  <string name="pref_pg_updn_gesture_summary">화면 왼쪽 3분의 1 영역을 스와이프하면 터미널에 Page Up 또는 Page Down을 보냅니다.</string>
   <string name="pref_fullscreen_title">전체 화면</string>
-  <string name="pref_fullscreen_summary">콘솔일 때 상태 표시줄을 숨김</string>
+  <string name="pref_fullscreen_summary">콘솔에서 상태 표시줄을 숨깁니다.</string>
   <string name="pref_keyboard_category">키보드</string>
-  <string name="pref_shiftfkeys_title">Shift+num을 F-keys로 보내기</string>
-  <string name="pref_shiftfkeys_summary">하드웨어 키보드에서, 숫자 키를 shift + F1-F10로 입력합니다.</string>
-  <string name="pref_ctrlfkeys_title">Ctrl+num을 F-keys로 보내기</string>
-  <string name="pref_ctrlfkeys_summary">소프트웨어 키보드에서, 숫자 키를 ctrl + F1-F10로 입력합니다.</string>
+  <string name="pref_shiftfkeys_title">Shift + 숫자 키로 F 키 입력</string>
+  <string name="pref_shiftfkeys_summary">물리 키보드에서 Shift와 숫자 키를 함께 누르면 F1~F10이 입력됩니다.</string>
+  <string name="pref_ctrlfkeys_title">Ctrl + 숫자 키로 F 키 입력</string>
+  <string name="pref_ctrlfkeys_summary">화면 키보드에서 Ctrl과 숫자 키를 함께 누르면 F1~F10이 입력됩니다.</string>
   <string name="pref_volumefont_title">볼륨키로 글꼴 크기 변경</string>
   <string name="pref_volumefont_summary">글꼴 크기는 호스트별 설정에서도 변경할 수 있습니다.</string>
-  <string name="pref_memkeys_title">메모리에 키를 기억</string>
-  <string name="pref_memkeys_summary">백엔드 서비스가 종료되기 전까지 잠금이 풀린 키들을 메모리에 유지합니다</string>
+  <string name="pref_memkeys_title">잠금 해제된 키를 메모리에 유지</string>
+  <string name="pref_memkeys_summary">백엔드 서비스가 종료될 때까지 잠금 해제된 키를 메모리에 유지합니다.</string>
   <string name="pref_keymode_title">디렉터리 바로 가기</string>
-  <string name="pref_stickymodifiers_title">스틱키 수정자</string>
-  <string name="only_alt">alt만</string>
+  <string name="pref_stickymodifiers_title">보조 키 고정</string>
+  <string name="only_alt">Alt만</string>
   <string name="pref_camera_title">카메라 바로 가기</string>
   <string name="pref_keepalive_title">화면 켜짐 유지</string>
-  <string name="pref_keepalive_summary">콘솔 작업 중 화면이 꺼지는 것을 방지</string>
+  <string name="pref_keepalive_summary">콘솔에서 작업하는 동안 화면이 꺼지지 않도록 합니다.</string>
   <string name="pref_wifilock_title">Wi-Fi 켜짐 유지</string>
-  <string name="pref_wifilock_summary">세션이 유효한 동안 Wi-Fi가 꺼지지 않도록 함</string>
-  <string name="pref_bumpyarrows_title">방향키 진동</string>
-  <string name="pref_bumpyarrows_summary">화살표 키를 보낼 때 진동; 느린 연결에서 유용합니다.</string>
+  <string name="pref_wifilock_summary">세션이 활성 상태일 때 Wi-Fi가 꺼지지 않도록 합니다.</string>
+  <string name="pref_bumpyarrows_title">키보드 진동</string>
+  <string name="pref_bumpyarrows_summary">터미널 키를 누르면 진동합니다. 키별 진동 설정이 이 설정보다 우선합니다.</string>
   <string name="pref_bell_category">터미널 벨</string>
-  <string name="pref_bell_title">벨소리</string>
-  <string name="pref_bell_summary">터미널 경고 시 사운드 재생</string>
-  <string name="pref_bell_volume_title">벨 볼륨</string>
-  <string name="pref_bell_vibrate_title">진동 벨</string>
-  <string name="pref_bell_vibrate_summary">터미널 경고 시 진동</string>
-  <string name="pref_bell_notification_title">백그라운드 알림</string>
-  <string name="pref_bell_notification_summary">백그라운드에서 실행중인 터미널 벨을 울리 때 알립니다.</string>
-  <string name="list_keymode_right">오른쪽의 키들 사용</string>
-  <string name="list_keymode_left">왼쪽의 키들 사용</string>
+  <string name="pref_bell_title">벨 소리 재생</string>
+  <string name="pref_bell_summary">터미널 벨이 울리면 소리를 재생합니다.</string>
+  <string name="pref_bell_volume_title">벨 음량</string>
+  <string name="pref_bell_vibrate_title">벨이 울릴 때 진동</string>
+  <string name="pref_bell_vibrate_summary">터미널 벨이 울리면 진동합니다.</string>
+  <string name="pref_bell_notification_title">백그라운드 벨 알림</string>
+  <string name="pref_bell_notification_summary">보고 있지 않은 세션에서 터미널 벨이 울리면 무음 팝업 알림을 표시합니다.</string>
+  <string name="list_keymode_right">오른쪽 키 사용</string>
+  <string name="list_keymode_left">왼쪽 키 사용</string>
   <string name="list_keymode_none">사용 안 함</string>
-  <string name="list_pubkeyids_none">키 사용 안함</string>
-  <string name="list_pubkeyids_any">잠금이 풀린 키들을 사용</string>
-  <string name="hostpref_nickname_title">닉네임</string>
+  <string name="list_pubkeyids_none">키 사용 안 함</string>
+  <string name="list_pubkeyids_any">잠금 해제된 키 중 하나 사용</string>
+  <string name="hostpref_nickname_title">별칭</string>
   <string name="hostpref_color_title">색상 카테고리</string>
   <string name="color_red">빨간색</string>
   <string name="color_pink">핑크</string>
@@ -159,195 +159,195 @@
   <string name="color_indigo">인디고</string>
   <string name="color_blue">블루</string>
   <string name="color_light_blue">라이트 블루</string>
-  <string name="color_cyan">시아안색</string>
-  <string name="color_teal">티알</string>
+  <string name="color_cyan">시안</string>
+  <string name="color_teal">청록색</string>
   <string name="color_green">그린</string>
   <string name="color_light_green">라이트 그린</string>
   <string name="color_lime">라임</string>
-  <string name="color_yellow">노랑색</string>
+  <string name="color_yellow">노란색</string>
   <string name="color_amber">앰버</string>
   <string name="color_orange">오렌지</string>
   <string name="color_gray">그레이</string>
   <string name="hostpref_fontsize_title">글꼴 크기 (pt)</string>
   <string name="hostpref_fontfamily_title">글꼴</string>
-  <string name="hostpref_colorscheme_title">터미널 색상 스키마</string>
+  <string name="hostpref_colorscheme_title">터미널 색상 구성표</string>
   <string name="hostpref_pubkeyid_title">공개 키 인증 사용</string>
   <string name="hostpref_authagent_title">SSH 인증 에이전트 사용</string>
   <string name="hostpref_postlogin_title">로그인 후 자동 실행</string>
   <string name="hostpref_compression_title">압축</string>
   <string name="hostpref_compression_summary">네트워크가 느린 경우 유용</string>
-  <string name="hostpref_wantsession_title">쉘 세션 시작</string>
-  <string name="hostpref_wantsession_summary">포트 포워드만 사용할 경우 이 설정을 해제 하세요</string>
+  <string name="hostpref_wantsession_title">셸 세션 시작</string>
+  <string name="hostpref_wantsession_summary">포트 포워딩만 사용하려면 이 설정을 끄세요.</string>
   <string name="hostpref_stayconnected_title">연결 유지</string>
-  <string name="hostpref_stayconnected_summary">연결이 끊기면 다시 연결을 시도</string>
+  <string name="hostpref_stayconnected_summary">연결이 끊기면 호스트에 다시 연결을 시도합니다.</string>
   <string name="hostpref_quickdisconnect_title">연결 해제 시 닫기</string>
-  <string name="hostpref_quickdisconnect_summary">원격 연결 해제 후 메시지 없이 즉시 닫습니다.</string>
-  <string name="hostpref_delkey_title">삭제 키</string>
+  <string name="hostpref_quickdisconnect_summary">호스트가 연결을 끊으면 확인 메시지 없이 콘솔을 바로 닫습니다.</string>
+  <string name="hostpref_delkey_title">DEL 키</string>
   <string name="hostpref_encoding_title">인코딩</string>
   <string name="hostpref_username_title">사용자 이름</string>
-  <string name="hostpref_save_password_summary">로그인 비밀번호를 안전하게 저장하여 자동 인증을 사용합니다</string>
+  <string name="hostpref_save_password_summary">자동 인증에 사용할 로그인 비밀번호를 안전하게 저장합니다.</string>
   <string name="hostpref_password_title">비밀번호</string>
   <string name="hostpref_password_unchanged">비밀번호 (변경 없음)</string>
   <string name="hostpref_clear_password">저장된 비밀번호 삭제</string>
   <string name="hostpref_hostname_title">호스트</string>
   <string name="hostpref_port_title">포트</string>
   <string name="hostpref_profile_title">프로필</string>
-  <string name="hostpref_profile_summary">프로필을 선택하여 해당 터미널 설정을 사용하십시오</string>
+  <string name="hostpref_profile_summary">프로필을 선택하면 해당 프로필의 터미널 설정이 적용됩니다.</string>
   <string name="hostpref_profile_none">호스트 설정 사용</string>
-  <string name="profile_controlled_setting">프로필에 의해 제어됨</string>
+  <string name="profile_controlled_setting">프로필 설정 사용</string>
   <string name="font_use_default">기본값 사용</string>
-  <string name="font_system_default">기본값 (모노스페이스)</string>
+  <string name="font_system_default">기본값 (고정폭 글꼴)</string>
   <string name="pubkey_unknown">알 수 없는 키</string>
   <string name="colorscheme_default">기본값</string>
-  <string name="profile_editor_title_new">새 프로파일</string>
+  <string name="profile_editor_title_new">새 프로필</string>
   <string name="profile_editor_title_edit">프로필 편집</string>
-  <string name="profile_editor_save">저장하기</string>
-  <string name="profile_editor_name_label">프로파일 이름</string>
+  <string name="profile_editor_save">저장</string>
+  <string name="profile_editor_name_label">프로필 이름</string>
   <string name="profile_editor_section_icon_color">아이콘 색상</string>
-  <string name="profile_editor_section_color_scheme">색상 스키마</string>
+  <string name="profile_editor_section_color_scheme">색상 구성표</string>
   <string name="profile_editor_section_font">글꼴</string>
   <string name="profile_editor_section_terminal">터미널</string>
-  <string name="profile_editor_font_family_title">글꼴 가계</string>
-  <string name="profile_editor_font_size_title">글자 크기: %d</string>
-  <string name="profile_editor_force_size_title">강제 크기 설정</string>
-  <string name="profile_editor_force_size_summary">터미널이 화면에 맞게 자동으로 크기가 조정되는 대신 특정 크기(열 x 행)로 강제 설정합니다.</string>
-  <string name="profile_editor_force_size_enable">\"강제 크기 설정\"</string>
+  <string name="profile_editor_font_family_title">글꼴 계열</string>
+  <string name="profile_editor_font_size_title">글꼴 크기: %d</string>
+  <string name="profile_editor_force_size_title">터미널 크기 고정</string>
+  <string name="profile_editor_force_size_summary">화면에 맞춰 크기를 자동으로 조절하는 대신 터미널 크기를 지정한 열과 행 수로 고정합니다.</string>
+  <string name="profile_editor_force_size_enable">크기 고정</string>
   <string name="profile_editor_force_size_columns">열</string>
   <string name="profile_editor_force_size_rows">행</string>
-  <string name="profile_icon_color_none">없음 호스트 색상 사용</string>
-  <string name="profile_list_title">프로파일들</string>
-  <string name="profile_list_create_profile">프로필 생성</string>
-  <string name="profile_list_empty_message">프로필이 없습니다 프로필을 만들려면 +를 탭하세요.</string>
-  <string name="profile_list_more_options">더 많은 옵션</string>
-  <string name="profile_list_duplicate">중복</string>
+  <string name="profile_icon_color_none">호스트 색상 사용</string>
+  <string name="profile_list_title">프로필</string>
+  <string name="profile_list_create_profile">프로필 만들기</string>
+  <string name="profile_list_empty_message">아직 프로필이 없습니다. + 버튼을 눌러 새 프로필을 만드세요.</string>
+  <string name="profile_list_more_options">옵션 더 보기</string>
+  <string name="profile_list_duplicate">복제</string>
   <string name="profile_list_delete">삭제</string>
-  <string name="profile_create_dialog_title">프로필 생성</string>
-  <string name="profile_create_name_label">프로파일 이름</string>
+  <string name="profile_create_dialog_title">프로필 만들기</string>
+  <string name="profile_create_name_label">프로필 이름</string>
   <string name="profile_create_button">만들기</string>
   <string name="profile_create_cancel">취소</string>
   <string name="profile_delete_dialog_title">프로필 삭제</string>
-  <string name="profile_delete_dialog_message">삭제하려는 항목이 맞습니까 \'%s\'?</string>
+  <string name="profile_delete_dialog_message">\'%s\' 프로필을 삭제하시겠습니까?</string>
   <string name="profile_delete_button">삭제</string>
   <string name="profile_delete_cancel">취소</string>
-  <string name="profile_summary_font">글꼴 %1$s %2$dpt</string>
-  <string name="profile_summary_emulation">모의: %s</string>
+  <string name="profile_summary_font">글꼴: %1$s %2$dsp</string>
+  <string name="profile_summary_emulation">에뮬레이션: %s</string>
   <string name="console_menu_reconnect">다시 연결</string>
   <string name="console_menu_close">닫기</string>
   <string name="console_menu_paste">붙여넣기</string>
-  <string name="console_menu_portforwards">포트 포워드</string>
+  <string name="console_menu_portforwards">포트 포워딩</string>
   <string name="console_menu_resize">크기 고정</string>
   <string name="console_menu_urlscan">URL 검색</string>
   <string name="console_url_no_handler">이 URL을 열 수 있는 앱이 없습니다.</string>
   <string name="console_url_not_supported">이 URL 유형은 지원되지 않습니다</string>
   <string name="button_yes">예</string>
-  <string name="button_no">아니오</string>
+  <string name="button_no">아니요</string>
   <string name="portforward_local">로컬</string>
   <string name="portforward_remote">원격</string>
   <string name="portforward_dynamic">동적 (SOCKS)</string>
   <string name="portforward_pos">포트 포워딩 만들기</string>
-  <string name="portforward_save">저장하기</string>
+  <string name="portforward_save">저장</string>
   <string name="format_username">사용자 이름</string>
   <string name="format_hostname">호스트 이름</string>
   <string name="format_port">포트</string>
-  <string name="list_menu_pubkeys">개인키 관리자</string>
-  <string name="list_menu_sortcolor">색상순 정렬</string>
-  <string name="list_menu_sortname">이름순 정렬</string>
-  <string name="list_menu_disconnect">연결 모두 끊기</string>
+  <string name="list_menu_pubkeys">공개 키 관리</string>
+  <string name="list_menu_sortcolor">색상 순으로 정렬</string>
+  <string name="list_menu_sortname">이름 순으로 정렬</string>
+  <string name="list_menu_disconnect">모든 연결 끊기</string>
   <string name="list_menu_settings">설정</string>
-  <string name="list_host_disconnect">연결끊기</string>
+  <string name="list_host_disconnect">연결 끊기</string>
   <string name="list_host_edit">호스트 편집</string>
   <string name="list_host_portforwards">포트 포워딩 편집</string>
   <string name="list_host_delete">호스트 삭제</string>
-  <string name="list_host_duplicate">중복된 호스트</string>
-  <string name="list_host_forget_keys">호스트 키를 잊어버리세요</string>
+  <string name="list_host_duplicate">호스트 복제</string>
+  <string name="list_host_forget_keys">저장된 호스트 키 삭제</string>
   <string name="list_camera_ctrlaspace">Ctrl+A 후 Space</string>
   <string name="list_camera_ctrla">Ctrl+A</string>
   <string name="list_camera_esc">Esc</string>
   <string name="list_camera_esc_a">Esc+A</string>
   <string name="list_camera_none">없음</string>
   <string name="list_camera_text_input">텍스트 입력</string>
-  <string name="delete_message">삭제하려는 항목이 맞습니까 \'%1$s\'?</string>
+  <string name="delete_message">\'%1$s\' 키를 삭제하시겠습니까?</string>
   <string name="delete_pos">예, 삭제</string>
   <string name="delete_neg">취소</string>
-  <string name="disconnect_all_message">연결된 모든 호스트 에서 연결을 해제 하시겠습니까?</string>
+  <string name="disconnect_all_message">모든 호스트와의 연결을 끊으시겠습니까?</string>
   <string name="disconnect_all_pos">네, 연결 종료</string>
   <string name="disconnect_all_neg">취소</string>
   <string name="terminal_connecting">%3$s(으)로 %1$s:%2$d에 연결 중</string>
-  <string name="terminal_sucess">확인된 호스트 \'%1$s\' 키: %2$s</string>
+  <string name="terminal_sucess">호스트 키 확인 완료 (%1$s): %2$s</string>
   <string name="terminal_failed">호스트 키를 확인할 수 없습니다.</string>
   <string name="terminal_using_s2c_algorithm">서버-&gt;클라이언트 알고리즘: %1$s %2$s</string>
   <string name="terminal_using_c2s_algorithm">클라이언트-&gt;서버 알고리즘: %1$s %2$s</string>
   <string name="terminal_using_algorithm">사용중인 알고리즘: %1$s %2$s</string>
   <string name="terminal_kex_algorithm">키 교환 알고리즘 %s</string>
   <string name="terminal_auth">인증 시도 중</string>
-  <string name="terminal_auth_pass">암호 인증 시도 중</string>
+  <string name="terminal_auth_pass">비밀번호 인증 시도 중</string>
   <string name="terminal_auth_pass_fail">인증 방법 비밀번호 실패</string>
-  <string name="terminal_auth_saved_password">저장된 비밀번호를 사용해 연결 시도 중…</string>
+  <string name="terminal_auth_saved_password">저장된 비밀번호로 인증 시도 중…</string>
   <string name="terminal_auth_saved_password_fail">저장된 비밀번호를 이용한 인증에 실패했습니다</string>
-  <string name="terminal_auth_pubkey_any">Attempting publickey 인증을 메모리 내의 공개 키와 함께 시도합니다</string>
-  <string name="terminal_auth_pubkey_invalid">선택된 공개 키가 잘못되었습니다. 호스트 편집에서 키를 다시 선택해 보세요</string>
-  <string name="terminal_auth_pubkey_specific">공개 키 인증을 특정 공개 키로 시도합니다</string>
+  <string name="terminal_auth_pubkey_any">메모리에 있는 공개 키로 인증 시도 중</string>
+  <string name="terminal_auth_pubkey_invalid">선택한 공개 키가 유효하지 않습니다. 호스트 편집에서 키를 다시 선택하세요.</string>
+  <string name="terminal_auth_pubkey_specific">지정한 공개 키로 인증 시도 중</string>
   <string name="terminal_auth_biometric">키 \'%1$s\'에 대한 생체 인증 요청</string>
   <string name="terminal_auth_biometric_invalidated">생체 인식 키 \'%1$s\'가 무효화되었습니다. 이는 장치에 새로운 지문이 등록될 때 발생할 수 있습니다. 새 키를 생성해 주세요.</string>
-  <string name="terminal_auth_pubkey_fail">인증 방법 publickey 키 %1$s 로 실패했습니다</string>
-  <string name="terminal_auth_ki">키보드 상호 인증 시도 중</string>
+  <string name="terminal_auth_pubkey_fail">공개 키 인증에 실패했습니다. 사용한 키: \'%1$s\'</string>
+  <string name="terminal_auth_ki">키보드 대화형 인증 시도 중</string>
   <string name="terminal_auth_ki_fail">인증 방법 keyboard-interactive 실패</string>
-  <string name="terminal_auth_fail">您的 호스트는 패스워드 또는 키보드 상호 작용 인증을 지원하지 않습니다</string>
-  <string name="terminal_no_session">호스트 설정 동안에는 세션이 시작되지 않을 것 입니다.</string>
+  <string name="terminal_auth_fail">[원격 호스트가 비밀번호 인증이나 키보드 대화형 인증을 지원하지 않습니다.]</string>
+  <string name="terminal_no_session">호스트 설정에 따라 세션을 시작하지 않습니다.</string>
   <string name="terminal_enable_portfoward">포트 포워딩 사용: %1$s</string>
-  <string name="local_shell_unavailable">실패! 이 폰은 로컬 쉘을 사용할 수 없습니다.</string>
+  <string name="local_shell_unavailable">이 기기에서는 로컬 셸을 사용할 수 없습니다.</string>
   <string name="notification_text">%1$s에서 알림이 있습니다.</string>
-  <string name="no">아니오</string>
+  <string name="no">아니요</string>
   <string name="yes">예</string>
-  <string name="title_scheme_manager">색상 스키마 관리</string>
-  <string name="button_new_scheme">새로운 스키마</string>
-  <string name="button_duplicate_scheme">중복</string>
+  <string name="title_scheme_manager">색상 구성표 관리</string>
+  <string name="button_new_scheme">새 구성표</string>
+  <string name="button_duplicate_scheme">복제</string>
   <string name="button_delete_scheme">삭제</string>
-  <string name="dialog_title_new_scheme">새로운 색상 스키마</string>
-  <string name="label_scheme_name">스키마 이름</string>
-  <string name="label_scheme_description">설명은 선택사항입니다</string>
-  <string name="dialog_title_delete_scheme">삭제할 스키마?</string>
+  <string name="dialog_title_new_scheme">새 색상 구성표</string>
+  <string name="label_scheme_name">구성표 이름</string>
+  <string name="label_scheme_description">설명 (선택 사항)</string>
+  <string name="dialog_title_delete_scheme">색상 구성표를 삭제하시겠습니까?</string>
   <string name="dialog_message_delete_scheme">\"%1$s\"를 정말로 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.</string>
   <string name="button_confirm">확인</string>
   <string name="button_cancel">취소</string>
-  <string name="label_built_in_scheme">내장된</string>
+  <string name="label_built_in_scheme">기본 제공</string>
   <string name="label_custom_scheme">사용자 지정</string>
-  <string name="empty_custom_schemes">사용자 지정 스키마가 없습니다. 새 스키마를 만들려면 \"새 스키마\"를 탭하세요.</string>
-  <string name="button_export_scheme">스키마 내보내기</string>
-  <string name="button_import_scheme">스키마 가져오기</string>
-  <string name="message_export_success">내보낸 %1$s</string>
-  <string name="message_import_success">가져온 %1$s</string>
-  <string name="error_export_failed">스키마 내보내기 실패: %1$s</string>
-  <string name="error_import_failed">스키마 가져오기에 실패했습니다 %1$s</string>
+  <string name="empty_custom_schemes">사용자 지정 구성표가 없습니다. \"새 구성표\"를 탭하여 만드세요.</string>
+  <string name="button_export_scheme">구성표 내보내기</string>
+  <string name="button_import_scheme">구성표 가져오기</string>
+  <string name="message_export_success">%1$s 내보내기 완료</string>
+  <string name="message_import_success">%1$s 가져오기 완료</string>
+  <string name="error_export_failed">구성표를 내보내지 못했습니다: %1$s</string>
+  <string name="error_import_failed">구성표를 가져오지 못했습니다: %1$s</string>
   <string name="error_invalid_json">잘못된 JSON 파일</string>
   <string name="title_palette_editor">색상 팔레트 편집</string>
   <string name="button_reset_all_colors">모두 초기화</string>
-  <string name="section_ansi_colors">ANSI 색상 0 15</string>
-  <string name="dialog_title_edit_color">색상 편집 %1$d</string>
+  <string name="section_ansi_colors">ANSI 색상 (0~15)</string>
+  <string name="dialog_title_edit_color">색상 %1$d 편집</string>
   <string name="dialog_title_reset_all">모든 색상을 초기화합니까?</string>
-  <string name="dialog_message_reset_all">이 작업은 모든 256色的 색상을 기본값으로 재설정합니다. 이 동작은 실행 취소할 수 없습니다.</string>
+  <string name="dialog_message_reset_all">256가지 색상을 모두 기본값으로 되돌립니다. 이 작업은 되돌릴 수 없습니다.</string>
   <string name="app_is_running">ConnectBot 실행 중</string>
   <string name="label_red">레드</string>
   <string name="label_green">그린</string>
   <string name="label_blue">블루</string>
-  <string name="label_hex_color">16진 색상</string>
+  <string name="label_hex_color">16진수 색상 코드</string>
   <string name="section_fg_bg_colors">전경 및 배경</string>
   <string name="label_foreground_color">전경</string>
   <string name="label_background_color">배경</string>
-  <string name="label_base_scheme">기본 방식:</string>
-  <string name="menu_manage_colors">색 구성표 관리</string>
+  <string name="label_base_scheme">기준 구성표:</string>
+  <string name="menu_manage_colors">색상 구성표 관리</string>
   <string name="section_color_preview">미리보기</string>
   <string name="image_description_connected">연결되었습니다</string>
   <string name="image_description_disconnected">연결 해제됨.</string>
   <string name="image_description_toggle_control_character">토글 컨트롤 문자</string>
   <string name="image_description_send_escape_character">탈출 문자 보내기.</string>
   <string name="image_description_send_tab_character">TAB 문자 전송하기</string>
-  <string name="image_description_hide_keyboard">키보드를 숨기다</string>
-  <string name="image_description_show_keyboard">키보드를 표시합니다</string>
+  <string name="image_description_hide_keyboard">키보드 숨기기</string>
+  <string name="image_description_show_keyboard">키보드 표시</string>
   <string name="image_description_up">위쪽 화살표</string>
   <string name="image_description_down">아래쪽 화살표</string>
   <string name="image_description_left">왼쪽 화살표</string>
-  <string name="image_description_right">우측 화살표</string>
+  <string name="image_description_right">오른쪽 화살표</string>
   <string name="button_key_esc">Esc</string>
   <string name="button_key_ctrl">Ctrl</string>
   <string name="button_key_home">Home</string>
@@ -368,38 +368,38 @@
   <string name="button_key_f12">F12</string>
   <string name="terminal_keyboard_text_input_button">텍스트 입력</string>
   <string name="terminal_text_input_dialog_title">텍스트 입력</string>
-  <string name="terminal_text_input_dialog_label">터미널에 보낼 텍스트 입력하세요</string>
+  <string name="terminal_text_input_dialog_label">터미널에 보낼 텍스트를 입력하세요.</string>
   <string name="terminal_text_input_resize_handle">크기 조정</string>
   <string name="console_menu_text_input">텍스트 입력</string>
-  <string name="button_send">전송하다</string>
+  <string name="button_send">보내기</string>
   <string name="button_ok">확인</string>
   <string name="button_close">닫기</string>
-  <string name="button_back">뒤로가기</string>
-  <string name="button_navigate_up">위로 이동하기</string>
-  <string name="button_more_options">더 많은 옵션</string>
+  <string name="button_back">뒤로 가기</string>
+  <string name="button_navigate_up">뒤로 가기</string>
+  <string name="button_more_options">옵션 더 보기</string>
   <string name="button_host_options">호스트 옵션</string>
-  <string name="button_collapse">수축</string>
-  <string name="error_key_load_failed">실패했습니다 키를 로드 \'%1$s\' %2$s</string>
-  <string name="error_connection_failed">실패했습니다 %1$s(%2$s)에 연결할 수 없습니다 %3$s</string>
-  <string name="error_port_forward_load_failed">실패했습니다 포트 전달을 로드 %1$s에 대한: %2$s</string>
+  <string name="button_collapse">접기</string>
+  <string name="error_key_load_failed">키 불러오기 실패 (\'%1$s\'): %2$s</string>
+  <string name="error_connection_failed">%1$s (%2$s)에 연결하지 못했습니다: %3$s</string>
+  <string name="error_port_forward_load_failed">%1$s의 포트 포워딩 설정을 불러오지 못했습니다: %2$s</string>
   <string name="error_host_save_failed">호스트 %1$s 저장 실패: %2$s</string>
-  <string name="error_color_scheme_load_failed">컬러 스키마를 로드하지 못했습니다 %s</string>
+  <string name="error_color_scheme_load_failed">색상 구성표를 불러오지 못했습니다: %s</string>
   <string name="host_duplicate_nickname">%1$s (복사본)</string>
-  <string name="empty_hosts_message">호스트가 구성되지 않음</string>
-  <string name="empty_pubkeys_message">키가 발견되지 않았습니다.</string>
-  <string name="empty_port_forwards_message">포트 전달 설정이 구성되지 않음</string>
-  <string name="empty_urls_message">터미널 버퍼에서 URL을 찾을 수 없습니다</string>
+  <string name="empty_hosts_message">등록된 호스트가 없습니다.</string>
+  <string name="empty_pubkeys_message">등록된 키가 없습니다.</string>
+  <string name="empty_port_forwards_message">설정된 포트 포워딩이 없습니다.</string>
+  <string name="empty_urls_message">터미널 버퍼에서 URL을 찾을 수 없습니다.</string>
   <string name="console_default_title">콘솔</string>
   <string name="host_editor_show_advanced">고급 옵션 표시</string>
   <string name="host_editor_hide_advanced">고급 옵션 숨기기</string>
-  <string name="resize_width_label">너비 열</string>
-  <string name="resize_height_label">높이 행</string>
-  <string name="resize_disable_force_size">강제 크기 조정 비활성화</string>
+  <string name="resize_width_label">너비 (열)</string>
+  <string name="resize_height_label">높이 (행)</string>
+  <string name="resize_disable_force_size">크기 고정 해제</string>
   <string name="pubkey_editor_key_type_label">키 유형</string>
-  <string name="pubkey_editor_options_label">옵션들</string>
-  <string name="pubkey_editor_encrypted_startup_warning">암호화된 키는 시작 시 해제할 수 없음</string>
+  <string name="pubkey_editor_options_label">옵션</string>
+  <string name="pubkey_editor_encrypted_startup_warning">암호화된 키는 앱 시작 시 잠금을 해제할 수 없습니다.</string>
   <string name="pubkey_type_label">유형: %s</string>
-  <string name="pubkey_encrypted_description">암호화된</string>
+  <string name="pubkey_encrypted_description">암호화됨</string>
   <string name="pubkey_not_encrypted_description">암호화되지 않음</string>
   <string name="pubkey_biometric_protection">지문 보호</string>
   <string name="pubkey_biometric_description">지문으로 이 키를 보호하세요</string>
@@ -408,68 +408,68 @@
   <string name="pubkey_biometric_prompt_title">키 사용을 위해 인증하기</string>
   <string name="pubkey_biometric_prompt_subtitle">지문 센서를 터치하여 \'%1$s\' 잠금을 해제하십시오</string>
   <string name="pubkey_biometric_description_icon">지문으로 보호됨</string>
-  <string name="pubkey_biometric_not_available">지문 인증이 사용할 수 없습니다</string>
-  <string name="portforward_nickname_placeholder">내부 웹서버</string>
-  <string name="portforward_port_range_error">포트는 1과 65535 사이여야 합니다</string>
-  <string name="portforward_destination_placeholder">localhost80</string>
-  <string name="portforward_destination_format_error">서식은 호스트:포트로 지정하세요 예를 들어 localhost:80</string>
+  <string name="pubkey_biometric_not_available">지문 인증을 사용할 수 없습니다.</string>
+  <string name="portforward_nickname_placeholder">내부 웹 서버</string>
+  <string name="portforward_port_range_error">1~65535 범위의 포트 번호를 입력하세요.</string>
+  <string name="portforward_destination_placeholder">localhost:80</string>
+  <string name="portforward_destination_format_error">호스트:포트 형식으로 입력하세요. 예: localhost:80</string>
   <string name="portforward_type_label">종류: %s</string>
   <string name="portforward_enable">활성화</string>
   <string name="portforward_disable">비활성화</string>
   <string name="portforward_enabled">포트 포워딩 활성화됨</string>
   <string name="portforward_disabled">포트 포워딩 비활성화됨</string>
   <string name="protocol_spinner_label">프로토콜</string>
-  <string name="expand">Expand</string>
+  <string name="expand">펼치기</string>
   <string name="hostpref_authagent_with_confirmation">확인 필요</string>
   <string name="hostpref_add_host">호스트 추가</string>
   <string name="hostpref_save_host">호스트 저장</string>
   <string name="hostpref_setting_title">호스트 설정</string>
-  <string name="pubkey_import_existing">기존 공개키 가져오기</string>
+  <string name="pubkey_import_existing">파일에서 개인 키 가져오기</string>
   <string name="grant_permission">허용</string>
-  <string name="connect_anyway">어쨌든 연결합니다</string>
+  <string name="connect_anyway">그래도 연결</string>
   <string name="open_settings">설정 열기</string>
-  <string name="terminal_no_route">로컬 호스트에 액세스하려고 하십니까? 로컬 네트워크 권한을 부여하십시오.</string>
-  <string name="loading_message">로딩중…</string>
+  <string name="terminal_no_route">로컬 호스트에 연결하려는 경우 로컬 네트워크 접근 권한을 허용하세요.</string>
+  <string name="loading_message">불러오는 중…</string>
   <string name="migration_checking">데이터베이스를 확인하는 중…</string>
   <string name="migration_title">데이터베이스 마이그레이션</string>
-  <string name="migration_warning">이동 중 앱을 닫지 마십시오</string>
-  <string name="migration_stats_hosts">호스트가 이동됨: %d</string>
-  <string name="migration_stats_pubkeys">SSH 키가 이전됨: %d</string>
-  <string name="migration_stats_port_forwards">포트 포워드가 이전됨: %d</string>
-  <string name="migration_stats_known_hosts">알려진 호스트가 이동되었습니다 %d</string>
-  <string name="migration_failed_title">이동 실패</string>
-  <string name="migration_failed_message">데이터베이스 마이그레이션 중 오류가 발생했습니다 %s</string>
+  <string name="migration_warning">데이터베이스를 이전하는 중에는 앱을 닫지 마세요.</string>
+  <string name="migration_stats_hosts">이전한 호스트: %d개</string>
+  <string name="migration_stats_pubkeys">이전한 SSH 키: %d개</string>
+  <string name="migration_stats_port_forwards">이전한 포트 포워딩 설정: %d개</string>
+  <string name="migration_stats_known_hosts">이전한 호스트 키 기록: %d개</string>
+  <string name="migration_failed_title">데이터베이스 이전 실패</string>
+  <string name="migration_failed_message">데이터베이스를 이전하는 중에 오류가 발생했습니다: %s</string>
   <string name="migration_retry">재시도</string>
-  <string name="migration_failed_help">문제가 지속되면 위에 복사한 디버그 로그와 함께 %1$s에서 이 문제를 보고해 주십시오</string>
-  <string name="migration_warnings_title">이동 경고</string>
-  <string name="migration_copy_warnings">복사 경고</string>
+  <string name="migration_failed_help">문제가 계속되면 위에서 복사한 디버그 로그를 첨부해 %1$s에 이슈를 등록하세요.</string>
+  <string name="migration_warnings_title">데이터베이스 이전 경고</string>
+  <string name="migration_copy_warnings">경고 복사</string>
   <string name="migration_debug_log_title">디버그 로그</string>
-  <string name="migration_copy_debug_log">디버그 로그 복사하기</string>
-  <string name="disconnect_host_alert">\'%1$s\' 에서 연결을 끊으시겠습니까?</string>
-  <string name="delete_host_confirm">호스트 \'%1$s\'를 삭제하시겠습니까</string>
+  <string name="migration_copy_debug_log">디버그 로그 복사</string>
+  <string name="disconnect_host_alert">호스트 \'%1$s\'와의 연결을 끊으시겠습니까?</string>
+  <string name="delete_host_confirm">호스트 \'%1$s\'를 삭제하시겠습니까?</string>
   <string name="forget_host_keys_confirm">\'%1$s\'에 저장된 호스트 키를 삭제하시겠습니까? 다음 연결 시 호스트 키를 확인하라는 메시지가 표시됩니다.</string>
-  <string name="list_pubkey_edit">公開키 편집</string>
+  <string name="list_pubkey_edit">공개 키 편집</string>
   <string name="hostpref_ipversion_title">IP 버전</string>
   <string name="ipversion_auto">자동</string>
   <string name="ipversion_ipv4">IPv4만 사용</string>
   <string name="ipversion_ipv6">IPv6만 사용</string>
-  <string name="hostpref_jumphost_title">점프 호스트 ProxyJump</string>
-  <string name="hostpref_jumphost_summary">다른 SSH 호스트를 통해 연결하기</string>
+  <string name="hostpref_jumphost_title">점프 호스트 (ProxyJump)</string>
+  <string name="hostpref_jumphost_summary">다른 SSH 호스트를 경유해 연결합니다.</string>
   <string name="list_jumphost_none">직접 연결</string>
-  <string name="terminal_connecting_via_jump">점프 호스트를 통해 연결: %s</string>
-  <string name="terminal_jump_connected">접속된 점프 호스트: %s</string>
-  <string name="terminal_jump_authenticated">인증된 점프 호스트에 연결됨: %s</string>
-  <string name="terminal_jump_failed">실패했습니다 연결 점프 호스트 %1$s 에 %2$s</string>
-  <string name="terminal_jump_auth_failed">인증에 실패했습니다 점프 호스트를 위해 %s</string>
-  <string name="terminal_jump_not_found">저장된 호스트에서 점프 호스트를 찾을 수 없습니다</string>
-  <string name="terminal_jump_password">jump 호스트 %s의 비밀번호</string>
+  <string name="terminal_connecting_via_jump">점프 호스트를 경유해 연결 중: %s</string>
+  <string name="terminal_jump_connected">점프 호스트 %s에 연결되었습니다.</string>
+  <string name="terminal_jump_authenticated">점프 호스트 %s에서 인증에 성공했습니다.</string>
+  <string name="terminal_jump_failed">점프 호스트 %1$s에 연결하지 못했습니다: %2$s</string>
+  <string name="terminal_jump_auth_failed">점프 호스트 %s에서 인증에 실패했습니다.</string>
+  <string name="terminal_jump_not_found">저장된 호스트 목록에서 점프 호스트를 찾을 수 없습니다.</string>
+  <string name="terminal_jump_password">점프 호스트 %s의 비밀번호:</string>
   <string name="view_logs">로그 보기</string>
-  <string name="logs_title">어플리케이션 로그</string>
-  <string name="copy_logs">로그 복사하기</string>
-  <string name="logs_copied">클립보드로 로그 복사됨</string>
-  <string name="logs_bug_report_info">버그를報告하려면 이러한 로그를 복사하고 https://connectbot.org/bug에서 새로운 문제를 열어주세요</string>
-  <string name="no_logs_available">로그가 사용할 수 없음</string>
-  <string name="help_section_about">앱에 관하여</string>
+  <string name="logs_title">앱 로그</string>
+  <string name="copy_logs">로그 복사</string>
+  <string name="logs_copied">로그를 클립보드에 복사했습니다.</string>
+  <string name="logs_bug_report_info">버그를 신고하려면 이 로그를 복사한 뒤 https://connectbot.org/bug에서 새 이슈를 등록하세요.</string>
+  <string name="no_logs_available">표시할 로그가 없습니다.</string>
+  <string name="help_section_about">앱 정보</string>
   <string name="title_contact">문의 및 지원</string>
   <string name="help_section_contact">문의 및 지원</string>
   <string name="help_website">웹사이트</string>
@@ -477,37 +477,37 @@
   <string name="help_report_bug">버그 신고</string>
   <string name="help_section_donate">개발 지원</string>
   <string name="help_donate_github">GitHub 스폰서</string>
-  <string name="help_donate_coffee">커피 한 잔 사주세요</string>
+  <string name="help_donate_coffee">Buy Me a Coffee</string>
   <string name="colorscheme_default_description">기본 터미널 색상</string>
   <string name="colorscheme_solarized_dark_description">기계와 사람을 위한 정밀 색상</string>
-  <string name="colorscheme_solarized_light_description">솔라라이즈드 라이트 배경색 사용</string>
+  <string name="colorscheme_solarized_light_description">밝은 배경의 Solarized 색상 구성표</string>
   <string name="colorscheme_dracula_description">터미널을 위한 다크 테마</string>
   <string name="colorscheme_nord_description">한겨울의 북쪽 하늘과 같은 파란색 계열의 색상 팔레트</string>
   <string name="colorscheme_gruvbox_dark_description">레트로 그루브 색상 구성표</string>
-  <string name="colorscheme_monokai_description">서브라임 텍스트에서 영감을 받은 테마</string>
+  <string name="colorscheme_monokai_description">Sublime Text에서 영감을 받은 테마</string>
   <string name="colorscheme_tomorrow_night_description">깔끔하고 편안한 다크 테마</string>
-  <string name="pref_profiles_category">프로파일들</string>
-  <string name="pref_default_profile_title">기본 프로파일</string>
+  <string name="pref_profiles_category">프로필</string>
+  <string name="pref_default_profile_title">기본 프로필</string>
   <string name="pref_default_profile_none">호스트 설정 사용</string>
-  <string name="pref_alwaysvisible_summary">항상 특수 키 표시 유지하기</string>
+  <string name="pref_alwaysvisible_summary">특수 키를 항상 표시합니다.</string>
   <string name="pref_customterminal_title">사용자 지정 터미널 유형</string>
-  <string name="pref_customterminal_summary">원격 서버에 사용자 지정 TERM 값을 추가합니다</string>
+  <string name="pref_customterminal_summary">원격 서버에 사용할 사용자 지정 TERM 값을 추가합니다.</string>
   <string name="dialog_customterminal_title">사용자 지정 터미널 유형 추가</string>
-  <string name="dialog_customterminal_hint">터미널 종류 예를 들어 rxvt 유니코드</string>
+  <string name="dialog_customterminal_hint">터미널 유형 (예: rxvt-unicode)</string>
   <string name="dialog_custom_value_label">사용자 지정 값을 입력하세요</string>
-  <string name="list_camera_ctrlaspace_description">CtrlA，然后空格을 누르면 CtrlA스페이스</string>
-  <string name="list_camera_ctrla_description">컨트롤A</string>
-  <string name="list_camera_esc_description">에스케이프</string>
+  <string name="list_camera_ctrlaspace_description">Ctrl+A 후 Space</string>
+  <string name="list_camera_ctrla_description">Ctrl+A</string>
+  <string name="list_camera_esc_description">Esc</string>
   <string name="list_camera_esc_a_description">Esc+A</string>
   <string name="list_camera_none_description">없음</string>
   <string name="list_camera_text_input_description">텍스트 입력</string>
   <string name="list_menu_export_hosts">호스트 내보내기</string>
   <string name="list_menu_import_hosts">호스트 가져오기</string>
-  <string name="export_hosts_success">총 %1$d개의 호스트와 %2$d개의 프로필이 내보내졌습니다</string>
-  <string name="import_hosts_success">\"%1$d개의 호스트(건너뛴 항목 %2$d개)와 %3$d개의 프로필(건너뛴 항목 %4$d개)을 가져왔습니다.\"</string>
+  <string name="export_hosts_success">호스트 %1$d개와 프로필 %2$d개를 내보냈습니다.</string>
+  <string name="import_hosts_success">호스트 %1$d개(건너뜀 %2$d개)와 프로필 %3$d개(건너뜀 %4$d개)를 가져왔습니다.</string>
   <string name="export_hosts_failed">호스트 내보내기에 실패했습니다: %s</string>
   <string name="import_hosts_failed">호스트 가져오기에 실패했습니다: %s</string>
-  <string name="shortcut_customize_title">단축키 사용자 지정</string>
+  <string name="shortcut_customize_title">바로 가기 맞춤 설정</string>
   <string name="shortcut_icon_color">아이콘 색상</string>
   <string name="shortcut_icon_style">아이콘 스타일</string>
   <string name="shortcut_use_host_color">호스트 색상 사용</string>
@@ -516,14 +516,14 @@
   <string name="icon_style_server">서버</string>
   <string name="icon_style_cloud">클라우드</string>
   <string name="icon_style_key">키</string>
-  <string name="pref_auth_on_launch_title">\"앱 실행 시 인증\"</string>
+  <string name="pref_auth_on_launch_title">앱 실행 시 인증</string>
   <string name="pref_auth_on_launch_summary">앱을 실행할 때 지문, 얼굴 인식 또는 기기 PIN을 요구합니다</string>
   <string name="pref_security_category">보안</string>
   <string name="auth_screen_title">ConnectBot이 잠겨 있습니다</string>
-  <string name="auth_screen_unlock_button">\"잠금 해제하려면 탭하세요\"</string>
+  <string name="auth_screen_unlock_button">탭하여 잠금 해제</string>
   <string name="auth_prompt_title">ConnectBot 잠금 해제</string>
-  <string name="auth_prompt_subtitle">계속하려면 본인 정보를 확인하세요</string>
-  <string name="pref_language_download" tools:machine_translated="true">언어팩 다운로드</string>
+  <string name="auth_prompt_subtitle">계속하려면 본인 인증을 하세요.</string>
+  <string name="pref_language_download">언어 팩 다운로드</string>
   <string name="pref_language_download_failed" tools:machine_translated="true">다운로드에 실패했습니다. 다시 시도하려면 탭하세요</string>
   <string name="portforward_host_address" tools:machine_translated="true">호스트 주소</string>
   <string name="portforward_source_addr_localhost" tools:machine_translated="true">로컬 호스트</string>
@@ -537,16 +537,16 @@
   <string name="pubkey_import_from_clipboard" tools:machine_translated="true">클립보드에서 가져오기</string>
   <string name="pubkey_import_clipboard_key_label" tools:machine_translated="true">개인 키 내용</string>
   <string name="pubkey_paste_from_clipboard" tools:machine_translated="true">클립보드에서 붙여넣기</string>
-  <string name="auth_banner_title" tools:machine_translated="true">%1$s에서 보낸 인증 메시지입니다.</string>
+  <string name="auth_banner_title">%1$s에서 보낸 인증 메시지</string>
   <string name="terminal_auth_banner_header" tools:machine_translated="true">[%1$s] 인증 메시지:</string>
   <string name="pref_imetogglekey_title" tools:machine_translated="true">IME 전환 키 표시</string>
   <string name="pref_imetogglekey_summary" tools:machine_translated="true">조합 버퍼가 필요한 언어(일본어, 중국어, 한국어 등)의 경우, 조합 모드를 전환하는 기능을 하는 IME 버튼을 특수 키 행에 추가합니다.</string>
-  <string name="pref_ime_shortcut_mode_title" tools:machine_translated="true">전체 IME Ctrl/Alt 단축키</string>
+  <string name="pref_ime_shortcut_mode_title">IME의 모든 Ctrl/Alt 단축키 지원</string>
   <string name="pref_ime_shortcut_mode_disabled" tools:machine_translated="true">우회 방법 사용 안 함</string>
-  <string name="pref_ime_shortcut_mode_type_null" tools:machine_translated="true">처리되지 않은 키 이벤트</string>
-  <string name="pref_ime_shortcut_mode_force_ascii" tools:machine_translated="true">ASCII 키보드 사용 (권장)</string>
-  <string name="pref_swipe_sessions_title" tools:machine_translated="true">세션 간 전환 시 스와이프 기능 사용</string>
-  <string name="pref_swipe_sessions_summary" tools:machine_translated="true">터미널 세션 간 전환을 위해 가로 스와이프 기능을 활성화합니다. 기본적으로 접근성 향상을 위해 비활성화되어 있습니다.</string>
+  <string name="pref_ime_shortcut_mode_type_null">원시 키 이벤트</string>
+  <string name="pref_ime_shortcut_mode_force_ascii">ASCII 강제 사용 (권장)</string>
+  <string name="pref_swipe_sessions_title">스와이프로 세션 전환</string>
+  <string name="pref_swipe_sessions_summary">좌우로 스와이프하여 터미널 세션을 전환합니다. 접근성을 위해 기본적으로 꺼져 있습니다.</string>
   <string name="console_switch_session" tools:machine_translated="true">세션 전환</string>
   <string name="console_previous_session" tools:machine_translated="true">이전 세션</string>
   <string name="console_next_session" tools:machine_translated="true">다음 세션</string>
@@ -559,52 +559,52 @@
   <string name="terminal_mosh_installing" tools:machine_translated="true">Mosh 지원 준비 중…</string>
   <string name="terminal_mosh_starting" tools:machine_translated="true">Mosh 연결을 시작합니다…</string>
   <string name="terminal_mosh_install_timeout" tools:machine_translated="true">경고: Mosh 설치 시간이 초과되었습니다.</string>
-  <string name="terminal_mosh_launching_server" tools:machine_translated="true">원격 호스트에서 mosh 서버를 시작합니다.</string>
-  <string name="terminal_mosh_server_failed" tools:machine_translated="true">원격 호스트에서 mosh 서버를 시작하는 데 실패했습니다.</string>
-  <string name="terminal_mosh_client_failed" tools:machine_translated="true">mosh 클라이언트 시작에 실패했습니다.</string>
-  <string name="terminal_mosh_connected" tools:machine_translated="true">모시 연결이 설정되었습니다.</string>
-  <string name="terminal_mosh_error" tools:machine_translated="true">모시 오류: %1$s</string>
-  <string name="hostpref_mosh_server_title" tools:machine_translated="true">모시 서버 명령어</string>
+  <string name="terminal_mosh_launching_server">원격 호스트에서 mosh-server를 시작하는 중…</string>
+  <string name="terminal_mosh_server_failed">원격 호스트에서 mosh-server를 시작하지 못했습니다.</string>
+  <string name="terminal_mosh_client_failed">mosh-client를 시작하지 못했습니다.</string>
+  <string name="terminal_mosh_connected">Mosh에 연결되었습니다.</string>
+  <string name="terminal_mosh_error">Mosh 오류: %1$s</string>
+  <string name="hostpref_mosh_server_title">Mosh 서버 명령</string>
   <string name="hostpref_mosh_server_summary" tools:machine_translated="true">사용자 지정 mosh-server 경로 또는 명령(기본값을 사용하려면 비워 두세요).</string>
-  <string name="hostpref_mosh_port_title" tools:machine_translated="true">모시(Mosh) UDP 포트</string>
+  <string name="hostpref_mosh_port_title">Mosh UDP 포트</string>
   <string name="hostpref_mosh_port_summary" tools:machine_translated="true">Mosh에 사용할 고정된 UDP 포트(자동으로 60000~61000 범위 내에서 선택하려면 0을 입력합니다).</string>
-  <string name="hostpref_locale_title" tools:machine_translated="true">지역 설정</string>
-  <string name="hostpref_locale_summary" tools:machine_translated="true">Mosh 세션에 사용할 로케일 설정(예: en_US.UTF-8)</string>
+  <string name="hostpref_locale_title">로케일</string>
+  <string name="hostpref_locale_summary">서버 로케일을 사용하려면 비워 두세요. 직접 지정하려면 en_US.UTF-8과 같은 값을 입력하세요.</string>
   <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
   <string name="pref_mosh_release_title" tools:machine_translated="true">Mosh 버전 및 소스 코드</string>
   <string name="pref_mosh_installing" tools:machine_translated="true">Mosh 지원 준비 중…</string>
-  <string name="editor_discard_changes_title" tools:machine_translated="true">변경 사항을 저장하지 않고 종료하시겠습니까?</string>
+  <string name="editor_discard_changes_title">변경 사항을 버리시겠습니까?</string>
   <string name="editor_discard_changes_message" tools:machine_translated="true">저장하지 않고 나가면 변경 사항이 모두 사라집니다.</string>
-  <string name="editor_discard" tools:machine_translated="true">변경 내용 저장하지 않고 종료</string>
+  <string name="editor_discard">변경 사항 버리기</string>
   <string name="editor_save" tools:machine_translated="true">저장</string>
-  <string name="import_json_file_too_large" tools:machine_translated="true">가져온 JSON 파일의 크기가 허용 범위를 초과했습니다(최대 8MB).</string>
+  <string name="import_json_file_too_large">JSON 파일이 너무 커서 가져올 수 없습니다(최대 8 MiB).</string>
   <string name="import_file_unavailable" tools:machine_translated="true">선택한 파일을 열 수 없습니다.</string>
   <string name="profile_inline_images" tools:machine_translated="true">인라인 이미지 표시</string>
   <string name="inline_images_off" tools:machine_translated="true">끔</string>
-  <string name="inline_images_ask" tools:machine_translated="true">묻습니다.</string>
-  <string name="inline_images_on" tools:machine_translated="true">켜기</string>
+  <string name="inline_images_ask">표시 전 확인</string>
+  <string name="inline_images_on">켬</string>
   <string name="inline_images_prompt_title" tools:machine_translated="true">인라인 이미지를 표시하시겠습니까?</string>
-  <string name="inline_images_prompt_message" tools:machine_translated="true">이 호스트가 현재 세션 동안 인라인 이미지를 표시하도록 허용하시겠습니까?</string>
+  <string name="inline_images_prompt_message">이 세션이 끝날 때까지 이 호스트가 인라인 이미지를 표시하도록 허용하시겠습니까?</string>
   <string name="automation_load_failed" tools:machine_translated="true">자동화 기능을 불러오는 데 실패했습니다.</string>
   <string name="automation_save_failed" tools:machine_translated="true">자동화 설정을 저장할 수 없습니다.</string>
-  <string name="automation_invalid_action" tools:machine_translated="true">텍스트, 패턴, 기간 또는 선택한 포트 전달 설정을 확인하세요.</string>
+  <string name="automation_invalid_action">텍스트, 패턴, 시간 또는 선택한 포트 포워딩 설정을 확인하세요.</string>
   <string name="automation_action_failed" tools:machine_translated="true">작업 실패</string>
-  <string name="automation_timed_out" tools:machine_translated="true">지정된 시간 내에 텍스트를 기다리는 데 실패했습니다.</string>
+  <string name="automation_timed_out">지정된 시간 안에 기다리던 문자열을 찾지 못했습니다.</string>
   <string name="automation_buffer_overflow" tools:machine_translated="true">자동화 시스템이 처리하기 전에 너무 많은 양의 데이터가 도착했습니다.</string>
   <string name="automation_no_session" tools:machine_translated="true">이 작업은 활성 상태의 터미널 세션이 필요합니다.</string>
-  <string name="automation_forward_missing" tools:machine_translated="true">포트 포워딩 설정이 누락되었습니다.</string>
-  <string name="automation_forward_unsupported" tools:machine_translated="true">이 연결은 포트 전달을 지원하지 않습니다.</string>
-  <string name="automation_wait_text" tools:machine_translated="true">문자열을 기다립니다.</string>
+  <string name="automation_forward_missing">포트 포워딩 설정을 찾을 수 없습니다.</string>
+  <string name="automation_forward_unsupported">이 연결은 포트 포워딩을 지원하지 않습니다.</string>
+  <string name="automation_wait_text">문자열 대기</string>
   <string name="automation_send_text" tools:machine_translated="true">문자열 전송</string>
-  <string name="automation_send_key" tools:machine_translated="true">특수 키 보내기</string>
-  <string name="automation_delay" tools:machine_translated="true">대기하세요.</string>
-  <string name="automation_disconnect" tools:machine_translated="true">연결 해제</string>
+  <string name="automation_send_key">특수 키 전송</string>
+  <string name="automation_delay">대기</string>
+  <string name="automation_disconnect">연결 끊기</string>
   <string name="automation_enable_forward" tools:machine_translated="true">포트 포워딩 활성화</string>
   <string name="automation_disable_forward" tools:machine_translated="true">포트 포워딩 비활성화</string>
-  <string name="automation_add" tools:machine_translated="true">동작 추가</string>
+  <string name="automation_add">작업 추가</string>
   <string name="automation_save" tools:machine_translated="true">저장</string>
   <string name="automation_edit" tools:machine_translated="true">수정</string>
-  <string name="automation_delete" tools:machine_translated="true">삭제합니다.</string>
+  <string name="automation_delete">삭제</string>
   <string name="automation_move_up" tools:machine_translated="true">위로 이동</string>
   <string name="automation_move_down" tools:machine_translated="true">아래로 이동</string>
   <string name="automation_drag" tools:machine_translated="true">드래그하여 순서를 변경하세요.</string>
@@ -617,95 +617,95 @@
   <string name="automation_key" tools:machine_translated="true">키</string>
   <string name="automation_forward" tools:machine_translated="true">포트 포워딩</string>
   <string name="automation_failure" tools:machine_translated="true">실패 시</string>
-  <string name="automation_stop" tools:machine_translated="true">자동화를 중지합니다.</string>
-  <string name="automation_continue" tools:machine_translated="true">계속 진행합니다.</string>
+  <string name="automation_stop">자동화 중지</string>
+  <string name="automation_continue">계속</string>
   <string name="automation_save_host" tools:machine_translated="true">자동화를 구성하기 위해 호스트를 저장합니다.</string>
   <string name="automation_progress" tools:machine_translated="true">자동화 진행 상황: 현재 단계 %1$d / 총 단계 %2$d</string>
   <string name="automation_failure_step" tools:machine_translated="true">작업 %1$d: %2$s</string>
   <string name="automation_cancel_run" tools:machine_translated="true">자동화 취소</string>
   <string name="automation_key_enter" tools:machine_translated="true">Enter</string>
-  <string name="automation_key_tab" tools:machine_translated="true">탭</string>
+  <string name="automation_key_tab">Tab</string>
   <string name="automation_key_escape" tools:machine_translated="true">Esc</string>
   <string name="automation_key_backspace" tools:machine_translated="true">백스페이스</string>
-  <string name="automation_key_delete" tools:machine_translated="true">삭제</string>
+  <string name="automation_key_delete">Delete</string>
   <string name="automation_key_up" tools:machine_translated="true">위쪽 화살표</string>
   <string name="automation_key_down" tools:machine_translated="true">아래쪽 화살표</string>
   <string name="automation_key_left" tools:machine_translated="true">왼쪽 화살표</string>
   <string name="automation_key_right" tools:machine_translated="true">오른쪽 화살표</string>
-  <string name="automation_key_home" tools:machine_translated="true">홈</string>
+  <string name="automation_key_home">Home</string>
   <string name="automation_key_end" tools:machine_translated="true">End</string>
-  <string name="automation_key_insert" tools:machine_translated="true">삽입</string>
-  <string name="automation_key_page_up" tools:machine_translated="true">페이지 위로 이동</string>
-  <string name="automation_key_page_down" tools:machine_translated="true">페이지 아래로 이동</string>
+  <string name="automation_key_insert">Insert</string>
+  <string name="automation_key_page_up">Page Up</string>
+  <string name="automation_key_page_down">Page Down</string>
   <string name="automation_key_function" tools:machine_translated="true">F%1$s</string>
   <string name="automation_key_shift" tools:machine_translated="true">Shift 키</string>
-  <string name="automation_seconds" tools:machine_translated="true">%.3f초</string>
-  <plurals name="automation_count" tools:machine_translated="true">
-    <item quantity="one">총 %1$d개의 작업</item>
-    <item quantity="other">총 %1$d개의 작업</item>
+  <string name="automation_seconds">%1$.3f초</string>
+  <plurals name="automation_count">
+    <item quantity="one">작업 %1$d개</item>
+    <item quantity="other">작업 %1$d개</item>
   </plurals>
   <string name="host_status_unread_output" tools:machine_translated="true">읽지 않은 출력</string>
-  <string name="host_status_user_disconnected" tools:machine_translated="true">사용자가 이 호스트와의 연결을 끊었습니다.</string>
+  <string name="host_status_user_disconnected">이 호스트와의 연결을 직접 끊었습니다.</string>
   <string name="host_status_session_exit" tools:machine_translated="true">원격 세션이 종료되었습니다.</string>
   <string name="host_status_remote_closed" tools:machine_translated="true">호스트가 연결을 끊었습니다. 다시 연결할 수 있습니다.</string>
   <string name="host_status_connection_lost" tools:machine_translated="true">연결이 끊어졌습니다. 다시 연결해 보세요.</string>
-  <string name="host_status_network_lost" tools:machine_translated="true">네트워크 연결이 끊어졌습니다. 네트워크가 다시 연결되면 다시 연결하세요.</string>
+  <string name="host_status_network_lost">네트워크 연결이 끊어졌습니다. 네트워크가 복구되면 다시 연결하세요.</string>
   <string name="host_status_auth_failed" tools:machine_translated="true">인증에 실패했습니다. 다시 연결하기 전에 사용자 이름, 비밀번호 또는 키를 확인하세요.</string>
   <string name="host_status_connection_ended" tools:machine_translated="true">연결이 종료되었습니다.</string>
-  <string name="host_status_action_required" tools:machine_translated="true">연결 상태를 확인해주세요.</string>
+  <string name="host_status_action_required">연결 상태를 확인해 주세요.</string>
   <string name="host_status_unread_explanation" tools:machine_translated="true">%1$s 콘솔을 열어 남은 출력을 확인하세요.</string>
   <string name="hostpref_mosh_network_timeout_title" tools:machine_translated="true">Mosh 네트워크 연결 시간 초과(초)</string>
-  <string name="hostpref_mosh_network_timeout_summary" tools:machine_translated="true">서버가 종료되기 전에 클라이언트 업데이트가 없는 시간입니다. 값을 비워두면 서버 설정을 따르거나 1주일로 설정됩니다. 0을 입력하면 만료 기능을 비활성화합니다.</string>
+  <string name="hostpref_mosh_network_timeout_summary">클라이언트에서 업데이트가 없을 때 서버가 종료되기까지 기다리는 시간입니다. 비워 두면 서버 설정을 따르며, 서버 설정이 없으면 1주일이 적용됩니다. 0을 입력하면 시간 제한을 해제합니다.</string>
   <string name="hostpref_mosh_network_timeout_error" tools:machine_translated="true">0부터 2147483647까지의 정수를 입력하거나 비워 두세요.</string>
   <string name="notification_channel_sessions" tools:machine_translated="true">현재 연결된 세션</string>
   <string name="notification_channel_attention" tools:machine_translated="true">주의가 필요한 세션</string>
-  <string name="notification_channel_bells" tools:machine_translated="true">터미널 벨 소리</string>
+  <string name="notification_channel_bells">터미널 벨</string>
   <string name="notification_channel_connections" tools:machine_translated="true">연결 끊김</string>
-  <string name="pref_notification_channels_title" tools:machine_translated="true">설정에서 알림 채널을 관리합니다.</string>
+  <string name="pref_notification_channels_title">설정에서 알림 채널 관리</string>
   <string name="notification_summary" tools:machine_translated="true">%1$s · %2$s</string>
   <string name="notification_connected" tools:machine_translated="true">연결됨</string>
   <string name="notification_connecting" tools:machine_translated="true">연결 중…</string>
-  <string name="notification_disconnected" tools:machine_translated="true">연결이 끊김</string>
-  <string name="notification_bell" tools:machine_translated="true">터미널 벨 소리</string>
+  <string name="notification_disconnected">연결 끊김</string>
+  <string name="notification_bell">터미널 벨</string>
   <string name="notification_session_detail" tools:machine_translated="true">%1$s: %2$s</string>
   <string name="notification_event_time" tools:machine_translated="true">%1$s · %2$s</string>
-  <string name="notification_mark_seen" tools:machine_translated="true">확인한 것으로 표시</string>
-  <string name="notification_mute_bells" tools:machine_translated="true">벨 소리 음소거</string>
+  <string name="notification_mark_seen">확인됨으로 표시</string>
+  <string name="notification_mute_bells">이 세션의 벨 알림 끄기</string>
   <string name="pref_connection_lost_notification_title" tools:machine_translated="true">연결 끊김 알림</string>
-  <string name="pref_connection_lost_notification_summary" tools:machine_translated="true">현재 보고 있지 않은 세션이 예기치 않게 연결이 끊어질 때 소리가 나지 않는 팝업을 표시합니다.</string>
-  <plurals name="notification_connected_sessions" tools:machine_translated="true">
-		<item quantity="one">%d개의 세션이 연결되었습니다.</item>
-		<item quantity="other">현재 연결된 세션 %d개</item>
+  <string name="pref_connection_lost_notification_summary">현재 보고 있지 않은 세션의 연결이 예기치 않게 끊기면 소리 없이 팝업 알림을 표시합니다.</string>
+  <plurals name="notification_connected_sessions">
+		<item quantity="one">연결된 세션 %d개</item>
+		<item quantity="other">연결된 세션 %d개</item>
 	</plurals>
-  <plurals name="notification_attention_sessions" tools:machine_translated="true">
-		<item quantity="one">주의가 필요한 세션 %d개</item>
-		<item quantity="other">주의가 필요한 세션 %d개</item>
+  <plurals name="notification_attention_sessions">
+		<item quantity="one">확인이 필요한 세션 %d개</item>
+		<item quantity="other">확인이 필요한 세션 %d개</item>
 	</plurals>
-  <plurals name="notification_more_sessions" tools:machine_translated="true">
-		<item quantity="one">+%d개의 세션 추가</item>
-		<item quantity="other">+%d개의 세션 추가</item>
+  <plurals name="notification_more_sessions">
+		<item quantity="one">추가 세션 %d개</item>
+		<item quantity="other">추가 세션 %d개</item>
 	</plurals>
   <string name="pref_connection_alerts_title" tools:machine_translated="true">연결 알림</string>
-  <string name="pref_connection_alerts_summary" tools:machine_translated="true">터미널 벨 소리와 연결 끊김 알림을 표시합니다.</string>
+  <string name="pref_connection_alerts_summary">터미널 벨 알림과 연결 끊김 알림을 표시합니다.</string>
   <string name="pref_connection_alerts_disabled_summary" tools:machine_translated="true">연결 알림이 꺼져 있습니다. 백그라운드 연결 지원은 계속 활성화됩니다.</string>
   <string name="pref_service_notification_visibility" tools:machine_translated="true">Android는 연결 알림과 별개로 현재 연결 상태 알림의 표시 여부를 제어합니다.</string>
   <string name="pref_notifications_blocked" tools:machine_translated="true">Android에서 ConnectBot의 알림을 차단했습니다. 백그라운드 연결 지원은 계속 활성화됩니다.</string>
   <string name="connection_alert_permission_title" tools:machine_translated="true">연결 알림</string>
-  <string name="connection_alert_permission_message" tools:machine_translated="true">알림을 허용하면 연결된 호스트를 확인하고 터미널 벨 소리와 연결 끊김 알림을 받을 수 있습니다. 이 권한을 허용하지 않아도 연결은 백그라운드에서 계속 실행될 수 있습니다.</string>
+  <string name="connection_alert_permission_message">알림을 허용하면 연결된 호스트를 확인하고, 터미널 벨이 울리거나 연결이 끊겼을 때 알림을 받을 수 있습니다. 이 권한을 허용하지 않아도 백그라운드 연결은 계속 작동합니다.</string>
   <string name="connection_alert_permission_denied_title" tools:machine_translated="true">알림 사용</string>
-  <string name="connection_alert_permission_denied_message" tools:machine_translated="true">Android 설정에서 ConnectBot의 알림을 활성화하여 연결된 호스트를 확인하고 터미널 벨 소리와 연결 끊김 알림을 받으세요. 백그라운드 연결 지원은 계속 활성화됩니다.</string>
-  <string name="profile_bold_as_bright" tools:machine_translated="true">굵게 표시된 색상을 밝은 색상으로</string>
+  <string name="connection_alert_permission_denied_message">Android 설정에서 ConnectBot 알림을 켜면 연결된 호스트를 확인하고, 터미널 벨이 울리거나 연결이 끊겼을 때 알림을 받을 수 있습니다. 백그라운드 연결은 계속 지원됩니다.</string>
+  <string name="profile_bold_as_bright">굵은 텍스트에 밝은 색상 사용</string>
   <string name="profile_bold_as_bright_summary" tools:machine_translated="true">굵게 표시된 텍스트에는 밝은 ANSI 색상을 사용합니다. 새 터미널 세션에 적용됩니다.</string>
   <string name="known_hosts_title" tools:machine_translated="true">신뢰할 수 있는 호스트</string>
   <string name="hostpref_known_hosts_title" tools:machine_translated="true">등록된 호스트 키</string>
   <string name="hostpref_known_hosts_summary" tools:machine_translated="true">이 호스트에 대해 신뢰할 수 있는 키를 확인, 가져오거나 삭제합니다.</string>
-  <string name="known_hosts_empty" tools:machine_translated="true">알려진 호스트가 없습니다.</string>
+  <string name="known_hosts_empty">등록된 신뢰 호스트가 없습니다.</string>
   <string name="known_host_algorithm" tools:machine_translated="true">알고리즘: %1$s</string>
-  <string name="known_host_delete" tools:machine_translated="true">신뢰할 수 있는 호스트 삭제</string>
+  <string name="known_host_delete">등록된 호스트 키 삭제</string>
   <string name="known_host_delete_confirm" tools:machine_translated="true">삭제</string>
-  <string name="known_host_delete_title" tools:machine_translated="true">신뢰할 수 있는 호스트 키를 삭제하시겠습니까?</string>
-  <string name="known_host_delete_message" tools:machine_translated="true">다음 번에 연결할 때 %1$s에 대한 키를 다시 확인해야 합니다.</string>
-  <string name="known_hosts_error" tools:machine_translated="true">알려진 호스트 목록을 업데이트할 수 없습니다.</string>
+  <string name="known_host_delete_title">등록된 호스트 키를 삭제하시겠습니까?</string>
+  <string name="known_host_delete_message">다음 연결 시 %1$s의 호스트 키를 다시 확인해야 합니다.</string>
+  <string name="known_hosts_error">신뢰할 수 있는 호스트 목록을 업데이트할 수 없습니다.</string>
   <string name="known_host_import" tools:machine_translated="true">호스트 키 가져오기</string>
   <string name="known_host_import_title" tools:machine_translated="true">호스트 키 가져오기</string>
   <string name="known_host_import_key_label" tools:machine_translated="true">OpenSSH 공개 키</string>
@@ -719,29 +719,29 @@
   <string name="logs_exit_details" tools:machine_translated="true">시간: %1$s\n프로세스: %2$s (PID %3$d)\n사유: %4$s (%5$d)\n상태/신호: %6$d\n설명: %7$s\n최근 샘플링된 메모리: PSS %8$d kB, RSS %9$d kB</string>
   <string name="save_tombstone" tools:machine_translated="true">충돌 보고서 저장</string>
   <string name="tombstone_save_info" tools:machine_translated="true">가장 최근에 생성된 네이티브 충돌 보고서를 원하는 위치에 저장합니다.</string>
-  <string name="tombstone_saved" tools:machine_translated="true">크래시 보고서가 저장되었습니다.</string>
+  <string name="tombstone_saved">충돌 보고서를 저장했습니다.</string>
   <string name="tombstone_unavailable" tools:machine_translated="true">네이티브 충돌 보고서를 사용할 수 없습니다. Android에서 이미 해당 보고서를 삭제했을 수 있습니다.</string>
-  <string name="tombstone_save_failed" tools:machine_translated="true">오류 보고서를 저장할 수 없습니다.</string>
+  <string name="tombstone_save_failed">충돌 보고서를 저장할 수 없습니다.</string>
   <string name="pubkey_import_save_failed" tools:machine_translated="true">키를 저장할 수 없습니다. 다른 별칭을 사용하거나 다시 시도해 보세요.</string>
   <string name="shortcut_create_failed" tools:machine_translated="true">바로 가기를 생성할 수 없습니다. 다시 시도해 주세요.</string>
-  <string name="terminal_jump_cycle" tools:machine_translated="true">점프 호스트 체인에 순환이 존재합니다. 점프 호스트 설정을 확인하세요.</string>
-  <string name="terminal_jump_too_deep" tools:machine_translated="true">점프 호스트 연결 수가 32개를 초과했습니다.</string>
+  <string name="terminal_jump_cycle">점프 호스트 경로가 순환합니다. 점프 호스트 설정을 확인하세요.</string>
+  <string name="terminal_jump_too_deep">점프 호스트 수가 최대 한도인 32개를 초과했습니다.</string>
   <string name="telnet_echo_title" tools:machine_translated="true">로컬 에코</string>
   <string name="telnet_echo_summary" tools:machine_translated="true">입력한 내용이 로컬에서 표시될지 여부를 선택합니다. 항상 켜 놓으면 서버에서 에코를 보낼 때 텍스트가 중복되어 표시될 수 있습니다.</string>
   <string name="telnet_echo_auto" tools:machine_translated="true">자동</string>
   <string name="telnet_echo_on" tools:machine_translated="true">항상 켜기</string>
-  <string name="telnet_echo_off" tools:machine_translated="true">항상 끔.</string>
+  <string name="telnet_echo_off">항상 끔</string>
   <string name="telnet_negotiation_title" tools:machine_translated="true">협상 시작</string>
   <string name="telnet_negotiation_summary" tools:machine_translated="true">연결 시 터미널 기능을 협상하거나 서버가 해당 기능을 요청할 때까지 기다립니다.</string>
   <string name="telnet_negotiation_interactive" tools:machine_translated="true">연결 시 협상</string>
-  <string name="telnet_negotiation_passive" tools:machine_translated="true">서버 응답을 기다립니다.</string>
+  <string name="telnet_negotiation_passive">서버 요청 대기</string>
   <string name="telnet_nonbinary_title" tools:machine_translated="true">이진 데이터가 아닌 데이터</string>
-  <string name="telnet_nonbinary_summary" tools:machine_translated="true">서버가 바이너리 모드를 지원하지 않으면, 이전 버전의 8비트 바이트를 사용하거나 ASCII를 사용하도록 허용합니다. 양쪽 모두 동일한 인코딩을 사용해야 합니다.</string>
+  <string name="telnet_nonbinary_summary">서버가 바이너리 모드를 거부하면 기존 8비트 바이트를 허용하거나 ASCII만 사용하도록 설정합니다. 양쪽에서 같은 인코딩을 사용해야 합니다.</string>
   <string name="telnet_nonbinary_legacy" tools:machine_translated="true">기존 8비트 바이트 허용</string>
   <string name="telnet_nonbinary_ascii" tools:machine_translated="true">ASCII 사용 필수</string>
-  <string name="telnet_newline_title" tools:machine_translated="true">붙여넣은 줄의 줄 바꿈 처리</string>
-  <string name="telnet_newline_summary" tools:machine_translated="true">바이너리 모드 외에는 붙여넣은 LF를 CRLF로 변환하거나 LF를 그대로 유지합니다. 또한 자동화 텍스트에도 적용됩니다.</string>
-  <string name="telnet_newline_crlf" tools:machine_translated="true">LF를 CRLF로 변환합니다.</string>
+  <string name="telnet_newline_title">붙여넣을 때 줄바꿈 처리</string>
+  <string name="telnet_newline_summary">바이너리 모드가 꺼져 있으면 붙여넣은 텍스트의 LF를 CRLF로 변환하거나 그대로 유지합니다. 이 설정은 자동화 텍스트에도 적용됩니다.</string>
+  <string name="telnet_newline_crlf">LF를 CRLF로 변환</string>
   <string name="telnet_newline_lf" tools:machine_translated="true">LF 유지</string>
   <string name="telnet_ascii_input_rejected" tools:machine_translated="true">입력이 전송되지 않았습니다. 이 연결은 서버가 바이너리 모드를 활성화할 때까지 ASCII를 사용해야 합니다.</string>
   <string name="telnet_input_rejected" tools:machine_translated="true">입력을 해당 Telnet 서버로 보낼 수 없습니다.</string>
@@ -760,11 +760,11 @@
   <string name="connection_info_status" tools:machine_translated="true">상태</string>
   <string name="connection_info_connecting" tools:machine_translated="true">연결 중</string>
   <string name="connection_info_connected" tools:machine_translated="true">연결됨</string>
-  <string name="connection_info_disconnected" tools:machine_translated="true">연결이 끊어졌습니다.</string>
+  <string name="connection_info_disconnected">연결 끊김</string>
   <string name="connection_info_local_address" tools:machine_translated="true">로컬 주소</string>
-  <string name="connection_info_ssh_bootstrap" tools:machine_translated="true">Mosh를 시작하는 데 사용되는 초기 SSH 협상 세부 정보</string>
-  <string name="connection_info_ssh_negotiation" tools:machine_translated="true">SSH 연결을 통해 협상된 알고리즘 정보</string>
-  <string name="connection_info_unavailable" tools:machine_translated="true">SSH 연결 정보가 없습니다.</string>
+  <string name="connection_info_ssh_bootstrap">Mosh 시작 시 SSH 협상 정보</string>
+  <string name="connection_info_ssh_negotiation">SSH 협상 정보</string>
+  <string name="connection_info_unavailable">SSH 협상 정보를 확인할 수 없습니다.</string>
   <string name="connection_info_key_exchange" tools:machine_translated="true">키 교환</string>
   <string name="connection_info_host_key" tools:machine_translated="true">서버 호스트 키</string>
   <string name="connection_info_cipher_outbound" tools:machine_translated="true">암호화: 클라이언트에서 서버로</string>
@@ -773,16 +773,16 @@
   <string name="connection_info_mac_inbound" tools:machine_translated="true">무결성: 서버에서 클라이언트로</string>
   <string name="connection_info_integrated_mac" tools:machine_translated="true">암호화와 통합됨</string>
   <string name="connection_info_port_forwards" tools:machine_translated="true">포트 포워딩</string>
-  <string name="connection_info_configured_source" tools:machine_translated="true">소스 구성 완료.</string>
+  <string name="connection_info_configured_source">설정된 수신 주소와 포트</string>
   <string name="connection_info_bound_port" tools:machine_translated="true">할당된 포트</string>
-  <string name="connection_info_not_bound" tools:machine_translated="true">연결되지 않음</string>
+  <string name="connection_info_not_bound">바인딩되지 않음</string>
   <string name="connection_info_forward_status" tools:machine_translated="true">포트 포워딩 상태</string>
   <string name="connection_info_forward_active" tools:machine_translated="true">활성 상태</string>
   <string name="connection_info_forward_inactive" tools:machine_translated="true">비활성 상태</string>
   <string name="connection_info_forward_destination" tools:machine_translated="true">대상 주소</string>
   <string name="crypto_policy_title" tools:machine_translated="true">암호화 정책</string>
   <string name="crypto_policy_default" tools:machine_translated="true">기본값</string>
-  <string name="crypto_policy_future" tools:machine_translated="true">향후</string>
+  <string name="crypto_policy_future">미래 대비</string>
   <string name="crypto_policy_legacy" tools:machine_translated="true">기존 방식</string>
   <string name="crypto_policy_fips" tools:machine_translated="true">FIPS 알고리즘</string>
   <string name="crypto_policy_custom" tools:machine_translated="true">사용자 지정</string>
@@ -793,7 +793,7 @@
   <string name="crypto_policy_custom_subtitle" tools:machine_translated="true">알고리즘과 최소 키 크기를 선택하세요.</string>
   <string name="crypto_policy_default_summary" tools:machine_translated="true">SSH 라이브러리에서 사용하는 최신 알고리즘 및 키 크기 요구 사항입니다.</string>
   <string name="crypto_policy_future_summary" tools:machine_translated="true">양자 내성 하이브리드 키 교환, 256비트 암호화 키, 그리고 더 강력한 RSA 키가 필요합니다.</string>
-  <string name="crypto_policy_fips_summary" tools:machine_translated="true">알고리즘 선택을 제한하며, FIPS 검증을 설정하지 않습니다.</string>
+  <string name="crypto_policy_fips_summary">사용할 알고리즘을 제한합니다. 이 설정만으로 FIPS 검증을 받은 것으로 간주할 수 없습니다.</string>
   <string name="crypto_policy_legacy_summary" tools:machine_translated="true">호환성을 위해 이전 버전의 알고리즘과 더 작은 RSA 및 DH 키를 사용할 수 있습니다. 최신 알고리즘을 사용하는 것이 좋습니다.</string>
   <string name="crypto_policy_custom_summary" tools:machine_translated="true">기본 설정을 사용자 지정합니다. 알고리즘 선택 및 최소 키 크기는 서로 독립적으로 설정됩니다.</string>
   <string name="crypto_minimum_rsa" tools:machine_translated="true">최소 RSA 비트 수</string>
@@ -807,55 +807,55 @@
   <string name="crypto_category_hostkey" tools:machine_translated="true">호스트 키 알고리즘</string>
   <string name="crypto_category_pubkey" tools:machine_translated="true">공개 키 인증 알고리즘</string>
   <string name="crypto_mode_title" tools:machine_translated="true">선택 모드</string>
-  <string name="crypto_mode_default" tools:machine_translated="true">기본 설정을 상속합니다.</string>
+  <string name="crypto_mode_default">기본값 따르기</string>
   <string name="crypto_mode_delta" tools:machine_translated="true">기본값 수정</string>
-  <string name="crypto_mode_exact" tools:machine_translated="true">이것들만 사용하세요.</string>
+  <string name="crypto_mode_exact">선택한 항목만 사용</string>
   <string name="crypto_apply" tools:machine_translated="true">적용</string>
   <string name="crypto_expression" tools:machine_translated="true">알고리즘 표현</string>
   <string name="crypto_expression_help" tools:machine_translated="true">쉼표로 구분된 이름입니다. ‘기본값 수정’에서 각 이름 앞에 ^(처음), +(추가), 또는 -(제외)를 붙입니다.</string>
-  <string name="crypto_expression_invalid" tools:machine_translated="true">고유한 SSH 이름을 사용하고 하나의 선택 모드를 선택하세요. 정확한 목록은 비어 있을 수 없습니다.</string>
+  <string name="crypto_expression_invalid">SSH 알고리즘 이름을 중복 없이 입력하고, 선택한 모드의 형식을 따르세요. ‘선택한 항목만 사용’ 모드에서는 알고리즘을 하나 이상 입력하세요.</string>
   <string name="crypto_effective_order" tools:machine_translated="true">유효한 우선순위 목록</string>
   <string name="crypto_algorithm_unavailable" tools:machine_translated="true">이 장치에서는 사용할 수 없습니다. 현재 설정에 유지됩니다.</string>
   <string name="crypto_algorithm_filtered" tools:machine_translated="true">최소 키 크기 제한으로 인해 제외되었습니다.</string>
   <string name="crypto_algorithm_default" tools:machine_translated="true">기본 설정에서 활성화됨</string>
-  <string name="crypto_algorithm_optional" tools:machine_translated="true">사용 가능; 기본 설정에서는 활성화되지 않음</string>
+  <string name="crypto_algorithm_optional">사용 가능 (기본값에서는 꺼짐)</string>
   <string name="crypto_prepend" tools:machine_translated="true">우선적으로 사용</string>
   <string name="crypto_append" tools:machine_translated="true">추가</string>
   <string name="crypto_exclude" tools:machine_translated="true">제외</string>
   <string name="crypto_inherit" tools:machine_translated="true">기본 설정 따르기</string>
   <string name="crypto_reason_unsupported" tools:machine_translated="true">이 라이브러리에서는 지원하지 않습니다.</string>
-  <string name="crypto_reason_unavailable" tools:machine_translated="true">설치된 암호화 공급자를 사용할 수 없습니다.</string>
+  <string name="crypto_reason_unavailable">설치된 암호화 제공자에서 지원하지 않음</string>
   <string name="crypto_reason_dh_small" tools:machine_translated="true">DH 그룹의 크기가 구성된 최소값보다 작습니다.</string>
   <string name="crypto_reason_rsa_small" tools:machine_translated="true">키 또는 인증서가 RSA 또는 인증서 정책을 충족하지 않습니다.</string>
-  <string name="crypto_connection_warning" tools:machine_translated="true">경고 — %1$s: %2$s: %3$s가 건너뛰었습니다(%4$s).</string>
+  <string name="crypto_connection_warning">경고 — %1$s: %2$s: %3$s 제외됨(%4$s).</string>
   <string name="crypto_no_algorithms" tools:machine_translated="true">암호화 정책으로 인해 사용 가능한 %1$s가 없습니다.</string>
   <string name="crypto_policy_failed" tools:machine_translated="true">%1$s에 대한 암호화 정책이 실패했습니다: %2$s</string>
   <string name="crypto_policy_host" tools:machine_translated="true">암호화 정책 — %1$s</string>
   <string name="crypto_minimums" tools:machine_translated="true">최소 키 크기</string>
   <string name="crypto_minimum_values" tools:machine_translated="true">RSA: %1$d비트; 유한 필드 DH: %2$d비트</string>
-  <string name="crypto_show_effective_order" tools:machine_translated="true">알고리즘 목록 위에 있는 버튼을 클릭하면, 실제로 적용된 알고리즘 우선순위 목록이 표시됩니다.</string>
-  <string name="crypto_hide_effective_order" tools:machine_translated="true">알고리즘 목록 위에 있는 버튼으로, 적용된 알고리즘 우선순위 목록을 접어 숨깁니다.</string>
+  <string name="crypto_show_effective_order">실제 적용 순서 표시</string>
+  <string name="crypto_hide_effective_order">실제 적용 순서 숨기기</string>
   <string name="crypto_change_algorithm_state" tools:machine_translated="true">%1$s의 상태 변경</string>
   <string name="crypto_states_help" tools:machine_translated="true">^ 우선 적용 · + 추가 · ✓ 기본 설정 따름 · − 제외</string>
   <string name="keyboard_key_ctrl" tools:machine_translated="true">Ctrl</string>
-  <string name="keyboard_key_alt" tools:machine_translated="true">Alt 키</string>
-  <string name="keyboard_key_shift" tools:machine_translated="true">Shift 키</string>
-  <string name="keyboard_key_escape" tools:machine_translated="true">Esc 키</string>
-  <string name="keyboard_key_tab" tools:machine_translated="true">탭</string>
-  <string name="keyboard_key_enter" tools:machine_translated="true">Enter 키</string>
+  <string name="keyboard_key_alt">Alt</string>
+  <string name="keyboard_key_shift">Shift</string>
+  <string name="keyboard_key_escape">Esc</string>
+  <string name="keyboard_key_tab">Tab</string>
+  <string name="keyboard_key_enter">Enter</string>
   <string name="keyboard_key_backspace" tools:machine_translated="true">백스페이스</string>
-  <string name="keyboard_key_delete" tools:machine_translated="true">삭제</string>
-  <string name="keyboard_key_insert" tools:machine_translated="true">삽입</string>
-  <string name="keyboard_key_arrow_up" tools:machine_translated="true">위쪽 화살표 키</string>
-  <string name="keyboard_key_arrow_down" tools:machine_translated="true">아래 화살표</string>
+  <string name="keyboard_key_delete">Delete</string>
+  <string name="keyboard_key_insert">Insert</string>
+  <string name="keyboard_key_arrow_up">↑</string>
+  <string name="keyboard_key_arrow_down">↓</string>
   <string name="keyboard_key_arrow_left" tools:machine_translated="true">←</string>
   <string name="keyboard_key_arrow_right" tools:machine_translated="true">→</string>
-  <string name="keyboard_key_home" tools:machine_translated="true">홈</string>
-  <string name="keyboard_key_end" tools:machine_translated="true">종료</string>
-  <string name="keyboard_key_page_up" tools:machine_translated="true">페이지 위로</string>
-  <string name="keyboard_key_page_down" tools:machine_translated="true">페이지 아래로</string>
+  <string name="keyboard_key_home">Home</string>
+  <string name="keyboard_key_end">End</string>
+  <string name="keyboard_key_page_up">PgUp</string>
+  <string name="keyboard_key_page_down">PgDn</string>
   <string name="keyboard_key_text_input" tools:machine_translated="true">텍스트 입력</string>
-  <string name="keyboard_key_toggle_compose" tools:machine_translated="true">합성</string>
+  <string name="keyboard_key_toggle_compose">조합</string>
   <string name="keyboard_key_toggle_ime" tools:machine_translated="true">키보드</string>
   <string name="keyboard_key_f1" tools:machine_translated="true">F1</string>
   <string name="keyboard_key_f2" tools:machine_translated="true">F2</string>
@@ -874,17 +874,17 @@
   <string name="keyboard_macros" tools:machine_translated="true">공유 매크로</string>
   <string name="keyboard_missing_macro" tools:machine_translated="true">매크로가 없습니다.</string>
   <string name="keyboard_unsupported" tools:machine_translated="true">지원되지 않는 구성</string>
-  <string name="keyboard_action_failed" tools:machine_translated="true">키보드 작동에 실패했습니다.</string>
+  <string name="keyboard_action_failed">키보드 동작에 실패했습니다.</string>
   <string name="keyboard_move_up" tools:machine_translated="true">위로 이동</string>
   <string name="keyboard_move_down" tools:machine_translated="true">아래로 이동</string>
   <string name="keyboard_move_left" tools:machine_translated="true">왼쪽으로 이동</string>
   <string name="keyboard_move_right" tools:machine_translated="true">오른쪽으로 이동</string>
   <string name="keyboard_off" tools:machine_translated="true">끔</string>
-  <string name="keyboard_once" tools:machine_translated="true">다음 키</string>
+  <string name="keyboard_once">다음 키에만 적용</string>
   <string name="keyboard_locked" tools:machine_translated="true">잠김</string>
   <string name="keyboard_new_layout" tools:machine_translated="true">새 레이아웃</string>
   <string name="keyboard_new_macro" tools:machine_translated="true">새 매크로</string>
-  <string name="keyboard_copy_suffix" tools:machine_translated="true">(복사)</string>
+  <string name="keyboard_copy_suffix">" (복사본)"</string>
   <string name="keyboard_back" tools:machine_translated="true">뒤로</string>
   <string name="keyboard_error" tools:machine_translated="true">변경 사항을 적용할 수 없습니다: %1$s</string>
   <string name="keyboard_add_layout" tools:machine_translated="true">레이아웃 추가</string>
@@ -894,7 +894,7 @@
   <string name="keyboard_delete" tools:machine_translated="true">삭제</string>
   <string name="keyboard_default" tools:machine_translated="true">앱 기본 설정으로 사용</string>
   <string name="keyboard_used_by" tools:machine_translated="true">사용 위치: %1$s</string>
-  <string name="keyboard_confirm" tools:machine_translated="true">확인합니다.</string>
+  <string name="keyboard_confirm">확인</string>
   <string name="keyboard_confirm_message" tools:machine_translated="true">이러한 변경 사항을 적용하시겠습니까? 저장된 레이아웃 편집 내용이 손실될 수 있습니다. 레이아웃을 재설정할 때 공유 매크로는 유지됩니다.</string>
   <string name="keyboard_cancel" tools:machine_translated="true">취소</string>
   <string name="keyboard_name" tools:machine_translated="true">이름</string>
@@ -907,14 +907,14 @@
   <string name="keyboard_row" tools:machine_translated="true">행(0부터 시작)</string>
   <string name="keyboard_column" tools:machine_translated="true">열(0부터 시작)</string>
   <string name="keyboard_row_span" tools:machine_translated="true">행 범위</string>
-  <string name="keyboard_column_span" tools:machine_translated="true">열 너비</string>
+  <string name="keyboard_column_span">차지하는 열 수</string>
   <string name="keyboard_remove_button" tools:machine_translated="true">키 제거</string>
   <string name="keyboard_save" tools:machine_translated="true">저장</string>
   <string name="keyboard_reset" tools:machine_translated="true">기본 설정으로 복원</string>
   <string name="keyboard_use_default" tools:machine_translated="true">앱 기본 설정 사용</string>
   <string name="keyboard_visual_editor" tools:machine_translated="true">시각 편집기</string>
   <string name="keyboard_text_editor" tools:machine_translated="true">텍스트 편집기</string>
-  <string name="keyboard_macro_help" tools:machine_translated="true">각 줄에 하나의 동작을 지정합니다. key ctrl+b, text \"hello\", key enter, bytes 1b 5b 41. 텍스트는 JSON 문자열 이스케이프를 사용합니다.</string>
+  <string name="keyboard_macro_help">한 줄에 동작 하나를 입력하세요. 예: key ctrl+b, text \"hello\", key enter, bytes 1b 5b 41. 텍스트에는 JSON 문자열 이스케이프 규칙을 적용합니다.</string>
   <string name="keyboard_steps" tools:machine_translated="true">매크로 단계</string>
   <string name="keyboard_add_text" tools:machine_translated="true">텍스트 추가</string>
   <string name="keyboard_add_key" tools:machine_translated="true">키 추가</string>
@@ -927,7 +927,7 @@
   <string name="keyboard_button_label" tools:machine_translated="true">버튼 텍스트</string>
   <string name="keyboard_preset_citrus" tools:machine_translated="true">시트러스</string>
   <string name="keyboard_preset_citrus_subtitle" tools:machine_translated="true">컴팩트 터미널 컨트롤</string>
-  <string name="keyboard_preset_last_stop" tools:machine_translated="true">최종 목적지</string>
+  <string name="keyboard_preset_last_stop">라스트 스톱</string>
   <string name="keyboard_preset_last_stop_subtitle" tools:machine_translated="true">넓고 사용하기 편리한 터미널 컨트롤</string>
   <string name="keyboard_preset_claw" tools:machine_translated="true">클로</string>
   <string name="keyboard_preset_claw_subtitle" tools:machine_translated="true">Claude Code에 최적화됨</string>
@@ -939,8 +939,8 @@
   <string name="keyboard_layer" tools:machine_translated="true">레이어 %1$d</string>
   <string name="keyboard_layer_short" tools:machine_translated="true">L%1$d</string>
   <string name="keyboard_add_layer_switch" tools:machine_translated="true">레이어 변경</string>
-  <string name="keyboard_layer_destination" tools:machine_translated="true">레이어 대상 위치</string>
-  <string name="keyboard_layer_next" tools:machine_translated="true">다음으로 비어 있지 않은 레이어</string>
+  <string name="keyboard_layer_destination">이동할 레이어</string>
+  <string name="keyboard_layer_next">키가 있는 다음 레이어</string>
   <string name="keyboard_fn" tools:machine_translated="true">FN</string>
   <string name="keyboard_layer_empty" tools:machine_translated="true">대상 레이어가 비어 있습니다.</string>
   <string name="keyboard_action_stop" tools:machine_translated="true">중지</string>
@@ -968,7 +968,7 @@
   <string name="macro_manage" tools:machine_translated="true">매크로 관리</string>
   <string name="keyboard_selected" tools:machine_translated="true">선택됨</string>
   <string name="keyboard_app_default" tools:machine_translated="true">앱 기본 설정</string>
-  <string name="keyboard_select" tools:machine_translated="true">이것을 사용하세요.</string>
+  <string name="keyboard_select">선택</string>
   <string name="keyboard_change" tools:machine_translated="true">레이아웃 변경</string>
   <string name="keyboard_customize" tools:machine_translated="true">사용자 지정</string>
   <string name="keyboard_edit_shared" tools:machine_translated="true">공유 레이아웃 편집</string>
@@ -976,7 +976,7 @@
   <string name="keyboard_saving" tools:machine_translated="true">저장 중…</string>
   <string name="keyboard_context_name" tools:machine_translated="true">%1$s — %2$s</string>
   <string name="keyboard_copy_name" tools:machine_translated="true">사용자 지정</string>
-  <string name="keyboard_reset_inherited" tools:machine_translated="true">상속된 키보드 사용</string>
+  <string name="keyboard_reset_inherited">상위 키보드 설정 사용</string>
   <string name="keyboard_inherit_named" tools:machine_translated="true">%1$s — %2$s</string>
   <string name="keyboard_from_profile" tools:machine_translated="true">프로필 “%1$s”에서</string>
   <string name="keyboard_advanced" tools:machine_translated="true">고급</string>
@@ -986,55 +986,55 @@
   <string name="keyboard_usage_host" tools:machine_translated="true">호스트: %1$s</string>
   <string name="keyboard_delete_layout_title" tools:machine_translated="true">레이아웃 “%1$s”를 삭제하시겠습니까?</string>
   <string name="keyboard_delete_macro_title" tools:machine_translated="true">매크로 “%1$s”를 삭제하시겠습니까?</string>
-  <string name="keyboard_delete_layout_message" tools:machine_translated="true">이 레이아웃을 사용하는 호스트와 프로필은 대신 기본 키보드를 사용합니다. 이 설정이 앱의 기본 설정인 경우 다른 레이아웃이 기본 설정이 됩니다.</string>
+  <string name="keyboard_delete_layout_message">이 레이아웃을 쓰는 호스트와 프로필은 상위 키보드 설정을 따릅니다. 이 레이아웃이 앱 기본값이면 다른 레이아웃이 기본값이 됩니다.</string>
   <string name="keyboard_delete_macro_message" tools:machine_translated="true">이렇게 하면 공유 라이브러리에서 매크로가 제거됩니다.</string>
   <string name="keyboard_reset_message" tools:machine_translated="true">이 레이아웃의 원래 키와 크기로 되돌릴까요? 변경 사항은 저장할 때 적용됩니다. 공유 매크로는 유지됩니다.</string>
-  <string name="macro_shared_title" tools:machine_translated="true">공유된 매크로를 편집하시겠습니까?</string>
-  <string name="macro_shared_message" tools:machine_translated="true">이 매크로는 다른 곳에서도 사용됩니다. 별도의 복사본을 만들거나, 모든 사용자를 위해 공유 버전을 편집하세요.</string>
+  <string name="macro_shared_title">공유 매크로를 편집하시겠습니까?</string>
+  <string name="macro_shared_message">이 매크로는 다른 곳에서도 사용 중입니다. 복사본을 만들거나, 공유 매크로를 편집해 사용 중인 모든 곳에 변경 사항을 적용할 수 있습니다.</string>
   <string name="macro_make_copy" tools:machine_translated="true">복사본 만들기</string>
-  <string name="macro_edit_shared" tools:machine_translated="true">공유된 매크로 편집</string>
-  <string name="macro_global_save_notice" tools:machine_translated="true">이 매크로를 사용하는 모든 곳에 업데이트 내용을 저장하며, 나중에 주변 편집기를 삭제하더라도 저장된 내용은 유지됩니다.</string>
-  <string name="macro_remove_uses_first" tools:machine_translated="true">이 매크로를 삭제하기 전에 먼저 해당 매크로의 사용 항목을 제거하거나 재할당하세요.</string>
+  <string name="macro_edit_shared">공유 매크로 편집</string>
+  <string name="macro_global_save_notice">매크로를 저장하면 사용 중인 모든 곳에 적용됩니다. 현재 편집 화면에서 다른 변경 사항을 버려도 매크로는 저장됩니다.</string>
+  <string name="macro_remove_uses_first">이 매크로를 삭제하려면 사용 중인 곳에서 매크로를 제거하거나 다른 매크로로 바꾸세요.</string>
   <string name="keyboard_session_only" tools:machine_translated="true">이 세션</string>
   <string name="keyboard_read_only" tools:machine_translated="true">이 호스트는 읽기 전용으로 설정되어 있습니다. 키보드를 변경할 수 없습니다.</string>
   <string name="keyboard_manage_layouts" tools:machine_translated="true">레이아웃 관리</string>
-  <string name="keyboard_done" tools:machine_translated="true">완료되었습니다.</string>
+  <string name="keyboard_done">완료</string>
   <string name="automation_draft_host" tools:machine_translated="true">이 단계들은 새 호스트에 저장됩니다.</string>
   <string name="automation_no_forwards_new_host" tools:machine_translated="true">이 호스트를 저장하고 포트 포워딩을 추가한 후 포워딩 작업을 사용하세요.</string>
   <string name="keyboard_action_type" tools:machine_translated="true">작업</string>
   <string name="keyboard_action_key" tools:machine_translated="true">키</string>
   <string name="keyboard_action_macro" tools:machine_translated="true">매크로</string>
-  <string name="keyboard_action_modifier" tools:machine_translated="true">수정자</string>
+  <string name="keyboard_action_modifier">보조 키</string>
   <string name="keyboard_action_app" tools:machine_translated="true">앱 작업</string>
   <string name="keyboard_action_layer" tools:machine_translated="true">레이어 전환</string>
-  <string name="keyboard_usage_shared_layout" tools:machine_translated="true">공유 레이아웃: 업데이트 내용을 저장하여 사용하는 모든 사용자가 활용할 수 있습니다.</string>
+  <string name="keyboard_usage_shared_layout">공유 레이아웃을 저장하면 사용 중인 모든 곳에 변경 사항이 적용됩니다.</string>
   <string name="keyboard_layout_unavailable" tools:machine_translated="true">이 키보드 레이아웃을 사용할 수 없습니다.</string>
-  <string name="keyboard_grid_advanced_help" tools:machine_translated="true">각 섹션 내에서 행과 열은 0부터 시작합니다. 키는 한 행의 높이를 가집니다. 열 너비는 키가 차지하는 셀의 개수를 설정합니다.</string>
+  <string name="keyboard_grid_advanced_help">각 영역의 행과 열은 0부터 시작합니다. 키 높이는 한 행입니다. 키가 차지하는 열 수를 지정할 수 있습니다.</string>
   <string name="keyboard_appearance" tools:machine_translated="true">모양</string>
   <string name="keyboard_background_color" tools:machine_translated="true">배경색</string>
   <string name="keyboard_text_color" tools:machine_translated="true">텍스트 색상</string>
   <string name="keyboard_outline_color" tools:machine_translated="true">테두리 색상</string>
   <string name="keyboard_color_value" tools:machine_translated="true">%1$s: %2$s</string>
-  <string name="keyboard_theme_color" tools:machine_translated="true">기본 테마</string>
+  <string name="keyboard_theme_color">테마 기본값</string>
   <string name="keyboard_background_opacity" tools:machine_translated="true">배경 불투명도: %1$d%%</string>
   <string name="keyboard_outlined" tools:machine_translated="true">테두리 표시</string>
   <string name="keyboard_outline_thickness" tools:machine_translated="true">테두리 두께: %1$.1f dp</string>
   <string name="keyboard_reset_appearance" tools:machine_translated="true">모양 초기화</string>
-  <string name="keyboard_appearance_state_help" tools:machine_translated="true">활성화된 수정자 및 레이어 전환 기능은 테마 강조 효과를 사용합니다.</string>
+  <string name="keyboard_appearance_state_help">활성화된 보조 키와 레이어 전환 키는 테마의 강조 색상으로 표시됩니다.</string>
   <string name="keyboard_behavior" tools:machine_translated="true">동작</string>
   <string name="keyboard_repeat_on_hold" tools:machine_translated="true">버튼을 누르고 있는 동안 반복</string>
   <string name="keyboard_repeat_default" tools:machine_translated="true">기본 반복 동작 사용</string>
   <string name="keyboard_haptics_app_setting" tools:machine_translated="true">앱 설정</string>
-  <string name="keyboard_haptics_on" tools:machine_translated="true">켜짐</string>
-  <string name="keyboard_haptics_off" tools:machine_translated="true">끄기</string>
-  <string name="keyboard_haptics_value" tools:machine_translated="true">햅틱 피드백: %1$s</string>
+  <string name="keyboard_haptics_on">켬</string>
+  <string name="keyboard_haptics_off">끔</string>
+  <string name="keyboard_haptics_value">진동: %1$s</string>
   <string name="keyboard_pinned_section" tools:machine_translated="true">고정된 키</string>
   <string name="keyboard_scrolling_section" tools:machine_translated="true">스크롤 가능한 키</string>
   <string name="keyboard_drop_section" tools:machine_translated="true">키를 이곳으로 드래그하세요.</string>
   <string name="keyboard_pin_to_right" tools:machine_translated="true">오른쪽에 고정</string>
   <string name="keyboard_navigation_summary" tools:machine_translated="true">레이아웃을 선택하고, 키를 사용자 지정하고, 매크로를 관리하세요.</string>
   <string name="keyboard_edit_layout_title" tools:machine_translated="true">레이아웃 편집</string>
-  <string name="keyboard_edit_key_title" tools:machine_translated="true">키 수정</string>
+  <string name="keyboard_edit_key_title">키 편집</string>
   <string name="keyboard_layout_settings" tools:machine_translated="true">레이아웃 설정</string>
   <string name="keyboard_mode_scrollable" tools:machine_translated="true">스크롤 가능</string>
   <string name="keyboard_mode_fit" tools:machine_translated="true">너비에 맞게 조정</string>
@@ -1045,21 +1045,21 @@
   <string name="keyboard_scrolling_hint" tools:machine_translated="true">키를 ‘고정된 키’ 영역으로 드래그하여 키보드 맨 끝에 고정합니다. ‘고정된 키’ 영역에서 다시 ‘스크롤 가능한 키’ 영역으로 드래그하면 고정이 해제됩니다.</string>
   <string name="keyboard_group_expanded" tools:machine_translated="true">확장됨</string>
   <string name="keyboard_group_collapsed" tools:machine_translated="true">접힘</string>
-  <string name="keyboard_edit_copy" tools:machine_translated="true">내용 수정</string>
-  <string name="keyboard_continue_editing" tools:machine_translated="true">계속 편집하세요.</string>
-  <string name="keyboard_copy_help" tools:machine_translated="true">%1$s에 대한 레이아웃을 새로 만듭니다. 다른 사용자는 현재 레이아웃을 유지합니다.</string>
+  <string name="keyboard_edit_copy">복사본 편집</string>
+  <string name="keyboard_continue_editing">계속 편집</string>
+  <string name="keyboard_copy_help">%1$s에 사용할 레이아웃을 만듭니다. 다른 곳에서는 기존 레이아웃을 계속 사용합니다.</string>
   <string name="keyboard_parent_save_hint" tools:machine_translated="true">변경 사항은 이 호스트 또는 프로필을 저장할 때 적용됩니다.</string>
   <string name="keyboard_key_save_hint" tools:machine_translated="true">이 키를 저장하면 레이아웃 초안이 업데이트됩니다. 변경 사항을 유지하려면 레이아웃을 저장하세요.</string>
   <string name="keyboard_placement" tools:machine_translated="true">배치</string>
   <string name="keyboard_show_key" tools:machine_translated="true">키 표시</string>
   <string name="keyboard_pin_choice" tools:machine_translated="true">맨 끝에 고정됨</string>
-  <string name="keyboard_change_shortcut" tools:machine_translated="true">바로 가기 변경</string>
+  <string name="keyboard_change_shortcut">단축키 변경</string>
   <string name="keyboard_action_help" tools:machine_translated="true">이 키를 눌렀을 때 수행할 작업을 선택하세요.</string>
-  <string name="keyboard_appearance_summary" tools:machine_translated="true">배경, 텍스트, 윤곽선</string>
-  <string name="keyboard_behavior_summary" tools:machine_translated="true">%1$s · 햅틱 기능: %2$s</string>
-  <string name="keyboard_repeat_off" tools:machine_translated="true">한 번 누르세요.</string>
-  <string name="keyboard_repeat_on" tools:machine_translated="true">누르고 있는 동안 반복됩니다.</string>
-  <string name="keyboard_advanced_summary" tools:machine_translated="true">행, 열, 키 너비</string>
+  <string name="keyboard_appearance_summary">배경, 텍스트, 테두리</string>
+  <string name="keyboard_behavior_summary">%1$s · 진동: %2$s</string>
+  <string name="keyboard_repeat_off">한 번만 입력</string>
+  <string name="keyboard_repeat_on">누르는 동안 반복 입력</string>
+  <string name="keyboard_advanced_summary">행, 열, 차지하는 열 수</string>
   <string name="keyboard_usage_count" tools:machine_translated="true">사용 위치 수: %1$d</string>
   <string name="keyboard_remove_key_message" tools:machine_translated="true">레이아웃 초안에서 이 키를 제거하시겠습니까?</string>
   <string name="keyboard_key_discard_title" tools:machine_translated="true">키 변경 사항을 적용하시겠습니까?</string>
@@ -1069,23 +1069,23 @@
   <string name="keyboard_key_type" tools:machine_translated="true">키 또는 단축키</string>
   <string name="keyboard_preview_label" tools:machine_translated="true">미리 보기</string>
   <string name="keyboard_own_layout" tools:machine_translated="true">사용자 지정 선택</string>
-  <string name="keyboard_inherited_selection" tools:machine_translated="true">상속된 레이아웃을 사용합니다.</string>
+  <string name="keyboard_inherited_selection">상위 레이아웃 사용</string>
   <string name="keyboard_more_layout_actions" tools:machine_translated="true">레이아웃 작업</string>
   <string name="keyboard_outline_preview" tools:machine_translated="true">색상 미리보기</string>
-  <string name="keyboard_empty_layer" tools:machine_translated="true">이 레이어를 시작하는 키를 추가하세요.</string>
+  <string name="keyboard_empty_layer">이 레이어에 첫 키를 추가하세요.</string>
   <string name="keyboard_immediate_hint" tools:machine_translated="true">레이아웃을 저장하면 변경 사항이 현재 터미널에 적용됩니다.</string>
-  <string name="keyboard_shared_confirm" tools:machine_translated="true">이 레이아웃을 저장하면 해당 레이아웃을 사용하는 모든 사용자에게 변경 사항이 적용됩니다. 대신 복사본을 편집할 수 있습니다.</string>
-  <string name="keyboard_shared_title" tools:machine_translated="true">공유 레이아웃 수정하시겠습니까?</string>
+  <string name="keyboard_shared_confirm">저장하면 이 레이아웃을 쓰는 모든 곳에 변경 사항이 적용됩니다. 복사본을 만들어 따로 편집할 수도 있습니다.</string>
+  <string name="keyboard_shared_title">공유 레이아웃을 수정하시겠습니까?</string>
   <string name="keyboard_this_configuration" tools:machine_translated="true">이 구성</string>
-  <string name="keyboard_builtin_presets" tools:machine_translated="true">내장된 기본 설정</string>
-  <string name="keyboard_builtin_presets_help" tools:machine_translated="true">기본 설정은 변경되지 않습니다. 편집하면 개인용 복사본이 생성됩니다.</string>
-  <string name="keyboard_builtin_preset" tools:machine_translated="true">기본 설정</string>
-  <string name="pref_zmodem_title" tools:machine_translated="true">Z-Modem 파일 전송을 활성화합니다.</string>
+  <string name="keyboard_builtin_presets">기본 제공 프리셋</string>
+  <string name="keyboard_builtin_presets_help">기본 제공 프리셋을 편집하면 원본은 그대로 유지되고 개인 복사본이 생성됩니다.</string>
+  <string name="keyboard_builtin_preset">기본 제공 프리셋</string>
+  <string name="pref_zmodem_title">Z-Modem 파일 전송 사용</string>
   <string name="pref_zmodem_summary" tools:machine_translated="true">SSH 및 Telnet을 통해 원격 파일 업로드 및 다운로드 요청을 감지합니다.</string>
-  <string name="zmodem_title" tools:machine_translated="true">Z-모뎀 파일 전송</string>
+  <string name="zmodem_title">Z-Modem 파일 전송</string>
   <string name="zmodem_progress" tools:machine_translated="true">%1$s: %2$d 바이트</string>
   <string name="zmodem_cancel" tools:machine_translated="true">전송 취소</string>
-  <string name="zmodem_select" tools:machine_translated="true">파일 또는 다운로드한 파일을 저장할 폴더를 선택하세요.</string>
+  <string name="zmodem_select">전송할 파일 또는 다운로드에 사용할 폴더를 선택하세요.</string>
   <string name="zmodem_failed" tools:machine_translated="true">파일 전송에 실패했습니다.</string>
   <string name="zmodem_dismiss" tools:machine_translated="true">닫기</string>
   <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d 바이트 전송 완료 / 총 %3$d 바이트</string>
@@ -1093,8 +1093,8 @@
   <string name="settings_search" tools:machine_translated="true">설정 검색</string>
   <string name="settings_search_close" tools:machine_translated="true">검색창 닫기</string>
   <string name="settings_search_clear" tools:machine_translated="true">검색어 지우기</string>
-  <string name="settings_search_previous" tools:machine_translated="true">이전 일치 항목</string>
-  <string name="settings_search_next" tools:machine_translated="true">다음 일치 항목</string>
+  <string name="settings_search_previous">이전 검색 결과</string>
+  <string name="settings_search_next">다음 검색 결과</string>
   <string name="settings_search_no_matches" tools:machine_translated="true">검색 결과 없음</string>
   <string name="settings_search_position" tools:machine_translated="true">검색 결과 %2$d개 중 %1$d번째</string>
   <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">양자 내성 하이브리드</string>
@@ -1106,13 +1106,13 @@
   <string name="pubkey_warn_rsa_size" tools:machine_translated="true">권장되는 최소 비트 수인 %1$d보다 짧은 RSA 키는 사용하지 않는 것이 좋습니다.</string>
   <string name="pubkey_generation_failed" tools:machine_translated="true">키를 생성할 수 없습니다.</string>
   <string name="pref_fonts_category" tools:machine_translated="true">글꼴</string>
-  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">프로필 설정에서 터미널 글꼴과 글꼴 두께를 선택하세요.</string>
+  <string name="pref_fonts_profile_guidance">프로필 설정에서 터미널 글꼴과 굵기를 선택하세요.</string>
   <string name="pref_volume_up_action" tools:machine_translated="true">볼륨 높이기</string>
   <string name="pref_volume_down_action" tools:machine_translated="true">볼륨 줄이기</string>
   <string name="pref_volume_system_action" tools:machine_translated="true">Android 볼륨</string>
   <string name="hint_volume_keys_title" tools:machine_translated="true">볼륨 버튼</string>
   <string name="hint_volume_keys_description" tools:machine_translated="true">설정의 키보드 메뉴에서 볼륨 버튼에 터미널 동작을 지정하세요. 예를 들어 ‘볼륨 높이기’에 Ctrl을, ‘볼륨 줄이기’에 Tab을 지정할 수 있습니다.</string>
-  <string name="pref_piv_session_idle_title" tools:machine_translated="true">사용 후 YubiKey PIV를 계속 연결 상태로 유지</string>
+  <string name="pref_piv_session_idle_title">사용 후 YubiKey PIV 연결 유지</string>
   <string name="pref_piv_session_idle_never" tools:machine_translated="true">즉시 연결 해제(매번 PIN 요청)</string>
   <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1분</string>
   <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5분</string>
@@ -1124,19 +1124,19 @@
   <string name="pubkey_fido2_description" tools:machine_translated="true">FIDO2 하드웨어 키</string>
   <string name="crypto_policy_notice_title" tools:machine_translated="true">새 SSH 알고리즘</string>
   <string name="crypto_policy_notice_summary" tools:machine_translated="true">사용자 지정 정책에서는 기본 설정에서 활성화된 이러한 새로운 알고리즘이 제외됩니다.</string>
-  <string name="crypto_policy_notice_review" tools:machine_translated="true">%1$s를 검토합니다.</string>
+  <string name="crypto_policy_notice_review">%1$s 검토</string>
   <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">SSH 암호화 정책</string>
-  <string name="crypto_policy_use_global" tools:machine_translated="true">전역 설정을 사용합니다.</string>
+  <string name="crypto_policy_use_global">전역 설정 사용</string>
   <string name="crypto_policy_inherited_summary" tools:machine_translated="true">전역 정책(%1$s)을 따릅니다.</string>
   <string name="crypto_policy_save_failed" tools:machine_translated="true">암호화 정책을 저장할 수 없습니다. 알고리즘 선택과 최소 키 크기를 확인하세요.</string>
-  <string name="profile_font_weight" tools:machine_translated="true">글꼴 두께</string>
+  <string name="profile_font_weight">글꼴 굵기</string>
   <string name="profile_font_weight_normal" tools:machine_translated="true">기본</string>
   <string name="profile_font_weight_medium" tools:machine_translated="true">중간</string>
   <string name="profile_font_weight_semibold" tools:machine_translated="true">약간 굵게</string>
   <string name="profile_font_weight_bold" tools:machine_translated="true">굵게</string>
-  <string name="profile_font_weight_summary" tools:machine_translated="true">터미널 텍스트의 기본 두께를 설정합니다.</string>
+  <string name="profile_font_weight_summary">터미널 텍스트의 기본 굵기를 설정합니다.</string>
   <string name="console_font_size_dimensions" tools:machine_translated="true">크기 %1$d · %2$d × %3$d</string>
-  <string name="console_font_size_dimensions_description" tools:machine_translated="true">글꼴 크기: %1$d; %2$d열 x %3$d행</string>
+  <string name="console_font_size_dimensions_description">글꼴 크기 %1$d, %2$d열 × %3$d행</string>
   <string name="console_font_size_current" tools:machine_translated="true">크기 %1$d</string>
   <string name="console_font_size_current_description" tools:machine_translated="true">글꼴 크기: %1$d</string>
   <string name="console_font_size_shared_profile" tools:machine_translated="true">현재 세션에만 적용 · 프로필에 저장하면 이 프로필을 사용하는 모든 호스트에 적용</string>
@@ -1145,7 +1145,7 @@
   <string name="console_font_size_save_description" tools:machine_translated="true">글꼴 크기를 프로필에 저장합니다. 저장된 설정은 해당 프로필을 사용하는 모든 호스트에 적용됩니다.</string>
   <string name="console_font_size_save_error" tools:machine_translated="true">글꼴 크기를 프로필에 저장할 수 없습니다.</string>
   <string name="fido2_connect_title" tools:machine_translated="true">보안 키 연결</string>
-  <string name="fido2_connect_message" tools:machine_translated="true">USB 또는 NFC를 통해 보안 키를 연결하여 \'%1$s\'로 인증하세요.</string>
+  <string name="fido2_connect_message">\'%1$s\' 키로 인증하려면 보안 키를 USB로 연결하거나 기기 뒷면에 대세요(NFC).</string>
   <string name="fido2_pin_title" tools:machine_translated="true">보안 키 PIN</string>
   <string name="fido2_pin_message" tools:machine_translated="true">보안 키의 PIN을 입력하여 \'%1$s\'로 인증하세요.</string>
   <string name="fido2_pin_message_retries" tools:machine_translated="true">보안 키의 PIN을 입력하세요. (%1$d회 시도 가능)</string>
@@ -1167,10 +1167,10 @@
   <string name="fido2_transport_label" tools:machine_translated="true">연결 방법</string>
   <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
   <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
-  <string name="fido2_select_transport_title" tools:machine_translated="true">연결 방법을 선택하세요.</string>
+  <string name="fido2_select_transport_title">연결 방법 선택</string>
   <string name="fido2_select_transport_hint" tools:machine_translated="true">보안 키를 연결하는 방법을 선택하세요.</string>
   <string name="fido2_connect_usb" tools:machine_translated="true">USB 보안 키를 연결하세요.</string>
-  <string name="fido2_continue" tools:machine_translated="true">계속하기</string>
+  <string name="fido2_continue">계속</string>
   <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">보안 키와의 연결이 끊어졌습니다. 키를 휴대폰에서 잠시 떼었다가 다시 대고 서명이 끝날 때까지 그대로 두세요.</string>
   <string name="console_authentication_failed_title" tools:machine_translated="true">인증에 실패했습니다.</string>
   <string name="fido2_usb_unavailable" tools:machine_translated="true">USB 보안 키를 사용할 수 없습니다. 다시 연결하고, USB 접근 권한을 허용한 후 다시 시도해 주세요.</string>
@@ -1184,9 +1184,9 @@
   <string name="pubkey_piv_sign" tools:machine_translated="true">%1$s 키로 서명</string>
   <string name="pubkey_piv_destination" tools:machine_translated="true">%1$s로 SSH 로그인</string>
   <string name="pubkey_piv_pin" tools:machine_translated="true">YubiKey PIV PIN</string>
-  <string name="pubkey_piv_continue" tools:machine_translated="true">계속 진행</string>
-  <string name="pubkey_piv_connect" tools:machine_translated="true">YubiKey를 연결하거나 NFC 리더에 대십시오. USB를 통해 YubiKey가 깜박이면 키를 터치하십시오.</string>
-  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">NFC 기능이 꺼져 있습니다. YubiKey를 NFC로 사용하려면 켜주세요.</string>
+  <string name="pubkey_piv_continue">계속</string>
+  <string name="pubkey_piv_connect">YubiKey를 USB에 연결하거나 NFC 리더에 대세요. USB로 연결했을 때 YubiKey가 깜박이면 키를 터치하세요.</string>
+  <string name="pubkey_piv_nfc_off">NFC가 꺼져 있습니다. YubiKey를 NFC로 사용하려면 NFC를 켜세요.</string>
   <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">NFC 설정</string>
   <string name="pubkey_piv_unavailable" tools:machine_translated="true">여기서는 YubiKey에 접근할 수 없습니다.</string>
   <string name="pubkey_piv_pin_length" tools:machine_translated="true">6~8바이트 길이의 PIV PIN을 입력하세요.</string>
@@ -1199,13 +1199,13 @@
   <string name="pubkey_piv_empty_slot" tools:machine_translated="true">선택한 PIV 슬롯에 키가 없습니다.</string>
   <string name="pubkey_piv_wrong_key" tools:machine_translated="true">이 PIV 슬롯은 저장된 SSH 키와 일치하지 않습니다. 등록된 YubiKey를 연결하세요.</string>
   <string name="pubkey_piv_failed" tools:machine_translated="true">PIV 슬롯을 사용할 수 없습니다. PIV가 활성화되어 있고 슬롯에 키가 저장되어 있는지 확인하세요. 터치 요청이 있으면 YubiKey를 터치하세요.</string>
-  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">터미널 접근성 컨트롤 표시</string>
+  <string name="pref_terminal_accessibility_controls_title">터미널 접근성 버튼 표시</string>
   <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">터미널 아래에 버튼을 표시하여 출력 내용을 확인하고, 검색하고, 명령을 작성할 수 있도록 합니다.</string>
   <string name="connection_info_host_fingerprints" tools:machine_translated="true">서버 호스트 키 지문</string>
   <string name="connection_info_pq" tools:machine_translated="true">양자 내성</string>
   <string name="connection_info_classical" tools:machine_translated="true">기존 방식</string>
   <string name="keyboard_macro_actions" tools:machine_translated="true">매크로 작업</string>
   <string name="host_list_search" tools:machine_translated="true">호스트 검색</string>
-  <string name="pubkey_list_search" tools:machine_translated="true">공개키 검색</string>
+  <string name="pubkey_list_search">공개 키 검색</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">최근 키 재교환 시간</string>
 </resources>
