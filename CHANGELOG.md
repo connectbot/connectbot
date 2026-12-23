@@ -2,6 +2,22 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.12.2][1.12.2]
+
+### Changed
+- Log provider errors in Help → View Logs to help diagnose unavailable hybrid SSH keys.
+- Update translations.
+
+### Fixed
+- Open older SSH and Telnet shortcuts with the correct username and port.
+- Restore password login when an SSH server rejects keyboard-interactive authentication before prompting.
+- Keep volume button, clipboard and font shortcuts working when the console title bar has focus.
+- Hide SSH key and agent settings for Telnet and local connections.
+- Prevent pending port forwards from blocking SSH disconnection and close unfinished tunnels.
+- Report SOCKS connection success only after the SSH server opens the connection.
+- Keep the terminal responsive after a cancelled write and report interrupted file transfers.
+- Prevent a crash during ECDH key exchange on Android versions before 8.0.
+
 ## [1.12.1][1.12.1]
 
 ### Added
@@ -463,6 +479,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Color picker color numbers are now localized
 
 
+[1.12.2]: https://github.com/connectbot/connectbot/compare/v1.12.1...v1.12.2
 [1.12.1]: https://github.com/connectbot/connectbot/compare/v1.12.0...v1.12.1
 [1.12.0]: https://github.com/connectbot/connectbot/compare/v1.11.3...v1.12.0
 [1.11.3]: https://github.com/connectbot/connectbot/compare/v1.11.2...v1.11.3
