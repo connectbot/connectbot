@@ -126,6 +126,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
@@ -739,6 +740,7 @@ fun ConsoleScreen(
     viewModel: ConsoleViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val terminalManager = LocalTerminalManager.current
     val uiState by viewModel.uiState.collectAsState()
     val coroutineScope = rememberCoroutineScope()
@@ -1531,7 +1533,7 @@ fun ConsoleScreen(
                         termFocusRequester.requestFocus()
                         coroutineScope.launch {
                             snackbarHostState.showSnackbar(
-                                context.getString(R.string.snippets_saved_snackbar),
+                                resources.getString(R.string.snippets_saved_snackbar),
                             )
                         }
                     },

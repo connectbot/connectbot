@@ -55,7 +55,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -84,7 +84,7 @@ fun SnippetsBottomSheet(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
-    val context = LocalContext.current
+    val resources = LocalResources.current
 
     var showAddDialog by remember { mutableStateOf(false) }
     var editingSnippet by remember { mutableStateOf<Snippet?>(null) }
@@ -284,8 +284,8 @@ fun SnippetsBottomSheet(
                 viewModel.delete(snippet)
                 coroutineScope.launch {
                     val result = snackbarHostState.showSnackbar(
-                        message = context.getString(R.string.snippets_deleted_snackbar, snippet.displayLabel()),
-                        actionLabel = context.getString(R.string.snippets_undo),
+                        message = resources.getString(R.string.snippets_deleted_snackbar, snippet.displayLabel()),
+                        actionLabel = resources.getString(R.string.snippets_undo),
                         duration = SnackbarDuration.Short,
                     )
                     if (result == SnackbarResult.ActionPerformed) {

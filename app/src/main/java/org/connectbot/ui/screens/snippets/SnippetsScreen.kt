@@ -66,6 +66,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -90,6 +91,7 @@ fun SnippetsScreen(
     val searchQuery by viewModel.searchQuery.collectAsState()
 
     val context = LocalContext.current
+    val resources = LocalResources.current
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
 
@@ -126,11 +128,11 @@ fun SnippetsScreen(
                     } ?: error("Unable to open output stream")
                 }
                 snackbarHostState.showSnackbar(
-                    context.getString(R.string.snippets_export_success, count),
+                    resources.getString(R.string.snippets_export_success, count),
                 )
             } catch (e: Exception) {
                 Timber.e(e, "Failed to export snippets")
-                snackbarHostState.showSnackbar(context.getString(R.string.snippets_export_error))
+                snackbarHostState.showSnackbar(resources.getString(R.string.snippets_export_error))
             }
         }
     }
@@ -148,26 +150,26 @@ fun SnippetsScreen(
                 viewModel.importJson(json)
                     .onSuccess { result ->
                         val message = if (result.skippedCount > 0) {
-                            context.getString(
+                            resources.getString(
                                 R.string.snippets_import_success_with_skipped,
                                 result.importedCount,
                                 result.skippedCount,
                             )
                         } else {
-                            context.getString(R.string.snippets_import_success, result.importedCount)
+                            resources.getString(R.string.snippets_import_success, result.importedCount)
                         }
                         snackbarHostState.showSnackbar(message)
                     }
                     .onFailure { error ->
                         Timber.e(error, "Failed to import snippets")
                         snackbarHostState.showSnackbar(
-                            context.getString(R.string.snippets_import_error, error.message ?: "Invalid file"),
+                            resources.getString(R.string.snippets_import_error, error.message ?: "Invalid file"),
                         )
                     }
             } catch (e: Exception) {
                 Timber.e(e, "Failed to read snippet import file")
                 snackbarHostState.showSnackbar(
-                    context.getString(R.string.snippets_import_error, e.message ?: "Read error"),
+                    resources.getString(R.string.snippets_import_error, e.message ?: "Read error"),
                 )
             }
         }
@@ -357,8 +359,8 @@ fun SnippetsScreen(
                 viewModel.delete(snippet)
                 coroutineScope.launch {
                     val result = snackbarHostState.showSnackbar(
-                        message = context.getString(R.string.snippets_deleted_snackbar, snippet.displayLabel()),
-                        actionLabel = context.getString(R.string.snippets_undo),
+                        message = resources.getString(R.string.snippets_deleted_snackbar, snippet.displayLabel()),
+                        actionLabel = resources.getString(R.string.snippets_undo),
                         duration = SnackbarDuration.Short,
                     )
                     if (result == SnackbarResult.ActionPerformed) {
