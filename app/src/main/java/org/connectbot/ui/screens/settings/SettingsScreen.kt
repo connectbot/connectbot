@@ -112,6 +112,7 @@ fun SettingsScreen(
     onNavigateToKeyboard: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
     onNavigateToProfiles: () -> Unit = {},
+    onNavigateToSnippets: () -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsState()
     var showCryptoEditor by rememberSaveable { mutableStateOf(highlightItem == "crypto_policy") }
@@ -199,6 +200,7 @@ fun SettingsScreen(
         highlightItem = highlightItem,
         onNavigateToKeyboard = onNavigateToKeyboard,
         onNavigateToProfiles = onNavigateToProfiles,
+        onNavigateToSnippets = onNavigateToSnippets,
         onAuthOnLaunchChange = viewModel::updateAuthOnLaunch,
         onMemkeysChange = viewModel::updateMemkeys,
         onPivSessionIdleChange = viewModel::updatePivSessionIdle,
@@ -300,6 +302,7 @@ fun SettingsScreenContent(
     onPivSessionIdleChange: (String) -> Unit = {},
     onEditGlobalCrypto: () -> Unit = {},
     onNavigateToProfiles: () -> Unit = {},
+    onNavigateToSnippets: () -> Unit = {},
 ) {
     var highlightConnectionAlerts by remember { mutableStateOf(false) }
     val connectionAlertsHighlightColor by animateColorAsState(
@@ -615,6 +618,15 @@ fun SettingsScreenContent(
                 supportingContent = { Text(description) },
                 trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
                 modifier = Modifier.clickable(onClick = onNavigateToKeyboard),
+            ) { Text(label) }
+            HorizontalDivider()
+        }
+
+        row(R.string.snippets_title, R.string.snippets_settings_summary) { label, description ->
+            ListItem(
+                supportingContent = { Text(description) },
+                trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
+                modifier = Modifier.clickable(onClick = onNavigateToSnippets),
             ) { Text(label) }
             HorizontalDivider()
         }

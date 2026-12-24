@@ -2691,4 +2691,78 @@
 	<string name="pref_terminal_accessibility_controls_title">Show terminal accessibility controls</string>
 	<!-- Description of the switch. Output means text printed in a terminal session. -->
 	<string name="pref_terminal_accessibility_controls_summary">Show buttons below the terminal to review output, search, and compose commands.</string>
+
+	<!-- Command Snippets -->
+	<!-- Menu and screen title for command snippets -->
+	<string name="snippets_title">Snippets</string>
+	<!-- Summary for the Snippets entry in ConnectBot Settings -->
+	<string name="snippets_settings_summary">Manage reusable shell commands and host patterns</string>
+	<!-- Content description and button label for adding a new command snippet -->
+	<string name="snippets_add">Add snippet</string>
+	<!-- Dialog title when editing an existing command snippet -->
+	<string name="snippets_edit">Edit snippet</string>
+	<!-- Label for searching snippets -->
+	<string name="snippets_search">Search snippets</string>
+	<!-- Content description for clearing the snippet search field -->
+	<string name="snippets_search_clear">Clear search</string>
+	<!-- Section header for snippets matching the currently connected host -->
+	<string name="snippets_section_this_host">This Host</string>
+	<!-- Section header for global snippets -->
+	<string name="snippets_section_global">Global</string>
+	<!-- Empty state when no snippets have been created yet -->
+	<string name="snippets_empty">No snippets yet. Tap + to create a reusable command.</string>
+	<!-- Empty state when a search query matches no snippets -->
+	<string name="snippets_empty_search">No matching snippets</string>
+	<!-- Field label for snippet display name -->
+	<string name="snippets_field_name">Name</string>
+	<!-- Field label for snippet shell command -->
+	<string name="snippets_field_command">Command</string>
+	<!-- Helper text explaining placeholder variable syntax in snippet commands -->
+	<string name="snippets_field_command_help">Use {{variable}} for values prompted when running</string>
+	<!-- Field label for snippet host wildcard pattern -->
+	<string name="snippets_field_host_pattern">Host pattern (optional)</string>
+	<!-- Helper text explaining comma-separated wildcard host patterns -->
+	<string name="snippets_field_host_pattern_help">Comma-separated patterns with * and ? (blank or * for global)</string>
+	<!-- Chip label to pre-fill the current host's hostname into the host pattern field -->
+	<string name="snippets_use_current_host">Use %1$s</string>
+	<!-- Switch label for automatically sending Enter after writing a snippet -->
+	<string name="snippets_field_auto_execute">Auto-execute (Send Enter)</string>
+	<!-- Switch summary for auto-execute -->
+	<string name="snippets_field_auto_execute_summary">Append Enter automatically on tap; turn off to paste without running</string>
+	<!-- Badge label indicating a snippet pastes without pressing Enter -->
+	<string name="snippets_paste_only_badge">Paste only</string>
+	<!-- Content description for pasting a snippet into the terminal without pressing Enter -->
+	<string name="snippets_action_paste">Paste</string>
+	<!-- Button label for executing a snippet immediately -->
+	<string name="snippets_action_execute">Execute</string>
+	<!-- Content description for editing a snippet -->
+	<string name="snippets_action_edit">Edit</string>
+	<!-- Content description for deleting a snippet -->
+	<string name="snippets_action_delete">Delete</string>
+	<!-- Dialog title confirming snippet deletion -->
+	<string name="snippets_delete_confirm_title">Delete snippet?</string>
+	<!-- Dialog message confirming snippet deletion. %1$s is the snippet name. -->
+	<string name="snippets_delete_confirm_message">Delete \"%1$s\"?</string>
+	<!-- Snackbar message shown after deleting a snippet. %1$s is the snippet name. -->
+	<string name="snippets_deleted_snackbar">Deleted \"%1$s\"</string>
+	<!-- Undo action in snackbar after deleting a snippet -->
+	<string name="snippets_undo">Undo</string>
+	<!-- Label above the resolved command preview in the variable prompt dialog -->
+	<string name="snippets_preview_label">Preview</string>
+	<!-- Overflow menu item to export snippets to a JSON file -->
+	<string name="snippets_export_json">Export JSON</string>
+	<!-- Overflow menu item to import snippets from a JSON file -->
+	<string name="snippets_import_json">Import JSON</string>
+	<!-- Snackbar message after exporting snippets. %1$d is the count exported. -->
+	<string name="snippets_export_success">Exported %1$d snippet(s)</string>
+	<!-- Snackbar message when exporting snippets fails -->
+	<string name="snippets_export_error">Failed to export snippets</string>
+	<!-- Snackbar message after importing snippets. %1$d is imported count. -->
+	<string name="snippets_import_success">Imported %1$d snippet(s)</string>
+	<!-- Snackbar message after importing snippets with skipped duplicates. %1$d is imported count, %2$d is skipped count. -->
+	<string name="snippets_import_success_with_skipped">Imported %1$d snippet(s), skipped %2$d duplicate(s)</string>
+	<!-- Snackbar message when importing snippets fails. %1$s is the reason. -->
+	<string name="snippets_import_error">Failed to import snippets: %1$s</string>
+	<!-- Default save button label -->
+	<string name="snippets_save">Save</string>
 </resources>

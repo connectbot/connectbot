@@ -53,6 +53,7 @@ import org.connectbot.ui.screens.profiles.ProfileListScreen
 import org.connectbot.ui.screens.pubkeyeditor.PubkeyEditorScreen
 import org.connectbot.ui.screens.pubkeylist.PubkeyListScreen
 import org.connectbot.ui.screens.settings.SettingsScreen
+import org.connectbot.ui.screens.snippets.SnippetsScreen
 import org.connectbot.util.IconStyle
 import timber.log.Timber
 import java.util.UUID
@@ -259,6 +260,13 @@ fun ConnectBotNavHost(
                     highlightItem = highlight,
                     onNavigateToKeyboard = { navController.navigateSafely("keyboard_settings") },
                     onNavigateToProfiles = { navController.navigateSafely(NavDestinations.PROFILES) },
+                    onNavigateToSnippets = { navController.navigateSafely(NavDestinations.SNIPPETS) },
+                )
+            }
+
+            composable(NavDestinations.SNIPPETS) {
+                SnippetsScreen(
+                    onNavigateBack = { navController.safePopBackStack() },
                 )
             }
 

@@ -31,6 +31,7 @@ import org.connectbot.data.dao.KnownHostDao
 import org.connectbot.data.dao.PortForwardDao
 import org.connectbot.data.dao.ProfileDao
 import org.connectbot.data.dao.PubkeyDao
+import org.connectbot.data.dao.SnippetDao
 import org.connectbot.data.entity.AutomationAction
 import org.connectbot.data.entity.ColorPalette
 import org.connectbot.data.entity.ColorScheme
@@ -39,6 +40,7 @@ import org.connectbot.data.entity.KnownHost
 import org.connectbot.data.entity.PortForward
 import org.connectbot.data.entity.Profile
 import org.connectbot.data.entity.Pubkey
+import org.connectbot.data.entity.Snippet
 import org.connectbot.data.keyboard.KeyboardDao
 import org.connectbot.data.keyboard.KeyboardDefaults
 import org.connectbot.data.keyboard.KeyboardItem
@@ -85,6 +87,7 @@ import java.util.UUID
  * - Version 20: Added PIV slot to pubkeys, accepting both shipped version-19 layouts (manual migration)
  * - Version 21: Store automatic Mosh locale selection as an empty string (AutoMigration)
  * - Version 22: Distinguish an explicit Default cryptographic policy from inheritance (AutoMigration)
+ * - Version 23: Added snippets table for reusable command snippets (manual migration)
  * - Future versions: Use Room AutoMigration when possible for simple schema changes
  *
  * Security Considerations:
@@ -105,8 +108,9 @@ import java.util.UUID
         KeyboardItem::class,
         KeyboardMacro::class,
         KeyboardSettings::class,
+        Snippet::class,
     ],
-    version = 22,
+    version = 23,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
@@ -150,8 +154,27 @@ abstract class ConnectBotDatabase : RoomDatabase() {
     abstract fun knownHostDao(): KnownHostDao
     abstract fun colorSchemeDao(): ColorSchemeDao
     abstract fun profileDao(): ProfileDao
+    abstract fun snippetDao(): SnippetDao
 
     companion object {
+        val MIGRATION_22_23 = object : Migration(22, 23) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `snippets` (
+                        `id` TEXT NOT NULL,
+                        `name` TEXT NOT NULL,
+                        `command` TEXT NOT NULL,
+                        `host_pattern` TEXT NOT NULL,
+                        `auto_execute` INTEGER NOT NULL,
+                        `sort_order` INTEGER NOT NULL,
+                        PRIMARY KEY(`id`)
+                    )
+                    """.trimIndent(),
+                )
+            }
+        }
+
         // Version 19 shipped both with and without piv_slot. Inspect the table rather than
         // trusting its version or identity hash so either layout upgrades without losing keys.
         val MIGRATION_19_20 = object : Migration(19, 20) {
