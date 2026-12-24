@@ -357,7 +357,7 @@ fun SnippetsScreen(
                 viewModel.delete(snippet)
                 coroutineScope.launch {
                     val result = snackbarHostState.showSnackbar(
-                        message = context.getString(R.string.snippets_deleted_snackbar, snippet.name),
+                        message = context.getString(R.string.snippets_deleted_snackbar, snippet.displayLabel()),
                         actionLabel = context.getString(R.string.snippets_undo),
                         duration = SnackbarDuration.Short,
                     )

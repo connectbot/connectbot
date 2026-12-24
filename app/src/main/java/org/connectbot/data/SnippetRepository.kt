@@ -93,7 +93,9 @@ class SnippetRepository @Inject constructor(
         val parsed = SnippetSerializer.deserialize(json)
         val existing = snippetDao.getAll()
         val existingSignatures = existing.mapTo(mutableSetOf()) { it.contentSignature() }
-        val existingNamesLower = existing.mapTo(mutableSetOf()) { it.name.lowercase() }
+        val existingNamesLower = existing.mapNotNullTo(mutableSetOf()) {
+            it.name.lowercase().takeIf { lower -> lower.isNotEmpty() }
+        }
         var nextSortOrder = snippetDao.getMaxSortOrder() + 1
         val toInsert = mutableListOf<Snippet>()
         var skipped = 0
@@ -103,8 +105,13 @@ class SnippetRepository @Inject constructor(
                 skipped++
                 continue
             }
-            val uniqueName = generateUniqueName(candidate.name, existingNamesLower)
-            existingNamesLower += uniqueName.lowercase()
+            val uniqueName = if (candidate.name.isBlank()) {
+                ""
+            } else {
+                generateUniqueName(candidate.name, existingNamesLower).also {
+                    existingNamesLower += it.lowercase()
+                }
+            }
             val prepared = candidate.copy(
                 id = UUID.randomUUID(),
                 name = uniqueName,

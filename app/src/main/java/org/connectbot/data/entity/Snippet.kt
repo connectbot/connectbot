@@ -37,4 +37,7 @@ data class Snippet(
     val autoExecute: Boolean = true,
     @ColumnInfo(name = "sort_order")
     val sortOrder: Int = 0,
-)
+) {
+    /** Display label for UI dialogs and snackbars, falling back to the first line of [command]. */
+    fun displayLabel(): String = name.ifBlank { command.lineSequence().firstOrNull()?.trim().orEmpty() }
+}

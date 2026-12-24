@@ -2713,8 +2713,8 @@
 	<string name="snippets_empty">No snippets yet. Tap + to create a reusable command.</string>
 	<!-- Empty state when a search query matches no snippets -->
 	<string name="snippets_empty_search">No matching snippets</string>
-	<!-- Field label for snippet display name -->
-	<string name="snippets_field_name">Name</string>
+	<!-- Field label for snippet display nickname -->
+	<string name="snippets_field_name">Nickname (optional)</string>
 	<!-- Field label for snippet shell command -->
 	<string name="snippets_field_command">Command</string>
 	<!-- Helper text explaining placeholder variable syntax in snippet commands -->
@@ -2765,4 +2765,8 @@
 	<string name="snippets_import_error">Failed to import snippets: %1$s</string>
 	<!-- Default save button label -->
 	<string name="snippets_save">Save</string>
+	<!-- Console overflow menu item to create a snippet from currently selected terminal text -->
+	<string name="snippets_create_from_selection">Create snippet from selection</string>
+	<!-- Snackbar confirmation shown after saving a snippet directly from selected text -->
+	<string name="snippets_saved_snackbar">Snippet saved</string>
 </resources>

@@ -61,6 +61,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import org.connectbot.R
 import org.connectbot.data.entity.Snippet
 import org.connectbot.data.snippet.HostPatternMatcher
@@ -72,14 +73,15 @@ fun SnippetEditorDialog(
     onSave: (name: String, command: String, hostPattern: String, autoExecute: Boolean) -> Unit,
     modifier: Modifier = Modifier,
     initialSnippet: Snippet? = null,
+    initialCommand: String = "",
     currentHostname: String? = null,
 ) {
     var name by remember(initialSnippet) { mutableStateOf(initialSnippet?.name ?: "") }
-    var command by remember(initialSnippet) { mutableStateOf(initialSnippet?.command ?: "") }
+    var command by remember(initialSnippet, initialCommand) { mutableStateOf(initialSnippet?.command ?: initialCommand) }
     var hostPattern by remember(initialSnippet) { mutableStateOf(initialSnippet?.hostPattern ?: "") }
     var autoExecute by remember(initialSnippet) { mutableStateOf(initialSnippet?.autoExecute ?: true) }
 
-    val canSave = name.isNotBlank() && command.isNotBlank()
+    val canSave = command.isNotBlank()
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -204,7 +206,7 @@ fun VariablePromptDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = modifier,
-        title = { Text(snippet.name) },
+        title = { Text(snippet.displayLabel()) },
         text = {
             Column(
                 modifier = Modifier
@@ -284,20 +286,21 @@ fun SnippetListItem(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = snippet.name,
-                    style = MaterialTheme.typography.titleMedium,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = snippet.command,
-                    style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                if (snippet.name.isNotBlank()) {
+                    Text(
+                        text = snippet.name,
+                        style = MaterialTheme.typography.titleMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                } else {
+                    Text(
+                        text = snippet.command,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 if (hasScopedPattern || !snippet.autoExecute) {
                     Spacer(modifier = Modifier.height(6.dp))
                     FlowRow(
@@ -384,6 +387,32 @@ fun SnippetListItem(
 }
 
 @Composable
+fun QuickCreateSnippetDialog(
+    initialCommand: String,
+    onDismiss: () -> Unit,
+    onSave: () -> Unit,
+    modifier: Modifier = Modifier,
+    currentHostname: String? = null,
+    viewModel: SnippetsViewModel = hiltViewModel(),
+) {
+    SnippetEditorDialog(
+        initialCommand = initialCommand,
+        currentHostname = currentHostname,
+        onDismiss = onDismiss,
+        onSave = { name, command, hostPattern, autoExecute ->
+            viewModel.add(
+                name = name,
+                command = command,
+                hostPattern = hostPattern,
+                autoExecute = autoExecute,
+            )
+            onSave()
+        },
+        modifier = modifier,
+    )
+}
+
+@Composable
 fun DeleteSnippetConfirmationDialog(
     snippet: Snippet,
     onDismiss: () -> Unit,
@@ -394,7 +423,7 @@ fun DeleteSnippetConfirmationDialog(
         onDismissRequest = onDismiss,
         modifier = modifier,
         title = { Text(stringResource(R.string.snippets_delete_confirm_title)) },
-        text = { Text(stringResource(R.string.snippets_delete_confirm_message, snippet.name)) },
+        text = { Text(stringResource(R.string.snippets_delete_confirm_message, snippet.displayLabel())) },
         confirmButton = {
             TextButton(onClick = onConfirm) {
                 Text(stringResource(R.string.snippets_action_delete))

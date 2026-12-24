@@ -58,6 +58,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Edit
@@ -185,6 +186,7 @@ import org.connectbot.ui.components.TerminalKeyboard
 import org.connectbot.ui.components.UrlScanDialog
 import org.connectbot.ui.screens.keyboard.ConsoleKeyboardSettings
 import org.connectbot.ui.screens.keyboard.KeyboardWorkflowDialog
+import org.connectbot.ui.screens.snippets.QuickCreateSnippetDialog
 import org.connectbot.ui.screens.snippets.SnippetsBottomSheet
 import org.connectbot.ui.theme.terminal
 import org.connectbot.util.PreferenceConstants
@@ -829,6 +831,7 @@ fun ConsoleScreen(
     var showSessionPickerDialog by remember { mutableStateOf(false) }
     var showTextInputDialog by remember { mutableStateOf(false) }
     var showSnippetsSheet by remember { mutableStateOf(false) }
+    var snippetDraftCommand by remember { mutableStateOf<String?>(null) }
     var showExtraKeyboard by remember { mutableStateOf(true) } // Start visible to show animation
     var hasPlayedKeyboardAnimation by remember { mutableStateOf(false) }
     var showTitleBar by remember { mutableStateOf(!titleBarHide) }
@@ -902,7 +905,7 @@ fun ConsoleScreen(
     // Check if any modal (menu or dialog) is currently active
     val anyModalActive = showKeyboardSettings || showMenu || showUrlScanDialog || showResizeDialog ||
         showDisconnectDialog || showSessionPickerDialog || showTextInputDialog || showConnectionInfoDialog ||
-        showSnippetsSheet || isHardwareKeyPromptActive || currentAuthBanner != null
+        showSnippetsSheet || snippetDraftCommand != null || isHardwareKeyPromptActive || currentAuthBanner != null
 
     fun restartTitleBarTimer() {
         autoHideJobRef.titleBarJob?.cancel()
@@ -1514,6 +1517,28 @@ fun ConsoleScreen(
             )
         }
 
+        snippetDraftCommand?.let { draft ->
+            if (currentBridge != null) {
+                QuickCreateSnippetDialog(
+                    initialCommand = draft,
+                    currentHostname = currentBridge.host.hostname,
+                    onDismiss = {
+                        snippetDraftCommand = null
+                        termFocusRequester.requestFocus()
+                    },
+                    onSave = {
+                        snippetDraftCommand = null
+                        termFocusRequester.requestFocus()
+                        coroutineScope.launch {
+                            snackbarHostState.showSnackbar(
+                                context.getString(R.string.snippets_saved_snackbar),
+                            )
+                        }
+                    },
+                )
+            }
+        }
+
         // Overlay TopAppBar - always visible when titleBarHide is false,
         // or temporarily visible when titleBarHide is true and showTitleBar is true
         if (!titleBarHide || showTitleBar) {
@@ -1672,6 +1697,23 @@ fun ConsoleScreen(
                                 leadingIcon = { Icon(Icons.Default.Info, contentDescription = null) },
                                 enabled = currentBridge != null,
                             )
+
+                            // Create snippet from active terminal selection
+                            if (terminalSelectionActive && currentBridge != null) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.snippets_create_from_selection)) },
+                                    onClick = {
+                                        showMenu = false
+                                        val selected = selectionController?.copySelection()?.trim().orEmpty()
+                                        if (selected.isNotEmpty()) {
+                                            snippetDraftCommand = selected
+                                        }
+                                    },
+                                    leadingIcon = {
+                                        Icon(Icons.Default.Add, contentDescription = null)
+                                    },
+                                )
+                            }
 
                             // Snippets
                             DropdownMenuItem(

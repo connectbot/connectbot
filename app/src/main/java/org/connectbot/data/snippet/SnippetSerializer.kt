@@ -79,9 +79,6 @@ object SnippetSerializer {
                     ?: throw IllegalArgumentException("Entry at index $i is not a JSON object")
                 val name = obj.optString(KEY_NAME, "").trim()
                 val command = obj.optString(KEY_COMMAND, "")
-                if (name.isEmpty()) {
-                    throw IllegalArgumentException("Snippet at index $i is missing a non-empty '$KEY_NAME'")
-                }
                 if (command.isBlank()) {
                     throw IllegalArgumentException("Snippet at index $i is missing a non-empty '$KEY_COMMAND'")
                 }

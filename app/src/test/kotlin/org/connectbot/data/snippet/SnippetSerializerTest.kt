@@ -103,4 +103,16 @@ class SnippetSerializerTest {
             assertEquals(false, stored[1].autoExecute)
         }
     }
+
+    @Test
+    fun unnamedSnippetsRoundTripAndPreserveBlankNickname() {
+        val original = listOf(
+            Snippet(name = "", command = "df -h", hostPattern = "", autoExecute = true, sortOrder = 0),
+        )
+        val parsed = SnippetSerializer.deserialize(SnippetSerializer.serialize(original))
+        assertEquals(1, parsed.size)
+        assertEquals("", parsed[0].name)
+        assertEquals("df -h", parsed[0].command)
+        assertEquals("df -h", parsed[0].displayLabel())
+    }
 }

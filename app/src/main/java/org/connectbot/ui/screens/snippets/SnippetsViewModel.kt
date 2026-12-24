@@ -71,7 +71,7 @@ class SnippetsViewModel @Inject constructor(
         hostPattern: String = "",
         autoExecute: Boolean = true,
     ) {
-        if (name.isBlank() || command.isBlank()) return
+        if (command.isBlank()) return
         viewModelScope.launch {
             repository.add(
                 name = name,
@@ -83,7 +83,7 @@ class SnippetsViewModel @Inject constructor(
     }
 
     fun update(snippet: Snippet) {
-        if (snippet.name.isBlank() || snippet.command.isBlank()) return
+        if (snippet.command.isBlank()) return
         viewModelScope.launch {
             repository.update(snippet)
         }
