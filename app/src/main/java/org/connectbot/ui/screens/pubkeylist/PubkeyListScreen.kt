@@ -492,7 +492,7 @@ private fun PubkeyListItem(
                             pubkey.pivSlot?.toString(16)?.uppercase().orEmpty(),
                         )
                     } else {
-                        stringResource(R.string.pubkey_type_label, pubkey.type)
+                        stringResource(R.string.pubkey_type_label, pubkey.typeDescription)
                     },
                 )
             },
