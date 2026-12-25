@@ -106,7 +106,7 @@ class CryptoPolicyPersistenceTest {
             db.execSQL("CREATE TRIGGER sync_hosts_update BEFORE UPDATE ON hosts BEGIN SELECT RAISE(ABORT, 'Read-only'); END")
             db.version = 15
         }
-        val database = Room.databaseBuilder(context, ConnectBotDatabase::class.java, name).openHelperFactory(SyncDatabase.openHelperFactory).addMigrations(ConnectBotDatabase.MIGRATION_19_20).build()
+        val database = Room.databaseBuilder(context, ConnectBotDatabase::class.java, name).openHelperFactory(SyncDatabase.openHelperFactory).addMigrations(ConnectBotDatabase.MIGRATION_19_20, ConnectBotDatabase.MIGRATION_22_23).build()
         try {
             val host = database.hostDao().getById(id)!!
             assertEquals(HostCryptoConfig(), host.crypto)

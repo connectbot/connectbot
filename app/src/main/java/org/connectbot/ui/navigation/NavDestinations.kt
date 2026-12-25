@@ -30,6 +30,7 @@ object NavDestinations {
     const val PORT_FORWARD_EDITOR = "port_forward_editor"
     const val SETTINGS = "settings"
     const val SETTINGS_HIGHLIGHT_CONN_PERSIST = "settings?highlight=conn_persist"
+    const val SNIPPETS = "snippets"
     const val COLORS = "colors"
     const val PALETTE_EDITOR = "palette_editor"
     const val PROFILES = "profiles"

@@ -63,11 +63,11 @@ class PivSlotMigrationTest {
             db.version = 18
         }
 
-        val database = Room.databaseBuilder(context, ConnectBotDatabase::class.java, name).addMigrations(ConnectBotDatabase.MIGRATION_19_20).build()
+        val database = Room.databaseBuilder(context, ConnectBotDatabase::class.java, name).addMigrations(ConnectBotDatabase.MIGRATION_19_20, ConnectBotDatabase.MIGRATION_22_23).build()
         try {
             val dao = database.pubkeyDao()
             val existing = requireNotNull(dao.getById(existingId))
-            assertEquals(22, database.openHelper.writableDatabase.version)
+            assertEquals(23, database.openHelper.writableDatabase.version)
             assertEquals("EC", existing.type)
             assertEquals(KeyStorageType.EXPORTABLE, existing.storageType)
             assertTrue(existing.privateKey!!.contentEquals(byteArrayOf(1)))
