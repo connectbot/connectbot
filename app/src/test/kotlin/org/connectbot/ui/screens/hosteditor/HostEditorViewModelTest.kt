@@ -88,7 +88,7 @@ class HostEditorViewModelTest {
         repository = mock(HostRepository::class.java)
         pubkeyRepository = mock(PubkeyRepository::class.java)
         profileRepository = mock(ProfileRepository::class.java)
-        prefs = mock(SharedPreferences::class.java)
+        prefs = context.getSharedPreferences(UUID.randomUUID().toString(), Context.MODE_PRIVATE)
         securePasswordStorage = mock(SecurePasswordStorage::class.java)
 
         // Mock default behavior for observe calls
@@ -96,7 +96,6 @@ class HostEditorViewModelTest {
         `when`(repository.observeSshHosts()).thenReturn(flowOf(emptyList()))
         `when`(repository.observeAutomation(any(UUID::class.java) ?: EntityIds.NONE)).thenReturn(flowOf(emptyList()))
         `when`(profileRepository.observeAll()).thenReturn(flowOf(emptyList()))
-        `when`(prefs.getLong("defaultProfileId", 0L)).thenReturn(0L)
     }
 
     @After
@@ -117,6 +116,35 @@ class HostEditorViewModelTest {
             dispatchers = dispatchers,
             keyboardRepository = org.mockito.Mockito.mock(org.connectbot.data.keyboard.KeyboardRepository::class.java),
         )
+    }
+
+    @Test
+    fun newHostToleratesUnmappedLegacyProfile() = runTest {
+        prefs.edit().putLong("defaultProfileId", 42L).apply()
+        val vm = createViewModel()
+        advanceUntilIdle()
+        assertEquals(EntityIds.DEFAULT_PROFILE, vm.uiState.value.profileId)
+        assertEquals(42L, prefs.getLong("defaultProfileId", 0L))
+    }
+
+    @Test
+    fun newHostUsesProfileMigratedDuringDatabaseOpen() = runTest {
+        prefs.edit().putLong("defaultProfileId", 42L).apply()
+        val migrated = UUID.randomUUID()
+        val vm = createViewModel()
+        prefs.edit().putString("defaultProfileId", migrated.toString()).apply()
+        advanceUntilIdle()
+        assertEquals(migrated, vm.uiState.value.profileId)
+    }
+
+    @Test
+    fun profileLoadRespectsUserSelection() = runTest {
+        prefs.edit().putString("defaultProfileId", UUID.randomUUID().toString()).apply()
+        val vm = createViewModel()
+        val selected = UUID.randomUUID()
+        vm.updateProfileId(selected)
+        advanceUntilIdle()
+        assertEquals(selected, vm.uiState.value.profileId)
     }
 
     @Test

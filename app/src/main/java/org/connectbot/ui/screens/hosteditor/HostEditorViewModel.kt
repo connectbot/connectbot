@@ -59,6 +59,7 @@ import org.connectbot.util.CryptoProviderState
 import org.connectbot.util.HostConstants
 import org.connectbot.util.InstallMosh
 import org.connectbot.util.SecurePasswordStorage
+import org.connectbot.util.readDefaultProfileId
 import org.connectbot.util.readGlobalCryptoPolicy
 import java.util.UUID
 import javax.inject.Inject
@@ -153,6 +154,7 @@ class HostEditorViewModel @Inject constructor(
 
     private var moshInstallJob: Job? = null
     private var preMoshProtocol: String = "ssh"
+    private var applyDefaultProfile = hostId == EntityIds.NONE && restoredForm == null
     private var nicknameAutofillEnabled = hostId == EntityIds.NONE
     private var hasEnteredNickname = false
 
@@ -171,12 +173,6 @@ class HostEditorViewModel @Inject constructor(
                 repository.observeAutomation(hostId)
                     .catch { emit(emptyList()) }
                     .collect { actions -> _uiState.update { it.copy(automationCount = actions.size) } }
-            }
-        } else {
-            // For new hosts, apply the default profile from settings
-            val defaultProfileId = EntityIds.parse(prefs.getString("defaultProfileId", null))
-            if (restoredForm == null && defaultProfileId != EntityIds.NONE) {
-                _uiState.update { it.copy(profileId = defaultProfileId) }
             }
         }
     }
@@ -209,7 +205,16 @@ class HostEditorViewModel @Inject constructor(
                 .catch { _uiState.update { it.copy(availableProfiles = emptyList()) } }
                 .collect { profiles ->
                     val owner = repository.findHostById(hostId)?.repositoryId ?: EntityIds.LOCAL
-                    _uiState.update { it.copy(availableProfiles = profiles.filter { profile -> owner == EntityIds.LOCAL || profile.repositoryId == owner }) }
+                    // The first profile query opens Room and completes legacy ID migration.
+                    val defaultId = if (applyDefaultProfile) prefs.readDefaultProfileId() else EntityIds.NONE
+                    applyDefaultProfile = false
+                    val available = profiles.filter { owner == EntityIds.LOCAL || it.repositoryId == owner }
+                    _uiState.update {
+                        it.copy(
+                            availableProfiles = available,
+                            profileId = if (defaultId == EntityIds.NONE) it.profileId else defaultId,
+                        )
+                    }
                 }
         }
     }
@@ -403,6 +408,7 @@ class HostEditorViewModel @Inject constructor(
     }
 
     fun updateProfileId(value: UUID?) {
+        applyDefaultProfile = false
         _uiState.update { it.copy(profileId = value, hasUnsavedChanges = true) }
     }
 

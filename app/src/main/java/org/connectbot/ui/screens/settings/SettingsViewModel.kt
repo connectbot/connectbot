@@ -65,6 +65,7 @@ import org.connectbot.util.PreferenceConstants
 import org.connectbot.util.TerminalFontProvider
 import org.connectbot.util.ThemeMode
 import org.connectbot.util.isNotificationPermissionGranted
+import org.connectbot.util.readDefaultProfileId
 import org.connectbot.util.readGlobalCryptoPolicy
 import org.connectbot.util.titleRes
 import org.connectbot.util.writeGlobalCryptoPolicy
@@ -162,7 +163,8 @@ class SettingsViewModel @Inject constructor(
     private fun loadProfiles() {
         viewModelScope.launch {
             val profiles = profileRepository.getAll()
-            _uiState.update { it.copy(availableProfiles = profiles) }
+            val defaultId = prefs.readDefaultProfileId()
+            _uiState.update { it.copy(availableProfiles = profiles, defaultProfileId = defaultId) }
         }
     }
 
@@ -264,7 +266,6 @@ class SettingsViewModel @Inject constructor(
             localFonts = localFonts,
             themeMode = ThemeMode.fromString(prefs.getString(PreferenceConstants.THEME_MODE, null)),
             language = currentLanguage,
-            defaultProfileId = EntityIds.parse(prefs.getString("defaultProfileId", null)),
         )
     }
 
