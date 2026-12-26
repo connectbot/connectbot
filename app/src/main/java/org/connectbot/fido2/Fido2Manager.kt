@@ -35,7 +35,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.connectbot.R
-import org.connectbot.ctap2.Ctap2Client
 import org.connectbot.ctap2.Ctap2Errors
 import org.connectbot.ctap2.Fido2Credential
 import org.connectbot.ctap2.Fido2Result
@@ -93,7 +92,7 @@ class Fido2Manager @Inject constructor(
     )
 
     private var currentDevice: Ctap2Device? = null
-    private var currentSession: Ctap2Client? = null
+    private var currentSession: Ctap2Device.UsbImportSession? = null
 
     private var usbConnectInProgress = false
     private val nfcConnectionMutex = Mutex()
@@ -220,8 +219,8 @@ class Fido2Manager @Inject constructor(
         scope.launch {
             val result = withDevice {
                 if (generation != importGeneration.get()) return@withDevice null
-                val device = currentDevice ?: return@withDevice Fido2Result.Error("No device connection")
-                device.enumerateUsbCredentials(session, pin) { it.startsWith(SSH_RP_ID) }
+                if (currentDevice == null || currentSession !== session) return@withDevice Fido2Result.Error("No device connection")
+                session.enumerateCredentials(pin) { it.startsWith(SSH_RP_ID) }
             }
             if (generation != importGeneration.get()) return@launch
 
@@ -279,8 +278,8 @@ class Fido2Manager @Inject constructor(
         }
     }
 
-    private suspend fun connectUsbDevice(device: Ctap2Device, deviceName: String?) {
-        currentSession = device.openUsbSession()
+    private fun connectUsbDevice(device: Ctap2Device, deviceName: String?) {
+        currentSession = device.UsbImportSession()
         currentDevice = device
 
         _connectionState.value = Fido2ConnectionState.Connected(
@@ -371,7 +370,7 @@ class Fido2Manager @Inject constructor(
         closeSession(session)
     }
 
-    private fun closeSession(session: Ctap2Client?) {
+    private fun closeSession(session: Ctap2Device.UsbImportSession?) {
         try {
             session?.close()
         } catch (e: Exception) {
