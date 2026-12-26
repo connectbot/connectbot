@@ -1,60 +1,60 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-  <string name="app_desc">Simpele, krachtige, open-source SSH client.</string>
+  <string name="app_desc">Simpele, krachtige, open-source SSH-client.</string>
   <string name="service_desc">Onderhoud SSH verbindingen en geladen pubkeys</string>
   <string name="app_copyright">Copyright © Kenny Root</string>
   <string name="title_pubkey_list">Pubkeys</string>
   <string name="title_port_forwards_list">Port forwards</string>
-  <string name="title_help">Help</string>
+  <string name="title_help">Hulp</string>
   <string name="title_eula">Licentie</string>
-  <string name="title_color_picker">Kies een kleur</string>
+  <string name="title_color_picker">Kleur kiezen</string>
   <string name="title_settings">Instellingen</string>
-  <string name="title_pubkey_generate">Genereer</string>
+  <string name="title_pubkey_generate">Genereren</string>
   <string name="terms_and_conditions">Algemene voorwaarden</string>
   <string name="hints">Tips</string>
-  <string name="keyboard_shortcuts">Toetsenbord sneltoetsen</string>
-  <string name="increase_font_size">Vergroot de lettergrootte</string>
-  <string name="increase_font_shortcut">Ctrl en +</string>
-  <string name="decrease_font_size">Verklein lettergrootte</string>
-  <string name="decrease_font_shortcut">Ctrl en -</string>
+  <string name="keyboard_shortcuts">Sneltoetsen</string>
+  <string name="increase_font_size">Lettergrootte vergroten</string>
+  <string name="increase_font_shortcut">Ctrl +</string>
+  <string name="decrease_font_size">Lettergrootte verkleinen</string>
+  <string name="decrease_font_shortcut">Ctrl -</string>
   <string name="paste_shortcut">Ctrl+Shift+V</string>
   <string name="pubkey_generate">Genereren</string>
   <string name="pubkey_delete">Sleutel verwijderen</string>
-  <string name="pubkey_gather_entropy">Bezig met het verzamelen van Entropie</string>
-  <string name="pubkey_touch_prompt">Raak dit vierkant aan om willekeurigheid te verzamelen: %1$d%% gedaan</string>
-  <string name="pubkey_touch_hint">Beweeg je vinger in willekeurige volgorde over het vak beneden om er voor te zorgen dat de invoer willekeurig blijft.</string>
-  <string name="pubkey_generating">Genereren van een sleutel paar…</string>
-  <string name="pubkey_copy_private">Kopieer privé sleutel</string>
-  <string name="pubkey_copy_private_openssh">Kopieer de privésleutel (OpenSSH)</string>
-  <string name="pubkey_copy_private_pem">Kopieer de persoonlijke sleutel (PEM)</string>
-  <string name="pubkey_copy_private_encrypted">Kopieer de persoonlijke sleutel (versleuteld)</string>
-  <string name="pubkey_copy_public">Kopieer publieke sleutel</string>
+  <string name="pubkey_gather_entropy">Entropie verzamelen…</string>
+  <string name="pubkey_touch_prompt">Raak dit vierkant aan om willekeurige gegevens te verzamelen: %1$d%% gedaan</string>
+  <string name="pubkey_touch_hint">Beweeg je vinger in willekeurige volgorde over het vak hieronder om er voor te zorgen dat de invoer willekeurig blijft.</string>
+  <string name="pubkey_generating">Sleutelpaar genereren…</string>
+  <string name="pubkey_copy_private">Privésleutel kopiëren</string>
+  <string name="pubkey_copy_private_openssh">Privésleutel kopiëren (OpenSSH)</string>
+  <string name="pubkey_copy_private_pem">Privésleutel kopiëren (PEM)</string>
+  <string name="pubkey_copy_private_encrypted">Privésleutel kopiëren (versleuteld)</string>
+  <string name="pubkey_copy_public">Publieke sleutel kopiëren</string>
   <string name="pubkey_export_public">Publieke sleutel exporteren</string>
-  <string name="pubkey_export_private">Exporteer de privésleutel</string>
-  <string name="pubkey_export_private_openssh">Privé-sleutel exporteren (OpenSSH)</string>
-  <string name="pubkey_export_private_pem">Privé-sleutel exporteren (PEM)</string>
-  <string name="pubkey_export_private_encrypted">Privé-sleutel exporteren (versleuteld)</string>
-  <string name="pubkey_export_set_passphrase">Stel de exportwachtwoordzin in</string>
+  <string name="pubkey_export_private">Privésleutel exporteren</string>
+  <string name="pubkey_export_private_openssh">Privésleutel exporteren (OpenSSH)</string>
+  <string name="pubkey_export_private_pem">Privésleutel exporteren (PEM)</string>
+  <string name="pubkey_export_private_encrypted">Privésleutel exporteren (versleuteld)</string>
+  <string name="pubkey_export_set_passphrase">Wachtwoordzin voor exporteren instellen</string>
   <string name="pubkey_export_passphrase_message">Voer een wachtwoordzin in om de geëxporteerde sleutel te versleutelen.</string>
-  <string name="pubkey_export_confirm_passphrase">Bevestig wachtwoordzin</string>
+  <string name="pubkey_export_confirm_passphrase">Wachtwoordzin bevestigen</string>
   <string name="pubkey_export_passphrase_mismatch">De wachtwoorden komen niet overeen</string>
-  <string name="pubkey_import_encrypted_title">Importeer de versleutelde sleutel</string>
-  <string name="pubkey_import_encrypted_message">Voer het wachtwoord in om de sleutel \'%1$s\' te ontcijferen (%2$s).</string>
+  <string name="pubkey_import_encrypted_title">Gecodeeerde sleutel importeren</string>
+  <string name="pubkey_import_encrypted_message">Voer het wachtwoord in om de sleutel \'%1$s\' te decoderen (%2$s).</string>
   <string name="pubkey_import_button">Importeren</string>
-  <string name="pubkey_import_encrypt_key">Versleutel de sleutel voor opslag</string>
-  <string name="pubkey_import_reuse_password">Gebruik hetzelfde wachtwoord voor de versleuteling</string>
+  <string name="pubkey_import_encrypt_key">Sleutel coderen voor opslag</string>
+  <string name="pubkey_import_reuse_password">Hetzelfde wachtwoord gebruiken voor de versleuteling</string>
   <string name="pubkey_import_new_password">Nieuw wachtwoord</string>
-  <string name="pubkey_import_confirm_password">Bevestig wachtwoord</string>
-  <string name="pubkey_change_password">Verander wachtwoord</string>
-  <string name="pubkey_unlock">Ontgrendel sleutel</string>
-  <string name="pubkey_unlock_message">Voer het wachtwoord in om de sleutel \'%1$s\' te ontgrendelen.</string>
+  <string name="pubkey_import_confirm_password">Wachtwoord bevestigen</string>
+  <string name="pubkey_change_password">Wachtwoord wijzigen</string>
+  <string name="pubkey_unlock">Sleutel decoderen</string>
+  <string name="pubkey_unlock_message">Voer het wachtwoord in om de sleutel \'%1$s\' te decoderen.</string>
   <string name="pubkey_nickname_exists">Een sleutel met deze naam bestaat al.</string>
-  <string name="pubkey_load_on_start">Laad sleutel op start</string>
-  <string name="pubkey_confirm_use">Bevestig voor gebruik</string>
-  <string name="portforward_edit">Bewerk port forward</string>
-  <string name="portforward_delete">Verwijder port forward</string>
+  <string name="pubkey_load_on_start">Sleutel laden bij start</string>
+  <string name="pubkey_confirm_use">Bevestigen voor gebruik</string>
+  <string name="portforward_edit">Port forward bevestigen</string>
+  <string name="portforward_delete">Port forward verwijderen</string>
   <string name="prompt_nickname">Bijnaam:</string>
-  <string name="prompt_source_port">Bron poort:</string>
+  <string name="prompt_source_port">Bronpoort:</string>
   <string name="prompt_destination">Bestemming:</string>
   <string name="prompt_old_password">Oud wachtwoord:</string>
   <string name="prompt_username">Gebruikersnaam:</string>
@@ -64,47 +64,47 @@
   <string name="prompt_password_can_be_blank">Opmerking: wachtwoord kan leeg zijn</string>
   <string name="prompt_bits">Bits:</string>
   <string name="prompt_pubkey_password">Wachtwoord voor sleutel \'%1$s\'</string>
-  <string name="prompt_allow_agent_to_use_key">Sta host toe om \'%1$s\' \nsleutel te gebruiken ?</string>
-  <string name="host_verification_failure_warning_header">WAARSCHUWING: REMOTE HOST IDENTIFICATIE IS VERANDERD!</string>
-  <string name="host_verification_failure_warning">HET IS MOGELIJK DAT IEMAND ONGEWILD BEZIG IS!\nIemand kan nu misschien mee kijken met wat je aan het doen bent (man-in-the-middle attack)!\nHet is ook mogelijk dat de host sleutel veranderd is.</string>
+  <string name="prompt_allow_agent_to_use_key">Host toestaan om \'%1$s\' \nsleutel te gebruiken ?</string>
+  <string name="host_verification_failure_warning_header">WAARSCHUWING: IDENTIFICATIE VAN REMOTE HOST IS GEWIJZIGD!</string>
+  <string name="host_verification_failure_warning">HET IS MOGELIJK DAT IEMAND ONGEWENST BEZIG IS!\nIemand kan nu misschien meekijken met wat je aan het doen bent (man-in-the-middle attack)!\nHet is ook mogelijk dat de hostsleutel gewijzigd is.</string>
   <string name="prompt_continue_connecting">Weet je zeker dat je\nwilt doorgaan met verbinden?</string>
   <string name="host_authenticity_warning">De authenticatie van host \'%1$s\' kan niet worden vastgesteld.</string>
   <string name="host_fingerprint">Host %1$s sleutel vingerafdruk is %2$s</string>
   <string name="host_key_verification_title">Hostkeys verifiëren</string>
-  <string name="fingerprint_format_header">Vingerafdrukformaat</string>
+  <string name="fingerprint_format_header">Vingerafdrukindeling</string>
   <string name="host_key_type_and_size">%1$s %2$d bits</string>
-  <string name="fingerprint_copy_description">Kopieer de vingerafdruk naar het klembord</string>
+  <string name="fingerprint_copy_description">Vingerafdruk kopiëren naar klembord</string>
   <string name="alert_passwords_do_not_match_msg">Wachtwoorden zijn niet hetzelfde!</string>
-  <string name="alert_wrong_password_msg">Verkeerd wachtwoord!</string>
-  <string name="button_resize">Verander formaat</string>
-  <string name="alert_disconnect_msg">Verbinding verloren</string>
+  <string name="alert_wrong_password_msg">Onjuist wachtwoord!</string>
+  <string name="button_resize">Grootte aanpassen</string>
+  <string name="alert_disconnect_msg">Verbinding verbroken</string>
   <string name="network_lost_grace_period">Verbinding met het netwerk verbroken, wacht op opnieuw verbinden…</string>
   <string name="network_grace_period_expired">Netwerkverbinding niet hersteld, verbinding wordt verbroken…</string>
   <string name="network_restored_same_ip">Netwerk hersteld, verbinding in stand gehouden</string>
   <string name="network_restored_ip_changed">Netwerk hersteld, maar IP-adres gewijzigd, opnieuw verbinding maken…</string>
   <string name="network_restored_no_previous_state">Netwerk hersteld, controleer de verbinding…</string>
   <string name="pref_emulation_category">Terminal emulatie</string>
-  <string name="pref_emulation_title">Emulatie mode</string>
-  <string name="pref_scrollback_title">Scrollback grootte</string>
-  <string name="pref_scrollback_summary">Grootte van scrollback buffer om in geheugen te houden voor elke console</string>
+  <string name="pref_emulation_title">Emulatiemodus</string>
+  <string name="pref_scrollback_title">Scrollback-grootte</string>
+  <string name="pref_scrollback_summary">Grootte van scrollback-buffer om in geheugen te houden voor elke console</string>
   <string name="pref_fontfamily_title">Lettertype</string>
-  <string name="pref_customfont_title">Voeg een aangepast lettertype toe</string>
-  <string name="pref_customfont_summary">Voeg een lettertype van Google Fonts toe op naam.</string>
-  <string name="dialog_customfont_title">Voeg een aangepast lettertype toe</string>
+  <string name="pref_customfont_title">Aangepast lettertype toevoegen</string>
+  <string name="pref_customfont_summary">Google Fonts lettertype toevoegen op naam.</string>
+  <string name="dialog_customfont_title">Aangepast lettertype toevoegen</string>
   <string name="dialog_customfont_hint">Naam van het Google-lettertype (bijv. Cascadia Code)</string>
   <string name="button_add">Toevoegen</string>
   <string name="button_remove">Verwijderen</string>
   <string name="font_validating">Lettertype wordt gecontroleerd…</string>
-  <string name="font_downloading">Bezig met het downloaden van het lettertype…</string>
-  <string name="pref_localfont_title">Importeer lokaal lettertype</string>
-  <string name="pref_localfont_summary">Importeer een lettertypebestand van de opslag (TTF, OTF)</string>
+  <string name="font_downloading">Lettertype downloaden…</string>
+  <string name="pref_localfont_title">Lokaal lettertype importeren</string>
+  <string name="pref_localfont_summary">Lettertypebestand importeren van de opslag (TTF, OTF)</string>
   <string name="dialog_localfont_title">Lettertype importeren</string>
   <string name="dialog_localfont_hint">Weergavenaam voor het lettertype</string>
   <string name="button_import">Importeren</string>
   <string name="font_importing">Lettertype importeren…</string>
   <string name="pref_backupkeys_title">Maak een back-up van de publieke sleutels</string>
   <string name="pref_backupkeys_summary">Maak back-ups van de privésleutels met behulp van de back-upfunctie van Android.</string>
-  <string name="pref_ui_category">Gebruikers interface</string>
+  <string name="pref_ui_category">Gebruikersinterface</string>
   <string name="pref_language_title">Taal</string>
   <string name="pref_language_system_default">Standaard systeeminstelling</string>
   <string name="pref_theme_title">Thema</string>
@@ -117,50 +117,50 @@
   <string name="pref_pg_updn_gesture_title">Gebaar om omhoog/omlaag te scrollen</string>
   <string name="pref_pg_updn_gesture_summary">Veeg met je vinger over het linker derde deel van het scherm om de opdrachten \'pagina omhoog\' of \'pagina omlaag\' naar de terminal te sturen.</string>
   <string name="pref_fullscreen_title">Volledig scherm</string>
-  <string name="pref_fullscreen_summary">Verberg status balk terwijl in console</string>
+  <string name="pref_fullscreen_summary">Statusbalk verbergen bij console</string>
   <string name="pref_keyboard_category">Toetsenbord</string>
   <string name="pref_shiftfkeys_title">Shift+cijfer zijn functietoetsen</string>
   <string name="pref_shiftfkeys_summary">Op fysieke toetsenborden zorgen de cijfertoetsen in combinatie met de Shift-toets voor de functietoetsen F1-F10.</string>
   <string name="pref_ctrlfkeys_title">Ctrl+nummer zijn functietoetsen</string>
   <string name="pref_ctrlfkeys_summary">Op virtuele toetsenborden zorgen de cijfertoetsen ervoor dat de functietoetsen F1-F10 worden geactiveerd in combinatie met de Ctrl-toets.</string>
-  <string name="pref_volumefont_title">Met de volumetoetsen kan de lettergrootte worden gewijzigd.</string>
+  <string name="pref_volumefont_title">De lettergrootte kan worden gewijzigd met volume +/-.</string>
   <string name="pref_volumefont_summary">De lettergrootte kan ook worden gewijzigd in de profielinstellingen.</string>
-  <string name="pref_memkeys_title">Onthoud sleutels in geheugen</string>
-  <string name="pref_memkeys_summary">Houd ontgrendelde sleutels in geheugen tot achtergrond service is gestopt</string>
-  <string name="pref_keymode_title">Folder snelkoppelingen</string>
+  <string name="pref_memkeys_title">Sleutels onthouden in geheugen</string>
+  <string name="pref_memkeys_summary">Ontgrendelde sleutels in geheugen houden tot achtergrondservice is gestopt</string>
+  <string name="pref_keymode_title">Snelkoppelingen naar mappen</string>
   <string name="pref_stickymodifiers_title">Vaste modifiers</string>
   <string name="only_alt">Alleen Alt</string>
   <string name="pref_camera_title">Camera snelkoppeling</string>
-  <string name="pref_keepalive_title">Houd scherm wakker</string>
-  <string name="pref_keepalive_summary">Voorkom scherm van uitgaan wanneer er gewerkt word in een console</string>
-  <string name="pref_wifilock_title">Houd Wi-Fi actief</string>
-  <string name="pref_wifilock_summary">Voorkom Wi-Fi van uitgaan wanneer er een sessie actief is</string>
+  <string name="pref_keepalive_title">Scherm wakker houden</string>
+  <string name="pref_keepalive_summary">Voorkomen dat scherm uitgaat wanneer er in een console gewerkt wordt</string>
+  <string name="pref_wifilock_title">Wi-Fi actief houden</string>
+  <string name="pref_wifilock_summary">Voorkomen dat Wi-Fi uitschakelt wanneer er een sessie actief is</string>
   <string name="pref_bumpyarrows_title">Hobbelige pijlen</string>
   <string name="pref_bumpyarrows_summary">Tril bij het verzenden van pijltjestoetsen; handig bij trage verbindingen.</string>
-  <string name="pref_bell_category">Terminal bel</string>
+  <string name="pref_bell_category">Terminal-bel</string>
   <string name="pref_bell_title">Hoorbare bel</string>
-  <string name="pref_bell_summary">Speel een geluid af bij een terminalwaarschuwing</string>
-  <string name="pref_bell_volume_title">Bel volume</string>
-  <string name="pref_bell_vibrate_title">Tril bij bel</string>
+  <string name="pref_bell_summary">Geluid afspelen bij een terminalwaarschuwing</string>
+  <string name="pref_bell_volume_title">Belvolume</string>
+  <string name="pref_bell_vibrate_title">Trillen bij bel</string>
   <string name="pref_bell_vibrate_summary">Trillen bij terminalwaarschuwing</string>
-  <string name="pref_bell_notification_title">Achtergrond notificaties</string>
-  <string name="pref_bell_notification_summary">Stuur notificatie als terminal in de achtergrond een bel laat klinken.</string>
+  <string name="pref_bell_notification_title">Achtergrondmeldingen</string>
+  <string name="pref_bell_notification_summary">Melding geven als terminal in de achtergrond een bel laat klinken.</string>
   <string name="list_keymode_right">Gebruik rechter kant sleutels</string>
   <string name="list_keymode_left">Gebruik linker kant sleutels</string>
-  <string name="list_keymode_none">Schakel uit</string>
-  <string name="list_pubkeyids_none">Gebruik sleutels niet</string>
+  <string name="list_keymode_none">Uitschakelen</string>
+  <string name="list_pubkeyids_none">Sleutels niet gebruiken</string>
   <string name="list_pubkeyids_any">Gebruik een willekeurige ontgrendelde sleutel</string>
   <string name="hostpref_nickname_title">Bijnaam</string>
-  <string name="hostpref_color_title">Kleur categorie</string>
+  <string name="hostpref_color_title">Categoriekleur</string>
   <string name="color_red">Rood</string>
   <string name="color_pink">Roze</string>
   <string name="color_purple">Paars</string>
-  <string name="color_deep_purple">Deep Purple</string>
+  <string name="color_deep_purple">Donkerpaars</string>
   <string name="color_indigo">Indigo</string>
   <string name="color_blue">Blauw</string>
   <string name="color_light_blue">Lichtblauw</string>
   <string name="color_cyan">Cyaan</string>
-  <string name="color_teal">Teal</string>
+  <string name="color_teal">Blauwgroen</string>
   <string name="color_green">Groen</string>
   <string name="color_light_green">Lichtgroen</string>
   <string name="color_lime">Limoen</string>
@@ -171,23 +171,23 @@
   <string name="hostpref_fontsize_title">Lettergrootte</string>
   <string name="hostpref_fontfamily_title">Lettertype</string>
   <string name="hostpref_colorscheme_title">Kleurenschema voor de terminal</string>
-  <string name="hostpref_pubkeyid_title">Gebruik pubkey authenticatie</string>
-  <string name="hostpref_authagent_title">Gebruik SSH auth agent</string>
-  <string name="hostpref_postlogin_title">Na-login automatie</string>
+  <string name="hostpref_pubkeyid_title">Pubkey-authenticatie gebruiken</string>
+  <string name="hostpref_authagent_title">SSH-auth-agent gebruiken</string>
+  <string name="hostpref_postlogin_title">Automatie na-login</string>
   <string name="hostpref_compression_title">Compressie</string>
   <string name="hostpref_compression_summary">Dit kan helpen bij langzame netwerken</string>
-  <string name="hostpref_wantsession_title">Start shell sessie</string>
+  <string name="hostpref_wantsession_title">Shell-sessie starten</string>
   <string name="hostpref_wantsession_summary">Schakel dit uit om alleen port forwards te gebruiken</string>
-  <string name="hostpref_stayconnected_title">Blijf verbonden</string>
+  <string name="hostpref_stayconnected_title">Verbonden blijven</string>
   <string name="hostpref_stayconnected_summary">Verbinding automatisch proberen te herstellen</string>
   <string name="hostpref_quickdisconnect_title">Sluit de verbinding bij verbreking</string>
   <string name="hostpref_quickdisconnect_summary">Sluit onmiddellijk na een verbreking van de verbinding met de externe server, zonder een melding te tonen.</string>
   <string name="hostpref_delkey_title">Del-toets</string>
   <string name="hostpref_encoding_title">Codering</string>
   <string name="hostpref_username_title">Gebruikersnaam</string>
-  <string name="hostpref_save_password_summary">Sla de inloggegevens veilig op voor automatische authenticatie.</string>
+  <string name="hostpref_save_password_summary">Inloggegevens veilig opslaan voor automatische authenticatie.</string>
   <string name="hostpref_password_title">Wachtwoord</string>
-  <string name="hostpref_password_unchanged">Wachtwoord (onveranderd)</string>
+  <string name="hostpref_password_unchanged">Wachtwoord (ongewijzigd)</string>
   <string name="hostpref_clear_password">Opgeslagen wachtwoord wissen</string>
   <string name="hostpref_hostname_title">Host</string>
   <string name="hostpref_port_title">Poort</string>
@@ -195,7 +195,7 @@
   <string name="hostpref_profile_summary">Selecteer een profiel om de terminalinstellingen ervan te gebruiken.</string>
   <string name="hostpref_profile_none">Geen (gebruik de hostinstellingen)</string>
   <string name="profile_controlled_setting">Gereguleerd door profiel</string>
-  <string name="font_use_default">Gebruik standaardinstellingen</string>
+  <string name="font_use_default">Standaardinstellingen gebruiken</string>
   <string name="font_system_default">Standaard (lettertype met vaste breedte)</string>
   <string name="pubkey_unknown">Onbekende sleutel</string>
   <string name="colorscheme_default">Standaard</string>
@@ -216,50 +216,50 @@
   <string name="profile_editor_force_size_rows">Rijen</string>
   <string name="profile_icon_color_none">Geen (gebruik hostkleur)</string>
   <string name="profile_list_title">Profielen</string>
-  <string name="profile_list_create_profile">Maak profiel</string>
+  <string name="profile_list_create_profile">Profiel aanmaken</string>
   <string name="profile_list_empty_message">Er zijn nog geen profielen. Tik op + om er een aan te maken.</string>
   <string name="profile_list_more_options">Meer opties</string>
-  <string name="profile_list_duplicate">Duplicaat</string>
+  <string name="profile_list_duplicate">Dupliceren</string>
   <string name="profile_list_delete">Verwijderen</string>
-  <string name="profile_create_dialog_title">Maak profiel</string>
+  <string name="profile_create_dialog_title">Profiel aanmaken</string>
   <string name="profile_create_name_label">Profielnaam</string>
-  <string name="profile_create_button">Maak</string>
+  <string name="profile_create_button">Aanmaken</string>
   <string name="profile_create_cancel">Annuleren</string>
   <string name="profile_delete_dialog_title">Profiel verwijderen</string>
-  <string name="profile_delete_dialog_message">Weet u zeker dat u \'%s\' wilt verwijderen?</string>
+  <string name="profile_delete_dialog_message">Weet je zeker dat je \'%s\' wilt verwijderen?</string>
   <string name="profile_delete_button">Verwijderen</string>
   <string name="profile_delete_cancel">Annuleren</string>
   <string name="profile_summary_font">Lettertype: %1$s %2$dpt</string>
   <string name="profile_summary_emulation">Emulatie: %s</string>
   <string name="console_menu_reconnect">Opnieuw verbinden</string>
-  <string name="console_menu_close">Sluit</string>
-  <string name="console_menu_paste">Plak</string>
-  <string name="console_menu_portforwards">Port Forwards</string>
-  <string name="console_menu_resize">Forceer grootte</string>
-  <string name="console_menu_urlscan">URK Scan</string>
+  <string name="console_menu_close">Sluiten</string>
+  <string name="console_menu_paste">Plakken</string>
+  <string name="console_menu_portforwards">Port forwards</string>
+  <string name="console_menu_resize">Grootte forceren</string>
+  <string name="console_menu_urlscan">URL-scan</string>
   <string name="console_url_no_handler">Er is geen app beschikbaar om deze URL te openen.</string>
   <string name="console_url_not_supported">Dit URL-type wordt niet ondersteund</string>
   <string name="button_yes">Ja</string>
   <string name="button_no">Nee</string>
   <string name="portforward_local">Lokaal</string>
-  <string name="portforward_remote">Op afstand</string>
+  <string name="portforward_remote">Externd</string>
   <string name="portforward_dynamic">Dynamisch (SOCKS)</string>
-  <string name="portforward_pos">Maak port forward</string>
+  <string name="portforward_pos">Port forward aanmaken</string>
   <string name="portforward_save">Opslaan</string>
   <string name="format_username">gebruiker</string>
   <string name="format_hostname">hostnaam</string>
   <string name="format_port">poort</string>
-  <string name="list_menu_pubkeys">Beheer Pubkeys</string>
-  <string name="list_menu_sortcolor">Sorteer op kleur</string>
-  <string name="list_menu_sortname">Sorteer op naam</string>
+  <string name="list_menu_pubkeys">Pubkeys beheren</string>
+  <string name="list_menu_sortcolor">Sorteren op kleur</string>
+  <string name="list_menu_sortname">Sorteren op naam</string>
   <string name="list_menu_disconnect">Alle verbindingen verbreken</string>
   <string name="list_menu_settings">Instellingen</string>
-  <string name="list_host_disconnect">Verbreek verbinding</string>
-  <string name="list_host_edit">Bewerk host</string>
-  <string name="list_host_portforwards">Bewerk port forwards</string>
-  <string name="list_host_delete">Verwijder hosts</string>
-  <string name="list_host_duplicate">Hostnaam komt al voor</string>
-  <string name="list_host_forget_keys">Vergeet de hostkeys</string>
+  <string name="list_host_disconnect">Verbinding verbreken</string>
+  <string name="list_host_edit">Host bewerken</string>
+  <string name="list_host_portforwards">Port forwards bewerken</string>
+  <string name="list_host_delete">Hosts verwijderen</string>
+  <string name="list_host_duplicate">Hostnaam bestaat alr</string>
+  <string name="list_host_forget_keys">Hostkeys vergeten</string>
   <string name="list_camera_ctrlaspace">Ctrl+A en dan Spatie</string>
   <string name="list_camera_ctrla">Ctrl+A</string>
   <string name="list_camera_esc">Esc</string>
@@ -272,59 +272,59 @@
   <string name="disconnect_all_message">Weet je zeker dat je de verbinding wilt verbreken van alle verbonden hosts?</string>
   <string name="disconnect_all_pos">Ja, verbreken</string>
   <string name="disconnect_all_neg">Annuleren</string>
-  <string name="terminal_connecting">Bezig met verbinden naar %1$s:%2$d via %3$s</string>
+  <string name="terminal_connecting">Verbinding maken met %1$s:%2$d via %3$s</string>
   <string name="terminal_sucess">Gecontroleerde host \'%1$s\' sleutel: %2$s</string>
-  <string name="terminal_failed">Host sleutel verificatie mislukt</string>
-  <string name="terminal_using_s2c_algorithm">Server-naar-cliënt algoritme: %1$s %2$s</string>
-  <string name="terminal_using_c2s_algorithm">Cliënt-naar-server algoritme: %1$s %2$s</string>
+  <string name="terminal_failed">Hostsleutelverificatie is mislukt</string>
+  <string name="terminal_using_s2c_algorithm">Server-naar-cliëntalgoritme: %1$s %2$s</string>
+  <string name="terminal_using_c2s_algorithm">Cliënt-naar-serveralgoritme: %1$s %2$s</string>
   <string name="terminal_using_algorithm">Gebruikt algoritme: %1$s %2$s</string>
   <string name="terminal_kex_algorithm">Algoritme voor sleuteluitwisseling: %s</string>
   <string name="terminal_auth">Probeert te authenticeren</string>
-  <string name="terminal_auth_pass">Probeert \'wachtwoord\' authenticatie</string>
-  <string name="terminal_auth_pass_fail">Authenticatie methode \'wachtwoord\' mislukt</string>
+  <string name="terminal_auth_pass">Probeert \'wachtwoord\'-authenticatie</string>
+  <string name="terminal_auth_pass_fail">Authenticatiemethode \'wachtwoord\' is mislukt</string>
   <string name="terminal_auth_saved_password">Poging om opgeslagen wachtwoord te gebruiken…</string>
-  <string name="terminal_auth_saved_password_fail">De opgeslagen wachtwoordauthenticatie is mislukt.</string>
-  <string name="terminal_auth_pubkey_any">Probeert \'publieke sleutel\' authenticatie met een willekeurige in-geheugen publieke sleutel</string>
+  <string name="terminal_auth_saved_password_fail">De opgeslagen wachtwoord-authenticatie is mislukt.</string>
+  <string name="terminal_auth_pubkey_any">Probeert \'publieke sleutel\'-authenticatie met een willekeurige in-geheugen publieke sleutel</string>
   <string name="terminal_auth_pubkey_invalid">Geselecteerde publieke sleutel is ongeldig, probeer herselecteren van de sleutel in de host bewerker</string>
-  <string name="terminal_auth_pubkey_specific">Probeert \'publickey\' authenticatie met een specifieke publieke sleutel</string>
+  <string name="terminal_auth_pubkey_specific">Probeert \'publickey\'-authenticatie met een specifieke publieke sleutel</string>
   <string name="terminal_auth_biometric">Biometrische authenticatie aangevraagd voor sleutel \'%1$s\'</string>
   <string name="terminal_auth_biometric_invalidated">De biometrische sleutel \'%1$s\' is ongeldig verklaard. Dit kan gebeuren wanneer er nieuwe vingerafdrukken op het apparaat worden geregistreerd. Genereer een nieuwe sleutel.</string>
   <string name="terminal_auth_pubkey_fail">Authenticatie methode \'publickey\' met sleutel \'%1$s\' gefaald</string>
-  <string name="terminal_auth_ki">Probeert \'keyboard-interactive\' authenticatie</string>
-  <string name="terminal_auth_ki_fail">Authenticatie methode \'keyboard-interactive\' mislukt</string>
-  <string name="terminal_auth_fail">[Uw host ondersteund \'wachtwoord\' of \'keyboard-interactive\' authenticatie niet.]</string>
-  <string name="terminal_no_session">Sessie zal niet gestart worden door host instelling</string>
-  <string name="terminal_enable_portfoward">Activeer port forward: %1$s</string>
+  <string name="terminal_auth_ki">Probeert \'keyboard-interactive\'-authenticatie</string>
+  <string name="terminal_auth_ki_fail">Authenticatie methode \'keyboard-interactive\' is mislukt</string>
+  <string name="terminal_auth_fail">[De host ondersteunt \'wachtwoord\'- of \'keyboard-interactive\'-authenticatie niet.]</string>
+  <string name="terminal_no_session">Sessie wordt niet gestart door hostinstelling</string>
+  <string name="terminal_enable_portfoward">Port forward activeren: %1$s</string>
   <string name="local_shell_unavailable">Mislukking! Lokale shell is niet beschikbaar op deze telefoon.</string>
   <string name="notification_text">%1$s wil je aandacht.</string>
   <string name="no">Nee</string>
   <string name="yes">Ja</string>
   <string name="title_scheme_manager">Kleurenschema\'s beheren</string>
   <string name="button_new_scheme">Nieuw schema</string>
-  <string name="button_duplicate_scheme">Duplicaat</string>
+  <string name="button_duplicate_scheme">Dupliceren</string>
   <string name="button_delete_scheme">Verwijderen</string>
   <string name="dialog_title_new_scheme">Nieuw kleurenschema</string>
   <string name="label_scheme_name">Naam van het schema</string>
   <string name="label_scheme_description">Beschrijving (optioneel)</string>
   <string name="dialog_title_delete_scheme">Schema verwijderen?</string>
-  <string name="dialog_message_delete_scheme">Weet u zeker dat u \"%1$s\" wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.</string>
+  <string name="dialog_message_delete_scheme">Weet je zeker dat je \"%1$s\" wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.</string>
   <string name="button_confirm">Bevestigen</string>
   <string name="button_cancel">Annuleren</string>
   <string name="label_built_in_scheme">Ingebouwd</string>
   <string name="label_custom_scheme">Aangepast</string>
   <string name="empty_custom_schemes">Er zijn geen aangepaste schema\'s. Tik op \"Nieuw schema\" om er een aan te maken.</string>
   <string name="button_export_scheme">Schema exporteren</string>
-  <string name="button_import_scheme">Importeer schema</string>
+  <string name="button_import_scheme">Schema importeren</string>
   <string name="message_export_success">%1$s geëxporteerd</string>
-  <string name="message_import_success">Geïmporteerd %1$s</string>
-  <string name="error_export_failed">Kon het schema niet exporteren: %1$s</string>
-  <string name="error_import_failed">Kon het schema niet importeren: %1$s</string>
+  <string name="message_import_success">%1$s geïmporteerd</string>
+  <string name="error_export_failed">Kan het schema niet exporteren: %1$s</string>
+  <string name="error_import_failed">Kan het schema niet importeren: %1$s</string>
   <string name="error_invalid_json">Ongeldig JSON-bestand</string>
-  <string name="title_palette_editor">Bewerk kleurenpalet</string>
-  <string name="button_reset_all_colors">Alles resetten</string>
+  <string name="title_palette_editor">Kleurenpalet bewerken</string>
+  <string name="button_reset_all_colors">Alles herstellen</string>
   <string name="section_ansi_colors">ANSI-kleuren (0–15)</string>
   <string name="dialog_title_edit_color">Kleur bewerken %1$d</string>
-  <string name="dialog_title_reset_all">Alle kleuren terugzetten?</string>
+  <string name="dialog_title_reset_all">Alle kleuren herstellen?</string>
   <string name="dialog_message_reset_all">Dit zal alle 256 kleuren terugzetten naar hun standaardwaarden. Deze actie kan niet ongedaan worden gemaakt.</string>
   <string name="app_is_running">ConnectBot werkt (Connecties zijn actief)</string>
   <string name="label_red">Rood</string>
@@ -342,18 +342,18 @@
   <string name="image_description_toggle_control_character">Schakel het besturingskarakter in of uit.</string>
   <string name="image_description_send_escape_character">Stuur het escape-teken.</string>
   <string name="image_description_send_tab_character">Stuur het TAB-teken.</string>
-  <string name="image_description_hide_keyboard">Verberg het toetsenbord.</string>
-  <string name="image_description_show_keyboard">Toon toetsenbord.</string>
+  <string name="image_description_hide_keyboard">Toetsenbord verbergen.</string>
+  <string name="image_description_show_keyboard">Toetsenbord weergeven.</string>
   <string name="image_description_up">Pijl omhoog</string>
   <string name="image_description_down">Pijl omlaag</string>
-  <string name="image_description_left">Pijl naar links</string>
-  <string name="image_description_right">Pijl naar rechts</string>
+  <string name="image_description_left">Pijl links</string>
+  <string name="image_description_right">Pijl rechts</string>
   <string name="button_key_esc">Esc</string>
   <string name="button_key_ctrl">Ctrl</string>
   <string name="button_key_home">Home</string>
-  <string name="button_key_end">Einde</string>
+  <string name="button_key_end">End</string>
   <string name="button_key_pgup">PgUp</string>
-  <string name="button_key_pgdn">PgOmlaag</string>
+  <string name="button_key_pgdn">PgDng</string>
   <string name="button_key_f1">F1</string>
   <string name="button_key_f2">F2</string>
   <string name="button_key_f3">F3</string>
@@ -378,23 +378,23 @@
   <string name="button_navigate_up">Ga een niveau hoger</string>
   <string name="button_more_options">Meer opties</string>
   <string name="button_host_options">Hostopties</string>
-  <string name="button_collapse">Instorten</string>
-  <string name="error_key_load_failed">Kon de sleutel \'%1$s\' niet laden: %2$s</string>
-  <string name="error_connection_failed">Kon geen verbinding maken met %1$s (%2$s): %3$s</string>
-  <string name="error_port_forward_load_failed">Kon de poortdoorstuurconfiguratie voor %1$s niet laden: %2$s</string>
-  <string name="error_host_save_failed">Kon de hostnaam %1$s niet opslaan: %2$s</string>
-  <string name="error_color_scheme_load_failed">Kon het kleurenschema niet laden: %s</string>
+  <string name="button_collapse">Inklappen</string>
+  <string name="error_key_load_failed">Kan de sleutel \'%1$s\' niet laden: %2$s</string>
+  <string name="error_connection_failed">Kan geen verbinding maken met %1$s (%2$s): %3$s</string>
+  <string name="error_port_forward_load_failed">Kan de port forward-configuratie voor %1$s niet laden: %2$s</string>
+  <string name="error_host_save_failed">Kan de hostnaam %1$s niet opslaan: %2$s</string>
+  <string name="error_color_scheme_load_failed">Kan het kleurenschema niet laden: %s</string>
   <string name="host_duplicate_nickname">%1$s (kopie)</string>
   <string name="empty_hosts_message">Er zijn geen hosts geconfigureerd</string>
   <string name="empty_pubkeys_message">Geen sleutels gevonden.</string>
-  <string name="empty_port_forwards_message">Er zijn geen poortdoorstuurregels geconfigureerd.</string>
+  <string name="empty_port_forwards_message">Er zijn geen port foward-regels geconfigureerd.</string>
   <string name="empty_urls_message">Geen URL\'s gevonden in de terminalbuffer</string>
   <string name="console_default_title">Console</string>
-  <string name="host_editor_show_advanced">Toon geavanceerde opties</string>
-  <string name="host_editor_hide_advanced">Verberg geavanceerde opties</string>
+  <string name="host_editor_show_advanced">Geavanceerde opties weergeven</string>
+  <string name="host_editor_hide_advanced">Geavanceerde opties verbergen</string>
   <string name="resize_width_label">Breedte (kolommen)</string>
-  <string name="resize_height_label">Hoogte (aantal rijen)</string>
-  <string name="resize_disable_force_size">Schakel geforceerde grootte uit</string>
+  <string name="resize_height_label">Hoogte (rijen)</string>
+  <string name="resize_disable_force_size">Geforceerde grootte uitschakkelen</string>
   <string name="pubkey_editor_key_type_label">Type sleutel</string>
   <string name="pubkey_editor_options_label">Opties</string>
   <string name="pubkey_editor_encrypted_startup_warning">Versleutelde sleutels kunnen niet worden ontgrendeld bij het opstarten</string>
@@ -402,85 +402,85 @@
   <string name="pubkey_encrypted_description">Versleuteld</string>
   <string name="pubkey_not_encrypted_description">Niet versleuteld</string>
   <string name="pubkey_biometric_protection">Vingerafdrukbeveiliging</string>
-  <string name="pubkey_biometric_description">Bescherm deze sleutel met uw vingerafdruk</string>
+  <string name="pubkey_biometric_description">Beveiligd met vingerafdruk</string>
   <string name="pubkey_biometric_not_enrolled">Er is geen vingerafdruk geregistreerd. Stel een vingerafdruk in via de instellingen van het apparaat om deze functie te gebruiken.</string>
   <string name="pubkey_biometric_key_type_warning">Vingerafdrukbeveiliging is alleen beschikbaar voor RSA- en EC-sleutels</string>
-  <string name="pubkey_biometric_prompt_title">Authenticeer met een sleutel</string>
+  <string name="pubkey_biometric_prompt_title">Authenticeren met een sleutel</string>
   <string name="pubkey_biometric_prompt_subtitle">Raak de vingerafdruksensor aan om \'%1$s\' te ontgrendelen.</string>
   <string name="pubkey_biometric_description_icon">Beveiligd met vingerafdruk</string>
   <string name="pubkey_biometric_not_available">Vingerafdrukauthenticatie is niet beschikbaar</string>
   <string name="portforward_nickname_placeholder">Interne webserver</string>
-  <string name="portforward_port_range_error">De poort moet een waarde tussen 1 en 65535 hebben.</string>
+  <string name="portforward_port_range_error">De poort moet een waarde hebben tussen 1 en 65535.</string>
   <string name="portforward_destination_placeholder">localhost:80</string>
   <string name="portforward_destination_format_error">Het formaat moet zijn: host:poort (bijv. localhost:80)</string>
   <string name="portforward_type_label">Type: %s</string>
   <string name="portforward_enable">Inschakelen</string>
   <string name="portforward_disable">Uitschakelen</string>
-  <string name="portforward_enabled">Poortdoorvoer ingeschakeld</string>
-  <string name="portforward_disabled">Poortdoorvoer uitgeschakeld</string>
+  <string name="portforward_enabled">Port forward ingeschakeld</string>
+  <string name="portforward_disabled">Port forward uitgeschakeld</string>
   <string name="protocol_spinner_label">Protocol</string>
   <string name="expand">Uitbreiden</string>
   <string name="hostpref_authagent_with_confirmation">vereist bevestiging</string>
-  <string name="hostpref_add_host">Voeg host toe</string>
+  <string name="hostpref_add_host">Host toevoegen</string>
   <string name="hostpref_save_host">Host opslaan</string>
   <string name="hostpref_setting_title">Hostinstellingen</string>
   <string name="pubkey_import_existing">Bestaande publieke sleutel importeren</string>
   <string name="grant_permission">Toestaan</string>
-  <string name="connect_anyway">Maak toch verbinding</string>
-  <string name="open_settings">Open instellingen</string>
+  <string name="connect_anyway">Toch verbinding maken</string>
+  <string name="open_settings">Instellingen openen</string>
   <string name="terminal_no_route">Probeer je toegang te krijgen tot een lokale host? Geef dan toestemming voor toegang tot het lokale netwerk.</string>
-  <string name="loading_message">Bezig met laden…</string>
-  <string name="migration_checking">Database wordt gecontroleerd…</string>
+  <string name="loading_message">Laden…</string>
+  <string name="migration_checking">Database controleren…</string>
   <string name="migration_title">Database migreren</string>
   <string name="migration_warning">Sluit de app niet tijdens de migratie</string>
   <string name="migration_stats_hosts">Hosts gemigreerd: %d</string>
   <string name="migration_stats_pubkeys">SSH-sleutels gemigreerd: %d</string>
-  <string name="migration_stats_port_forwards">Poortdoorstuuracties zijn gemigreerd: %d</string>
+  <string name="migration_stats_port_forwards">Port forward-acties zijn gemigreerd: %d</string>
   <string name="migration_stats_known_hosts">Bekende hosts gemigreerd: %d</string>
-  <string name="migration_failed_title">Migratie mislukt</string>
-  <string name="migration_failed_message">Er is een fout opgetreden tijdens de database-migratie: %s</string>
+  <string name="migration_failed_title">Migratie is mislukt</string>
+  <string name="migration_failed_message">Er is een fout opgetreden bij de database-migratie: %s</string>
   <string name="migration_retry">Opnieuw proberen</string>
-  <string name="migration_failed_help">Als het probleem aanhoudt, meld dit dan op %1$s en voeg de hierboven gekopieerde debuglog toe.</string>
+  <string name="migration_failed_help">Als het probleem aanhoudt, meld dit dan op %1$s en voeg het hierboven gekopieerde logboek toe.</string>
   <string name="migration_warnings_title">Migratiewaarschuwingen</string>
-  <string name="migration_copy_warnings">Waarschuwingen over kopiëren</string>
-  <string name="migration_debug_log_title">Debuglog</string>
-  <string name="migration_copy_debug_log">Kopieer het foutopsporingslogboek</string>
-  <string name="disconnect_host_alert">Weet u zeker dat u de verbinding met \'%1$s\' wilt verbreken?</string>
-  <string name="delete_host_confirm">Weet u zeker dat u de host \'%1$s\' wilt verwijderen?</string>
-  <string name="forget_host_keys_confirm">Weet u zeker dat u de opgeslagen hostkeys voor \'%1$s\' wilt verwijderen? U wordt gevraagd om de hostkey te verifiëren bij de volgende verbinding.</string>
-  <string name="list_pubkey_edit">Bewerk de publieke sleutel</string>
+  <string name="migration_copy_warnings">Waarschuwingen kopiëren</string>
+  <string name="migration_debug_log_title">Foutopsporingslogboek</string>
+  <string name="migration_copy_debug_log">Foutopsporingslogboek kopiëren</string>
+  <string name="disconnect_host_alert">Weet je zeker dat je de verbinding met \'%1$s\' wilt verbreken?</string>
+  <string name="delete_host_confirm">Weet je zeker dat je de host \'%1$s\' wilt verwijderen?</string>
+  <string name="forget_host_keys_confirm">Weet je zeker dat je de opgeslagen hostkeys voor \'%1$s\' wilt verwijderen? Bij de volgende verbinding wordt je gevraagd om de hostkey te verifiëren.</string>
+  <string name="list_pubkey_edit">Publieke sleutel bewerken</string>
   <string name="hostpref_ipversion_title">IP-versie</string>
   <string name="ipversion_auto">Automatisch</string>
   <string name="ipversion_ipv4">Alleen IPv4</string>
   <string name="ipversion_ipv6">Alleen IPv6</string>
   <string name="hostpref_jumphost_title">Jump host (ProxyJump)</string>
-  <string name="hostpref_jumphost_summary">Maak verbinding via een andere SSH-host</string>
+  <string name="hostpref_jumphost_summary">Verbinding maken via een andere SSH-host</string>
   <string name="list_jumphost_none">Geen (directe verbinding)</string>
-  <string name="terminal_connecting_via_jump">Verbinden via een tussenhost: %s</string>
+  <string name="terminal_connecting_via_jump">Verbinding maken via een tussenhost: %s</string>
   <string name="terminal_jump_connected">Verbonden met de jump host: %s</string>
   <string name="terminal_jump_authenticated">Geauthenticeerd bij de jump host: %s</string>
-  <string name="terminal_jump_failed">Kon geen verbinding maken met de tussenhost %1$s: %2$s</string>
+  <string name="terminal_jump_failed">Kan geen verbinding maken met de tussenhost %1$s: %2$s</string>
   <string name="terminal_jump_auth_failed">Authenticatie mislukt voor de tussenhost: %s</string>
   <string name="terminal_jump_not_found">Jump host niet gevonden in de opgeslagen hosts</string>
   <string name="terminal_jump_password">Wachtwoord voor de jump host %s:</string>
-  <string name="view_logs">Logbestanden bekijken</string>
-  <string name="logs_title">Applicatielogbestanden</string>
-  <string name="copy_logs">Logbestanden kopiëren</string>
-  <string name="logs_copied">Logbestanden naar het klembord gekopieerd</string>
-  <string name="logs_bug_report_info">Om een bug te melden, kopieer deze logbestanden en open een nieuw issue op https://connectbot.org/bug</string>
-  <string name="no_logs_available">Er zijn geen logbestanden beschikbaar.</string>
+  <string name="view_logs">Logboekbestanden bekijken</string>
+  <string name="logs_title">Applicatielogboekbestanden</string>
+  <string name="copy_logs">Logboekbestanden kopiëren</string>
+  <string name="logs_copied">Logboekbestanden naar het klembord gekopieerd</string>
+  <string name="logs_bug_report_info">Om een probleem te melden, kopieer deze logboekbestanden en open een nieuw issue op https://connectbot.org/bug</string>
+  <string name="no_logs_available">Er zijn geen logboekbestanden beschikbaar.</string>
   <string name="help_section_about">Over</string>
   <string name="title_contact">Contact en ondersteuning</string>
   <string name="help_section_contact">Contact en ondersteuning</string>
   <string name="help_website">Website</string>
   <string name="help_github">Broncode</string>
-  <string name="help_report_bug">Meld een bug</string>
-  <string name="help_section_donate">Ondersteun de ontwikkeling</string>
+  <string name="help_report_bug">Een probleem melden</string>
+  <string name="help_section_donate">De ontwikkeling ondersteunen</string>
   <string name="help_donate_github">GitHub Sponsors</string>
   <string name="help_donate_coffee">Koop me een kop koffie</string>
   <string name="colorscheme_default_description">Standaard terminalkleuren</string>
   <string name="colorscheme_solarized_dark_description">Nauwkeurige kleuren voor machines en mensen</string>
-  <string name="colorscheme_solarized_light_description">Solarized met een lichte achtergrond</string>
+  <string name="colorscheme_solarized_light_description">Gesolariseerde kleuren met een licht thema</string>
   <string name="colorscheme_dracula_description">Een donker thema voor de terminal</string>
   <string name="colorscheme_nord_description">Een Arctisch, noordelijk blauw kleurenpalet</string>
   <string name="colorscheme_gruvbox_dark_description">Kleurenschema in retro-stijl</string>
@@ -488,13 +488,13 @@
   <string name="colorscheme_tomorrow_night_description">Een overzichtelijk en comfortabel donker thema</string>
   <string name="pref_profiles_category">Profielen</string>
   <string name="pref_default_profile_title">Standaardprofiel</string>
-  <string name="pref_default_profile_none">Geen (gebruik de hostinstellingen)</string>
-  <string name="pref_alwaysvisible_summary">Zorg ervoor dat speciale toetsen altijd zichtbaar zijn.</string>
+  <string name="pref_default_profile_none">Geen (hostinstellingen gebruiken)</string>
+  <string name="pref_alwaysvisible_summary">Speciale toetsen altijd zichtbaar houden.</string>
   <string name="pref_customterminal_title">Aangepaste terminaltypen</string>
-  <string name="pref_customterminal_summary">Voeg aangepaste TERM-waarden toe voor externe servers.</string>
-  <string name="dialog_customterminal_title">Voeg een aangepast terminaltype toe</string>
+  <string name="pref_customterminal_summary">Aangepaste TERM-waarden toevoegen voor externe servers.</string>
+  <string name="dialog_customterminal_title">Aangepast terminaltype toevoegen</string>
   <string name="dialog_customterminal_hint">Type terminal (bijv. rxvt-unicode)</string>
-  <string name="dialog_custom_value_label">Voer een aangepaste waarde in</string>
+  <string name="dialog_custom_value_label">Aangepaste waarde invoeren</string>
   <string name="list_camera_ctrlaspace_description">Ctrl+A gevolgd door de spatiebalk</string>
   <string name="list_camera_ctrla_description">Ctrl+A</string>
   <string name="list_camera_esc_description">Esc</string>
@@ -505,13 +505,13 @@
   <string name="list_menu_import_hosts">Hosts importeren</string>
   <string name="export_hosts_success">%1$d hosts en %2$d profielen geëxporteerd</string>
   <string name="import_hosts_success">%1$d hosts geïmporteerd (%2$d overgeslagen) en %3$d profielen (%4$d overgeslagen)</string>
-  <string name="export_hosts_failed">Kon de hosts niet exporteren: %s</string>
-  <string name="import_hosts_failed">Kon de hosts niet importeren: %s</string>
-  <string name="shortcut_customize_title">Pas de sneltoets aan</string>
+  <string name="export_hosts_failed">Kan de hosts niet exporteren: %s</string>
+  <string name="import_hosts_failed">Kan de hosts niet importeren: %s</string>
+  <string name="shortcut_customize_title">Sneltoets aanpassen</string>
   <string name="shortcut_icon_color">Pictogramkleur</string>
   <string name="shortcut_icon_style">Pictogramstijl</string>
-  <string name="shortcut_use_host_color">Gebruik hostkleur</string>
-  <string name="shortcut_create">Maak snelkoppeling</string>
+  <string name="shortcut_use_host_color">Hostkleur gebruiken</string>
+  <string name="shortcut_create">Snelkoppeling aanmaken</string>
   <string name="icon_style_terminal">Terminal</string>
   <string name="icon_style_server">Server</string>
   <string name="icon_style_cloud">Cloud</string>
@@ -521,691 +521,692 @@
   <string name="pref_security_category">Beveiliging</string>
   <string name="auth_screen_title">ConnectBot is vergrendeld</string>
   <string name="auth_screen_unlock_button">Tik om te ontgrendelen</string>
-  <string name="auth_prompt_title">Ontgrendel ConnectBot</string>
-  <string name="auth_prompt_subtitle">Verifieer uw identiteit om verder te gaan</string>
-  <string name="pref_language_download" tools:machine_translated="true">Taalpakket downloaden</string>
-  <string name="pref_language_download_failed" tools:machine_translated="true">Het downloaden is mislukt, tik om het opnieuw te proberen.</string>
-  <string name="portforward_host_address" tools:machine_translated="true">Hostadres</string>
-  <string name="portforward_source_addr_localhost" tools:machine_translated="true">Localhost</string>
-  <string name="portforward_source_addr_localhost_ipv4" tools:machine_translated="true">Localhost (alleen IPv4)</string>
-  <string name="portforward_source_addr_localhost_ipv6" tools:machine_translated="true">Localhost (alleen IPv6)</string>
-  <string name="portforward_source_addr_all" tools:machine_translated="true">Alle adressen</string>
-  <string name="portforward_source_addr_all_ipv4" tools:machine_translated="true">Alle IPv4-adressen</string>
-  <string name="portforward_source_addr_all_ipv6" tools:machine_translated="true">Alle IPv6-adressen</string>
-  <string name="portforward_source_addr_specific" tools:machine_translated="true">Specifiek adres</string>
-  <string name="portforward_source_addr_specific_placeholder" tools:machine_translated="true">192.168.1.1</string>
-  <string name="pubkey_import_from_clipboard" tools:machine_translated="true">Importeren vanuit het klembord</string>
-  <string name="pubkey_import_clipboard_key_label" tools:machine_translated="true">Inhoud van de persoonlijke sleutel</string>
-  <string name="pubkey_paste_from_clipboard" tools:machine_translated="true">Plakken vanuit het klembord</string>
-  <string name="auth_banner_title" tools:machine_translated="true">Authenticatiebericht van %1$s</string>
-  <string name="terminal_auth_banner_header" tools:machine_translated="true">[%1$s] Authenticatiebericht:</string>
-  <string name="pref_imetogglekey_title" tools:machine_translated="true">Toon de IME-wisseltoets</string>
-  <string name="pref_imetogglekey_summary" tools:machine_translated="true">Voeg een IME-knop toe aan de rij met speciale toetsen waarmee de compositiemodus kan worden in- en uitgeschakeld voor talen die een compositiebuffer vereisen (zoals Japans, Chinees, Koreaans, enz.).</string>
-  <string name="pref_ime_shortcut_mode_title" tools:machine_translated="true">Sneltoetsen voor de volledige IME met Ctrl/Alt</string>
-  <string name="pref_ime_shortcut_mode_disabled" tools:machine_translated="true">Geen omweg gebruiken</string>
-  <string name="pref_ime_shortcut_mode_type_null" tools:machine_translated="true">Onbewerkte toetsaanslaggebeurtenissen</string>
-  <string name="pref_ime_shortcut_mode_force_ascii" tools:machine_translated="true">Forceer ASCII-modus (aanbevolen)</string>
-  <string name="pref_swipe_sessions_title" tools:machine_translated="true">Veeg om tussen sessies te schakelen.</string>
-  <string name="pref_swipe_sessions_summary" tools:machine_translated="true">Schakel horizontaal vegen in om tussen terminalsessies te schakelen. Standaard is deze functie uitgeschakeld om de toegankelijkheid te verbeteren.</string>
-  <string name="console_switch_session" tools:machine_translated="true">Schakel naar een andere sessie</string>
-  <string name="console_previous_session" tools:machine_translated="true">Vorige sessie</string>
-  <string name="console_next_session" tools:machine_translated="true">Volgende sessie</string>
-  <string name="button_key_alt" tools:machine_translated="true">Alt</string>
-  <string name="image_description_toggle_alt_key" tools:machine_translated="true">Schakel de Alt-toets in/uit.</string>
-  <string name="button_key_ime" tools:machine_translated="true">IME</string>
-  <string name="image_description_toggle_compose_mode" tools:machine_translated="true">Schakel de compositiemodus in/uit voor IME-invoer.</string>
-  <string name="console_menu_compose_mode" tools:machine_translated="true">Componeren-modus (IME)</string>
-  <string name="hostpref_profile_edit" tools:machine_translated="true">Bewerken van het geselecteerde profiel</string>
-  <string name="terminal_mosh_installing" tools:machine_translated="true">Mosh-ondersteuning wordt voorbereid …</string>
-  <string name="terminal_mosh_starting" tools:machine_translated="true">Mosh-verbinding wordt gestart …</string>
-  <string name="terminal_mosh_install_timeout" tools:machine_translated="true">Waarschuwing: de installatie van Mosh is mislukt vanwege een time-out.</string>
-  <string name="terminal_mosh_launching_server" tools:machine_translated="true">Mosh-server wordt gestart op de externe host …</string>
-  <string name="terminal_mosh_server_failed" tools:machine_translated="true">Kon de mosh-server op de externe host niet starten.</string>
-  <string name="terminal_mosh_client_failed" tools:machine_translated="true">De mosh-client kon niet worden gestart.</string>
-  <string name="terminal_mosh_connected" tools:machine_translated="true">De Mosh-verbinding is tot stand gebracht.</string>
-  <string name="terminal_mosh_error" tools:machine_translated="true">Fout bij Mosh: %1$s</string>
-  <string name="hostpref_mosh_server_title" tools:machine_translated="true">Opdracht voor de Mosh-server</string>
-  <string name="hostpref_mosh_server_summary" tools:machine_translated="true">Aangepast pad of commando voor de Mosh-server (laat dit leeg om de standaardinstelling te gebruiken).</string>
-  <string name="hostpref_mosh_port_title" tools:machine_translated="true">Mosh UDP-poort</string>
-  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">Vaste UDP-poort voor Mosh (gebruik 0 om een automatische poort in het bereik 60000–61000 te laten kiezen).</string>
-  <string name="hostpref_locale_title" tools:machine_translated="true">Taalinstelling</string>
-  <string name="hostpref_locale_summary" tools:machine_translated="true">Taalinstelling voor de Mosh-sessie (bijv. en_US.UTF-8).</string>
-  <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
-  <string name="pref_mosh_release_title" tools:machine_translated="true">De versie van Mosh en de bijbehorende broncode</string>
-  <string name="pref_mosh_installing" tools:machine_translated="true">Bezig met het voorbereiden van ondersteuning voor Mosh …</string>
-  <string name="editor_discard_changes_title" tools:machine_translated="true">Wijzigingen annuleren?</string>
-  <string name="editor_discard_changes_message" tools:machine_translated="true">Uw wijzigingen gaan verloren als u de pagina verlaat zonder op te slaan.</string>
-  <string name="editor_discard" tools:machine_translated="true">Verwerpen</string>
-  <string name="editor_save" tools:machine_translated="true">Opslaan</string>
-  <string name="import_json_file_too_large" tools:machine_translated="true">Het JSON-bestand is te groot om te importeren (het maximum is 8 MB).</string>
-  <string name="import_file_unavailable" tools:machine_translated="true">Het geselecteerde bestand kan niet worden geopend.</string>
-  <string name="profile_inline_images" tools:machine_translated="true">Ingesloten afbeeldingen weergeven</string>
-  <string name="inline_images_off" tools:machine_translated="true">Uit</string>
-  <string name="inline_images_ask" tools:machine_translated="true">Vragen</string>
-  <string name="inline_images_on" tools:machine_translated="true">Aan</string>
-  <string name="inline_images_prompt_title" tools:machine_translated="true">Afbeeldingen direct weergeven?</string>
-  <string name="inline_images_prompt_message" tools:machine_translated="true">Sta toe dat deze computer voor de duur van deze sessie afbeeldingen direct in de tekst weergeeft?</string>
-  <string name="automation_load_failed" tools:machine_translated="true">Kon de automatisering niet laden.</string>
-  <string name="automation_save_failed" tools:machine_translated="true">De automatisering kon niet worden opgeslagen.</string>
-  <string name="automation_invalid_action" tools:machine_translated="true">Controleer de tekst, het patroon, de duur of de geselecteerde poortdoorvoer.</string>
-  <string name="automation_action_failed" tools:machine_translated="true">De actie is mislukt.</string>
-  <string name="automation_timed_out" tools:machine_translated="true">De tijd is verstreken tijdens het wachten op tekst.</string>
-  <string name="automation_buffer_overflow" tools:machine_translated="true">Er werd te veel data gegenereerd voordat de geautomatiseerde verwerking kon beginnen.</string>
-  <string name="automation_no_session" tools:machine_translated="true">Deze actie vereist een geopende terminalsessie.</string>
-  <string name="automation_forward_missing" tools:machine_translated="true">De poortdoorvoer ontbreekt.</string>
-  <string name="automation_forward_unsupported" tools:machine_translated="true">Deze verbinding ondersteunt geen poortdoorvoer.</string>
-  <string name="automation_wait_text" tools:machine_translated="true">Wacht op de tekstreeks.</string>
-  <string name="automation_send_text" tools:machine_translated="true">Verzend de tekst.</string>
-  <string name="automation_send_key" tools:machine_translated="true">Stuur een speciale toets</string>
-  <string name="automation_delay" tools:machine_translated="true">Wacht.</string>
-  <string name="automation_disconnect" tools:machine_translated="true">Verbinding verbreken</string>
-  <string name="automation_enable_forward" tools:machine_translated="true">Poortdoorvoer inschakelen</string>
-  <string name="automation_disable_forward" tools:machine_translated="true">Poortdoorvoer uitschakelen</string>
-  <string name="automation_add" tools:machine_translated="true">Voeg actie toe</string>
-  <string name="automation_save" tools:machine_translated="true">Opslaan</string>
-  <string name="automation_edit" tools:machine_translated="true">Bewerken</string>
-  <string name="automation_delete" tools:machine_translated="true">Verwijderen</string>
-  <string name="automation_move_up" tools:machine_translated="true">Naar boven verplaatsen</string>
-  <string name="automation_move_down" tools:machine_translated="true">Naar beneden verplaatsen</string>
-  <string name="automation_drag" tools:machine_translated="true">Sleep om de volgorde te wijzigen.</string>
-  <string name="automation_cancel" tools:machine_translated="true">Annuleren</string>
-  <string name="automation_text" tools:machine_translated="true">Tekst</string>
-  <string name="automation_regex" tools:machine_translated="true">Reguliere expressie</string>
-  <string name="automation_regex_help" tools:machine_translated="true">Zoekt overeenkomsten in binnenkomende tekst zonder ANSI-opmaak. Reguliere expressies ondersteunen de RE2-syntaxis; lookaround en terugverwijzingen worden niet ondersteund.</string>
-  <string name="automation_duration" tools:machine_translated="true">Duur (in seconden)</string>
-  <string name="automation_timeout" tools:machine_translated="true">Time-out (in seconden)</string>
-  <string name="automation_key" tools:machine_translated="true">Toets</string>
-  <string name="automation_forward" tools:machine_translated="true">Poort doorsturen</string>
-  <string name="automation_failure" tools:machine_translated="true">Bij een fout</string>
-  <string name="automation_stop" tools:machine_translated="true">Automatische uitvoering stoppen</string>
-  <string name="automation_continue" tools:machine_translated="true">Ga verder</string>
-  <string name="automation_save_host" tools:machine_translated="true">Sla de host op om automatisering in te stellen.</string>
-  <string name="automation_progress" tools:machine_translated="true">Automatisering: stap %1$d van de %2$d.</string>
-  <string name="automation_failure_step" tools:machine_translated="true">Actie %1$d: %2$s</string>
-  <string name="automation_cancel_run" tools:machine_translated="true">Automatisering annuleren</string>
-  <string name="automation_key_enter" tools:machine_translated="true">Enter</string>
-  <string name="automation_key_tab" tools:machine_translated="true">Tab</string>
-  <string name="automation_key_escape" tools:machine_translated="true">Esc-toets</string>
-  <string name="automation_key_backspace" tools:machine_translated="true">Terugtoets</string>
-  <string name="automation_key_delete" tools:machine_translated="true">Verwijderen</string>
-  <string name="automation_key_up" tools:machine_translated="true">Pijl omhoog</string>
-  <string name="automation_key_down" tools:machine_translated="true">Pijl omlaag</string>
-  <string name="automation_key_left" tools:machine_translated="true">Linkerpijl</string>
-  <string name="automation_key_right" tools:machine_translated="true">Pijl naar rechts</string>
-  <string name="automation_key_home" tools:machine_translated="true">Home</string>
-  <string name="automation_key_end" tools:machine_translated="true">Einde</string>
-  <string name="automation_key_insert" tools:machine_translated="true">Invoegen</string>
-  <string name="automation_key_page_up" tools:machine_translated="true">Page Up</string>
-  <string name="automation_key_page_down" tools:machine_translated="true">Pagina omlaag</string>
-  <string name="automation_key_function" tools:machine_translated="true">F%1$s</string>
-  <string name="automation_key_shift" tools:machine_translated="true">Shift-toets</string>
-  <string name="automation_seconds" tools:machine_translated="true">%1$.3f seconden</string>
-  <plurals name="automation_count" tools:machine_translated="true">
+  <string name="auth_prompt_title">ConnectBot ontgrendelen</string>
+  <string name="auth_prompt_subtitle">Identiteit verifiëren om verder te gaan</string>
+  <string name="pref_language_download">Taalpakket downloaden</string>
+  <string name="pref_language_download_failed">De download is mislukt, tik om het opnieuw te proberen.</string>
+  <string name="portforward_host_address">Hostadres</string>
+  <string name="portforward_source_addr_localhost">Localhost</string>
+  <string name="portforward_source_addr_localhost_ipv4">Localhost (alleen IPv4)</string>
+  <string name="portforward_source_addr_localhost_ipv6">Localhost (alleen IPv6)</string>
+  <string name="portforward_source_addr_all">Alle adressen</string>
+  <string name="portforward_source_addr_all_ipv4">Alle IPv4-adressen</string>
+  <string name="portforward_source_addr_all_ipv6">Alle IPv6-adressen</string>
+  <string name="portforward_source_addr_specific">Specifiek adres</string>
+  <string name="portforward_source_addr_specific_placeholder">192.168.1.1</string>
+  <string name="pubkey_import_from_clipboard">Importeren vanuit het klembord</string>
+  <string name="pubkey_import_clipboard_key_label">Inhoud van de persoonlijke sleutel</string>
+  <string name="pubkey_paste_from_clipboard">Plakken vanuit het klembord</string>
+  <string name="auth_banner_title">Authenticatiebericht van %1$s</string>
+  <string name="terminal_auth_banner_header">[%1$s] Authenticatiebericht:</string>
+  <string name="pref_imetogglekey_title">IME-wisseltoets weergeven</string>
+  <string name="pref_imetogglekey_summary">Voeg een IME-knop toe aan de rij met speciale toetsen waarmee de compositiemodus kan worden in- en uitgeschakeld voor talen die een compositiebuffer vereisen (zoals Japans, Chinees, Koreaans, enz.).</string>
+  <string name="pref_ime_shortcut_mode_title">Sneltoetsen voor de volledige IME met Ctrl/Alt</string>
+  <string name="pref_ime_shortcut_mode_disabled">Geen omweg gebruiken</string>
+  <string name="pref_ime_shortcut_mode_type_null">Onbewerkte toetsaanslaggebeurtenissen</string>
+  <string name="pref_ime_shortcut_mode_force_ascii">ASCII-modus forceren (aanbevolen)</string>
+  <string name="pref_swipe_sessions_title">Vegen om tussen sessies te schakelen.</string>
+  <string name="pref_swipe_sessions_summary">Horizontaal vegen inschakelen om tussen terminalsessies te schakelen. Deze functie is standaard uitgeschakeld om de toegankelijkheid te verbeteren.</string>
+  <string name="console_switch_session">Schakelen naar een andere sessie</string>
+  <string name="console_previous_session">Vorige sessie</string>
+  <string name="console_next_session">Volgende sessie</string>
+  <string name="button_key_alt">Alt</string>
+  <string name="image_description_toggle_alt_key">Alt-toets in/uitschakelen.</string>
+  <string name="button_key_ime">IME</string>
+  <string name="image_description_toggle_compose_mode">Compositiemodus in-/uitschakelen voor IME-invoer.</string>
+  <string name="console_menu_compose_mode">Componeren-modus (IME)</string>
+  <string name="hostpref_profile_edit">Het geselecteerde profiel bewerken</string>
+  <string name="terminal_mosh_installing">Mosh-ondersteuning voorbereiden…</string>
+  <string name="terminal_mosh_starting">Mosh-verbinding starten…</string>
+  <string name="terminal_mosh_install_timeout">Waarschuwing: de installatie van Mosh is mislukt door een time-out.</string>
+  <string name="terminal_mosh_launching_server">Mosh-server wordt gestart op de externe host…</string>
+  <string name="terminal_mosh_server_failed">Kan de mosh-server op de externe host niet starten.</string>
+  <string name="terminal_mosh_client_failed">De mosh-client kan niet worden gestart.</string>
+  <string name="terminal_mosh_connected">De Mosh-verbinding is tot stand gebracht.</string>
+  <string name="terminal_mosh_error">Fout bij Mosh: %1$s</string>
+  <string name="hostpref_mosh_server_title">Opdracht voor de Mosh-server</string>
+  <string name="hostpref_mosh_server_summary">Aangepast pad of opdracht voor de Mosh-server (laat dit leeg om de standaardinstelling te gebruiken).</string>
+  <string name="hostpref_mosh_port_title">Mosh UDP-poort</string>
+  <string name="hostpref_mosh_port_summary">Vaste UDP-poort voor Mosh (gebruik 0 om een automatische poort in het bereik 60000–61000 te laten kiezen).</string>
+  <string name="hostpref_locale_title">Taalinstelling</string>
+  <string name="hostpref_locale_summary">Taalinstelling voor de Mosh-sessie (bijv. en_US.UTF-8).</string>
+  <string name="mosh_feature_title">Mosh</string>
+  <string name="pref_mosh_release_title">De versie van Mosh en de bijbehorende broncode</string>
+  <string name="pref_mosh_installing">Ondersteuning voor Mosh voorbereiden…</string>
+  <string name="editor_discard_changes_title">Wijzigingen annuleren?</string>
+  <string name="editor_discard_changes_message">De wijzigingen gaan verloren als je de pagina verlaat zonder op te slaan.</string>
+  <string name="editor_discard">Verwerpen</string>
+  <string name="editor_save">Opslaan</string>
+  <string name="import_json_file_too_large">Het JSON-bestand is te groot om te importeren (maximum is 8 MB).</string>
+  <string name="import_file_unavailable">Het geselecteerde bestand kan niet worden geopend.</string>
+  <string name="profile_inline_images">Ingesloten afbeeldingen weergeven</string>
+  <string name="inline_images_off">Uit</string>
+  <string name="inline_images_ask">Vragen</string>
+  <string name="inline_images_on">Aan</string>
+  <string name="inline_images_prompt_title">Afbeeldingen direct weergeven?</string>
+  <string name="inline_images_prompt_message">Toestaan dat deze computer voor de duur van deze sessie afbeeldingen direct in de tekst weergeeft?</string>
+  <string name="automation_load_failed">Kan de automatisering niet laden.</string>
+  <string name="automation_save_failed">De automatisering kan niet worden opgeslagen.</string>
+  <string name="automation_invalid_action">Controleer de tekst, het patroon, de duur of de geselecteerde port forward.</string>
+  <string name="automation_action_failed">De actie is mislukt.</string>
+  <string name="automation_timed_out">De tijd is verstreken bij het wachten op tekst.</string>
+  <string name="automation_buffer_overflow">Er werd te veel data gegenereerd voordat de geautomatiseerde verwerking kon beginnen.</string>
+  <string name="automation_no_session">Deze actie vereist een geopende terminalsessie.</string>
+  <string name="automation_forward_missing">De port forward ontbreekt.</string>
+  <string name="automation_forward_unsupported">Deze verbinding ondersteunt geen port forward.</string>
+  <string name="automation_wait_text">Wacht op de tekstreeks.</string>
+  <string name="automation_send_text">Verzend de tekst.</string>
+  <string name="automation_send_key">Stuur een speciale toets</string>
+  <string name="automation_delay">Wacht.</string>
+  <string name="automation_disconnect">Verbinding verbreken</string>
+  <string name="automation_enable_forward">Port forward inschakelen</string>
+  <string name="automation_disable_forward">Port forward uitschakelen</string>
+  <string name="automation_add">Actie toevoegen</string>
+  <string name="automation_save">Opslaan</string>
+  <string name="automation_edit">Bewerken</string>
+  <string name="automation_delete">Verwijderen</string>
+  <string name="automation_move_up">Omhoog verplaatsen</string>
+  <string name="automation_move_down">Omlaag verplaatsen</string>
+  <string name="automation_drag">Sleep om de volgorde te wijzigen.</string>
+  <string name="automation_cancel">Annuleren</string>
+  <string name="automation_text">Tekst</string>
+  <string name="automation_regex">Reguliere expressie</string>
+  <string name="automation_regex_help">Zoekt overeenkomsten in binnenkomende tekst zonder ANSI-opmaak. Reguliere expressies ondersteunen de RE2-syntaxis; lookaround en terugverwijzingen worden niet ondersteund.</string>
+  <string name="automation_duration">Duur (sec.n)</string>
+  <string name="automation_timeout">Time-out (sec.n)</string>
+  <string name="automation_key">Toets</string>
+  <string name="automation_forward">Port forward</string>
+  <string name="automation_failure">Bij een fout</string>
+  <string name="automation_stop">Automatische uitvoering stoppen</string>
+  <string name="automation_continue">Doorgaan</string>
+  <string name="automation_save_host">Sla de host op om automatisering in te stellen.</string>
+  <string name="automation_progress">Automatisering: stap %1$d van de %2$d.</string>
+  <string name="automation_failure_step">Actie %1$d: %2$s</string>
+  <string name="automation_cancel_run">Automatisering annuleren</string>
+  <string name="automation_key_enter">Enter</string>
+  <string name="automation_key_tab">Tab</string>
+  <string name="automation_key_escape">Esc</string>
+  <string name="automation_key_backspace">Backspace</string>
+  <string name="automation_key_delete">Delete</string>
+  <string name="automation_key_up">Pijl omhoog</string>
+  <string name="automation_key_down">Pijl omlaag</string>
+  <string name="automation_key_left">Pijl links</string>
+  <string name="automation_key_right">Pijl rechts</string>
+  <string name="automation_key_home">Home</string>
+  <string name="automation_key_end">End</string>
+  <string name="automation_key_insert">Insert</string>
+  <string name="automation_key_page_up">Page Up</string>
+  <string name="automation_key_page_down">Page Down</string>
+  <string name="automation_key_function">F%1$s</string>
+  <string name="automation_key_shift">Shift-toets</string>
+  <string name="automation_seconds">%1$.3f sec.</string>
+  <plurals name="automation_count">
     <item quantity="one">%1$d actie</item>
     <item quantity="other">%1$d acties</item>
   </plurals>
-  <string name="host_status_unread_output" tools:machine_translated="true">Nieuwe uitvoer</string>
-  <string name="host_status_user_disconnected" tools:machine_translated="true">U bent losgekoppeld van dit apparaat.</string>
-  <string name="host_status_session_exit" tools:machine_translated="true">De externe sessie is beëindigd.</string>
-  <string name="host_status_remote_closed" tools:machine_translated="true">De server heeft de verbinding verbroken. U kunt opnieuw verbinding maken.</string>
-  <string name="host_status_connection_lost" tools:machine_translated="true">De verbinding is verbroken. U kunt opnieuw verbinding maken.</string>
-  <string name="host_status_network_lost" tools:machine_translated="true">De netwerkverbinding is verbroken. Maak opnieuw verbinding zodra het netwerk weer beschikbaar is.</string>
-  <string name="host_status_auth_failed" tools:machine_translated="true">De authenticatie is mislukt. Controleer uw gebruikersnaam, wachtwoord of sleutel voordat u opnieuw verbinding maakt.</string>
-  <string name="host_status_connection_ended" tools:machine_translated="true">De verbinding is verbroken.</string>
-  <string name="host_status_action_required" tools:machine_translated="true">De verbinding vereist aandacht.</string>
-  <string name="host_status_unread_explanation" tools:machine_translated="true">%1$s Open de console om de resterende uitvoer te bekijken.</string>
-  <string name="hostpref_mosh_network_timeout_title" tools:machine_translated="true">Mosh-netwerktime-out (in seconden)</string>
-  <string name="hostpref_mosh_network_timeout_summary" tools:machine_translated="true">Tijd zonder updates van de client voordat de server wordt afgesloten. Laat dit veld leeg om de serverinstelling of één week te gebruiken; gebruik 0 om de vervaldatum uit te schakelen.</string>
-  <string name="hostpref_mosh_network_timeout_error" tools:machine_translated="true">Voer een geheel getal tussen 0 en 2147483647 in, of laat het veld leeg.</string>
-  <string name="notification_channel_sessions" tools:machine_translated="true">Actieve sessies</string>
-  <string name="notification_channel_attention" tools:machine_translated="true">Sessies waar actie vereist is</string>
-  <string name="notification_channel_bells" tools:machine_translated="true">Signaaltonen van de terminal</string>
-  <string name="notification_channel_connections" tools:machine_translated="true">Verloren verbindingen</string>
-  <string name="pref_notification_channels_title" tools:machine_translated="true">Meldingskanalen beheren in de instellingen</string>
-  <string name="notification_summary" tools:machine_translated="true">%1$s · %2$s</string>
-  <string name="notification_connected" tools:machine_translated="true">Verbonden</string>
-  <string name="notification_connecting" tools:machine_translated="true">Verbinding wordt gemaakt…</string>
-  <string name="notification_disconnected" tools:machine_translated="true">Verbinding verbroken</string>
-  <string name="notification_bell" tools:machine_translated="true">Terminaalgeluid</string>
-  <string name="notification_session_detail" tools:machine_translated="true">%1$s: %2$s</string>
-  <string name="notification_event_time" tools:machine_translated="true">%1$s · %2$s</string>
-  <string name="notification_mark_seen" tools:machine_translated="true">Markeer als gezien</string>
-  <string name="notification_mute_bells" tools:machine_translated="true">Schakel de geluidsmeldingen uit.</string>
-  <string name="pref_connection_lost_notification_title" tools:machine_translated="true">Meldingen bij onverwachte onderbreking van de verbinding</string>
-  <string name="pref_connection_lost_notification_summary" tools:machine_translated="true">Toon een melding zonder geluid als een sessie die je niet actief bekijkt, onverwacht wordt onderbroken.</string>
-  <plurals name="notification_connected_sessions" tools:machine_translated="true">
-		<item quantity="one">%d sessie actief</item>
+  <string name="host_status_unread_output">Nieuwe uitvoer</string>
+  <string name="host_status_user_disconnected">Je bent losgekoppeld van dit apparaat.</string>
+  <string name="host_status_session_exit">De externe sessie is beëindigd.</string>
+  <string name="host_status_remote_closed">De server heeft de verbinding verbroken. Je kunt opnieuw verbinding maken.</string>
+  <string name="host_status_connection_lost">De verbinding is verbroken. Je kunt opnieuw verbinding maken.</string>
+  <string name="host_status_network_lost">De netwerkverbinding is verbroken. Maak opnieuw verbinding zodra het netwerk weer beschikbaar is.</string>
+  <string name="host_status_auth_failed">De authenticatie is mislukt. Controleer je  gebruikersnaam, wachtwoord of sleutel voordat je opnieuw verbinding maakt.</string>
+  <string name="host_status_connection_ended">De verbinding is verbroken.</string>
+  <string name="host_status_action_required">De verbinding vereist aandacht.</string>
+  <string name="host_status_unread_explanation">%1$s Open de console om de resterende uitvoer te bekijken.</string>
+  <string name="hostpref_mosh_network_timeout_title">Mosh-netwerktime-out (sec.)</string>
+  <string name="hostpref_mosh_network_timeout_summary">Tijd zonder updates van de client voordat de server wordt afgesloten. Laat dit veld leeg om de serverinstelling of één week te gebruiken; gebruik 0 om de vervaldatum uit te schakelen.</string>
+  <string name="hostpref_mosh_network_timeout_error">Voer een geheel getal tussen 0 en 2147483647 in of laat het veld leeg.</string>
+  <string name="notification_channel_sessions">Actieve sessies</string>
+  <string name="notification_channel_attention">Sessies waar actie vereist is</string>
+  <string name="notification_channel_bells">Signaaltonen van de terminal</string>
+  <string name="notification_channel_connections">Verloren verbindingen</string>
+  <string name="pref_notification_channels_title">Meldingskanalen beheren in de instellingen</string>
+  <string name="notification_summary">%1$s · %2$s</string>
+  <string name="notification_connected">Verbonden</string>
+  <string name="notification_connecting">Verbinding maken…</string>
+  <string name="notification_disconnected">Verbinding verbroken</string>
+  <string name="notification_bell">Terminalgeluid</string>
+  <string name="notification_session_detail">%1$s: %2$s</string>
+  <string name="notification_event_time">%1$s · %2$s</string>
+  <string name="notification_mark_seen">Als gezien markeren</string>
+  <string name="notification_mute_bells">Geluidsmeldingen uitschakelen.</string>
+  <string name="pref_connection_lost_notification_title">Meldingen bij onverwachte onderbreking van de verbinding</string>
+  <string name="pref_connection_lost_notification_summary">Melding weergeven zonder geluid als een sessie die je niet actief bekijkt, onverwacht wordt onderbroken.</string>
+  <plurals name="notification_connected_sessions">
+		<item quantity="one">%d actieve sessie</item>
 		<item quantity="other">%d actieve sessies</item>
 	</plurals>
-  <plurals name="notification_attention_sessions" tools:machine_translated="true">
-		<item quantity="one">%d vereist aandacht.</item>
+  <plurals name="notification_attention_sessions">
+		<item quantity="one">%d sessie vereist aandacht.</item>
 		<item quantity="other">%d sessies vereisen aandacht.</item>
 	</plurals>
-  <plurals name="notification_more_sessions" tools:machine_translated="true">
+  <plurals name="notification_more_sessions">
 		<item quantity="one">+%d extra sessie</item>
-		<item quantity="other">+%d sessies meer</item>
+		<item quantity="other">+%d extra sessies</item>
 	</plurals>
-  <string name="pref_connection_alerts_title" tools:machine_translated="true">Verbindingswaarschuwingen</string>
-  <string name="pref_connection_alerts_summary" tools:machine_translated="true">Toon meldingen voor het geluidssignaal en verbindingsverlies.</string>
-  <string name="pref_connection_alerts_disabled_summary" tools:machine_translated="true">De meldingen voor verbindingsproblemen zijn uitgeschakeld. De ondersteuning voor verbindingen op de achtergrond blijft ingeschakeld.</string>
-  <string name="pref_service_notification_visibility" tools:machine_translated="true">Android regelt de zichtbaarheid van de melding over de actieve verbinding, los van eventuele verbindingswaarschuwingen.</string>
-  <string name="pref_notifications_blocked" tools:machine_translated="true">Android heeft meldingen voor ConnectBot geblokkeerd. De ondersteuning voor verbindingen op de achtergrond blijft ingeschakeld.</string>
-  <string name="connection_alert_permission_title" tools:machine_translated="true">Meldingen over verbindingen</string>
-  <string name="connection_alert_permission_message" tools:machine_translated="true">Sta meldingen toe om verbonden apparaten te zien en waarschuwingen te ontvangen over geluidssignalen en verbindingsonderbrekingen. Zelfs zonder deze toestemming kunnen verbindingen nog steeds op de achtergrond actief blijven.</string>
-  <string name="connection_alert_permission_denied_title" tools:machine_translated="true">Schakel meldingen in</string>
-  <string name="connection_alert_permission_denied_message" tools:machine_translated="true">Schakel meldingen in voor ConnectBot in de Android-instellingen om een overzicht te krijgen van de verbonden hosts en meldingen te ontvangen over terminalsignalen en verbindingsonderbrekingen. De ondersteuning voor verbindingen op de achtergrond blijft ingeschakeld.</string>
-  <string name="profile_bold_as_bright" tools:machine_translated="true">Vet als helder</string>
-  <string name="profile_bold_as_bright_summary" tools:machine_translated="true">Gebruik heldere ANSI-kleuren voor vetgedrukte tekst. Dit geldt voor nieuwe terminalsessies.</string>
-  <string name="known_hosts_title" tools:machine_translated="true">Bekende hosts</string>
-  <string name="hostpref_known_hosts_title" tools:machine_translated="true">Bekende hostkeys</string>
-  <string name="hostpref_known_hosts_summary" tools:machine_translated="true">Bekijk, importeer of verwijder de vertrouwde SSH-hostsleutels voor deze host.</string>
-  <string name="known_hosts_empty" tools:machine_translated="true">Er zijn geen bekende hosts.</string>
-  <string name="known_host_algorithm" tools:machine_translated="true">Algoritme: %1$s</string>
-  <string name="known_host_delete" tools:machine_translated="true">Bekende host verwijderen</string>
-  <string name="known_host_delete_confirm" tools:machine_translated="true">Verwijderen</string>
-  <string name="known_host_delete_title" tools:machine_translated="true">Bekende host verwijderen?</string>
-  <string name="known_host_delete_message" tools:machine_translated="true">De sleutel voor %1$s moet de volgende keer dat u verbinding maakt opnieuw worden geverifieerd.</string>
-  <string name="known_hosts_error" tools:machine_translated="true">Kon de lijst met bekende hosts niet bijwerken.</string>
-  <string name="known_host_import" tools:machine_translated="true">Hostsleutel importeren</string>
-  <string name="known_host_import_title" tools:machine_translated="true">Hostsleutel importeren</string>
-  <string name="known_host_import_key_label" tools:machine_translated="true">OpenSSH-publieke sleutel</string>
-  <string name="known_host_import_help" tools:machine_translated="true">Plak de volledige openbare sleutel, bijvoorbeeld “ssh-ed25519 AAAA…”. Alleen een vingerafdruk kan niet worden geïmporteerd.</string>
-  <string name="known_host_import_invalid" tools:machine_translated="true">Voer een geldige OpenSSH-publieke sleutel in. Het algoritme en de gecodeerde sleutel moeten overeenkomen.</string>
-  <string name="known_host_import_confirm" tools:machine_translated="true">Importeren</string>
-  <string name="logs_exit_history" tools:machine_translated="true">Recente procesafsluitingen</string>
-  <string name="logs_exit_history_empty" tools:machine_translated="true">Er zijn geen gegevens over het afsluiten van processen beschikbaar.</string>
-  <string name="logs_exit_history_unavailable" tools:machine_translated="true">Geen informatie beschikbaar over de afloopgeschiedenis van het proces.</string>
-  <string name="logs_exit_description_unavailable" tools:machine_translated="true">Er is geen beschrijving beschikbaar.</string>
-  <string name="logs_exit_details" tools:machine_translated="true">Tijd: %1$s\nProces: %2$s (PID %3$d)\nReden: %4$s (%5$d)\nStatus/signaal: %6$d\nBeschrijving: %7$s\nLaatst gemeten geheugengebruik: PSS %8$d kB, RSS %9$d kB</string>
-  <string name="save_tombstone" tools:machine_translated="true">Crashrapport opslaan</string>
-  <string name="tombstone_save_info" tools:machine_translated="true">Sla het meest recente beschikbare rapport over een systeemfout op een door u gekozen locatie op.</string>
-  <string name="tombstone_saved" tools:machine_translated="true">Het crashrapport is opgeslagen.</string>
-  <string name="tombstone_unavailable" tools:machine_translated="true">Er is geen native crashrapport beschikbaar. Android heeft dit rapport mogelijk al verwijderd.</string>
-  <string name="tombstone_save_failed" tools:machine_translated="true">Kon het crashrapport niet opslaan.</string>
-  <string name="pubkey_import_save_failed" tools:machine_translated="true">De sleutel kon niet worden opgeslagen. Probeer een andere naam of probeer het opnieuw.</string>
-  <string name="shortcut_create_failed" tools:machine_translated="true">Het is niet gelukt om de snelkoppeling te maken. Probeer het opnieuw.</string>
-  <string name="terminal_jump_cycle" tools:machine_translated="true">De keten van jump-hosts bevat een lus. Controleer de instellingen van de jump-hosts.</string>
-  <string name="terminal_jump_too_deep" tools:machine_translated="true">De keten van jump-hosts overschrijdt de limiet van 32 hosts.</string>
-  <string name="telnet_echo_title" tools:machine_translated="true">Lokale weergave van invoer</string>
-  <string name="telnet_echo_summary" tools:machine_translated="true">Kies of de ingevoerde tekst lokaal wordt weergegeven. Als u ervoor kiest om dit altijd in te schakelen, kan de tekst dubbel worden weergegeven als de server de tekst ook terugstuurt.</string>
-  <string name="telnet_echo_auto" tools:machine_translated="true">Automatisch</string>
-  <string name="telnet_echo_on" tools:machine_translated="true">Altijd ingeschakeld</string>
-  <string name="telnet_echo_off" tools:machine_translated="true">Altijd uit.</string>
-  <string name="telnet_negotiation_title" tools:machine_translated="true">Start van de onderhandelingen.</string>
-  <string name="telnet_negotiation_summary" tools:machine_translated="true">Onderhandel over de mogelijkheden van de terminal bij het verbinden, of wacht tot de server deze opvraagt.</string>
-  <string name="telnet_negotiation_interactive" tools:machine_translated="true">Onderhandel tijdens het verbinden.</string>
-  <string name="telnet_negotiation_passive" tools:machine_translated="true">Wacht op de server.</string>
-  <string name="telnet_nonbinary_title" tools:machine_translated="true">Niet-binaire gegevens</string>
-  <string name="telnet_nonbinary_summary" tools:machine_translated="true">Als de server de binaire modus weigert, staat u dan het gebruik van de oude achtbit-bytes toe of vereist u ASCII. Beide partijen moeten dezelfde codering gebruiken.</string>
-  <string name="telnet_nonbinary_legacy" tools:machine_translated="true">Sta het gebruik van oude achtbit-bytes toe.</string>
-  <string name="telnet_nonbinary_ascii" tools:machine_translated="true">Vereis ASCII.</string>
-  <string name="telnet_newline_title" tools:machine_translated="true">Gekopieerde regelafsluitingen</string>
-  <string name="telnet_newline_summary" tools:machine_translated="true">Buiten de binaire modus om, converteer de gekopieerde LF-tekens naar CRLF of behoud de LF-tekens. Dit geldt ook voor geautomatiseerde tekst.</string>
-  <string name="telnet_newline_crlf" tools:machine_translated="true">Converteer LF naar CRLF.</string>
-  <string name="telnet_newline_lf" tools:machine_translated="true">Behoud LF</string>
-  <string name="telnet_ascii_input_rejected" tools:machine_translated="true">De invoer is niet verzonden. Deze verbinding vereist het gebruik van ASCII totdat de server de binaire modus inschakelt.</string>
-  <string name="telnet_input_rejected" tools:machine_translated="true">De invoer kon niet naar deze Telnet-server worden verzonden.</string>
-  <string name="terminal_connection_failed" tools:machine_translated="true">Verbinding mislukt.</string>
-  <string name="terminal_connected" tools:machine_translated="true">Verbinding tot stand gebracht.</string>
-  <string name="terminal_auth_success" tools:machine_translated="true">Authenticatie succesvol.</string>
-  <string name="terminal_session_failed" tools:machine_translated="true">Kan geen SSH-sessie openen.</string>
-  <string name="terminal_pty_rejected" tools:machine_translated="true">De SSH-server heeft het verzoek om een terminalverbinding geweigerd.</string>
-  <string name="terminal_shell_rejected" tools:machine_translated="true">De SSH-server heeft het verzoek om een shell te starten geweigerd.</string>
-  <string name="console_menu_connection_info" tools:machine_translated="true">Verbindingsgegevens</string>
-  <string name="connection_info_protocol" tools:machine_translated="true">Protocol</string>
-  <string name="connection_info_host" tools:machine_translated="true">Hostnaam</string>
-  <string name="connection_info_port" tools:machine_translated="true">Poort</string>
-  <string name="connection_info_ssh_port" tools:machine_translated="true">SSH-poort</string>
-  <string name="connection_info_username" tools:machine_translated="true">Gebruikersnaam</string>
-  <string name="connection_info_status" tools:machine_translated="true">Status</string>
-  <string name="connection_info_connecting" tools:machine_translated="true">Verbinden</string>
-  <string name="connection_info_connected" tools:machine_translated="true">Verbonden</string>
-  <string name="connection_info_disconnected" tools:machine_translated="true">Verbinding verbroken.</string>
-  <string name="connection_info_local_address" tools:machine_translated="true">Lokaal adres</string>
-  <string name="connection_info_ssh_bootstrap" tools:machine_translated="true">Details over de initiële SSH-verbinding die wordt gebruikt om Mosh te starten, en niet over de actieve Mosh-verbinding.</string>
-  <string name="connection_info_ssh_negotiation" tools:machine_translated="true">Details over de algoritme-onderhandelingen via de SSH-verbinding.</string>
-  <string name="connection_info_unavailable" tools:machine_translated="true">De details van de SSH-onderhandeling zijn niet beschikbaar.</string>
-  <string name="connection_info_key_exchange" tools:machine_translated="true">Sleuteluitwisseling</string>
-  <string name="connection_info_host_key" tools:machine_translated="true">Hostsleutel van de server</string>
-  <string name="connection_info_cipher_outbound" tools:machine_translated="true">Versleuteling: van client naar server</string>
-  <string name="connection_info_cipher_inbound" tools:machine_translated="true">Versleuteling: van server naar client</string>
-  <string name="connection_info_mac_outbound" tools:machine_translated="true">Integriteit: van client naar server</string>
-  <string name="connection_info_mac_inbound" tools:machine_translated="true">Integriteit: van server naar client</string>
-  <string name="connection_info_integrated_mac" tools:machine_translated="true">Geïntegreerd met encryptie.</string>
-  <string name="connection_info_port_forwards" tools:machine_translated="true">Poortdoorsturen</string>
-  <string name="connection_info_configured_source" tools:machine_translated="true">Bron geconfigureerd.</string>
-  <string name="connection_info_bound_port" tools:machine_translated="true">Toegewezen poort</string>
-  <string name="connection_info_not_bound" tools:machine_translated="true">Niet actief</string>
-  <string name="connection_info_forward_status" tools:machine_translated="true">Status van de doorstuurfunctie</string>
-  <string name="connection_info_forward_active" tools:machine_translated="true">Actief</string>
-  <string name="connection_info_forward_inactive" tools:machine_translated="true">Inactief</string>
-  <string name="connection_info_forward_destination" tools:machine_translated="true">Bestemmingsadres</string>
-  <string name="crypto_policy_title" tools:machine_translated="true">Cryptografisch beleid</string>
-  <string name="crypto_policy_default" tools:machine_translated="true">Standaard</string>
-  <string name="crypto_policy_future" tools:machine_translated="true">Toekomst</string>
-  <string name="crypto_policy_legacy" tools:machine_translated="true">Oude versie</string>
-  <string name="crypto_policy_fips" tools:machine_translated="true">FIPS-algoritmen</string>
-  <string name="crypto_policy_custom" tools:machine_translated="true">Aangepast</string>
-  <string name="crypto_policy_default_subtitle" tools:machine_translated="true">Aanbevolen algoritmen en sleutellengtes</string>
-  <string name="crypto_policy_future_subtitle" tools:machine_translated="true">Vereis een sleuteluitwisseling die bestand is tegen aanvallen door kwantumcomputers.</string>
-  <string name="crypto_policy_fips_subtitle" tools:machine_translated="true">Beperk de algoritmen; deze zijn niet FIPS-gecertificeerd.</string>
-  <string name="crypto_policy_legacy_subtitle" tools:machine_translated="true">Sta oudere algoritmen toe voor compatibiliteit.</string>
-  <string name="crypto_policy_custom_subtitle" tools:machine_translated="true">Selecteer algoritmen en minimale sleutellengtes.</string>
-  <string name="crypto_policy_default_summary" tools:machine_translated="true">Moderne algoritmen en de vereiste sleutellengtes worden door de SSH-bibliotheek ondersteund.</string>
-  <string name="crypto_policy_future_summary" tools:machine_translated="true">Vereist een hybride sleuteluitwisseling die bestand is tegen aanvallen door kwantumcomputers, 256-bits encryptiesleutels en sterkere RSA-sleutels.</string>
-  <string name="crypto_policy_fips_summary" tools:machine_translated="true">Beperkt de keuze aan algoritmen; er wordt geen FIPS-validatie uitgevoerd.</string>
-  <string name="crypto_policy_legacy_summary" tools:machine_translated="true">Hiermee kunnen oudere algoritmen en kleinere RSA- en DH-sleutels worden gebruikt voor compatibiliteit. Moderne algoritmen blijven echter de voorkeur genieten.</string>
-  <string name="crypto_policy_custom_summary" tools:machine_translated="true">Pas de standaardinstellingen aan. De keuze van algoritmen en de minimale sleutellengte zijn onafhankelijk van elkaar.</string>
-  <string name="crypto_minimum_rsa" tools:machine_translated="true">Minimaal aantal RSA-bits</string>
-  <string name="crypto_minimum_dh" tools:machine_translated="true">Minimaal aantal DH-bits</string>
-  <string name="crypto_inherit_bits" tools:machine_translated="true">Standaardinstellingen overnemen (%1$d bits)</string>
-  <string name="crypto_minimum_summary" tools:machine_translated="true">Laat dit veld leeg om de standaardinstelling te gebruiken. Dit geldt ook voor algoritmen die expliciet zijn ingeschakeld.</string>
-  <string name="crypto_minimum_invalid" tools:machine_translated="true">Voer minimaal 1024 bits in. DH mag niet meer dan 8192 bits bedragen.</string>
-  <string name="crypto_category_kex" tools:machine_translated="true">Algoritmen voor sleuteluitwisseling</string>
-  <string name="crypto_category_cipher" tools:machine_translated="true">Versleutelingsalgoritmen</string>
-  <string name="crypto_category_mac" tools:machine_translated="true">Algoritmen voor berichtauthenticatie</string>
-  <string name="crypto_category_hostkey" tools:machine_translated="true">Algoritmen voor hostsleutels</string>
-  <string name="crypto_category_pubkey" tools:machine_translated="true">Authenticatie-algoritmen op basis van een openbare sleutel</string>
-  <string name="crypto_mode_title" tools:machine_translated="true">Selectiemodus</string>
-  <string name="crypto_mode_default" tools:machine_translated="true">Standaardinstellingen overnemen</string>
-  <string name="crypto_mode_delta" tools:machine_translated="true">Standaardinstellingen wijzigen</string>
-  <string name="crypto_mode_exact" tools:machine_translated="true">Gebruik uitsluitend deze.</string>
-  <string name="crypto_apply" tools:machine_translated="true">Toepassen</string>
-  <string name="crypto_expression" tools:machine_translated="true">Algoritme-expressie</string>
-  <string name="crypto_expression_help" tools:machine_translated="true">Door komma\'s gescheiden namen. Kies bij \'Standaardinstellingen wijzigen\' om elk van de namen te voorzien van een voorvoegsel: ^ (eerste), + (toevoegen) of - (uitsluiten).</string>
-  <string name="crypto_expression_invalid" tools:machine_translated="true">Gebruik unieke SSH-namen en één selectiemodus. Exacte lijsten mogen niet leeg zijn.</string>
-  <string name="crypto_effective_order" tools:machine_translated="true">Geldende volgorde van voorkeuren</string>
-  <string name="crypto_algorithm_unavailable" tools:machine_translated="true">Niet beschikbaar op dit apparaat; behouden in uw configuratie.</string>
-  <string name="crypto_algorithm_filtered" tools:machine_translated="true">Uitgesloten vanwege de minimale sleutellengte.</string>
-  <string name="crypto_algorithm_default" tools:machine_translated="true">Ingeschakeld als standaardinstelling</string>
-  <string name="crypto_algorithm_optional" tools:machine_translated="true">Beschikbaar; niet ingeschakeld in de standaardinstellingen.</string>
-  <string name="crypto_prepend" tools:machine_translated="true">Geef de voorkeur aan de eerste optie.</string>
-  <string name="crypto_append" tools:machine_translated="true">Toevoegen</string>
-  <string name="crypto_exclude" tools:machine_translated="true">Uitsluiten</string>
-  <string name="crypto_inherit" tools:machine_translated="true">Gebruik de standaardinstellingen.</string>
-  <string name="crypto_reason_unsupported" tools:machine_translated="true">niet geïmplementeerd in deze bibliotheek</string>
-  <string name="crypto_reason_unavailable" tools:machine_translated="true">niet beschikbaar met de geïnstalleerde cryptografische providers.</string>
-  <string name="crypto_reason_dh_small" tools:machine_translated="true">De DH-groep is kleiner dan de geconfigureerde minimumwaarde.</string>
-  <string name="crypto_reason_rsa_small" tools:machine_translated="true">de sleutel of het certificaat voldoet niet aan het RSA- of certificaatbeleid.</string>
-  <string name="crypto_connection_warning" tools:machine_translated="true">Waarschuwing — %1$s: %2$s: %3$s overgeslagen (%4$s).</string>
-  <string name="crypto_no_algorithms" tools:machine_translated="true">De cryptografische instellingen laten geen bruikbare %1$s over.</string>
-  <string name="crypto_policy_failed" tools:machine_translated="true">De cryptografische beleidsregel voor %1$s is mislukt: %2$s</string>
-  <string name="crypto_policy_host" tools:machine_translated="true">Cryptografisch beleid — %1$s</string>
-  <string name="crypto_minimums" tools:machine_translated="true">Minimale sleutellengtes</string>
-  <string name="crypto_minimum_values" tools:machine_translated="true">RSA: %1$d bits; DH met eindig veld: %2$d bits</string>
-  <string name="crypto_show_effective_order" tools:machine_translated="true">Toon de daadwerkelijke volgorde van voorkeuren</string>
-  <string name="crypto_hide_effective_order" tools:machine_translated="true">Verberg de effectieve volgorde van voorkeuren.</string>
-  <string name="crypto_change_algorithm_state" tools:machine_translated="true">Wijzig de status voor %1$s</string>
-  <string name="crypto_states_help" tools:machine_translated="true">^ Geef de voorkeur aan de eerste optie · + Voeg toe · ✓ Volg de standaardinstelling · − Sluit uit</string>
-  <string name="keyboard_key_ctrl" tools:machine_translated="true">Ctrl</string>
-  <string name="keyboard_key_alt" tools:machine_translated="true">Alt</string>
-  <string name="keyboard_key_shift" tools:machine_translated="true">Shift-toets</string>
-  <string name="keyboard_key_escape" tools:machine_translated="true">Esc</string>
-  <string name="keyboard_key_tab" tools:machine_translated="true">Tab</string>
-  <string name="keyboard_key_enter" tools:machine_translated="true">Druk op Enter</string>
-  <string name="keyboard_key_backspace" tools:machine_translated="true">Terugtoets</string>
-  <string name="keyboard_key_delete" tools:machine_translated="true">Verwijderen</string>
-  <string name="keyboard_key_insert" tools:machine_translated="true">Invoegen</string>
-  <string name="keyboard_key_arrow_up" tools:machine_translated="true">Omhoog-pijl</string>
-  <string name="keyboard_key_arrow_down" tools:machine_translated="true">↓</string>
-  <string name="keyboard_key_arrow_left" tools:machine_translated="true">←</string>
-  <string name="keyboard_key_arrow_right" tools:machine_translated="true">→</string>
-  <string name="keyboard_key_home" tools:machine_translated="true">Thuis</string>
-  <string name="keyboard_key_end" tools:machine_translated="true">Einde</string>
-  <string name="keyboard_key_page_up" tools:machine_translated="true">Pagina omhoog</string>
-  <string name="keyboard_key_page_down" tools:machine_translated="true">Pagina omlaag</string>
-  <string name="keyboard_key_text_input" tools:machine_translated="true">Tekstinvoer</string>
-  <string name="keyboard_key_toggle_compose" tools:machine_translated="true">Composeer</string>
-  <string name="keyboard_key_toggle_ime" tools:machine_translated="true">Toetsenbord</string>
-  <string name="keyboard_key_f1" tools:machine_translated="true">F1</string>
-  <string name="keyboard_key_f2" tools:machine_translated="true">F2</string>
-  <string name="keyboard_key_f3" tools:machine_translated="true">F3</string>
-  <string name="keyboard_key_f4" tools:machine_translated="true">F4</string>
-  <string name="keyboard_key_f5" tools:machine_translated="true">F5</string>
-  <string name="keyboard_key_f6" tools:machine_translated="true">F6</string>
-  <string name="keyboard_key_f7" tools:machine_translated="true">F7</string>
-  <string name="keyboard_key_f8" tools:machine_translated="true">F8</string>
-  <string name="keyboard_key_f9" tools:machine_translated="true">F9</string>
-  <string name="keyboard_key_f10" tools:machine_translated="true">F10</string>
-  <string name="keyboard_key_f11" tools:machine_translated="true">F11</string>
-  <string name="keyboard_key_f12" tools:machine_translated="true">F12</string>
-  <string name="keyboard_settings_title" tools:machine_translated="true">Toetsenbordinstellingen voor terminal</string>
-  <string name="keyboard_layouts" tools:machine_translated="true">Toetsenbordindelingen</string>
-  <string name="keyboard_macros" tools:machine_translated="true">Gedeelde macro\'s</string>
-  <string name="keyboard_missing_macro" tools:machine_translated="true">Macro ontbreekt.</string>
-  <string name="keyboard_unsupported" tools:machine_translated="true">Niet-ondersteunde configuratie</string>
-  <string name="keyboard_action_failed" tools:machine_translated="true">De toetsenbordactie is mislukt.</string>
-  <string name="keyboard_move_up" tools:machine_translated="true">Naar boven</string>
-  <string name="keyboard_move_down" tools:machine_translated="true">Ga naar beneden.</string>
-  <string name="keyboard_move_left" tools:machine_translated="true">Ga naar links.</string>
-  <string name="keyboard_move_right" tools:machine_translated="true">Ga naar rechts.</string>
-  <string name="keyboard_off" tools:machine_translated="true">Uit</string>
-  <string name="keyboard_once" tools:machine_translated="true">Volgende toets</string>
-  <string name="keyboard_locked" tools:machine_translated="true">Vergrendeld</string>
-  <string name="keyboard_new_layout" tools:machine_translated="true">Nieuwe lay-out</string>
-  <string name="keyboard_new_macro" tools:machine_translated="true">Nieuwe macro</string>
-  <string name="keyboard_copy_suffix" tools:machine_translated="true">(kopieer)</string>
-  <string name="keyboard_back" tools:machine_translated="true">Terug</string>
-  <string name="keyboard_error" tools:machine_translated="true">De wijziging kon niet worden toegepast: %1$s</string>
-  <string name="keyboard_add_layout" tools:machine_translated="true">Indeling toevoegen</string>
-  <string name="keyboard_add_macro" tools:machine_translated="true">Macro toevoegen</string>
-  <string name="keyboard_edit" tools:machine_translated="true">Bewerken</string>
-  <string name="keyboard_duplicate" tools:machine_translated="true">Duplicaat</string>
-  <string name="keyboard_delete" tools:machine_translated="true">Verwijderen</string>
-  <string name="keyboard_default" tools:machine_translated="true">Gebruik als standaardinstelling voor de app.</string>
-  <string name="keyboard_used_by" tools:machine_translated="true">Gebruikt in: %1$s</string>
-  <string name="keyboard_confirm" tools:machine_translated="true">Bevestigen</string>
-  <string name="keyboard_confirm_message" tools:machine_translated="true">Deze wijziging doorvoeren? Opgeslagen lay-outwijzigingen kunnen verloren gaan. Gedeelde macro\'s blijven behouden wanneer een lay-out wordt hersteld.</string>
-  <string name="keyboard_cancel" tools:machine_translated="true">Annuleren</string>
-  <string name="keyboard_name" tools:machine_translated="true">Naam</string>
-  <string name="keyboard_width" tools:machine_translated="true">Breedte van de knop (in dp, voor alle knoppen)</string>
-  <string name="keyboard_height" tools:machine_translated="true">Hoogte van de knop (in dp, voor alle knoppen)</string>
-  <string name="keyboard_grid_help" tools:machine_translated="true">Tik op een toets om deze te bewerken. Raak de toets aan en houd deze ingedrukt en sleep vervolgens om de toets te verplaatsen. Sleep tussen de secties om de toets vast te zetten of los te maken. De knopgrootte geldt voor elke toets.</string>
-  <string name="keyboard_drag_button" tools:machine_translated="true">Sleep om de knop te verplaatsen.</string>
-  <string name="keyboard_add_button" tools:machine_translated="true">Toets toevoegen</string>
-  <string name="keyboard_visible" tools:machine_translated="true">Zichtbaar</string>
-  <string name="keyboard_row" tools:machine_translated="true">Rij (beginnend bij 0)</string>
-  <string name="keyboard_column" tools:machine_translated="true">Kolom (beginnend bij 0)</string>
-  <string name="keyboard_row_span" tools:machine_translated="true">Rij-overslag</string>
-  <string name="keyboard_column_span" tools:machine_translated="true">Kolombreedte</string>
-  <string name="keyboard_remove_button" tools:machine_translated="true">Verwijder toets</string>
-  <string name="keyboard_save" tools:machine_translated="true">Opslaan</string>
-  <string name="keyboard_reset" tools:machine_translated="true">Standaardinstellingen herstellen</string>
-  <string name="keyboard_use_default" tools:machine_translated="true">Gebruik de standaardinstellingen van de app.</string>
-  <string name="keyboard_visual_editor" tools:machine_translated="true">Visuele editor</string>
-  <string name="keyboard_text_editor" tools:machine_translated="true">Teksteditor</string>
-  <string name="keyboard_macro_help" tools:machine_translated="true">Eén actie per regel: key ctrl+b, text \"hello\", key enter, bytes 1b 5b 41. De tekst maakt gebruik van JSON-escaping.</string>
-  <string name="keyboard_steps" tools:machine_translated="true">Macro-stappen</string>
-  <string name="keyboard_add_text" tools:machine_translated="true">Voeg tekst toe</string>
-  <string name="keyboard_add_key" tools:machine_translated="true">Voeg toets toe</string>
-  <string name="keyboard_add_bytes" tools:machine_translated="true">Voeg bytes toe.</string>
-  <string name="keyboard_text" tools:machine_translated="true">Tekst om te verzenden</string>
-  <string name="keyboard_bytes" tools:machine_translated="true">Exacte bytewaarden (hexadecimaal)</string>
-  <string name="keyboard_character" tools:machine_translated="true">Karakter</string>
-  <string name="terminal_key_space" tools:machine_translated="true">Spatiebalk</string>
-  <string name="terminal_key_keypad" tools:machine_translated="true">Toetsenblok %1$s</string>
-  <string name="keyboard_button_label" tools:machine_translated="true">Tekst op de knop</string>
-  <string name="keyboard_preset_citrus" tools:machine_translated="true">Citrus</string>
-  <string name="keyboard_preset_citrus_subtitle" tools:machine_translated="true">Compacte bedieningselementen voor de terminal</string>
-  <string name="keyboard_preset_last_stop" tools:machine_translated="true">Eindbestemming</string>
-  <string name="keyboard_preset_last_stop_subtitle" tools:machine_translated="true">Ruime bedieningselementen voor de terminal</string>
-  <string name="keyboard_preset_claw" tools:machine_translated="true">Klauw</string>
-  <string name="keyboard_preset_claw_subtitle" tools:machine_translated="true">Geoptimaliseerd voor Claude Code.</string>
-  <string name="keyboard_preset_scribe" tools:machine_translated="true">Scribe</string>
-  <string name="keyboard_preset_scribe_subtitle" tools:machine_translated="true">Geoptimaliseerd voor de Codex-opdrachtregelinterface.</string>
-  <string name="keyboard_choose_preset" tools:machine_translated="true">Kies een toetsenbordindeling.</string>
-  <string name="keyboard_original_layout" tools:machine_translated="true">Klassieke CB</string>
-  <string name="keyboard_fit_to_width" tools:machine_translated="true">Pas aan de breedte aan</string>
-  <string name="keyboard_layer" tools:machine_translated="true">Laag %1$d</string>
-  <string name="keyboard_layer_short" tools:machine_translated="true">Laag %1$d</string>
-  <string name="keyboard_add_layer_switch" tools:machine_translated="true">Laag wijzigen</string>
-  <string name="keyboard_layer_destination" tools:machine_translated="true">Bestemmingslaag</string>
-  <string name="keyboard_layer_next" tools:machine_translated="true">Volgende niet-lege laag</string>
-  <string name="keyboard_fn" tools:machine_translated="true">FN</string>
-  <string name="keyboard_layer_empty" tools:machine_translated="true">De doelbestemminglaag is leeg.</string>
-  <string name="keyboard_action_stop" tools:machine_translated="true">Stoppen</string>
-  <string name="keyboard_action_history" tools:machine_translated="true">Geschiedenis</string>
-  <string name="keyboard_action_mode" tools:machine_translated="true">Modus</string>
-  <string name="keyboard_action_newline" tools:machine_translated="true">Nieuwe regel</string>
-  <string name="keyboard_action_log" tools:machine_translated="true">Logbestand</string>
-  <string name="keyboard_action_edit" tools:machine_translated="true">Bewerken</string>
-  <string name="keyboard_action_copy" tools:machine_translated="true">Kopiëren</string>
-  <string name="keyboard_key_paste" tools:machine_translated="true">Plakken</string>
-  <string name="keyboard_shortcut_description" tools:machine_translated="true">%1$s (%2$s)</string>
-  <string name="keyboard_action_stop_full" tools:machine_translated="true">Onderbreken</string>
-  <string name="keyboard_action_history_full" tools:machine_translated="true">Zoeken in de opdrachtgeschiedenis</string>
-  <string name="keyboard_action_mode_full" tools:machine_translated="true">Schakel tussen de verschillende machtigingsmodi.</string>
-  <string name="keyboard_action_newline_full" tools:machine_translated="true">Nieuwe regel invoegen</string>
-  <string name="keyboard_action_log_full" tools:machine_translated="true">Transcriptie in- of uitschakelen</string>
-  <string name="keyboard_action_edit_full" tools:machine_translated="true">Open externe editor</string>
-  <string name="keyboard_action_copy_full" tools:machine_translated="true">Antwoord kopiëren</string>
-  <string name="macro_assign" tools:machine_translated="true">Macro toewijzen</string>
-  <string name="macro_import" tools:machine_translated="true">Macro importeren</string>
-  <string name="macro_export" tools:machine_translated="true">Macro exporteren</string>
-  <string name="macro_none" tools:machine_translated="true">Er zijn geen opgeslagen macro\'s.</string>
-  <string name="automation_run_macro" tools:machine_translated="true">Macro uitvoeren</string>
-  <string name="macro_choose" tools:machine_translated="true">Selecteer een macro</string>
-  <string name="macro_manage" tools:machine_translated="true">Macro\'s beheren</string>
-  <string name="keyboard_selected" tools:machine_translated="true">Geselecteerd</string>
-  <string name="keyboard_app_default" tools:machine_translated="true">Standaardinstelling voor de app</string>
-  <string name="keyboard_select" tools:machine_translated="true">Gebruik dit</string>
-  <string name="keyboard_change" tools:machine_translated="true">Indeling wijzigen</string>
-  <string name="keyboard_customize" tools:machine_translated="true">Aanpassen</string>
-  <string name="keyboard_edit_shared" tools:machine_translated="true">Bewerken van gedeelde lay-out</string>
-  <string name="keyboard_make_default" tools:machine_translated="true">Gebruik als standaardinstelling voor de app.</string>
-  <string name="keyboard_saving" tools:machine_translated="true">Bezig met opslaan…</string>
-  <string name="keyboard_context_name" tools:machine_translated="true">%1$s — %2$s</string>
-  <string name="keyboard_copy_name" tools:machine_translated="true">Aangepast</string>
-  <string name="keyboard_reset_inherited" tools:machine_translated="true">Gebruik het standaardtoetsenbord.</string>
-  <string name="keyboard_inherit_named" tools:machine_translated="true">%1$s — %2$s</string>
-  <string name="keyboard_from_profile" tools:machine_translated="true">Vanuit het profiel \"%1$s\"</string>
-  <string name="keyboard_advanced" tools:machine_translated="true">Geavanceerd</string>
-  <string name="keyboard_usage_layout" tools:machine_translated="true">Toetsenbord: %1$s</string>
-  <string name="keyboard_usage_automation" tools:machine_translated="true">Geautomatiseerde handelingen na het inloggen: %1$s</string>
-  <string name="keyboard_usage_profile" tools:machine_translated="true">Profiel: %1$s</string>
-  <string name="keyboard_usage_host" tools:machine_translated="true">Host: %1$s</string>
-  <string name="keyboard_delete_layout_title" tools:machine_translated="true">Layout “%1$s” verwijderen?</string>
-  <string name="keyboard_delete_macro_title" tools:machine_translated="true">Macro “%1$s” verwijderen?</string>
-  <string name="keyboard_delete_layout_message" tools:machine_translated="true">Hosts en profielen die deze lay-out gebruiken, zullen in plaats daarvan hun standaardtoetsenbord gebruiken. Als dit de standaardinstelling van de app is, wordt een andere lay-out de standaard.</string>
-  <string name="keyboard_delete_macro_message" tools:machine_translated="true">Hierdoor wordt de macro uit de gedeelde bibliotheek verwijderd.</string>
-  <string name="keyboard_reset_message" tools:machine_translated="true">De oorspronkelijke toetsen en afmetingen van deze lay-out herstellen? De wijzigingen worden opgeslagen wanneer u de lay-out opslaat. Gedeelde macro\'s blijven behouden.</string>
-  <string name="macro_shared_title" tools:machine_translated="true">Een gedeelde macro bewerken?</string>
-  <string name="macro_shared_message" tools:machine_translated="true">Deze macro wordt op andere plaatsen gebruikt. Maak een afzonderlijke kopie of bewerk de gedeelde versie voor alle gebruikers.</string>
-  <string name="macro_make_copy" tools:machine_translated="true">Maak een kopie</string>
-  <string name="macro_edit_shared" tools:machine_translated="true">Bewerken van gedeelde macro</string>
-  <string name="macro_global_save_notice" tools:machine_translated="true">Door de wijzigingen op te slaan, worden deze macro overal bijgewerkt waar deze wordt gebruikt, zelfs als u later besluit de bijbehorende editor te verwijderen.</string>
-  <string name="macro_remove_uses_first" tools:machine_translated="true">Verwijder of wijzig deze toepassingen voordat u deze macro verwijdert.</string>
-  <string name="keyboard_session_only" tools:machine_translated="true">Deze sessie</string>
-  <string name="keyboard_read_only" tools:machine_translated="true">Deze host is alleen-lezen. Het toetsenbord kan niet worden gewijzigd.</string>
-  <string name="keyboard_manage_layouts" tools:machine_translated="true">Indelingen beheren</string>
-  <string name="keyboard_done" tools:machine_translated="true">Klaar.</string>
-  <string name="automation_draft_host" tools:machine_translated="true">Deze stappen worden opgeslagen bij de nieuwe host.</string>
-  <string name="automation_no_forwards_new_host" tools:machine_translated="true">Sla deze host op en voeg poortdoorstuurregels toe voordat je doorstuuracties gebruikt.</string>
-  <string name="keyboard_action_type" tools:machine_translated="true">Actie</string>
-  <string name="keyboard_action_key" tools:machine_translated="true">Toets</string>
-  <string name="keyboard_action_macro" tools:machine_translated="true">Macro</string>
-  <string name="keyboard_action_modifier" tools:machine_translated="true">Wijzigingstoets</string>
-  <string name="keyboard_action_app" tools:machine_translated="true">App-actie</string>
-  <string name="keyboard_action_layer" tools:machine_translated="true">Laag wijzigen</string>
-  <string name="keyboard_usage_shared_layout" tools:machine_translated="true">Gedeelde lay-out: updates worden opgeslagen en zijn beschikbaar voor alle gebruikers.</string>
-  <string name="keyboard_layout_unavailable" tools:machine_translated="true">Deze toetsenbordindeling is niet beschikbaar.</string>
-  <string name="keyboard_grid_advanced_help" tools:machine_translated="true">Rijen en kolommen beginnen bij 0 binnen elke sectie. Toetsen zijn één rij hoog. Met de kolombreedte kunt u instellen hoeveel cellen een toets inneemt.</string>
-  <string name="keyboard_appearance" tools:machine_translated="true">Uiterlijk</string>
-  <string name="keyboard_background_color" tools:machine_translated="true">Achtergrondkleur</string>
-  <string name="keyboard_text_color" tools:machine_translated="true">Tekstkleur</string>
-  <string name="keyboard_outline_color" tools:machine_translated="true">Omtrekkleur</string>
-  <string name="keyboard_color_value" tools:machine_translated="true">%1$s: %2$s</string>
-  <string name="keyboard_theme_color" tools:machine_translated="true">Standaardthema</string>
-  <string name="keyboard_background_opacity" tools:machine_translated="true">Dekking van de achtergrond: %1$d%%</string>
-  <string name="keyboard_outlined" tools:machine_translated="true">Omrand</string>
-  <string name="keyboard_outline_thickness" tools:machine_translated="true">Lijndikte: %1$.1f dp</string>
-  <string name="keyboard_reset_appearance" tools:machine_translated="true">Stel het uiterlijk terug</string>
-  <string name="keyboard_appearance_state_help" tools:machine_translated="true">Actieve modifiers en laagselecties gebruiken de themakleur voor de markering.</string>
-  <string name="keyboard_behavior" tools:machine_translated="true">Gedrag</string>
-  <string name="keyboard_repeat_on_hold" tools:machine_translated="true">Herhaal terwijl ingedrukt.</string>
-  <string name="keyboard_repeat_default" tools:machine_translated="true">Gebruik de standaardinstelling voor herhaling.</string>
-  <string name="keyboard_haptics_app_setting" tools:machine_translated="true">App-instelling</string>
-  <string name="keyboard_haptics_on" tools:machine_translated="true">Aan</string>
-  <string name="keyboard_haptics_off" tools:machine_translated="true">Uit</string>
-  <string name="keyboard_haptics_value" tools:machine_translated="true">Haptische feedback: %1$s</string>
-  <string name="keyboard_pinned_section" tools:machine_translated="true">Vaste toetsen</string>
-  <string name="keyboard_scrolling_section" tools:machine_translated="true">Scrollbare toetsen</string>
-  <string name="keyboard_drop_section" tools:machine_translated="true">Sleep toetsen hierheen.</string>
-  <string name="keyboard_pin_to_right" tools:machine_translated="true">Bevestig aan de rechterkant</string>
-  <string name="keyboard_navigation_summary" tools:machine_translated="true">Kies lay-outs, pas toetsen aan en beheer macro\'s.</string>
-  <string name="keyboard_edit_layout_title" tools:machine_translated="true">Lay-out bewerken</string>
-  <string name="keyboard_edit_key_title" tools:machine_translated="true">Bewerken</string>
-  <string name="keyboard_layout_settings" tools:machine_translated="true">Indelingsinstellingen</string>
-  <string name="keyboard_mode_scrollable" tools:machine_translated="true">Scrollbaar</string>
-  <string name="keyboard_mode_fit" tools:machine_translated="true">Aanpassen aan de breedte</string>
-  <string name="keyboard_dimensions_summary" tools:machine_translated="true">%1$s · %2$s × %3$s dp</string>
-  <string name="keyboard_canvas_title" tools:machine_translated="true">Toetsenbord</string>
-  <string name="keyboard_canvas_hint" tools:machine_translated="true">Tik om te bewerken · Houd ingedrukt en sleep om te verplaatsen</string>
-  <string name="keyboard_pinned_hint" tools:machine_translated="true">Vaste toetsen blijven aan het einde van het toetsenbord staan (links in interfaces waarin van rechts naar links wordt gelezen).</string>
-  <string name="keyboard_scrolling_hint" tools:machine_translated="true">Sleep een toets naar ‘Vaste toetsen’ om deze aan het einde van het toetsenbord te plaatsen. Sleep de toets terug naar ‘Scrollbare toetsen’ om deze los te maken.</string>
-  <string name="keyboard_group_expanded" tools:machine_translated="true">Uitgebreid</string>
-  <string name="keyboard_group_collapsed" tools:machine_translated="true">Samengevouwen</string>
-  <string name="keyboard_edit_copy" tools:machine_translated="true">Bewerk een kopie</string>
-  <string name="keyboard_continue_editing" tools:machine_translated="true">Ga verder met bewerken.</string>
-  <string name="keyboard_copy_help" tools:machine_translated="true">Maakt een lay-out aan voor %1$s. Andere gebruikers behouden hun huidige lay-out.</string>
-  <string name="keyboard_parent_save_hint" tools:machine_translated="true">De wijzigingen worden toegepast wanneer u deze host of dit profiel opslaat.</string>
-  <string name="keyboard_key_save_hint" tools:machine_translated="true">Door deze toets op te slaan, wordt de conceptversie van de lay-out bijgewerkt. Sla de lay-out op om uw wijzigingen te behouden.</string>
-  <string name="keyboard_placement" tools:machine_translated="true">Plaatsing</string>
-  <string name="keyboard_show_key" tools:machine_translated="true">Toon toets</string>
-  <string name="keyboard_pin_choice" tools:machine_translated="true">Vastgezet aan het einde</string>
-  <string name="keyboard_change_shortcut" tools:machine_translated="true">Sneltoets wijzigen</string>
-  <string name="keyboard_action_help" tools:machine_translated="true">Kies welke functie deze toets uitvoert wanneer u erop drukt.</string>
-  <string name="keyboard_appearance_summary" tools:machine_translated="true">Achtergrond, tekst en omtrek</string>
-  <string name="keyboard_behavior_summary" tools:machine_translated="true">%1$s · Haptische feedback: %2$s</string>
-  <string name="keyboard_repeat_off" tools:machine_translated="true">Druk één keer.</string>
-  <string name="keyboard_repeat_on" tools:machine_translated="true">Herhaalt zolang de toets wordt ingedrukt.</string>
-  <string name="keyboard_advanced_summary" tools:machine_translated="true">Rij, kolom en toetsbreedte</string>
-  <string name="keyboard_usage_count" tools:machine_translated="true">Gebruikt door %1$d</string>
-  <string name="keyboard_remove_key_message" tools:machine_translated="true">Deze toets verwijderen uit het ontwerp van het toetsenbord?</string>
-  <string name="keyboard_key_discard_title" tools:machine_translated="true">Gewenste wijzigingen toepassen?</string>
-  <string name="keyboard_key_discard_message" tools:machine_translated="true">Pas deze wijzigingen toe op de lay-out, of annuleer ze.</string>
-  <string name="keyboard_apply_key" tools:machine_translated="true">Wijzigingen toepassen</string>
-  <string name="keyboard_library_edit" tools:machine_translated="true">Lay-out bewerken</string>
-  <string name="keyboard_key_type" tools:machine_translated="true">Toets of sneltoets</string>
-  <string name="keyboard_preview_label" tools:machine_translated="true">Voorbeeld</string>
-  <string name="keyboard_own_layout" tools:machine_translated="true">Aangepaste selectie</string>
-  <string name="keyboard_inherited_selection" tools:machine_translated="true">Gebruik de standaardindeling.</string>
-  <string name="keyboard_more_layout_actions" tools:machine_translated="true">Lay-outbewerkingen</string>
-  <string name="keyboard_outline_preview" tools:machine_translated="true">Kleurenvoorbeeld</string>
-  <string name="keyboard_empty_layer" tools:machine_translated="true">Voeg een toets toe om deze laag te activeren.</string>
-  <string name="keyboard_immediate_hint" tools:machine_translated="true">De wijzigingen worden toegepast op dit terminalvenster zodra u de lay-out opslaat.</string>
-  <string name="keyboard_shared_confirm" tools:machine_translated="true">Door deze lay-out op te slaan, worden alle gebruikers bijgewerkt. U kunt in plaats daarvan een kopie bewerken.</string>
-  <string name="keyboard_shared_title" tools:machine_translated="true">Gedeelde lay-out wijzigen?</string>
-  <string name="keyboard_this_configuration" tools:machine_translated="true">deze configuratie</string>
-  <string name="keyboard_builtin_presets" tools:machine_translated="true">Ingebouwde sjablonen</string>
-  <string name="keyboard_builtin_presets_help" tools:machine_translated="true">De standaardinstellingen blijven ongewijzigd. Als u een instelling bewerkt, maakt u een persoonlijke kopie.</string>
-  <string name="keyboard_builtin_preset" tools:machine_translated="true">Voorgeprogrammeerde instelling</string>
-  <string name="pref_zmodem_title" tools:machine_translated="true">Schakel Z-Modem-overdrachten in.</string>
-  <string name="pref_zmodem_summary" tools:machine_translated="true">Detecteert verzoeken voor het uploaden en downloaden van bestanden via SSH en Telnet.</string>
-  <string name="zmodem_title" tools:machine_translated="true">Z-Modem-bestandsoverdracht</string>
-  <string name="zmodem_progress" tools:machine_translated="true">%1$s: %2$d bytes</string>
-  <string name="zmodem_cancel" tools:machine_translated="true">Overdracht annuleren</string>
-  <string name="zmodem_select" tools:machine_translated="true">Selecteer bestanden of een map voor downloads.</string>
-  <string name="zmodem_failed" tools:machine_translated="true">Het overzetten van het bestand is mislukt.</string>
-  <string name="zmodem_dismiss" tools:machine_translated="true">Sluiten</string>
-  <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d bytes</string>
-  <string name="zmodem_cancelling" tools:machine_translated="true">Overdracht wordt geannuleerd…</string>
-  <string name="settings_search" tools:machine_translated="true">Zoeken in instellingen</string>
-  <string name="settings_search_close" tools:machine_translated="true">Zoekbalk sluiten</string>
-  <string name="settings_search_clear" tools:machine_translated="true">Zoekopdracht wissen</string>
-  <string name="settings_search_previous" tools:machine_translated="true">Vorige overeenkomst</string>
-  <string name="settings_search_next" tools:machine_translated="true">Volgende overeenkomst</string>
-  <string name="settings_search_no_matches" tools:machine_translated="true">Geen resultaten gevonden.</string>
-  <string name="settings_search_position" tools:machine_translated="true">Resultaat %1$d van %2$d</string>
-  <string name="pubkey_badge_pq_hybrid" tools:machine_translated="true">Hybride post-quantum</string>
-  <string name="pubkey_badge_deprecated" tools:machine_translated="true">Verouderd</string>
-  <string name="pubkey_checking_key_support" tools:machine_translated="true">Bezig met het controleren van de ondersteuning voor sleutels…</string>
-  <string name="pubkey_hybrid_unavailable" tools:machine_translated="true">Hybride sleutels zijn op dit apparaat niet beschikbaar.</string>
-  <string name="pubkey_recommend_hybrid" tools:machine_translated="true">Het gebruik van hybride sleutels die bestand zijn tegen aanvallen door kwantumcomputers wordt aanbevolen, indien beschikbaar.</string>
-  <string name="pubkey_warn_ecdsa_p256" tools:machine_translated="true">Het gebruik van ECDSA P-256 wordt afgeraden. Kies P-384 of een hogere waarde als u ECDSA nodig heeft.</string>
-  <string name="pubkey_warn_rsa_size" tools:machine_translated="true">Het gebruik van RSA-sleutels met een lengte van minder dan %1$d bits wordt afgeraden.</string>
-  <string name="pubkey_generation_failed" tools:machine_translated="true">De sleutel kon niet worden gegenereerd.</string>
-  <string name="pref_fonts_category" tools:machine_translated="true">Lettertypen</string>
-  <string name="pref_fonts_profile_guidance" tools:machine_translated="true">Selecteer het lettertype en de dikte voor de terminal in de profielinstellingen.</string>
-  <string name="pref_volume_up_action" tools:machine_translated="true">Volume verhogen</string>
-  <string name="pref_volume_down_action" tools:machine_translated="true">Volume verlagen</string>
-  <string name="pref_volume_system_action" tools:machine_translated="true">Android-volume</string>
-  <string name="hint_volume_keys_title" tools:machine_translated="true">Volumeknoppen</string>
-  <string name="hint_volume_keys_description" tools:machine_translated="true">Wijs onder Toetsenbord in de instellingen terminalacties toe aan de volumeknoppen. Stel bijvoorbeeld ‘Volume verhogen’ in op Ctrl en ‘Volume verlagen’ op Tab.</string>
-  <string name="pref_piv_session_idle_title" tools:machine_translated="true">Houd de YubiKey PIV na gebruik verbonden.</string>
-  <string name="pref_piv_session_idle_never" tools:machine_translated="true">Direct verbreken (elke keer om de pincode vragen)</string>
-  <string name="pref_piv_session_idle_1_minute" tools:machine_translated="true">1 minuut</string>
-  <string name="pref_piv_session_idle_5_minutes" tools:machine_translated="true">5 minuten</string>
-  <string name="pref_piv_session_idle_15_minutes" tools:machine_translated="true">15 minuten</string>
-  <string name="pref_piv_session_idle_1_hour" tools:machine_translated="true">1 uur</string>
-  <string name="profile_summary_font_with_weight" tools:machine_translated="true">Lettertype: %1$s, %2$d punt, %3$s</string>
-  <string name="terminal_auth_fido2" tools:machine_translated="true">Er wordt gevraagd om FIDO2-beveiligingssleutelauthenticatie voor sleutel \'%1$s\'.</string>
-  <string name="terminal_mosh_server_exit_code" tools:machine_translated="true">Exitcode van de Mosh-server: %1$d</string>
-  <string name="pubkey_fido2_description" tools:machine_translated="true">FIDO2-hardwaretoken</string>
-  <string name="crypto_policy_notice_title" tools:machine_translated="true">Nieuwe SSH-algoritmen</string>
-  <string name="crypto_policy_notice_summary" tools:machine_translated="true">Uw aangepaste beleidsregels sluiten deze nieuwe algoritmen uit die standaard zijn ingeschakeld.</string>
-  <string name="crypto_policy_notice_review" tools:machine_translated="true">Bekijk %1$s</string>
-  <string name="pref_ssh_crypto_policy_title" tools:machine_translated="true">Cryptografisch beleid voor SSH</string>
-  <string name="crypto_policy_use_global" tools:machine_translated="true">Gebruik de algemene instelling.</string>
-  <string name="crypto_policy_inherited_summary" tools:machine_translated="true">De globale instelling (%1$s) wordt gevolgd.</string>
-  <string name="crypto_policy_save_failed" tools:machine_translated="true">Het is niet gelukt om dit cryptografische beleid op te slaan. Controleer de geselecteerde algoritmen en de minimale sleutellengtes.</string>
-  <string name="profile_font_weight" tools:machine_translated="true">Letterdikte</string>
-  <string name="profile_font_weight_normal" tools:machine_translated="true">Normaal</string>
-  <string name="profile_font_weight_medium" tools:machine_translated="true">Gemiddeld</string>
-  <string name="profile_font_weight_semibold" tools:machine_translated="true">Halfvet</string>
-  <string name="profile_font_weight_bold" tools:machine_translated="true">Vet</string>
-  <string name="profile_font_weight_summary" tools:machine_translated="true">Stelt de standaarddikte van de tekst in de terminal in.</string>
-  <string name="console_font_size_dimensions" tools:machine_translated="true">Grootte %1$d · %2$d × %3$d</string>
-  <string name="console_font_size_dimensions_description" tools:machine_translated="true">Lettergrootte %1$d; %2$d kolommen en %3$d rijen</string>
-  <string name="console_font_size_current" tools:machine_translated="true">Grootte %1$d</string>
-  <string name="console_font_size_current_description" tools:machine_translated="true">Lettergrootte: %1$d</string>
-  <string name="console_font_size_shared_profile" tools:machine_translated="true">Alleen voor deze sessie · opslaan voor hosts die dit profiel gebruiken</string>
-  <string name="console_font_size_profile_unavailable" tools:machine_translated="true">Alleen voor deze sessie; het profiel is tijdelijk niet beschikbaar.</string>
-  <string name="console_font_size_save" tools:machine_translated="true">Opslaan</string>
-  <string name="console_font_size_save_description" tools:machine_translated="true">Sla de lettergrootte op in het profiel; dit heeft invloed op alle hosts die dit profiel gebruiken.</string>
-  <string name="console_font_size_save_error" tools:machine_translated="true">De lettergrootte kon niet worden opgeslagen in het profiel.</string>
-  <string name="fido2_connect_title" tools:machine_translated="true">Beveiligingssleutel verbinden</string>
-  <string name="fido2_connect_message" tools:machine_translated="true">Sluit uw beveiligingssleutel via USB aan of houd deze tegen de achterkant van uw apparaat (NFC) om u aan te melden met de sleutel ‘%1$s’.</string>
-  <string name="fido2_pin_title" tools:machine_translated="true">PIN-code voor beveiligingssleutel</string>
-  <string name="fido2_pin_message" tools:machine_translated="true">Voer de pincode van uw beveiligingssleutel in om u aan te melden met de sleutel ‘%1$s’.</string>
-  <string name="fido2_pin_message_retries" tools:machine_translated="true">Voer de pincode in voor uw beveiligingssleutel (%1$d pogingen over).</string>
-  <string name="fido2_pin_hint" tools:machine_translated="true">PIN-code voor beveiligingssleutel</string>
-  <string name="fido2_cancel" tools:machine_translated="true">Annuleren</string>
-  <string name="pubkey_fido2_description_icon" tools:machine_translated="true">FIDO2-beveiligingssleutel</string>
-  <string name="pubkey_import_fido2" tools:machine_translated="true">Importeren vanaf beveiligingssleutel</string>
-  <string name="fido2_import_title" tools:machine_translated="true">Beveiligingssleutel importeren</string>
-  <string name="fido2_scanning" tools:machine_translated="true">Er wordt gezocht naar SSH-gegevens…</string>
-  <string name="fido2_waiting_connection" tools:machine_translated="true">Wacht op de verbinding met de beveiligingssleutel…</string>
-  <string name="fido2_connected" tools:machine_translated="true">Beveiligingssleutel verbonden</string>
-  <string name="fido2_no_credentials" tools:machine_translated="true">Er zijn geen SSH-gegevens gevonden op de beveiligingssleutel.</string>
-  <string name="fido2_credential_user" tools:machine_translated="true">Gebruiker: %s</string>
-  <string name="fido2_import_credential" tools:machine_translated="true">Importeren</string>
-  <string name="fido2_tap_and_hold" tools:machine_translated="true">Houd uw beveiligingssleutel tegen de telefoon</string>
-  <string name="fido2_tap_and_hold_hint" tools:machine_translated="true">Houd uw telefoon tegen de sleutel aan totdat de handeling is voltooid.</string>
-  <string name="fido2_nfc_tap_title" tools:machine_translated="true">Houd de beveiligingssleutel tegen de telefoon</string>
-  <string name="fido2_nfc_tap_message" tools:machine_translated="true">Houd uw NFC-beveiligingssleutel tegen de telefoon totdat de ondertekening is voltooid.</string>
-  <string name="fido2_transport_label" tools:machine_translated="true">Verbindingsmethode</string>
-  <string name="fido2_transport_usb" tools:machine_translated="true">USB</string>
-  <string name="fido2_transport_nfc" tools:machine_translated="true">NFC</string>
-  <string name="fido2_select_transport_title" tools:machine_translated="true">Selecteer verbindingsmethode</string>
-  <string name="fido2_select_transport_hint" tools:machine_translated="true">Kies hoe u uw beveiligingssleutel wilt verbinden.</string>
-  <string name="fido2_connect_usb" tools:machine_translated="true">Sluit uw USB-beveiligingssleutel aan.</string>
-  <string name="fido2_continue" tools:machine_translated="true">Ga verder</string>
-  <string name="fido2_nfc_tag_lost_retry" tools:machine_translated="true">De verbinding met de beveiligingssleutel is verbroken. Haal de sleutel even weg en houd hem daarna weer tegen de telefoon totdat de ondertekening is voltooid.</string>
-  <string name="console_authentication_failed_title" tools:machine_translated="true">Authenticatie mislukt.</string>
-  <string name="fido2_usb_unavailable" tools:machine_translated="true">De USB-beveiligingssleutel is niet beschikbaar. Sluit deze opnieuw aan, sta USB-toegang toe en probeer het opnieuw.</string>
-  <string name="pubkey_piv_add" tools:machine_translated="true">Voeg een YubiKey PIV toe.</string>
-  <string name="pubkey_piv_type" tools:machine_translated="true">%1$s · YubiKey PIV (slot %2$s)</string>
-  <string name="pubkey_piv_nickname" tools:machine_translated="true">YubiKey PIV-slot %1$s (%2$s)</string>
-  <string name="pubkey_piv_hardware" tools:machine_translated="true">YubiKey PIV-hardwaretoken</string>
-  <string name="pubkey_piv_slot" tools:machine_translated="true">PIV-slot</string>
-  <string name="pubkey_piv_slot_help" tools:machine_translated="true">9A staat voor authenticatie. Andere beschikbare slots zijn 9C, 9D, 9E en 82–95 (hexadecimaal).</string>
-  <string name="pubkey_piv_read" tools:machine_translated="true">Lees de openbare sleutel.</string>
-  <string name="pubkey_piv_sign" tools:machine_translated="true">Ondertekenen met %1$s</string>
-  <string name="pubkey_piv_destination" tools:machine_translated="true">SSH-verbinding met %1$s</string>
-  <string name="pubkey_piv_pin" tools:machine_translated="true">YubiKey PIV-pincode</string>
-  <string name="pubkey_piv_continue" tools:machine_translated="true">Ga verder</string>
-  <string name="pubkey_piv_connect" tools:machine_translated="true">Sluit uw YubiKey aan of houd deze tegen de NFC-lezer. Als de YubiKey via USB knippert, raak de sleutel dan aan.</string>
-  <string name="pubkey_piv_nfc_off" tools:machine_translated="true">NFC is uitgeschakeld. Schakel het in om uw YubiKey via NFC te gebruiken.</string>
-  <string name="pubkey_piv_nfc_settings" tools:machine_translated="true">NFC-instellingen</string>
-  <string name="pubkey_piv_unavailable" tools:machine_translated="true">De YubiKey is hier niet toegankelijk.</string>
-  <string name="pubkey_piv_pin_length" tools:machine_translated="true">Voer een PIV-pincode van 6 tot 8 bytes in.</string>
-  <string name="pubkey_piv_pin_wrong" tools:machine_translated="true">Onjuiste PIV-pincode. Aantal resterende pogingen: %1$d.</string>
-  <string name="pubkey_piv_pin_blocked" tools:machine_translated="true">De PIV-pincode van de YubiKey is geblokkeerd.</string>
-  <string name="pubkey_piv_pin_required" tools:machine_translated="true">Voer de PIV-pincode in om deze sleutel te gebruiken.</string>
-  <string name="pubkey_piv_timeout" tools:machine_translated="true">De YubiKey reageerde niet tijdig.</string>
-  <string name="pubkey_piv_unsupported_firmware" tools:machine_translated="true">Deze YubiKey kan geen details over de PIV-sleutels weergeven. ConnectBot vereist firmwareversie 5.3 of hoger.</string>
-  <string name="pubkey_piv_unsupported_algorithm" tools:machine_translated="true">De sleutel in deze sleuf is van het type %1$s, en ConnectBot kan deze niet gebruiken voor SSH. De volgende sleuteltypes worden ondersteund: EC P-256, EC P-384, RSA 2048, 3072 en 4096, en Ed25519.</string>
-  <string name="pubkey_piv_empty_slot" tools:machine_translated="true">Deze PIV-sleuf is leeg.</string>
-  <string name="pubkey_piv_wrong_key" tools:machine_translated="true">Deze PIV-sleuf komt niet overeen met de opgeslagen SSH-sleutel. Sluit de geregistreerde YubiKey aan.</string>
-  <string name="pubkey_piv_failed" tools:machine_translated="true">De PIV-sleuf kon niet worden gebruikt. Controleer of PIV is ingeschakeld, of er een sleutel in de sleuf zit en of de vereiste aanraking is bevestigd.</string>
-  <string name="pref_terminal_accessibility_controls_title" tools:machine_translated="true">Toegankelijkheidsknoppen voor de terminal tonen</string>
-  <string name="pref_terminal_accessibility_controls_summary" tools:machine_translated="true">Toon onder de terminal knoppen waarmee je de uitvoer kunt bekijken, kunt zoeken en nieuwe opdrachten kunt samenstellen.</string>
-  <string name="connection_info_host_fingerprints" tools:machine_translated="true">Vingerafdrukken van de hostsleutel van de server</string>
-  <string name="connection_info_pq" tools:machine_translated="true">Postkwantum</string>
-  <string name="connection_info_classical" tools:machine_translated="true">Klassiek</string>
-  <string name="keyboard_macro_actions" tools:machine_translated="true">Macro-acties</string>
-  <string name="host_list_search" tools:machine_translated="true">Zoek hosts</string>
-  <string name="pubkey_list_search" tools:machine_translated="true">Zoek openbare sleutels</string>
-  <string name="connection_info_last_rekey" tools:machine_translated="true">Laatste sleutelwisseling</string>
+  <string name="pref_connection_alerts_title">Verbindingswaarschuwingen</string>
+  <string name="pref_connection_alerts_summary">Toon meldingen voor het geluidssignaal en verbindingsverlies.</string>
+  <string name="pref_connection_alerts_disabled_summary">De meldingen voor verbindingsproblemen zijn uitgeschakeld. De ondersteuning voor verbindingen op de achtergrond blijft ingeschakeld.</string>
+  <string name="pref_service_notification_visibility">Android regelt de zichtbaarheid van de melding over de actieve verbinding, los van eventuele verbindingswaarschuwingen.</string>
+  <string name="pref_notifications_blocked">Android heeft meldingen voor ConnectBot geblokkeerd. De ondersteuning voor verbindingen op de achtergrond blijft ingeschakeld.</string>
+  <string name="connection_alert_permission_title">Meldingen over verbindingen</string>
+  <string name="connection_alert_permission_message">Meldingen toestaan om verbonden apparaten te zien en waarschuwingen te ontvangen over geluidssignalen en verbindingsonderbrekingen. Zelfs zonder deze toestemming kunnen verbindingen nog steeds op de achtergrond actief blijven.</string>
+  <string name="connection_alert_permission_denied_title">Meldingen inschakelen</string>
+  <string name="connection_alert_permission_denied_message">Schakel meldingen in voor ConnectBot in de Android-instellingen om een overzicht te krijgen van de verbonden hosts en meldingen te ontvangen over terminalsignalen en verbindingsonderbrekingen. De ondersteuning voor verbindingen op de achtergrond blijft ingeschakeld.</string>
+  <string name="profile_bold_as_bright">Vet als helder</string>
+  <string name="profile_bold_as_bright_summary">Gebruik heldere ANSI-kleuren voor vetgedrukte tekst. Dit geldt voor nieuwe terminalsessies.</string>
+  <string name="known_hosts_title">Bekende hosts</string>
+  <string name="hostpref_known_hosts_title">Bekende hostkeys</string>
+  <string name="hostpref_known_hosts_summary">Vertrouwde SSH-hostsleutels voor deze host weergeven, importeren of verwijderen.</string>
+  <string name="known_hosts_empty">Er zijn geen bekende hosts.</string>
+  <string name="known_host_algorithm">Algoritme: %1$s</string>
+  <string name="known_host_delete">Bekende host verwijderen</string>
+  <string name="known_host_delete_confirm">Verwijderen</string>
+  <string name="known_host_delete_title">Bekende host verwijderen?</string>
+  <string name="known_host_delete_message">De sleutel voor %1$s moet de volgende keer dat je verbinding maakt opnieuw worden geverifieerd.</string>
+  <string name="known_hosts_error">Kan de lijst met bekende hosts niet bijwerken.</string>
+  <string name="known_host_import">Hostsleutel importeren</string>
+  <string name="known_host_import_title">Hostsleutel importeren</string>
+  <string name="known_host_import_key_label">OpenSSH-publieke sleutel</string>
+  <string name="known_host_import_help">Plak de volledige publieke sleutel, bijv. “ssh-ed25519 AAAA…”. Alleen een vingerafdruk kan niet worden geïmporteerd.</string>
+  <string name="known_host_import_invalid">Voer een geldige OpenSSH-publieke sleutel in. Het algoritme en de gecodeerde sleutel moeten overeenkomen.</string>
+  <string name="known_host_import_confirm">Importeren</string>
+  <string name="logs_exit_history">Recente procesafsluitingen</string>
+  <string name="logs_exit_history_empty">Er zijn geen gegevens beschikbaar over het afsluiten van processen.</string>
+  <string name="logs_exit_history_unavailable">Geen informatie beschikbaar over de afloopgeschiedenis van het proces.</string>
+  <string name="logs_exit_description_unavailable">Er is geen beschrijving beschikbaar.</string>
+  <string name="logs_exit_details">Tijd: %1$s\nProces: %2$s (PID %3$d)\nReden: %4$s (%5$d)\nStatus/signaal: %6$d\nBeschrijving: %7$s\nLaatst gemeten geheugengebruik: PSS %8$d kB, RSS %9$d kB</string>
+  <string name="save_tombstone">Crashrapport opslaan</string>
+  <string name="tombstone_save_info">Sla het meest recente beschikbare rapport over een systeemfout op een door jou gekozen locatie op.</string>
+  <string name="tombstone_saved">Het crashrapport is opgeslagen.</string>
+  <string name="tombstone_unavailable">Er is geen lokaal crashrapport beschikbaar. Android heeft dit rapport mogelijk al verwijderd.</string>
+  <string name="tombstone_save_failed">Kan het crashrapport niet opslaan.</string>
+  <string name="pubkey_import_save_failed">De sleutel kan niet worden opgeslagen. Probeer een andere naam of probeer het opnieuw.</string>
+  <string name="shortcut_create_failed">Het is niet gelukt om de snelkoppeling te maken. Probeer het opnieuw.</string>
+  <string name="terminal_jump_cycle">De keten van jump-hosts bevat een lus. Controleer de instellingen van de jump-hosts.</string>
+  <string name="terminal_jump_too_deep">De keten van jump-hosts overschrijdt de limiet van 32 hosts.</string>
+  <string name="telnet_echo_title">Lokale weergave van invoer</string>
+  <string name="telnet_echo_summary">Kies of de ingevoerde tekst lokaal wordt weergegeven. Als je ervoor kiest om dit altijd in te schakelen, kan de tekst dubbel worden weergegeven als de server de tekst ook terugstuurt.</string>
+  <string name="telnet_echo_auto">Automatisch</string>
+  <string name="telnet_echo_on">Altijd ingeschakeld</string>
+  <string name="telnet_echo_off">Altijd uit.</string>
+  <string name="telnet_negotiation_title">Start van de onderhandelingen.</string>
+  <string name="telnet_negotiation_summary">Onderhandel over de mogelijkheden van de terminal bij het verbinden of wacht tot de server deze opvraagt.</string>
+  <string name="telnet_negotiation_interactive">Onderhandelen tijdens het verbinden.</string>
+  <string name="telnet_negotiation_passive">Wacht op de server.</string>
+  <string name="telnet_nonbinary_title">Niet-binaire gegevens</string>
+  <string name="telnet_nonbinary_summary">Als de server de binaire modus weigert, sta dan het gebruik van de oude achtbit-bytes toe of vereis ASCII. Beide partijen moeten dezelfde codering gebruiken.</string>
+  <string name="telnet_nonbinary_legacy">Het gebruik van oude achtbit-bytes toestaan.</string>
+  <string name="telnet_nonbinary_ascii">ASCII vereisen.</string>
+  <string name="telnet_newline_title">Gekopieerde regeleindes</string>
+  <string name="telnet_newline_summary">Buiten de binaire modus om, converteer de gekopieerde LF-tekens naar CRLF of behoud de LF-tekens. Dit geldt ook voor geautomatiseerde tekst.</string>
+  <string name="telnet_newline_crlf">LF converteren naar CRLF.</string>
+  <string name="telnet_newline_lf">LF behouden</string>
+  <string name="telnet_ascii_input_rejected">De invoer is niet verzonden. Deze verbinding vereist het gebruik van ASCII totdat de server de binaire modus inschakelt.</string>
+  <string name="telnet_input_rejected">De invoer kan niet naar deze Telnet-server worden verzonden.</string>
+  <string name="terminal_connection_failed">Verbinding mislukt.</string>
+  <string name="terminal_connected">Verbinding tot stand gebracht.</string>
+  <string name="terminal_auth_success">Authenticatie succesvol.</string>
+  <string name="terminal_session_failed">Kan geen SSH-sessie openen.</string>
+  <string name="terminal_pty_rejected">De SSH-server heeft het verzoek om een terminalverbinding geweigerd.</string>
+  <string name="terminal_shell_rejected">De SSH-server heeft het verzoek om een shell te starten geweigerd.</string>
+  <string name="console_menu_connection_info">Verbindingsgegevens</string>
+  <string name="connection_info_protocol">Protocol</string>
+  <string name="connection_info_host">Hostnaam</string>
+  <string name="connection_info_port">Poort</string>
+  <string name="connection_info_ssh_port">SSH-poort</string>
+  <string name="connection_info_username">Gebruikersnaam</string>
+  <string name="connection_info_status">Status</string>
+  <string name="connection_info_connecting">Verbinden</string>
+  <string name="connection_info_connected">Verbonden</string>
+  <string name="connection_info_disconnected">Verbinding verbroken.</string>
+  <string name="connection_info_local_address">Lokaal adres</string>
+  <string name="connection_info_ssh_bootstrap">Details over de initiële SSH-verbinding die wordt gebruikt om Mosh te starten en niet over de actieve Mosh-verbinding.</string>
+  <string name="connection_info_ssh_negotiation">Details over de algoritme-onderhandelingen via de SSH-verbinding.</string>
+  <string name="connection_info_unavailable">De details van de SSH-onderhandeling zijn niet beschikbaar.</string>
+  <string name="connection_info_key_exchange">Sleuteluitwisseling</string>
+  <string name="connection_info_host_key">Hostsleutel van de server</string>
+  <string name="connection_info_cipher_outbound">Versleuteling: van client naar server</string>
+  <string name="connection_info_cipher_inbound">Versleuteling: van server naar client</string>
+  <string name="connection_info_mac_outbound">Integriteit: van client naar server</string>
+  <string name="connection_info_mac_inbound">Integriteit: van server naar client</string>
+  <string name="connection_info_integrated_mac">Geïntegreerd met encryptie.</string>
+  <string name="connection_info_port_forwards">Port forwards</string>
+  <string name="connection_info_configured_source">Bron geconfigureerd.</string>
+  <string name="connection_info_bound_port">Toegewezen poort</string>
+  <string name="connection_info_not_bound">Niet actief</string>
+  <string name="connection_info_forward_status">Status van de forward-functie</string>
+  <string name="connection_info_forward_active">Actief</string>
+  <string name="connection_info_forward_inactive">Inactief</string>
+  <string name="connection_info_forward_destination">Bestemmingsadres</string>
+  <string name="crypto_policy_title">Cryptografisch beleid</string>
+  <string name="crypto_policy_default">Standaard</string>
+  <string name="crypto_policy_future">Toekomstig</string>
+  <string name="crypto_policy_legacy">Verouderde versie</string>
+  <string name="crypto_policy_fips">FIPS-algoritmen</string>
+  <string name="crypto_policy_custom">Aangepast</string>
+  <string name="crypto_policy_default_subtitle">Aanbevolen algoritmen en sleutellengtes</string>
+  <string name="crypto_policy_future_subtitle">Vereis een sleuteluitwisseling die bestand is tegen aanvallen door kwantumcomputers.</string>
+  <string name="crypto_policy_fips_subtitle">De algoritmen beperken; deze zijn niet FIPS-gecertificeerd.</string>
+  <string name="crypto_policy_legacy_subtitle">Verouderde algoritmen toestaan voor compatibiliteit.</string>
+  <string name="crypto_policy_custom_subtitle">Algoritmen selecteren en minimale sleutellengtes.</string>
+  <string name="crypto_policy_default_summary">Moderne algoritmen en de vereiste sleutellengtes worden door de SSH-bibliotheek ondersteund.</string>
+  <string name="crypto_policy_future_summary">Vereist een hybride sleuteluitwisseling die bestand is tegen aanvallen door kwantumcomputers, 256-bits encryptiesleutels en sterkere RSA-sleutels.</string>
+  <string name="crypto_policy_fips_summary">De keuze aan algoritmen beperken; er wordt geen FIPS-validatie uitgevoerd.</string>
+  <string name="crypto_policy_legacy_summary">Hiermee kunnen oudere algoritmen en kleinere RSA- en DH-sleutels worden gebruikt voor compatibiliteit. Moderne algoritmen blijven echter de voorkeur genieten.</string>
+  <string name="crypto_policy_custom_summary">Standaardinstellingen aanpassen. De keuze van algoritmen en de minimale sleutellengte zijn onafhankelijk van elkaar.</string>
+  <string name="crypto_minimum_rsa">Minimaal aantal RSA-bits</string>
+  <string name="crypto_minimum_dh">Minimaal aantal DH-bits</string>
+  <string name="crypto_inherit_bits">Standaardinstellingen overnemen (%1$d bits)</string>
+  <string name="crypto_minimum_summary">Laat dit veld leeg om de standaardinstelling te gebruiken. Dit geldt ook voor algoritmen die expliciet zijn ingeschakeld.</string>
+  <string name="crypto_minimum_invalid">Voer minimaal 1024 bits in. DH mag niet meer dan 8192 bits bedragen.</string>
+  <string name="crypto_category_kex">Algoritmen voor sleuteluitwisseling</string>
+  <string name="crypto_category_cipher">Versleutelingsalgoritmen</string>
+  <string name="crypto_category_mac">Algoritmen voor berichtauthenticatie</string>
+  <string name="crypto_category_hostkey">Algoritmen voor hostsleutels</string>
+  <string name="crypto_category_pubkey">Algoritmen voor authenticatie op basis van een publieke sleutel</string>
+  <string name="crypto_mode_title">Selectiemodus</string>
+  <string name="crypto_mode_default">Standaardinstellingen overnemen</string>
+  <string name="crypto_mode_delta">Standaardinstellingen wijzigen</string>
+  <string name="crypto_mode_exact">Uitsluitend deze gebruiken.</string>
+  <string name="crypto_apply">Toepassen</string>
+  <string name="crypto_expression">Algoritme-expressie</string>
+  <string name="crypto_expression_help">Door komma\'s gescheiden namen. Kies bij \'Standaardinstellingen wijzigen\' om elk van de namen te voorzien van een voorvoegsel: ^ (eerste), + (toevoegen) of - (uitsluiten).</string>
+  <string name="crypto_expression_invalid">Gebruik unieke SSH-namen en één selectiemodus. Exacte lijsten mogen niet leeg zijn.</string>
+  <string name="crypto_effective_order">Geldende volgorde van voorkeuren</string>
+  <string name="crypto_algorithm_unavailable">Niet beschikbaar op dit apparaat; behouden in de configuratie.</string>
+  <string name="crypto_algorithm_filtered">Uitgesloten vanwege de minimale sleutellengte.</string>
+  <string name="crypto_algorithm_default">Ingeschakeld als standaardinstelling</string>
+  <string name="crypto_algorithm_optional">Beschikbaar; niet ingeschakeld in de standaardinstellingen.</string>
+  <string name="crypto_prepend">Voorkeur geven aan de eerste optie.</string>
+  <string name="crypto_append">Toevoegen</string>
+  <string name="crypto_exclude">Uitsluiten</string>
+  <string name="crypto_inherit">Standaardinstellingen gebruiken.</string>
+  <string name="crypto_reason_unsupported">niet geïmplementeerd in deze bibliotheek</string>
+  <string name="crypto_reason_unavailable">niet beschikbaar met de geïnstalleerde cryptografische providers.</string>
+  <string name="crypto_reason_dh_small">De DH-groep is kleiner dan de geconfigureerde minimumwaarde.</string>
+  <string name="crypto_reason_rsa_small">De sleutel of het certificaat voldoet niet aan het RSA- of certificaatbeleid.</string>
+  <string name="crypto_connection_warning">Waarschuwing — %1$s: %2$s: %3$s overgeslagen (%4$s).</string>
+  <string name="crypto_no_algorithms">De cryptografische instellingen laten geen bruikbare %1$s over.</string>
+  <string name="crypto_policy_failed">De cryptografische beleidsregel voor %1$s is mislukt: %2$s</string>
+  <string name="crypto_policy_host">Cryptografisch beleid — %1$s</string>
+  <string name="crypto_minimums">Minimale sleutellengtes</string>
+  <string name="crypto_minimum_values">RSA: %1$d bits; DH met eindig veld: %2$d bits</string>
+  <string name="crypto_show_effective_order">De daadwerkelijke volgorde van voorkeuren weergeven</string>
+  <string name="crypto_hide_effective_order">De effectieve volgorde van voorkeuren verbergen.</string>
+  <string name="crypto_change_algorithm_state">De status wijzigen voor %1$s</string>
+  <string name="crypto_states_help">^ Geef de voorkeur aan de eerste optie · + Voeg toe · ✓ Volg de standaardinstelling · − Sluit uit</string>
+  <string name="keyboard_key_ctrl">Ctrl</string>
+  <string name="keyboard_key_alt">Alt</string>
+  <string name="keyboard_key_shift">Shift</string>
+  <string name="keyboard_key_escape">Esc</string>
+  <string name="keyboard_key_tab">Tab</string>
+  <string name="keyboard_key_enter">Enter</string>
+  <string name="keyboard_key_backspace">Backspace</string>
+  <string name="keyboard_key_delete">Delete</string>
+  <string name="keyboard_key_insert">Insert</string>
+  <string name="keyboard_key_arrow_up">↑</string>
+  <string name="keyboard_key_arrow_down">↓</string>
+  <string name="keyboard_key_arrow_left">←</string>
+  <string name="keyboard_key_arrow_right">→</string>
+  <string name="keyboard_key_home">Home</string>
+  <string name="keyboard_key_end">End</string>
+  <string name="keyboard_key_page_up">Page up</string>
+  <string name="keyboard_key_page_down">Page down</string>
+  <string name="keyboard_key_text_input">Tekstinvoer</string>
+  <string name="keyboard_key_toggle_compose">Composeer</string>
+  <string name="keyboard_key_toggle_ime">Toetsenbord</string>
+  <string name="keyboard_key_f1">F1</string>
+  <string name="keyboard_key_f2">F2</string>
+  <string name="keyboard_key_f3">F3</string>
+  <string name="keyboard_key_f4">F4</string>
+  <string name="keyboard_key_f5">F5</string>
+  <string name="keyboard_key_f6">F6</string>
+  <string name="keyboard_key_f7">F7</string>
+  <string name="keyboard_key_f8">F8</string>
+  <string name="keyboard_key_f9">F9</string>
+  <string name="keyboard_key_f10">F10</string>
+  <string name="keyboard_key_f11">F11</string>
+  <string name="keyboard_key_f12">F12</string>
+  <string name="keyboard_settings_title">Toetsenbordinstellingen voor terminal</string>
+  <string name="keyboard_layouts">Toetsenbordindelingen</string>
+  <string name="keyboard_macros">Gedeelde macro\'s</string>
+  <string name="keyboard_missing_macro">Macro ontbreekt.</string>
+  <string name="keyboard_unsupported">Niet-ondersteunde configuratie</string>
+  <string name="keyboard_action_failed">De toetsenbordactie is mislukt.</string>
+  <string name="keyboard_move_up">Omhoog</string>
+  <string name="keyboard_move_down">Omlaag.</string>
+  <string name="keyboard_move_left">Naar links.</string>
+  <string name="keyboard_move_right">Naar rechts.</string>
+  <string name="keyboard_off">Uit</string>
+  <string name="keyboard_once">Volgende toets</string>
+  <string name="keyboard_locked">Vergrendeld</string>
+  <string name="keyboard_new_layout">Nieuwe lay-out</string>
+  <string name="keyboard_new_macro">Nieuwe macro</string>
+  <string name="keyboard_copy_suffix">(kopiëren)</string>
+  <string name="keyboard_back">Terug</string>
+  <string name="keyboard_error">De wijziging kan niet worden toegepast: %1$s</string>
+  <string name="keyboard_add_layout">Indeling toevoegen</string>
+  <string name="keyboard_add_macro">Macro toevoegen</string>
+  <string name="keyboard_edit">Bewerken</string>
+  <string name="keyboard_duplicate">Dupliceren</string>
+  <string name="keyboard_delete">Verwijderen</string>
+  <string name="keyboard_default">Als standaardinstelling voor de app gebruiken.</string>
+  <string name="keyboard_used_by">Gebruikt in: %1$s</string>
+  <string name="keyboard_confirm">Bevestigen</string>
+  <string name="keyboard_confirm_message">Deze wijziging doorvoeren? Opgeslagen lay-outwijzigingen kunnen verloren gaan. Gedeelde macro\'s blijven behouden wanneer een lay-out wordt hersteld.</string>
+  <string name="keyboard_cancel">Annuleren</string>
+  <string name="keyboard_name">Naam</string>
+  <string name="keyboard_width">Breedte van de knop (in dp, voor alle knoppen)</string>
+  <string name="keyboard_height">Hoogte van de knop (in dp, voor alle knoppen)</string>
+  <string name="keyboard_grid_help">Tik op een toets om deze te bewerken. Raak de toets aan en houd deze ingedrukt en sleep vervolgens om de toets te verplaatsen. Sleep tussen de secties om de toets vast te zetten of los te maken. De knopgrootte geldt voor elke toets.</string>
+  <string name="keyboard_drag_button">Sleep om de knop te verplaatsen.</string>
+  <string name="keyboard_add_button">Toets toevoegen</string>
+  <string name="keyboard_visible">Zichtbaar</string>
+  <string name="keyboard_row">Rij (beginnend bij 0)</string>
+  <string name="keyboard_column">Kolom (beginnend bij 0)</string>
+  <string name="keyboard_row_span">Rij-overslag</string>
+  <string name="keyboard_column_span">Kolombreedte</string>
+  <string name="keyboard_remove_button">Knop verwijderen</string>
+  <string name="keyboard_save">Opslaan</string>
+  <string name="keyboard_reset">Standaardinstellingen herstellen</string>
+  <string name="keyboard_use_default">Standaardinstellingen van de app gebruiken.</string>
+  <string name="keyboard_visual_editor">Visuele editor</string>
+  <string name="keyboard_text_editor">Teksteditor</string>
+  <string name="keyboard_macro_help">Eén actie per regel: key ctrl+b, text \"hello\", key enter, bytes 1b 5b 41. De tekst maakt gebruik van JSON-escaping.</string>
+  <string name="keyboard_steps">Macro-stappen</string>
+  <string name="keyboard_add_text">Tekst toevoegen</string>
+  <string name="keyboard_add_key">Toets toevoegen</string>
+  <string name="keyboard_add_bytes">Bytes toevoegen.</string>
+  <string name="keyboard_text">Tekst om te verzenden</string>
+  <string name="keyboard_bytes">Exacte bytewaarden (hexadecimaal)</string>
+  <string name="keyboard_character">Teken</string>
+  <string name="terminal_key_space">Spatiebalk</string>
+  <string name="terminal_key_keypad">Toetsenblok %1$s</string>
+  <string name="keyboard_button_label">Tekst op de knop</string>
+  <string name="keyboard_preset_citrus">Citrus</string>
+  <string name="keyboard_preset_citrus_subtitle">Compacte bedieningselementen voor de terminal</string>
+  <string name="keyboard_preset_last_stop">Eindbestemming</string>
+  <string name="keyboard_preset_last_stop_subtitle">Ruime bedieningselementen voor de terminal</string>
+  <string name="keyboard_preset_claw">Claw</string>
+  <string name="keyboard_preset_claw_subtitle">Geoptimaliseerd voor Claude Code.</string>
+  <string name="keyboard_preset_scribe">Scribe</string>
+  <string name="keyboard_preset_scribe_subtitle">Geoptimaliseerd voor de Codex-opdrachtregelinterface.</string>
+  <string name="keyboard_choose_preset">Kies een toetsenbordindeling.</string>
+  <string name="keyboard_original_layout">Klassieke CB</string>
+  <string name="keyboard_fit_to_width">Aanpassen aan breedte</string>
+  <string name="keyboard_layer">Laag %1$d</string>
+  <string name="keyboard_layer_short">Laag %1$d</string>
+  <string name="keyboard_add_layer_switch">Laag wijzigen</string>
+  <string name="keyboard_layer_destination">Bestemmingslaag</string>
+  <string name="keyboard_layer_next">Volgende niet-lege laag</string>
+  <string name="keyboard_fn">FN</string>
+  <string name="keyboard_layer_empty">De doelbestemminglaag is leeg.</string>
+  <string name="keyboard_action_stop">Stoppen</string>
+  <string name="keyboard_action_history">Geschiedenis</string>
+  <string name="keyboard_action_mode">Modus</string>
+  <string name="keyboard_action_newline">Nieuwe regel</string>
+  <string name="keyboard_action_log">Logboekbestand</string>
+  <string name="keyboard_action_edit">Bewerken</string>
+  <string name="keyboard_action_copy">Kopiëren</string>
+  <string name="keyboard_key_paste">Plakken</string>
+  <string name="keyboard_shortcut_description">%1$s (%2$s)</string>
+  <string name="keyboard_action_stop_full">Onderbreken</string>
+  <string name="keyboard_action_history_full">Zoeken in de opdrachtgeschiedenis</string>
+  <string name="keyboard_action_mode_full">Schakel tussen de verschillende machtigingsmodi.</string>
+  <string name="keyboard_action_newline_full">Nieuwe regel invoegen</string>
+  <string name="keyboard_action_log_full">Transcriptie in- of uitschakelen</string>
+  <string name="keyboard_action_edit_full">Externe editor openen</string>
+  <string name="keyboard_action_copy_full">Antwoord kopiëren</string>
+  <string name="macro_assign">Macro toewijzen</string>
+  <string name="macro_import">Macro importeren</string>
+  <string name="macro_export">Macro exporteren</string>
+  <string name="macro_none">Er zijn geen opgeslagen macro\'s.</string>
+  <string name="automation_run_macro">Macro uitvoeren</string>
+  <string name="macro_choose">Selecteer een macro</string>
+  <string name="macro_manage">Macro\'s beheren</string>
+  <string name="keyboard_selected">Geselecteerd</string>
+  <string name="keyboard_app_default">Standaardinstelling voor de app</string>
+  <string name="keyboard_select">Gebruik dit</string>
+  <string name="keyboard_change">Indeling wijzigen</string>
+  <string name="keyboard_customize">Aanpassen</string>
+  <string name="keyboard_edit_shared">Bewerken van gedeelde lay-out</string>
+  <string name="keyboard_make_default">Gebruik als standaardinstelling voor de app.</string>
+  <string name="keyboard_saving">Opslaan…</string>
+  <string name="keyboard_context_name">%1$s — %2$s</string>
+  <string name="keyboard_copy_name">Aangepast</string>
+  <string name="keyboard_reset_inherited">Standaardtoetsenbord gebruiken.</string>
+  <string name="keyboard_inherit_named">%1$s — %2$s</string>
+  <string name="keyboard_from_profile">Vanuit het profiel \"%1$s\"</string>
+  <string name="keyboard_advanced">Geavanceerd</string>
+  <string name="keyboard_usage_layout">Toetsenbord: %1$s</string>
+  <string name="keyboard_usage_automation">Geautomatiseerde handelingen na inloggen: %1$s</string>
+  <string name="keyboard_usage_profile">Profiel: %1$s</string>
+  <string name="keyboard_usage_host">Host: %1$s</string>
+  <string name="keyboard_delete_layout_title">Layout “%1$s” verwijderen?</string>
+  <string name="keyboard_delete_macro_title">Macro “%1$s” verwijderen?</string>
+  <string name="keyboard_delete_layout_message">Hosts en profielen die deze lay-out gebruiken, zullen in plaats daarvan hun standaardtoetsenbord gebruiken. Als dit de standaardinstelling van de app is, wordt een andere lay-out de standaard.</string>
+  <string name="keyboard_delete_macro_message">Hierdoor wordt de macro uit de gedeelde bibliotheek verwijderd.</string>
+  <string name="keyboard_reset_message">De oorspronkelijke toetsen en afmetingen van deze lay-out herstellen? De wijzigingen worden opgeslagen wanneer je de lay-out opslaat. Gedeelde macro\'s blijven behouden.</string>
+  <string name="macro_shared_title">Gedeelde macro bewerken?</string>
+  <string name="macro_shared_message">Deze macro wordt op andere plaatsen gebruikt. Maak een afzonderlijke kopie of bewerk de gedeelde versie voor alle gebruikers.</string>
+  <string name="macro_make_copy">Kopie maken</string>
+  <string name="macro_edit_shared">Gedeelde macro bewerken</string>
+  <string name="macro_global_save_notice">Door de wijzigingen op te slaan, worden deze macro overal bijgewerkt waar deze wordt gebruikt, zelfs als je later besluit de bijbehorende editor te verwijderen.</string>
+  <string name="macro_remove_uses_first">Verwijder of wijzig deze toepassingen voordat je deze macro verwijdert.</string>
+  <string name="keyboard_session_only">Deze sessie</string>
+  <string name="keyboard_read_only">Deze host is alleen-lezen. Het toetsenbord kan niet worden gewijzigd.</string>
+  <string name="keyboard_manage_layouts">Indelingen beheren</string>
+  <string name="keyboard_done">Klaar.</string>
+  <string name="automation_draft_host">Deze stappen worden opgeslagen bij de nieuwe host.</string>
+  <string name="automation_no_forwards_new_host">Sla deze host op en voeg port forward-regels toe voordat je forward-acties gebruikt.</string>
+  <string name="keyboard_action_type">Actie</string>
+  <string name="keyboard_action_key">Toets</string>
+  <string name="keyboard_action_macro">Macro</string>
+  <string name="keyboard_action_modifier">Wijzigingstoets</string>
+  <string name="keyboard_action_app">App-actie</string>
+  <string name="keyboard_action_layer">Laag wijzigen</string>
+  <string name="keyboard_usage_shared_layout">Gedeelde lay-out: updates worden opgeslagen en zijn beschikbaar voor alle gebruikers.</string>
+  <string name="keyboard_layout_unavailable">Deze toetsenbordindeling is niet beschikbaar.</string>
+  <string name="keyboard_grid_advanced_help">Rijen en kolommen beginnen bij 0 binnen elke sectie. Toetsen zijn één rij hoog. Met de kolombreedte kunt je instellen hoeveel cellen een toets inneemt.</string>
+  <string name="keyboard_appearance">Uiterlijk</string>
+  <string name="keyboard_background_color">Achtergrondkleur</string>
+  <string name="keyboard_text_color">Tekstkleur</string>
+  <string name="keyboard_outline_color">Randkleur</string>
+  <string name="keyboard_color_value">%1$s: %2$s</string>
+  <string name="keyboard_theme_color">Standaardthema</string>
+  <string name="keyboard_background_opacity">Dekking van de achtergrond: %1$d%%</string>
+  <string name="keyboard_outlined">Contour</string>
+  <string name="keyboard_outline_thickness">Lijndikte: %1$.1f dp</string>
+  <string name="keyboard_reset_appearance">Uiterlijk herstellen</string>
+  <string name="keyboard_appearance_state_help">Actieve modifiers en laagselecties gebruiken de themakleur voor de markering.</string>
+  <string name="keyboard_behavior">Gedrag</string>
+  <string name="keyboard_repeat_on_hold">Herhalen terwijl ingedrukt.</string>
+  <string name="keyboard_repeat_default">Gebruik de standaardinstelling voor herhaling.</string>
+  <string name="keyboard_haptics_app_setting">App-instelling</string>
+  <string name="keyboard_haptics_on">Aan</string>
+  <string name="keyboard_haptics_off">Uit</string>
+  <string name="keyboard_haptics_value">Haptische feedback: %1$s</string>
+  <string name="keyboard_pinned_section">Vaste toetsen</string>
+  <string name="keyboard_scrolling_section">Scrollbare toetsen</string>
+  <string name="keyboard_drop_section">Sleep toetsen hierheen.</string>
+  <string name="keyboard_pin_to_right">Aan de rechterkant vastzetten</string>
+  <string name="keyboard_navigation_summary">Kies lay-outs, pas toetsen aan en beheer macro\'s.</string>
+  <string name="keyboard_edit_layout_title">Lay-out bewerken</string>
+  <string name="keyboard_edit_key_title">Bewerken</string>
+  <string name="keyboard_layout_settings">Lay-outinstellingen</string>
+  <string name="keyboard_mode_scrollable">Scrollbaar</string>
+  <string name="keyboard_mode_fit">Aanpassen aan breedte</string>
+  <string name="keyboard_dimensions_summary">%1$s · %2$s × %3$s dp</string>
+  <string name="keyboard_canvas_title">Toetsenbord</string>
+  <string name="keyboard_canvas_hint">Tik om te bewerken · Houd ingedrukt en sleep om te verplaatsen</string>
+  <string name="keyboard_pinned_hint">Vaste toetsen blijven aan het einde van het toetsenbord staan (links in interfaces waarin van rechts naar links wordt gelezen).</string>
+  <string name="keyboard_scrolling_hint">Sleep een toets naar ‘Vaste toetsen’ om deze aan het einde van het toetsenbord te plaatsen. Sleep de toets terug naar ‘Scrollbare toetsen’ om deze los te maken.</string>
+  <string name="keyboard_group_expanded">Uitgebreid</string>
+  <string name="keyboard_group_collapsed">Samengevouwen</string>
+  <string name="keyboard_edit_copy">Een kopie bewerken</string>
+  <string name="keyboard_continue_editing">Doorgaan met bewerken.</string>
+  <string name="keyboard_copy_help">Maakt een lay-out aan voor %1$s. Andere gebruikers behouden hun huidige lay-out.</string>
+  <string name="keyboard_parent_save_hint">De wijzigingen worden toegepast wanneer je deze host of dit profiel opslaat.</string>
+  <string name="keyboard_key_save_hint">Door deze toets op te slaan, wordt de conceptversie van de lay-out bijgewerkt. Sla de lay-out op om de wijzigingen te behouden.</string>
+  <string name="keyboard_placement">Plaatsing</string>
+  <string name="keyboard_show_key">Toets weergeven</string>
+  <string name="keyboard_pin_choice">Vastgezet aan het einde</string>
+  <string name="keyboard_change_shortcut">Sneltoets wijzigen</string>
+  <string name="keyboard_action_help">Kies welke functie deze toets uitvoert wanneer je erop drukt.</string>
+  <string name="keyboard_appearance_summary">Achtergrond, tekst en omtrek</string>
+  <string name="keyboard_behavior_summary">%1$s · Haptische feedback: %2$s</string>
+  <string name="keyboard_repeat_off">Druk één keer.</string>
+  <string name="keyboard_repeat_on">Herhaalt zolang de toets wordt ingedrukt.</string>
+  <string name="keyboard_advanced_summary">Rij, kolom en toetsbreedte</string>
+  <string name="keyboard_usage_count">Gebruikt door %1$d</string>
+  <string name="keyboard_remove_key_message">Deze toets verwijderen uit het ontwerp van het toetsenbord?</string>
+  <string name="keyboard_key_discard_title">Gewenste wijzigingen toepassen?</string>
+  <string name="keyboard_key_discard_message">Pas deze wijzigingen toe op de lay-out, of annuleer ze.</string>
+  <string name="keyboard_apply_key">Wijzigingen toepassen</string>
+  <string name="keyboard_library_edit">Lay-out bewerken</string>
+  <string name="keyboard_key_type">Toets of sneltoets</string>
+  <string name="keyboard_preview_label">Voorbeeld</string>
+  <string name="keyboard_own_layout">Aangepaste selectie</string>
+  <string name="keyboard_inherited_selection">Standaardindeling gebruiken.</string>
+  <string name="keyboard_more_layout_actions">Lay-outbewerkingen</string>
+  <string name="keyboard_outline_preview">Kleurenvoorbeeld</string>
+  <string name="keyboard_empty_layer">Voeg een toets toe om deze laag te activeren.</string>
+  <string name="keyboard_immediate_hint">De wijzigingen worden toegepast op dit terminalvenster zodra je de lay-out opslaat.</string>
+  <string name="keyboard_shared_confirm">Door deze lay-out op te slaan, worden alle gebruikers bijgewerkt. Je kunt in plaats daarvan een kopie bewerken.</string>
+  <string name="keyboard_shared_title">Gedeelde lay-out wijzigen?</string>
+  <string name="keyboard_this_configuration">deze configuratie</string>
+  <string name="keyboard_builtin_presets">Ingebouwde sjablonen</string>
+  <string name="keyboard_builtin_presets_help">De standaardinstellingen blijven ongewijzigd. Als je een instelling bewerkt, maak je een persoonlijke kopie.</string>
+  <string name="keyboard_builtin_preset">Voorgeprogrammeerde instelling</string>
+  <string name="pref_zmodem_title">Z-Modem-overdrachten inschakelen.</string>
+  <string name="pref_zmodem_summary">Detecteert verzoeken voor het uploaden en downloaden van bestanden via SSH en Telnet.</string>
+  <string name="zmodem_title">Z-Modem-bestandsoverdracht</string>
+  <string name="zmodem_progress">%1$s: %2$d bytes</string>
+  <string name="zmodem_cancel">Overdracht annuleren</string>
+  <string name="zmodem_select">Selecteer bestanden of een map voor downloads.</string>
+  <string name="zmodem_failed">Het overzetten van het bestand is mislukt.</string>
+  <string name="zmodem_dismiss">Sluiten</string>
+  <string name="zmodem_progress_total">%1$s: %2$d / %3$d bytes</string>
+  <string name="zmodem_cancelling">Overdracht annuleren…</string>
+  <string name="settings_search">Instellingen doorzoeken</string>
+  <string name="settings_search_close">Zoekbalk sluiten</string>
+  <string name="settings_search_clear">Zoekopdracht wissen</string>
+  <string name="settings_search_previous">Vorige overeenkomst</string>
+  <string name="settings_search_next">Volgende overeenkomst</string>
+  <string name="settings_search_no_matches">Geen resultaten gevonden.</string>
+  <string name="settings_search_position">Resultaat %1$d van %2$d</string>
+  <string name="pubkey_badge_pq_hybrid">Hybride post-quantum</string>
+  <string name="pubkey_badge_deprecated">Verouderd</string>
+  <string name="pubkey_checking_key_support">Ondersteuning voor sleutels controleren…</string>
+  <string name="pubkey_hybrid_unavailable">Hybride sleutels zijn op dit apparaat niet beschikbaar.</string>
+  <string name="pubkey_recommend_hybrid">Het gebruik van hybride sleutels die bestand zijn tegen aanvallen door kwantumcomputers wordt aanbevolen, indien beschikbaar.</string>
+  <string name="pubkey_warn_ecdsa_p256">Het gebruik van ECDSA P-256 wordt afgeraden. Kies P-384 of een hogere waarde als je ECDSA nodig heeft.</string>
+  <string name="pubkey_warn_rsa_size">Het gebruik van RSA-sleutels met een lengte van minder dan %1$d bits wordt afgeraden.</string>
+  <string name="pubkey_generation_failed">De sleutel kan niet worden gegenereerd.</string>
+  <string name="pref_fonts_category">Lettertypen</string>
+  <string name="pref_fonts_profile_guidance">Selecteer het lettertype en de dikte voor de terminal in de profielinstellingen.</string>
+  <string name="pref_volume_up_action">Volume verhogen</string>
+  <string name="pref_volume_down_action">Volume verlagen</string>
+  <string name="pref_volume_system_action">Android-volume</string>
+  <string name="hint_volume_keys_title">Volumeknoppen</string>
+  <string name="hint_volume_keys_description">Wijs onder Toetsenbord in de instellingen terminalacties toe aan de volumeknoppen. Stel bijvoorbeeld ‘Volume verhogen’ in op Ctrl en ‘Volume verlagen’ op Tab.</string>
+  <string name="pref_piv_session_idle_title">Houd de YubiKey PIV na gebruik verbonden.</string>
+  <string name="pref_piv_session_idle_never">Direct verbreken (elke keer om de pincode vragen)</string>
+  <string name="pref_piv_session_idle_1_minute">1 minuut</string>
+  <string name="pref_piv_session_idle_5_minutes">5 minuten</string>
+  <string name="pref_piv_session_idle_15_minutes">15 minuten</string>
+  <string name="pref_piv_session_idle_1_hour">1 uur</string>
+  <string name="profile_summary_font_with_weight">Lettertype: %1$s, %2$d punt, %3$s</string>
+  <string name="terminal_auth_fido2">Er wordt gevraagd om FIDO2-beveiligingssleutelauthenticatie voor sleutel \'%1$s\'.</string>
+  <string name="terminal_mosh_server_exit_code">Exitcode van de Mosh-server: %1$d</string>
+  <string name="pubkey_fido2_description">FIDO2-hardwaretoken</string>
+  <string name="crypto_policy_notice_title">Nieuwe SSH-algoritmen</string>
+  <string name="crypto_policy_notice_summary">De aangepaste beleidsregels sluiten deze nieuwe algoritmen uit die standaard zijn ingeschakeld.</string>
+  <string name="crypto_policy_notice_review">%1$s weergeven</string>
+  <string name="pref_ssh_crypto_policy_title">Cryptografisch beleid voor SSH</string>
+  <string name="crypto_policy_use_global">Algemene instelling gebruiken.</string>
+  <string name="crypto_policy_inherited_summary">De algemene instelling (%1$s) wordt gevolgd.</string>
+  <string name="crypto_policy_save_failed">Het is niet gelukt om dit cryptografische beleid op te slaan. Controleer de geselecteerde algoritmen en de minimale sleutellengtes.</string>
+  <string name="profile_font_weight">Lettertypegewicht</string>
+  <string name="profile_font_weight_normal">Normaal</string>
+  <string name="profile_font_weight_medium">Gemiddeld</string>
+  <string name="profile_font_weight_semibold">Halfvet</string>
+  <string name="profile_font_weight_bold">Vet</string>
+  <string name="profile_font_weight_summary">Stelt het standaardgewicht van de tekst in de terminal in.</string>
+  <string name="console_font_size_dimensions">Grootte %1$d · %2$d × %3$d</string>
+  <string name="console_font_size_dimensions_description">Lettergrootte %1$d; %2$d kolommen en %3$d rijen</string>
+  <string name="console_font_size_current">Grootte %1$d</string>
+  <string name="console_font_size_current_description">Lettergrootte: %1$d</string>
+  <string name="console_font_size_shared_profile">Alleen voor deze sessie · opslaan voor hosts die dit profiel gebruiken</string>
+  <string name="console_font_size_profile_unavailable">Alleen voor deze sessie; het profiel is tijdelijk niet beschikbaar.</string>
+  <string name="console_font_size_save">Opslaan</string>
+  <string name="console_font_size_save_description">Sla de lettergrootte op in het profiel; dit heeft invloed op alle hosts die dit profiel gebruiken.</string>
+  <string name="console_font_size_save_error">De lettergrootte kan niet worden opgeslagen in het profiel.</string>
+  <string name="fido2_connect_title">Beveiligingssleutel verbinden</string>
+  <string name="fido2_connect_message">Sluit je beveiligingssleutel aan via USB of houd deze tegen de achterkant van jouw apparaat (NFC) om je aan te melden met de sleutel ‘%1$s’.</string>
+  <string name="fido2_pin_title">PIN-code voor beveiligingssleutel</string>
+  <string name="fido2_pin_message">Voer de pincode van je beveiligingssleutel in om je aan te melden met de sleutel ‘%1$s’.</string>
+  <string name="fido2_pin_message_retries">Voer de pincode in voor je beveiligingssleutel (%1$d pogingen over).</string>
+  <string name="fido2_pin_hint">PIN-code voor beveiligingssleutel</string>
+  <string name="fido2_cancel">Annuleren</string>
+  <string name="pubkey_fido2_description_icon">FIDO2-beveiligingssleutel</string>
+  <string name="pubkey_import_fido2">Importeren vanaf beveiligingssleutel</string>
+  <string name="fido2_import_title">Beveiligingssleutel importeren</string>
+  <string name="fido2_scanning">Er wordt gezocht naar SSH-gegevens…</string>
+  <string name="fido2_waiting_connection">Wachten op de verbinding met de beveiligingssleutel…</string>
+  <string name="fido2_connected">Beveiligingssleutel verbonden</string>
+  <string name="fido2_no_credentials">Er zijn geen SSH-gegevens gevonden op de beveiligingssleutel.</string>
+  <string name="fido2_credential_user">Gebruiker: %s</string>
+  <string name="fido2_import_credential">Importeren</string>
+  <string name="fido2_tap_and_hold">Houd je beveiligingssleutel tegen de telefoon</string>
+  <string name="fido2_tap_and_hold_hint">Houd je telefoon tegen de sleutel aan totdat de handeling is voltooid.</string>
+  <string name="fido2_nfc_tap_title">Houd de beveiligingssleutel tegen de telefoon</string>
+  <string name="fido2_nfc_tap_message">Houd je NFC-beveiligingssleutel tegen de telefoon totdat de ondertekening is voltooid.</string>
+  <string name="fido2_transport_label">Verbindingsmethode</string>
+  <string name="fido2_transport_usb">USB</string>
+  <string name="fido2_transport_nfc">NFC</string>
+  <string name="fido2_select_transport_title">Selecteer verbindingsmethode</string>
+  <string name="fido2_select_transport_hint">Kies hoe je jouw beveiligingssleutel wilt verbinden.</string>
+  <string name="fido2_connect_usb">Je USB-beveiligingssleutel aansluiten.</string>
+  <string name="fido2_continue">Ga verder</string>
+  <string name="fido2_nfc_tag_lost_retry">De verbinding met de beveiligingssleutel is verbroken. Haal de sleutel even weg en houd hem daarna weer tegen de telefoon totdat de ondertekening is voltooid.</string>
+  <string name="console_authentication_failed_title">Authenticatie mislukt.</string>
+  <string name="fido2_usb_unavailable">De USB-beveiligingssleutel is niet beschikbaar. Sluit deze opnieuw aan, sta USB-toegang toe en probeer het opnieuw.</string>
+  <string name="pubkey_piv_add">Een YubiKey PIV toevoegen.</string>
+  <string name="pubkey_piv_type">%1$s · YubiKey PIV (positie %2$s)</string>
+  <string name="pubkey_piv_nickname">YubiKey PIV-slot %1$s (%2$s)</string>
+  <string name="pubkey_piv_hardware">YubiKey PIV-hardwaretoken</string>
+  <string name="pubkey_piv_slot">PIV-positie</string>
+  <string name="pubkey_piv_slot_help">9A staat voor authenticatie. Andere beschikbare posities zijn 9C, 9D, 9E en 82–95 (hexadecimaal).</string>
+  <string name="pubkey_piv_read">Lees de publieke sleutel.</string>
+  <string name="pubkey_piv_sign">Ondertekenen met %1$s</string>
+  <string name="pubkey_piv_destination">SSH-verbinding met %1$s</string>
+  <string name="pubkey_piv_pin">YubiKey PIV-pincode</string>
+  <string name="pubkey_piv_continue">Ga verder</string>
+  <string name="pubkey_piv_connect">Sluit je YubiKey aan of houd deze tegen de NFC-lezer. Als de YubiKey via USB knippert, raak de sleutel dan aan.</string>
+  <string name="pubkey_piv_nfc_off">NFC is uitgeschakeld. Schakel het in om je YubiKey via NFC te gebruiken.</string>
+  <string name="pubkey_piv_nfc_settings">NFC-instellingen</string>
+  <string name="pubkey_piv_unavailable">De YubiKey is hier niet toegankelijk.</string>
+  <string name="pubkey_piv_pin_length">Voer een PIV-pincode van 6 tot 8 bytes in.</string>
+  <string name="pubkey_piv_pin_wrong">Onjuiste PIV-pincode. Aantal resterende pogingen: %1$d.</string>
+  <string name="pubkey_piv_pin_blocked">De PIV-pincode van de YubiKey is geblokkeerd.</string>
+  <string name="pubkey_piv_pin_required">Voer de PIV-pincode in om deze sleutel te gebruiken.</string>
+  <string name="pubkey_piv_timeout">De YubiKey reageerde niet tijdig.</string>
+  <string name="pubkey_piv_unsupported_firmware">Deze YubiKey kan geen details over de PIV-sleutels weergeven. ConnectBot vereist firmwareversie 5.3 of hoger.</string>
+  <string name="pubkey_piv_unsupported_algorithm">De sleutel in deze sleuf is van het type %1$s, en ConnectBot kan deze niet gebruiken voor SSH. De volgende sleuteltypes worden ondersteund: EC P-256, EC P-384, RSA 2048, 3072 en 4096, en Ed25519.</string>
+  <string name="pubkey_piv_empty_slot">Deze PIV-positie is leeg.</string>
+  <string name="pubkey_piv_wrong_key">Deze PIV-positie komt niet overeen met de opgeslagen SSH-sleutel. Sluit de geregistreerde YubiKey aan.</string>
+  <string name="pubkey_piv_failed">De PIV-positie kan niet worden gebruikt. Controleer of PIV is ingeschakeld, of er een sleutel in de positie zit en of de vereiste aanraking is bevestigd.</string>
+  <string name="pref_terminal_accessibility_controls_title">Toegankelijkheidsknoppen voor de terminal tonen</string>
+  <string name="pref_terminal_accessibility_controls_summary">Toon onder de terminal knoppen waarmee je de uitvoer kunt bekijken, kunt zoeken en nieuwe opdrachten kunt samenstellen.</string>
+  <string name="connection_info_host_fingerprints">Vingerafdrukken van de hostsleutel van de server</string>
+  <string name="connection_info_pq">Postkwantum</string>
+  <string name="connection_info_classical">Klassiek</string>
+  <string name="keyboard_macro_actions">Macro-acties</string>
+  <string name="host_list_search">Zoek hosts</string>
+  <string name="pubkey_list_search">Zoek publieke sleutels</string>
+  <string name="connection_info_last_rekey">Laatste sleutelwisseling</string>
 </resources>
+
