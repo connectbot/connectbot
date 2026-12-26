@@ -24,6 +24,8 @@ import org.connectbot.ctap2.Fido2Result
 import org.connectbot.ctap2.Fido2SignatureResult
 import org.connectbot.data.entity.Fido2Transport
 import org.connectbot.fido2.Fido2Manager
+import org.connectbot.sshlib.sk.SkAlgorithm
+import org.connectbot.sshlib.sk.SkSignatureBlob
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
@@ -52,7 +54,11 @@ class Fido2SignatureProxyTest {
                 val result = Fido2SignatureResult(ByteArray(37).apply { this[32] = 1 }, if (algorithm == Fido2Algorithm.EDDSA) ByteArray(64) else byteArrayOf(0x30, 6, 2, 1, 1, 2, 1, 2), 1)
                 response = Fido2Result.Success(result)
                 val proxy = Fido2SignatureProxy(byteArrayOf(1), "ssh:", algorithm, "1234", transport, manager)
-                val expected = if (algorithm == Fido2Algorithm.EDDSA) SkEd25519Verify.encodeSignature(result) else SkEcdsaVerify.encodeSignature(result)
+                val expected = when (algorithm) {
+                    Fido2Algorithm.EDDSA -> SkEd25519Verify.encodeSignature(result)
+                    Fido2Algorithm.ES256 -> SkEcdsaVerify.encodeSignature(result)
+                    Fido2Algorithm.ES384 -> SkSignatureBlob.pack(SkAlgorithm.ECDSA_P384, result.signature, 1, 1u)
+                }
                 assertArrayEquals(expected, proxy.sign(byteArrayOf(2), "SHA-256"))
                 for (error in listOf(Fido2Result.PinInvalid(null), Fido2Result.PinInvalid(3), Fido2Result.PinLocked("locked"), Fido2Result.Error("failed"), Fido2Result.PinRequired(null))) {
                     response = error
