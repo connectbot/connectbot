@@ -28,7 +28,6 @@ import com.yubico.yubikit.android.transport.nfc.NfcConfiguration
 import com.yubico.yubikit.android.transport.nfc.NfcYubiKeyDevice
 import com.yubico.yubikit.android.transport.usb.UsbYubiKeyDevice
 import com.yubico.yubikit.core.YubiKeyConnection
-import com.yubico.yubikit.core.YubiKeyDevice
 import com.yubico.yubikit.core.fido.FidoConnection
 import com.yubico.yubikit.core.util.Callback
 import com.yubico.yubikit.fido.ctap.ClientPin
@@ -42,6 +41,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
@@ -51,8 +51,6 @@ import org.connectbot.R
 import org.connectbot.ctap2.Fido2Credential
 import org.connectbot.ctap2.Fido2Result
 import org.connectbot.ctap2.Fido2SignatureResult
-import org.connectbot.ctap2.YubiKitCtap2Client
-import org.connectbot.ctap2.android.Ctap2Device
 import org.connectbot.ctap2.android.Fido2ConnectionState
 import org.connectbot.data.entity.Fido2Transport
 import org.connectbot.di.CoroutineDispatchers
@@ -67,6 +65,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Answers
+import org.mockito.Mockito.doAnswer
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.mockConstruction
 import org.mockito.Mockito.`when`
@@ -134,6 +133,22 @@ class Fido2ManagerTest {
 
     private val signedClientDataHashes = mutableListOf<ByteArray>()
 
+    private val usbConnections = mutableListOf<FidoConnection>()
+    private val closedConnections = mutableSetOf<FidoConnection>()
+    private val sessionConnections = mutableMapOf<Ctap2Session, FidoConnection>()
+    private val pinSessions = mutableMapOf<ClientPin, Ctap2Session>()
+
+    private fun newUsbConnection(): FidoConnection {
+        assertTrue("Previous USB interface still claimed", usbConnections.all { it in closedConnections })
+        val connection = mock(FidoConnection::class.java)
+        doAnswer {
+            closedConnections.add(connection)
+            null
+        }.`when`(connection).close()
+        usbConnections.add(connection)
+        return connection
+    }
+
     private val sessionAnswer = Answer<Any?> { call ->
         when (call.method.name) {
             "getCachedInfo" -> {
@@ -148,6 +163,7 @@ class Fido2ManagerTest {
             }
 
             "close" -> {
+                sessionConnections[call.mock]?.close()
                 if (closeError) throw IOException("close failed")
                 null
             }
@@ -157,11 +173,23 @@ class Fido2ManagerTest {
     }
     private val deviceAnswer = Answer<Any?> { call ->
         when (call.method.name) {
+            "openConnection" -> {
+                assertEquals(true, onIo.get())
+                connectionRequestError?.let { throw it }
+                connectionError?.let { throw it }
+                newUsbConnection()
+            }
+
             "requestConnection" -> {
                 connectionRequestError?.let { throw it }
                 @Suppress("UNCHECKED_CAST")
                 val type = call.getArgument<Class<*>>(0) as Class<YubiKeyConnection>
                 val callback = call.getArgument<Callback<DeviceResult<YubiKeyConnection, IOException>>>(1)
+                // YubiKit closes borrowed USB connections as soon as the callback returns.
+                if (type == FidoConnection::class.java && connectionError == null) {
+                    newUsbConnection().use { callback.invoke(DeviceResult.success(it)) }
+                    return@Answer null
+                }
                 val result = connectionError?.let { DeviceResult.failure<YubiKeyConnection, IOException>(it) }
                     ?: DeviceResult.success<YubiKeyConnection, IOException>(mock(type))
                 if (delayNfcConnection) {
@@ -196,7 +224,12 @@ class Fido2ManagerTest {
             },
         )
         session = mock(Ctap2Session::class.java, sessionAnswer)
-        resources.add(mockConstruction(Ctap2Session::class.java, withSettings().defaultAnswer(sessionAnswer)))
+        resources.add(
+            mockConstruction(Ctap2Session::class.java, withSettings().defaultAnswer(sessionAnswer)) { created, context ->
+                val connection = context.arguments().first() as? FidoConnection
+                if (connection != null) sessionConnections[created] = connection
+            },
+        )
         resources.add(
             mockConstruction(
                 ClientPin::class.java,
@@ -204,6 +237,9 @@ class Fido2ManagerTest {
                     Answer { call ->
                         when (call.method.name) {
                             "getPinToken" -> {
+                                if (sessionConnections[pinSessions[call.mock]] in closedConnections) {
+                                    throw IOException("Failed to send full packet")
+                                }
                                 pinTokenObserver?.invoke()
                                 val failure = if (pinTokenErrors.isNotEmpty()) pinTokenErrors.removeAt(0) else pinError
                                 failure?.let { throw it }
@@ -231,7 +267,9 @@ class Fido2ManagerTest {
                         }
                     },
                 ),
-            ),
+            ) { created, context ->
+                pinSessions[created] = context.arguments().first() as Ctap2Session
+            },
         )
         resources.add(
             mockConstruction(
@@ -297,9 +335,11 @@ class Fido2ManagerTest {
         Dispatchers.resetMain()
     }
 
-    private fun connected() {
-        attach("currentSession", YubiKitCtap2Client.open(mock(FidoConnection::class.java)))
-        attach("currentDevice", Ctap2Device::class.java.getDeclaredConstructor(YubiKeyDevice::class.java).apply { isAccessible = true }.newInstance(usbDevice))
+    private fun TestScope.connected() {
+        manager.startUsbDiscovery()
+        usbCallback!!.invoke(usbDevice)
+        runCurrent()
+        assertTrue(manager.connectionState.value is Fido2ConnectionState.Connected)
     }
 
     private fun deviceConnected(): Boolean = Fido2Manager::class.java.getDeclaredField("currentDevice").run {
@@ -326,24 +366,21 @@ class Fido2ManagerTest {
         pinTokenObserver = {
             assertEquals("PIN authentication must use the injected IO dispatcher", true, onIo.get())
             calls++
+            if (calls == 2) {
+                // Run a queued import while the first is still authenticating on its retry.
+                manager.retryUsbWithPin()
+                runCurrent()
+                assertEquals("Second operation must wait for the reconnect", 2, calls)
+            }
         }
-        // Suspend a stale-session reconnect while another enumeration is submitted.
-        pinError = IOException("broken pipe")
-        delayNfcConnection = true
+        pinTokenErrors.add(IOException("broken pipe"))
         manager.setPendingPin("1234")
         manager.setUsbCredentialCallback {}
         manager.retryUsbWithPin()
-        runCurrent()
-        assertEquals(1, calls)
-        manager.retryUsbWithPin()
-        runCurrent()
-        assertEquals("Second operation must wait for the reconnect", 1, calls)
-        pinError = null
-        // YubiKit invokes callbacks on its own worker; model that on injected IO.
-        val completion = async(ioDispatcher) { pendingNfcConnections.removeAt(0).invoke() }
-        completion.await()
         advanceUntilIdle()
         assertEquals(3, calls)
+        assertEquals(2, usbConnections.size)
+        assertFalse(usbConnections.last() in closedConnections)
     }
 
     @Test
@@ -389,21 +426,22 @@ class Fido2ManagerTest {
     fun cancelledUsbSignerCannotClearOrCompleteItsNfcSuccessor() = runTest(dispatcher) {
         connected()
         assertions = listOf(assertion())
-        delayNfcConnection = true
         val first = async { manager.signSshChallenge(byteArrayOf(1), byteArrayOf(2), "ssh:a", "1234", Fido2Transport.USB) }
-        runCurrent()
-        val requestA = manager.signingRequest.value
         val second = async { manager.signSshChallenge(byteArrayOf(3), byteArrayOf(4), "ssh:b", "1234", Fido2Transport.NFC) }
+        var requestB: Fido2Manager.SigningRequest? = null
+        pinTokenObserver = {
+            // Process cancellation and the queued NFC request before USB signing returns.
+            val requestA = manager.signingRequest.value
+            first.cancel()
+            runCurrent()
+            requestB = manager.signingRequest.value
+            assertTrue(requestB != null && requestB !== requestA)
+            manager.cancelNfcSigning(requestA)
+            assertSame(requestB, manager.signingRequest.value)
+        }
         runCurrent()
-        first.cancel()
-        runCurrent()
-        val requestB = manager.signingRequest.value
-        assertTrue(requestB != null && requestB !== requestA)
-        manager.cancelNfcSigning(requestA)
-        assertSame(requestB, manager.signingRequest.value)
-        pendingNfcConnections.removeAt(0).invoke()
-        delayNfcConnection = false
-        runCurrent()
+        pinTokenObserver = null
+        assertNotNull(requestB)
         assertSame(requestB, manager.signingRequest.value)
         assertFalse(second.isCompleted)
         manager.handleNfcTagForSigning(mock(Tag::class.java))
@@ -477,8 +515,12 @@ class Fido2ManagerTest {
         manager.setUsbCredentialCallback { result = it }
         manager.retryUsbWithPin()
         advanceUntilIdle()
-        assertTrue(result is Fido2Result.Success)
+        assertTrue("USB import failed with $result", result is Fido2Result.Success)
+        val connection = usbConnections.single()
+        assertFalse(connection in closedConnections)
         manager.stopUsbDiscovery()
+        advanceUntilIdle()
+        assertTrue(connection in closedConnections)
         assertFalse(deviceConnected())
         manager.setUsbCredentialCallback { result = it }
         manager.retryUsbWithPin()
@@ -656,7 +698,9 @@ class Fido2ManagerTest {
         manager.connectAndSignUsb("1234")
         advanceUntilIdle()
         assertEquals(2, results.size)
-        assertTrue(results.last() is Fido2Result.Success)
+        assertTrue("USB signing failed with ${results.last()}", results.last() is Fido2Result.Success)
+        assertEquals(2, usbConnections.size)
+        assertTrue(usbConnections.all { it in closedConnections })
     }
 
     @Test
