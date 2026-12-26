@@ -79,7 +79,7 @@ spotless {
     kotlin {
         target("app/src/**/*.kt", "build-logic/src/**/*.kt", "ctap2/src/**/*.kt", "ctap2-android/src/**/*.kt")
         ktlint("1.8.0")
-            .customRuleSets(listOf("io.nlopez.compose.rules:ktlint:0.6.10"))
+            .customRuleSets(listOf("io.nlopez.compose.rules:ktlint:0.7.0"))
         licenseHeaderFile("spotless/license-header.txt")
     }
 
