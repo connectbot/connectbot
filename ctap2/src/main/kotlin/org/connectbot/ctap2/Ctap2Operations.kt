@@ -157,10 +157,20 @@ internal class Ctap2Operations(private val rpFilter: (String) -> Boolean = { tru
             return emptyList()
         }
 
-        return sshRps.flatMap { sshRp ->
+        var unsupported = false
+        val supported = sshRps.flatMap { sshRp ->
             val credentials: List<CredentialManagement.CredentialData> = credMgmt.enumerateCredentials(sshRp.rpIdHash)
-            credentials.map { Fido2CredentialMapper.fromCredentialData(it, sshRp) }
+            credentials.mapNotNull {
+                try {
+                    Fido2CredentialMapper.fromCredentialData(it, sshRp)
+                } catch (_: UnsupportedCredentialException) {
+                    unsupported = true
+                    null
+                }
+            }
         }
+        if (supported.isEmpty() && unsupported) error("Only unsupported SSH credential algorithms found on security key")
+        return supported
     }
 
     fun getAssertion(

@@ -29,6 +29,9 @@ enum class Fido2Algorithm(
 
     /** EdDSA with Ed25519 curve (COSE algorithm -8) */
     EDDSA(-8),
+
+    /** ECDSA with P-384 and SHA-384. */
+    ES384(-35),
     ;
 
     companion object {
@@ -52,7 +55,7 @@ data class Fido2Credential(
     /** Optional user name associated with this credential */
     val userName: String?,
 
-    /** Raw Ed25519 key or uncompressed P-256 point */
+    /** Raw Ed25519 key or uncompressed P-256 or P-384 point */
     val publicKeyBytes: ByteArray,
 
     /** The cryptographic algorithm used by this credential */

@@ -508,6 +508,7 @@ private fun CredentialCard(
                 Text(
                     text = when (credential.algorithm) {
                         Fido2Algorithm.ES256 -> "SK-ECDSA (P-256)"
+                        Fido2Algorithm.ES384 -> "SK-ECDSA (P-384)"
                         Fido2Algorithm.EDDSA -> "SK-Ed25519"
                     },
                     style = MaterialTheme.typography.bodySmall,
@@ -559,6 +560,7 @@ private fun ImportConfirmationContent(
         Text(
             text = when (credential.algorithm) {
                 Fido2Algorithm.ES256 -> "SK-ECDSA (P-256)"
+                Fido2Algorithm.ES384 -> "SK-ECDSA (P-384)"
                 Fido2Algorithm.EDDSA -> "SK-Ed25519"
             },
             style = MaterialTheme.typography.bodyMedium,

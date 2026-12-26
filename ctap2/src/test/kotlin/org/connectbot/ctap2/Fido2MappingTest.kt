@@ -32,6 +32,41 @@ import org.mockito.Mockito.`when`
 
 class Fido2MappingTest {
     @Test
+    fun openSkCredentialsKeepEs384AndSkipUnsupportedHybrids() {
+        val management = mock(CredentialManagement::class.java)
+        val rp = mock(CredentialManagement.RpData::class.java)
+        val hash = ByteArray(32)
+        `when`(rp.rp).thenReturn(mapOf("id" to "ssh:"))
+        `when`(rp.rpIdHash).thenReturn(hash)
+        `when`(management.enumerateRps()).thenReturn(listOf(rp))
+        fun credential(key: Map<Int, Any>): CredentialManagement.CredentialData {
+            val data = mock(CredentialManagement.CredentialData::class.java)
+            `when`(data.credentialId).thenReturn(mapOf("id" to byteArrayOf(1)))
+            doReturn(key).`when`(data).getPublicKey()
+            return data
+        }
+
+        val x = ByteArray(48) { it.toByte() }
+        val y = x.reversedArray()
+        val key = mapOf(1 to 2, 3 to -35L, -1 to 2, -2 to x, -3 to y)
+        val hybrid = credential(mapOf(1 to 2, 3 to -7, -1 to 1, -2 to ByteArray(32), -3 to ByteArray(32), -4 to ByteArray(1312)))
+        val unknown = credential(mapOf(3 to -65537))
+        val operations = Ctap2Operations()
+        val valid = credential(key)
+        `when`(management.enumerateCredentials(hash)).thenReturn(listOf(hybrid, valid, unknown))
+        val mapped = operations.enumerateCredentials(management).single()
+        assertEquals(Fido2Algorithm.ES384, mapped.algorithm)
+        assertArrayEquals(byteArrayOf(4) + x + y, mapped.publicKeyBytes)
+        `when`(management.enumerateCredentials(hash)).thenReturn(listOf(hybrid, unknown))
+        assertThrows(IllegalStateException::class.java) { operations.enumerateCredentials(management) }
+        for (invalid in listOf(key + (-1 to 1), key + (-3 to ByteArray(32)), key + (1 to 1))) {
+            val malformed = credential(invalid)
+            `when`(management.enumerateCredentials(hash)).thenReturn(listOf(hybrid, malformed))
+            assertThrows(IllegalArgumentException::class.java) { operations.enumerateCredentials(management) }
+        }
+    }
+
+    @Test
     fun mapsCredentialAlgorithmsAndPreservesRpAndUserInformation() {
         val rp = mock(CredentialManagement.RpData::class.java)
         val credential = mock(CredentialManagement.CredentialData::class.java)
