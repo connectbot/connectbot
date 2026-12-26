@@ -45,6 +45,7 @@ import org.connectbot.sshlib.SshKeys
 import org.connectbot.sshlib.SshSigning
 import org.connectbot.util.BiometricKeyManager
 import org.connectbot.util.CryptoProviderState
+import org.connectbot.util.PubkeyConstants
 import org.connectbot.util.PubkeyUtils
 import org.connectbot.util.SshKeyType
 import timber.log.Timber
@@ -316,11 +317,7 @@ class PubkeyListViewModel @Inject constructor(
                 android.util.Base64.NO_WRAP,
             )
             // Use the correct SSH key type string for authorized_keys format
-            val sshKeyType = when (pubkey.type) {
-                "SK-Ed25519" -> "sk-ssh-ed25519@openssh.com"
-                "SK-ECDSA" -> "sk-ecdsa-sha2-nistp256@openssh.com"
-                else -> pubkey.type
-            }
+            val sshKeyType = PubkeyConstants.securityKeyAlgorithm(pubkey.type)?.sshName ?: pubkey.type
             "$sshKeyType $base64Key ${pubkey.nickname}"
         } else {
             val pk = PubkeyUtils.decodePublic(pubkey.publicKey, pubkey.type)

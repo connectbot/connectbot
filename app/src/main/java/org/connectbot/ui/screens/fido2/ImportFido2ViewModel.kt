@@ -342,6 +342,7 @@ class ImportFido2ViewModel @Inject constructor(
         val (keyType, algorithm) = when (credential.algorithm) {
             Fido2Algorithm.EDDSA -> PubkeyConstants.KEY_TYPE_SK_ED25519 to SkAlgorithm.ED25519
             Fido2Algorithm.ES256 -> PubkeyConstants.KEY_TYPE_SK_ECDSA to SkAlgorithm.ECDSA_P256
+            Fido2Algorithm.ES384 -> PubkeyConstants.KEY_TYPE_SK_ECDSA_P384 to SkAlgorithm.ECDSA_P384
         }
         val publicKeyBytes = SkPublicKeyEncoder.encode(algorithm, credential.publicKeyBytes, credential.rpId)
 

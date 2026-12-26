@@ -17,6 +17,8 @@
 
 package org.connectbot.util
 
+import org.connectbot.sshlib.sk.SkAlgorithm
+
 /**
  * Constants for SSH public/private key management.
  */
@@ -41,5 +43,13 @@ object PubkeyConstants {
      * FIDO2 security key types (sk-* keys from OpenSSH 8.2+).
      */
     const val KEY_TYPE_SK_ECDSA: String = "SK-ECDSA"
+    const val KEY_TYPE_SK_ECDSA_P384: String = "SK-ECDSA (P-384)"
     const val KEY_TYPE_SK_ED25519: String = "SK-Ed25519"
+
+    internal fun securityKeyAlgorithm(type: String): SkAlgorithm? = when (type) {
+        KEY_TYPE_SK_ED25519 -> SkAlgorithm.ED25519
+        KEY_TYPE_SK_ECDSA -> SkAlgorithm.ECDSA_P256
+        KEY_TYPE_SK_ECDSA_P384 -> SkAlgorithm.ECDSA_P384
+        else -> SkAlgorithm.fromSshName(type)
+    }
 }

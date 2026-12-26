@@ -60,7 +60,9 @@ class SSHFido2AuthenticationTest {
     private val promptOrder = mutableListOf<String>()
 
     private fun key(type: String = "SK-Ed25519", transport: Fido2Transport = Fido2Transport.USB): Pubkey {
-        val wire = if (type == "SK-ECDSA") {
+        val wire = if (type == "SK-ECDSA (P-384)") {
+            org.connectbot.sshlib.sk.SkPublicKeyEncoder.encode(org.connectbot.sshlib.sk.SkAlgorithm.ECDSA_P384, ByteArray(97).apply { this[0] = 4 }, "ssh:")
+        } else if (type == "SK-ECDSA") {
             org.connectbot.sshlib.sk.SkPublicKeyEncoder.encode(org.connectbot.sshlib.sk.SkAlgorithm.ECDSA_P256, ByteArray(65).apply { this[0] = 4 }, "ssh:")
         } else {
             org.connectbot.sshlib.sk.SkPublicKeyEncoder.encode(org.connectbot.sshlib.sk.SkAlgorithm.ED25519, ByteArray(32), "ssh:")
@@ -125,13 +127,13 @@ class SSHFido2AuthenticationTest {
                 }
             },
         )
-        for (type in listOf("SK-Ed25519", "SK-ECDSA", "sk-ssh-ed25519@openssh.com")) {
+        for (type in listOf("SK-Ed25519", "SK-ECDSA", "SK-ECDSA (P-384)", "sk-ssh-ed25519@openssh.com")) {
             for (transport in Fido2Transport.entries) {
                 val stored = key(type, transport)
-                signature = if (type == "SK-ECDSA") byteArrayOf(0x30, 6, 2, 1, 1, 2, 1, 2) else ByteArray(64)
+                signature = if (type.startsWith("SK-ECDSA")) byteArrayOf(0x30, 6, 2, 1, 1, 2, 1, 2) else ByteArray(64)
                 `when`(repository.getByIdBlocking(stored.id)).thenReturn(stored)
                 `when`(repository.getAll()).thenReturn(listOf(stored))
-                val expected = if (type == "SK-ECDSA") org.connectbot.sshlib.sk.SkAlgorithm.ECDSA_P256.sshName else org.connectbot.sshlib.sk.SkAlgorithm.ED25519.sshName
+                val expected = org.connectbot.sshlib.sk.SkPublicKeyDecoder.decode(stored.publicKey).algorithm.sshName
                 for (id in listOf(stored.id, HostConstants.PUBKEYID_ANY)) {
                     val host = Host(username = "user", pubkeyId = id)
                     val client = mock(SshClient::class.java)
