@@ -70,6 +70,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
@@ -77,6 +78,7 @@ import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.toColorInt
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -106,6 +108,7 @@ import java.util.UUID
 internal object HostListTestTags {
     fun itemRow(hostId: UUID): String = "host_item_${hostId}_row"
     fun itemMenuButton(hostId: UUID): String = "host_item_${hostId}_menu_button"
+    fun itemIcon(hostId: UUID): String = "host_item_${hostId}_icon"
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -540,9 +543,11 @@ private fun HostListItem(
                 Text("${host.protocol}://${host.hostname}:${host.port}")
             },
             leadingContent = {
+                val hostColor = parseColor(host.color)
                 Box(
                     modifier = Modifier
                         .size(48.dp)
+                        .testTag(HostListTestTags.itemIcon(host.id))
                         .then(
                             if (!makingShortcut && connectionState != ConnectionState.UNKNOWN && connectionState != ConnectionState.CONNECTED) {
                                 Modifier.clickable(onClickLabel = statusDescription) { showStatusDialog = true }
@@ -557,7 +562,7 @@ private fun HostListItem(
                         modifier = Modifier
                             .size(40.dp)
                             .background(
-                                color = parseColor(host.color),
+                                color = hostColor,
                                 shape = CircleShape,
                             )
                             .border(
@@ -574,7 +579,7 @@ private fun HostListItem(
                                 else -> Icons.Default.Link
                             },
                             contentDescription = statusDescription.takeIf { it.isNotEmpty() },
-                            tint = Color.White,
+                            tint = hostIconTint(hostColor, hasExplicitColor = !host.color.isNullOrBlank()),
                             modifier = Modifier.size(24.dp),
                         )
                     }
@@ -823,6 +828,16 @@ private fun parseColor(colorString: String?): Color {
         val colorInt = colorString.toColorInt()
         return Color(colorInt)
     }
+}
+
+private fun hostIconTint(backgroundColor: Color, hasExplicitColor: Boolean): Color {
+    if (!hasExplicitColor) {
+        return Color.White
+    }
+    val backgroundArgb = backgroundColor.toArgb()
+    val blackContrast = ColorUtils.calculateContrast(Color.Black.toArgb(), backgroundArgb)
+    val whiteContrast = ColorUtils.calculateContrast(Color.White.toArgb(), backgroundArgb)
+    return if (blackContrast > whiteContrast) Color.Black else Color.White
 }
 
 @PreviewScreen
