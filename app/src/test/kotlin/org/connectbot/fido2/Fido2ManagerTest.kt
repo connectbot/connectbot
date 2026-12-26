@@ -68,6 +68,7 @@ import org.mockito.Answers
 import org.mockito.Mockito.doAnswer
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.mockConstruction
+import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
 import org.mockito.Mockito.withSettings
 import org.mockito.stubbing.Answer
@@ -311,7 +312,6 @@ class Fido2ManagerTest {
             ),
         )
         resources.add(mockConstruction(NfcYubiKeyDevice::class.java, withSettings().defaultAnswer(deviceAnswer)))
-        resources.add(mockConstruction(UsbYubiKeyDevice::class.java, withSettings().defaultAnswer(deviceAnswer)))
         usbDevice = mock(UsbYubiKeyDevice::class.java, deviceAnswer)
         nfcDevice = mock(NfcYubiKeyDevice::class.java, deviceAnswer)
         usbManager = mock(UsbManager::class.java)
@@ -496,6 +496,43 @@ class Fido2ManagerTest {
             advanceUntilIdle()
             assertTrue(expected.isInstance(result))
         }
+    }
+
+    @Test
+    fun usbDiscoveryRecoversAfterOneFailedReportDescriptorRead() = runTest(dispatcher) {
+        val token = Token2UsbDevice(reportFailures = 1)
+        token.sdkDevice().use { device ->
+            manager.startUsbDiscovery()
+            usbCallback!!.invoke(device)
+            advanceUntilIdle()
+            assertTrue(manager.connectionState.value is Fido2ConnectionState.Connected)
+            manager.stopUsbDiscovery()
+            advanceUntilIdle()
+        }
+        token.verifyTransfers(34, 34)
+    }
+
+    @Test
+    fun usbDiscoveryStopsAfterTwoFailedReportDescriptorReads() = runTest(dispatcher) {
+        val token = Token2UsbDevice(reportFailures = 2)
+        token.sdkDevice().use { device ->
+            manager.startUsbDiscovery()
+            usbCallback!!.invoke(device)
+            advanceUntilIdle()
+            assertEquals(Fido2ConnectionState.Error("Failed to read report descriptor"), manager.connectionState.value)
+            manager.stopUsbDiscovery()
+        }
+        token.verifyTransfers(34, 34)
+    }
+
+    @Test
+    fun usbDiscoveryDoesNotRetryUnrelatedIoErrors() = runTest(dispatcher) {
+        connectionError = IOException("Device detached")
+        manager.startUsbDiscovery()
+        usbCallback!!.invoke(usbDevice)
+        advanceUntilIdle()
+        assertEquals(Fido2ConnectionState.Error("Device detached"), manager.connectionState.value)
+        verify(usbDevice).openConnection(FidoConnection::class.java)
     }
 
     @Test
@@ -827,6 +864,7 @@ class Fido2ManagerTest {
 
     @Test
     fun usbDeviceFilteringAndDiscoveryFailuresDoNotCrash() = runTest(dispatcher) {
+        resources.add(mockConstruction(UsbYubiKeyDevice::class.java, withSettings().defaultAnswer(deviceAnswer)))
         val supported = mock(UsbDevice::class.java)
         val unsupported = mock(UsbDevice::class.java)
         `when`(supported.vendorId).thenReturn(0x1050)
