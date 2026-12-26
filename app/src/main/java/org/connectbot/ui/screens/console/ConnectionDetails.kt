@@ -64,12 +64,12 @@ internal val ConnectionInfo.hostKeyKind: AlgorithmKind?
             }
         }
         return when (serverHostKeyAlgorithm) {
-            "ssh-ed448", "sk-ssh-ed25519@openssh.com", "sk-ecdsa-sha2-nistp256@openssh.com" -> AlgorithmKind.CLASSICAL
+            "ssh-ed448", "sk-ssh-ed25519@openssh.com", "sk-ecdsa-sha2-nistp256@openssh.com", "sk-ecdsa-sha2-nistp384@openssh.com" -> AlgorithmKind.CLASSICAL
 
             else -> when (serverHostKeyAlgorithm.removeSuffix("-cert-v01@openssh.com")) {
                 "ssh-ed25519", "ssh-rsa", "rsa-sha2-256", "rsa-sha2-512",
                 "ecdsa-sha2-nistp256", "ecdsa-sha2-nistp384", "ecdsa-sha2-nistp521",
-                "sk-ssh-ed25519", "sk-ecdsa-sha2-nistp256",
+                "sk-ssh-ed25519", "sk-ecdsa-sha2-nistp256", "sk-ecdsa-sha2-nistp384",
                 -> AlgorithmKind.CLASSICAL
 
                 else -> null

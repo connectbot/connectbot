@@ -52,6 +52,7 @@ import org.connectbot.di.CoroutineDispatchers
 import org.connectbot.fido2.ssh.Fido2SignatureProxy
 import org.connectbot.fido2.ssh.SkEcdsaVerify
 import org.connectbot.fido2.ssh.SkEd25519Verify
+import org.connectbot.fido2.ssh.decodeSecurityKey
 import org.connectbot.piv.YubiKeyPiv
 import org.connectbot.service.DisconnectReason
 import org.connectbot.service.PromptRequest
@@ -728,11 +729,7 @@ open class SSH : AbsTransport {
     }
 
     private fun fido2AuthenticationKey(pubkey: Pubkey): AuthPublicKey {
-        val algorithm = when (pubkey.type) {
-            PubkeyConstants.KEY_TYPE_SK_ED25519 -> SkAlgorithm.ED25519.sshName
-            PubkeyConstants.KEY_TYPE_SK_ECDSA -> SkAlgorithm.ECDSA_P256.sshName
-            else -> pubkey.type
-        }
+        val algorithm = PubkeyConstants.securityKeyAlgorithm(pubkey.type)?.sshName ?: pubkey.type
         return AuthPublicKey(algorithm, pubkey.publicKey)
     }
 
@@ -762,12 +759,14 @@ open class SSH : AbsTransport {
         }
 
         // Determine key type and algorithm from the stored public key
-        val algorithm = when (pubkey.type) {
-            PubkeyConstants.KEY_TYPE_SK_ED25519, SkAlgorithm.ED25519.sshName -> Fido2Algorithm.EDDSA
+        val algorithm = when (PubkeyConstants.securityKeyAlgorithm(pubkey.type)) {
+            SkAlgorithm.ED25519 -> Fido2Algorithm.EDDSA
 
-            PubkeyConstants.KEY_TYPE_SK_ECDSA, SkAlgorithm.ECDSA_P256.sshName -> Fido2Algorithm.ES256
+            SkAlgorithm.ECDSA_P256 -> Fido2Algorithm.ES256
 
-            else -> {
+            SkAlgorithm.ECDSA_P384 -> Fido2Algorithm.ES384
+
+            null -> {
                 val message = "Unknown FIDO2 key type: ${pubkey.type}"
                 Timber.e(message)
                 bridge?.outputLine(message)
@@ -801,6 +800,7 @@ open class SSH : AbsTransport {
         when (algorithm) {
             Fido2Algorithm.EDDSA -> SkEd25519Verify.decodePublicKey(publicKeyBytes)
             Fido2Algorithm.ES256 -> SkEcdsaVerify.decodePublicKey(publicKeyBytes)
+            Fido2Algorithm.ES384 -> decodeSecurityKey(publicKeyBytes, SkAlgorithm.ECDSA_P384)
         }
 
         // Get the FIDO2 manager from the bridge

@@ -19,6 +19,8 @@ package org.connectbot.ctap2
 
 import com.yubico.yubikit.fido.ctap.CredentialManagement
 
+internal class UnsupportedCredentialException : IllegalStateException("Unsupported credential algorithm")
+
 internal object Fido2CredentialMapper {
     private const val COSE_ALGORITHM_KEY = 3
     private const val ERR_MISSING_CREDENTIAL_ID = "Missing credential ID"
@@ -34,11 +36,14 @@ internal object Fido2CredentialMapper {
 
         val coseKey: Map<*, *> = publicKey
         val algValue = coseKey[COSE_ALGORITHM_KEY]
+        // OpenSK hybrid-pqc encodes its Dilithium material alongside an ES256
+        // point at label -4. Never import just the classical half.
+        if (coseKey.containsKey(-4)) throw UnsupportedCredentialException()
         val algorithm = when (algValue) {
             is Int -> Fido2Algorithm.fromCoseId(algValue.toLong())
             is Long -> Fido2Algorithm.fromCoseId(algValue)
-            else -> null
-        } ?: error("Unsupported algorithm: $algValue")
+            else -> error("Missing or invalid COSE algorithm")
+        } ?: throw UnsupportedCredentialException()
 
         return Fido2Credential(
             credentialId = credentialId,
@@ -53,14 +58,19 @@ internal object Fido2CredentialMapper {
     private fun extractPublicKey(key: Map<*, *>, algorithm: Fido2Algorithm): ByteArray {
         fun number(label: Int): Long = (key[label] as? Number)?.toLong()
             ?: throw IllegalArgumentException("Missing or invalid COSE parameter $label")
-        fun coordinate(label: Int): ByteArray = (key[label] as? ByteArray)?.also {
-            require(it.size == 32) { "COSE coordinate $label must be 32 bytes" }
+        fun coordinate(label: Int, size: Int = 32): ByteArray = (key[label] as? ByteArray)?.also {
+            require(it.size == size) { "COSE coordinate $label must be $size bytes" }
         } ?: throw IllegalArgumentException("Missing or invalid COSE coordinate $label")
 
         return when (algorithm) {
             Fido2Algorithm.EDDSA -> {
                 require(number(1) == 1L && number(-1) == 6L) { "Expected Ed25519 COSE key" }
                 coordinate(-2).copyOf()
+            }
+
+            Fido2Algorithm.ES384 -> {
+                require(number(1) == 2L && number(-1) == 2L) { "Expected P-384 COSE key" }
+                byteArrayOf(4) + coordinate(-2, 48) + coordinate(-3, 48)
             }
 
             Fido2Algorithm.ES256 -> {

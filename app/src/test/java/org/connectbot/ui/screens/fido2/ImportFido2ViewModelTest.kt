@@ -374,6 +374,26 @@ class ImportFido2ViewModelTest {
     }
 
     @Test
+    fun `importSelectedCredential saves P384 with the correct wire format`() = runTest {
+        val point = ByteArray(97).apply { this[0] = 4 }
+        val credential = Fido2TestData.createEcdsaCredential().copy(
+            algorithm = org.connectbot.ctap2.Fido2Algorithm.ES384,
+            publicKeyBytes = point,
+        )
+        viewModel.selectCredential(credential)
+        viewModel.updateNickname("OpenSK")
+        viewModel.importSelectedCredential()
+        advanceUntilIdle()
+        val saved = argumentCaptor<Pubkey>()
+        verify(repository).save(saved.capture())
+        assertThat(saved.firstValue.type).isEqualTo(PubkeyConstants.KEY_TYPE_SK_ECDSA_P384)
+        val decoded = org.connectbot.sshlib.sk.SkPublicKeyDecoder.decode(saved.firstValue.publicKey)
+        assertThat(decoded.algorithm).isEqualTo(org.connectbot.sshlib.sk.SkAlgorithm.ECDSA_P384)
+        assertThat(decoded.rawKey).isEqualTo(point)
+        assertThat(decoded.application).isEqualTo(credential.rpId)
+    }
+
+    @Test
     fun `importSelectedCredential saves ECDSA key to repository`() = runTest {
         val credential = Fido2TestData.createEcdsaCredential()
         viewModel.selectCredential(credential)

@@ -590,7 +590,7 @@ class PubkeyListViewModelTest {
     }
 
     @Test
-    fun exportsBothHardwareKeyAlgorithmsWithTheSameTextAsClipboard() = runTest {
+    fun exportsHardwareKeyAlgorithmsWithTheSameTextAsClipboard() = runTest {
         val application = org.robolectric.RuntimeEnvironment.getApplication()
         val clipboard = application.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
         org.mockito.Mockito.`when`(context.getSystemService(Context.CLIPBOARD_SERVICE)).thenReturn(clipboard)
@@ -599,6 +599,7 @@ class PubkeyListViewModelTest {
         for ((type, algorithm, raw) in listOf(
             Triple("SK-Ed25519", org.connectbot.sshlib.sk.SkAlgorithm.ED25519, org.connectbot.fido2.Fido2TestData.ED25519_PUBLIC_KEY),
             Triple("SK-ECDSA", org.connectbot.sshlib.sk.SkAlgorithm.ECDSA_P256, org.connectbot.fido2.Fido2TestData.ECDSA_P256_PUBLIC_KEY),
+            Triple("SK-ECDSA (P-384)", org.connectbot.sshlib.sk.SkAlgorithm.ECDSA_P384, ByteArray(97).apply { this[0] = 4 }),
         )) {
             val wire = org.connectbot.sshlib.sk.SkPublicKeyEncoder.encode(algorithm, raw, "ssh:export")
             val key = Pubkey(
