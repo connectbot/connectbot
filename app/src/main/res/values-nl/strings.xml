@@ -51,7 +51,7 @@
   <string name="pubkey_nickname_exists">Een sleutel met deze naam bestaat al.</string>
   <string name="pubkey_load_on_start">Sleutel laden bij start</string>
   <string name="pubkey_confirm_use">Bevestigen voor gebruik</string>
-  <string name="portforward_edit">Port forward bevestigen</string>
+  <string name="portforward_edit">Port forward bewerken</string>
   <string name="portforward_delete">Port forward verwijderen</string>
   <string name="prompt_nickname">Bijnaam:</string>
   <string name="prompt_source_port">Bronpoort:</string>
@@ -258,7 +258,7 @@
   <string name="list_host_edit">Host bewerken</string>
   <string name="list_host_portforwards">Port forwards bewerken</string>
   <string name="list_host_delete">Hosts verwijderen</string>
-  <string name="list_host_duplicate">Hostnaam bestaat alr</string>
+  <string name="list_host_duplicate">Host dupliceren</string>
   <string name="list_host_forget_keys">Hostkeys vergeten</string>
   <string name="list_camera_ctrlaspace">Ctrl+A en dan Spatie</string>
   <string name="list_camera_ctrla">Ctrl+A</string>
@@ -353,7 +353,7 @@
   <string name="button_key_home">Home</string>
   <string name="button_key_end">End</string>
   <string name="button_key_pgup">PgUp</string>
-  <string name="button_key_pgdn">PgDng</string>
+  <string name="button_key_pgdn">PgDn</string>
   <string name="button_key_f1">F1</string>
   <string name="button_key_f2">F2</string>
   <string name="button_key_f3">F3</string>
@@ -387,14 +387,14 @@
   <string name="host_duplicate_nickname">%1$s (kopie)</string>
   <string name="empty_hosts_message">Er zijn geen hosts geconfigureerd</string>
   <string name="empty_pubkeys_message">Geen sleutels gevonden.</string>
-  <string name="empty_port_forwards_message">Er zijn geen port foward-regels geconfigureerd.</string>
+  <string name="empty_port_forwards_message">Er zijn geen port forward-regels geconfigureerd.</string>
   <string name="empty_urls_message">Geen URL\'s gevonden in de terminalbuffer</string>
   <string name="console_default_title">Console</string>
   <string name="host_editor_show_advanced">Geavanceerde opties weergeven</string>
   <string name="host_editor_hide_advanced">Geavanceerde opties verbergen</string>
   <string name="resize_width_label">Breedte (kolommen)</string>
   <string name="resize_height_label">Hoogte (rijen)</string>
-  <string name="resize_disable_force_size">Geforceerde grootte uitschakkelen</string>
+  <string name="resize_disable_force_size">Geforceerde grootte uitschakelen</string>
   <string name="pubkey_editor_key_type_label">Type sleutel</string>
   <string name="pubkey_editor_options_label">Opties</string>
   <string name="pubkey_editor_encrypted_startup_warning">Versleutelde sleutels kunnen niet worden ontgrendeld bij het opstarten</string>
@@ -407,7 +407,7 @@
   <string name="pubkey_biometric_key_type_warning">Vingerafdrukbeveiliging is alleen beschikbaar voor RSA- en EC-sleutels</string>
   <string name="pubkey_biometric_prompt_title">Authenticeren met een sleutel</string>
   <string name="pubkey_biometric_prompt_subtitle">Raak de vingerafdruksensor aan om \'%1$s\' te ontgrendelen.</string>
-  <string name="pubkey_biometric_description_icon">Beveiligd met vingerafdruk</string>
+  <string name="pubkey_biometric_description_icon">Beveiligen met vingerafdruk</string>
   <string name="pubkey_biometric_not_available">Vingerafdrukauthenticatie is niet beschikbaar</string>
   <string name="portforward_nickname_placeholder">Interne webserver</string>
   <string name="portforward_port_range_error">De poort moet een waarde hebben tussen 1 en 65535.</string>
@@ -1009,7 +1009,7 @@
   <string name="keyboard_action_layer">Laag wijzigen</string>
   <string name="keyboard_usage_shared_layout">Gedeelde lay-out: updates worden opgeslagen en zijn beschikbaar voor alle gebruikers.</string>
   <string name="keyboard_layout_unavailable">Deze toetsenbordindeling is niet beschikbaar.</string>
-  <string name="keyboard_grid_advanced_help">Rijen en kolommen beginnen bij 0 binnen elke sectie. Toetsen zijn één rij hoog. Met de kolombreedte kunt je instellen hoeveel cellen een toets inneemt.</string>
+  <string name="keyboard_grid_advanced_help">Rijen en kolommen beginnen bij 0 binnen elke sectie. Toetsen zijn één rij hoog. Met de kolombreedte kun je instellen hoeveel cellen een toets inneemt.</string>
   <string name="keyboard_appearance">Uiterlijk</string>
   <string name="keyboard_background_color">Achtergrondkleur</string>
   <string name="keyboard_text_color">Tekstkleur</string>
@@ -1102,7 +1102,7 @@
   <string name="pubkey_checking_key_support">Ondersteuning voor sleutels controleren…</string>
   <string name="pubkey_hybrid_unavailable">Hybride sleutels zijn op dit apparaat niet beschikbaar.</string>
   <string name="pubkey_recommend_hybrid">Het gebruik van hybride sleutels die bestand zijn tegen aanvallen door kwantumcomputers wordt aanbevolen, indien beschikbaar.</string>
-  <string name="pubkey_warn_ecdsa_p256">Het gebruik van ECDSA P-256 wordt afgeraden. Kies P-384 of een hogere waarde als je ECDSA nodig heeft.</string>
+  <string name="pubkey_warn_ecdsa_p256">Het gebruik van ECDSA P-256 wordt afgeraden. Kies P-384 of een hogere waarde als je ECDSA nodig hebt.</string>
   <string name="pubkey_warn_rsa_size">Het gebruik van RSA-sleutels met een lengte van minder dan %1$d bits wordt afgeraden.</string>
   <string name="pubkey_generation_failed">De sleutel kan niet worden gegenereerd.</string>
   <string name="pref_fonts_category">Lettertypen</string>
