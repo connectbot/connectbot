@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources xmlns:tools="http://schemas.android.com/tools">
   <string name="app_desc">Simpele, krachtige, open-source SSH-client.</string>
-  <string name="service_desc">Onderhoud SSH verbindingen en geladen pubkeys</string>
-  <string name="app_copyright">Copyright © Kenny Root</string>
+  <string name="service_desc">Beheert SSH-verbindingen en geladen pubkeys</string>
+  <string name="app_copyright">Auteursrecht © Kenny Root</string>
   <string name="title_pubkey_list">Pubkeys</string>
   <string name="title_port_forwards_list">Port forwards</string>
   <string name="title_help">Hulp</string>
   <string name="title_eula">Licentie</string>
-  <string name="title_color_picker">Kleur kiezen</string>
+  <string name="title_color_picker">Kies een kleur</string>
   <string name="title_settings">Instellingen</string>
   <string name="title_pubkey_generate">Genereren</string>
   <string name="terms_and_conditions">Algemene voorwaarden</string>
@@ -22,12 +22,12 @@
   <string name="pubkey_delete">Sleutel verwijderen</string>
   <string name="pubkey_gather_entropy">Entropie verzamelen…</string>
   <string name="pubkey_touch_prompt">Raak dit vierkant aan om willekeurige gegevens te verzamelen: %1$d%% gedaan</string>
-  <string name="pubkey_touch_hint">Beweeg je vinger in willekeurige volgorde over het vak hieronder om er voor te zorgen dat de invoer willekeurig blijft.</string>
+  <string name="pubkey_touch_hint">Veeg met je vinger in willekeurige bewegingen over het vak hieronder om er voor te zorgen dat de invoer willekeurig blijft.</string>
   <string name="pubkey_generating">Sleutelpaar genereren…</string>
   <string name="pubkey_copy_private">Privésleutel kopiëren</string>
   <string name="pubkey_copy_private_openssh">Privésleutel kopiëren (OpenSSH)</string>
   <string name="pubkey_copy_private_pem">Privésleutel kopiëren (PEM)</string>
-  <string name="pubkey_copy_private_encrypted">Privésleutel kopiëren (versleuteld)</string>
+  <string name="pubkey_copy_private_encrypted">Privésleutel kopiëren (gecodeerd)</string>
   <string name="pubkey_copy_public">Publieke sleutel kopiëren</string>
   <string name="pubkey_export_public">Publieke sleutel exporteren</string>
   <string name="pubkey_export_private">Privésleutel exporteren</string>
@@ -37,7 +37,7 @@
   <string name="pubkey_export_set_passphrase">Wachtwoordzin voor exporteren instellen</string>
   <string name="pubkey_export_passphrase_message">Voer een wachtwoordzin in om de geëxporteerde sleutel te versleutelen.</string>
   <string name="pubkey_export_confirm_passphrase">Wachtwoordzin bevestigen</string>
-  <string name="pubkey_export_passphrase_mismatch">De wachtwoorden komen niet overeen</string>
+  <string name="pubkey_export_passphrase_mismatch">De wachtwoordzinnen komen niet overeen</string>
   <string name="pubkey_import_encrypted_title">Gecodeeerde sleutel importeren</string>
   <string name="pubkey_import_encrypted_message">Voer het wachtwoord in om de sleutel \'%1$s\' te decoderen (%2$s).</string>
   <string name="pubkey_import_button">Importeren</string>
@@ -69,7 +69,7 @@
   <string name="host_verification_failure_warning">HET IS MOGELIJK DAT IEMAND ONGEWENST BEZIG IS!\nIemand kan nu misschien meekijken met wat je aan het doen bent (man-in-the-middle attack)!\nHet is ook mogelijk dat de hostsleutel gewijzigd is.</string>
   <string name="prompt_continue_connecting">Weet je zeker dat je\nwilt doorgaan met verbinden?</string>
   <string name="host_authenticity_warning">De authenticatie van host \'%1$s\' kan niet worden vastgesteld.</string>
-  <string name="host_fingerprint">Host %1$s sleutel vingerafdruk is %2$s</string>
+  <string name="host_fingerprint">Host %1$s sleutelvingerafdruk is %2$s</string>
   <string name="host_key_verification_title">Hostkeys verifiëren</string>
   <string name="fingerprint_format_header">Vingerafdrukindeling</string>
   <string name="host_key_type_and_size">%1$s %2$d bits</string>
@@ -78,26 +78,26 @@
   <string name="alert_wrong_password_msg">Onjuist wachtwoord!</string>
   <string name="button_resize">Grootte aanpassen</string>
   <string name="alert_disconnect_msg">Verbinding verbroken</string>
-  <string name="network_lost_grace_period">Verbinding met het netwerk verbroken, wacht op opnieuw verbinden…</string>
+  <string name="network_lost_grace_period">Verbinding met het netwerk verbroken, opnieuw verbinding maken…</string>
   <string name="network_grace_period_expired">Netwerkverbinding niet hersteld, verbinding wordt verbroken…</string>
   <string name="network_restored_same_ip">Netwerk hersteld, verbinding in stand gehouden</string>
   <string name="network_restored_ip_changed">Netwerk hersteld, maar IP-adres gewijzigd, opnieuw verbinding maken…</string>
-  <string name="network_restored_no_previous_state">Netwerk hersteld, controleer de verbinding…</string>
+  <string name="network_restored_no_previous_state">Netwerk hersteld, verbinding controleren…</string>
   <string name="pref_emulation_category">Terminal emulatie</string>
   <string name="pref_emulation_title">Emulatiemodus</string>
   <string name="pref_scrollback_title">Scrollback-grootte</string>
   <string name="pref_scrollback_summary">Grootte van scrollback-buffer om in geheugen te houden voor elke console</string>
   <string name="pref_fontfamily_title">Lettertype</string>
   <string name="pref_customfont_title">Aangepast lettertype toevoegen</string>
-  <string name="pref_customfont_summary">Google Fonts lettertype toevoegen op naam.</string>
+  <string name="pref_customfont_summary">Google Fonts lettertype op naam toevoegen.</string>
   <string name="dialog_customfont_title">Aangepast lettertype toevoegen</string>
   <string name="dialog_customfont_hint">Naam van het Google-lettertype (bijv. Cascadia Code)</string>
   <string name="button_add">Toevoegen</string>
   <string name="button_remove">Verwijderen</string>
-  <string name="font_validating">Lettertype wordt gecontroleerd…</string>
+  <string name="font_validating">Lettertype controleren…</string>
   <string name="font_downloading">Lettertype downloaden…</string>
   <string name="pref_localfont_title">Lokaal lettertype importeren</string>
-  <string name="pref_localfont_summary">Lettertypebestand importeren van de opslag (TTF, OTF)</string>
+  <string name="pref_localfont_summary">Lettertypebestand importeren vanuit opslag (TTF, OTF)</string>
   <string name="dialog_localfont_title">Lettertype importeren</string>
   <string name="dialog_localfont_hint">Weergavenaam voor het lettertype</string>
   <string name="button_import">Importeren</string>
@@ -460,7 +460,7 @@
   <string name="terminal_jump_connected">Verbonden met de jump host: %s</string>
   <string name="terminal_jump_authenticated">Geauthenticeerd bij de jump host: %s</string>
   <string name="terminal_jump_failed">Kan geen verbinding maken met de tussenhost %1$s: %2$s</string>
-  <string name="terminal_jump_auth_failed">Authenticatie mislukt voor de tussenhost: %s</string>
+  <string name="terminal_jump_auth_failed">Authenticatie is mislukt voor tussenhost: %s</string>
   <string name="terminal_jump_not_found">Jump host niet gevonden in de opgeslagen hosts</string>
   <string name="terminal_jump_password">Wachtwoord voor de jump host %s:</string>
   <string name="view_logs">Logboekbestanden bekijken</string>
@@ -571,7 +571,7 @@
   <string name="hostpref_locale_title">Taalinstelling</string>
   <string name="hostpref_locale_summary">Taalinstelling voor de Mosh-sessie (bijv. en_US.UTF-8).</string>
   <string name="mosh_feature_title">Mosh</string>
-  <string name="pref_mosh_release_title">De versie van Mosh en de bijbehorende broncode</string>
+  <string name="pref_mosh_release_title">Mosh-versie en bijbehorende broncode</string>
   <string name="pref_mosh_installing">Ondersteuning voor Mosh voorbereiden…</string>
   <string name="editor_discard_changes_title">Wijzigingen annuleren?</string>
   <string name="editor_discard_changes_message">De wijzigingen gaan verloren als je de pagina verlaat zonder op te slaan.</string>
@@ -745,7 +745,7 @@
   <string name="telnet_newline_lf">LF behouden</string>
   <string name="telnet_ascii_input_rejected">De invoer is niet verzonden. Deze verbinding vereist het gebruik van ASCII totdat de server de binaire modus inschakelt.</string>
   <string name="telnet_input_rejected">De invoer kan niet naar deze Telnet-server worden verzonden.</string>
-  <string name="terminal_connection_failed">Verbinding mislukt.</string>
+  <string name="terminal_connection_failed">Verbinding maken is mislukt.</string>
   <string name="terminal_connected">Verbinding tot stand gebracht.</string>
   <string name="terminal_auth_success">Authenticatie succesvol.</string>
   <string name="terminal_session_failed">Kan geen SSH-sessie openen.</string>
@@ -852,8 +852,8 @@
   <string name="keyboard_key_arrow_right">→</string>
   <string name="keyboard_key_home">Home</string>
   <string name="keyboard_key_end">End</string>
-  <string name="keyboard_key_page_up">Page up</string>
-  <string name="keyboard_key_page_down">Page down</string>
+  <string name="keyboard_key_page_up">PgUp</string>
+  <string name="keyboard_key_page_down">PgDn</string>
   <string name="keyboard_key_text_input">Tekstinvoer</string>
   <string name="keyboard_key_toggle_compose">Composeer</string>
   <string name="keyboard_key_toggle_ime">Toetsenbord</string>
@@ -1172,7 +1172,7 @@
   <string name="fido2_connect_usb">Je USB-beveiligingssleutel aansluiten.</string>
   <string name="fido2_continue">Ga verder</string>
   <string name="fido2_nfc_tag_lost_retry">De verbinding met de beveiligingssleutel is verbroken. Haal de sleutel even weg en houd hem daarna weer tegen de telefoon totdat de ondertekening is voltooid.</string>
-  <string name="console_authentication_failed_title">Authenticatie mislukt.</string>
+  <string name="console_authentication_failed_title">Authenticatie is mislukt.</string>
   <string name="fido2_usb_unavailable">De USB-beveiligingssleutel is niet beschikbaar. Sluit deze opnieuw aan, sta USB-toegang toe en probeer het opnieuw.</string>
   <string name="pubkey_piv_add">Een YubiKey PIV toevoegen.</string>
   <string name="pubkey_piv_type">%1$s · YubiKey PIV (positie %2$s)</string>
@@ -1195,7 +1195,7 @@
   <string name="pubkey_piv_pin_required">Voer de PIV-pincode in om deze sleutel te gebruiken.</string>
   <string name="pubkey_piv_timeout">De YubiKey reageerde niet tijdig.</string>
   <string name="pubkey_piv_unsupported_firmware">Deze YubiKey kan geen details over de PIV-sleutels weergeven. ConnectBot vereist firmwareversie 5.3 of hoger.</string>
-  <string name="pubkey_piv_unsupported_algorithm">De sleutel in deze sleuf is van het type %1$s, en ConnectBot kan deze niet gebruiken voor SSH. De volgende sleuteltypes worden ondersteund: EC P-256, EC P-384, RSA 2048, 3072 en 4096, en Ed25519.</string>
+  <string name="pubkey_piv_unsupported_algorithm">De sleutel in deze positie is van het type %1$s, en ConnectBot kan deze niet gebruiken voor SSH. De volgende sleuteltypes worden ondersteund: EC P-256, EC P-384, RSA 2048, 3072 en 4096, en Ed25519.</string>
   <string name="pubkey_piv_empty_slot">Deze PIV-positie is leeg.</string>
   <string name="pubkey_piv_wrong_key">Deze PIV-positie komt niet overeen met de opgeslagen SSH-sleutel. Sluit de geregistreerde YubiKey aan.</string>
   <string name="pubkey_piv_failed">De PIV-positie kan niet worden gebruikt. Controleer of PIV is ingeschakeld, of er een sleutel in de positie zit en of de vereiste aanraking is bevestigd.</string>
@@ -1205,8 +1205,7 @@
   <string name="connection_info_pq">Postkwantum</string>
   <string name="connection_info_classical">Klassiek</string>
   <string name="keyboard_macro_actions">Macro-acties</string>
-  <string name="host_list_search">Zoek hosts</string>
-  <string name="pubkey_list_search">Zoek publieke sleutels</string>
+  <string name="host_list_search">Hosts zoeken</string>
+  <string name="pubkey_list_search">Publieke sleutels zoeken</string>
   <string name="connection_info_last_rekey">Laatste sleutelwisseling</string>
 </resources>
-
