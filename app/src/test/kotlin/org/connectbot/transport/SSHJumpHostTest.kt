@@ -26,15 +26,18 @@ import kotlinx.coroutines.test.runTest
 import org.connectbot.R
 import org.connectbot.data.HostRepository
 import org.connectbot.data.entity.Host
+import org.connectbot.data.entity.HostCryptoConfig
 import org.connectbot.data.entity.KnownHost
 import org.connectbot.di.CoroutineDispatchers
 import org.connectbot.service.DisconnectReason
 import org.connectbot.service.TerminalBridge
 import org.connectbot.service.TerminalManager
+import org.connectbot.sshlib.AlgorithmCategory
 import org.connectbot.sshlib.AuthHandler
 import org.connectbot.sshlib.AuthResult
 import org.connectbot.sshlib.ConnectResult
 import org.connectbot.sshlib.KeyFingerprint
+import org.connectbot.sshlib.LegacyOffer
 import org.connectbot.sshlib.PublicKey
 import org.connectbot.sshlib.SshClient
 import org.connectbot.sshlib.SshClientConfig
@@ -64,6 +67,85 @@ class SSHJumpHostTest {
     private val manager = mock(TerminalManager::class.java)
     private val bridge = mock(TerminalBridge::class.java)
     private val repository = mock(HostRepository::class.java)
+
+    private fun legacyFailure(
+        additions: Map<AlgorithmCategory, List<String>>,
+        minimumDhBits: Int? = null,
+    ): ConnectResult.AlgorithmMismatch {
+        val offer = mock(LegacyOffer::class.java)
+        `when`(offer.additions).thenReturn(additions)
+        `when`(offer.minimumDhBits).thenReturn(minimumDhBits)
+        val mismatch = mock(ConnectResult.AlgorithmMismatch::class.java)
+        `when`(mismatch.message).thenReturn("No matching algorithm")
+        `when`(mismatch.legacyOffer()).thenReturn(offer)
+        return mismatch
+    }
+
+    @Test
+    fun legacySuggestionTargetsFailingJumpHostAndPreservesDefaultAlgorithms() = runTest {
+        val jump = Host(hostname = "gateway.example")
+        val target = Host(hostname = "destination.example", jumpHostId = jump.id, crypto = HostCryptoConfig(preset = "FUTURE"))
+        stubHosts(jump)
+        val failure = legacyFailure(
+            mapOf(
+                AlgorithmCategory.KEX to listOf("diffie-hellman-group1-sha1"),
+                AlgorithmCategory.CIPHER to listOf("aes128-cbc", "aes256-cbc"),
+            ),
+            minimumDhBits = 1024,
+        )
+        val ssh = SSH(target, bridge, manager)
+        mockConstruction(SshClient::class.java) { client, _ ->
+            runBlocking { `when`(client.connect()).thenReturn(failure) }
+        }.use { clients ->
+            ssh.connect(this, dispatchers(), "UTF-8")
+            assertEquals(1, clients.constructed().size)
+            verify(clients.constructed().single()).disconnect()
+        }
+        val expected = HostCryptoConfig(
+            preset = "CUSTOM",
+            kex = "+diffie-hellman-group1-sha1",
+            cipher = "+aes128-cbc,+aes256-cbc",
+            minimumDhBits = 1024,
+        )
+        assertEquals(AbsTransport.LegacyMismatch(jump, expected), ssh.legacyMismatch)
+        verify(bridge).dispatchDisconnect(DisconnectReason.IO_ERROR)
+    }
+
+    @Test
+    fun reconnectReadsSavedPolicyAndClearsPreviousSuggestion() = runTest {
+        val host = Host(hostname = "server.example")
+        stubHosts(host)
+        val custom = HostCryptoConfig(preset = "CUSTOM", hostKey = "+ssh-rsa")
+        val failure = legacyFailure(mapOf(AlgorithmCategory.HOST_KEY to listOf("ssh-rsa")))
+        val ssh = SSH(host, bridge, manager)
+        mockConstruction(SshClient::class.java) { client, context ->
+            val result = if (context.count == 1) failure else ConnectResult.AlgorithmMismatch("Unsupported cipher")
+            runBlocking { `when`(client.connect()).thenReturn(result) }
+        }.use {
+            ssh.connect(this, dispatchers(), "UTF-8")
+            assertEquals(AbsTransport.LegacyMismatch(host, custom), ssh.legacyMismatch)
+            `when`(repository.findHostById(host.id)).thenReturn(host.copy(crypto = custom))
+            ssh.connect(this, dispatchers(), "UTF-8")
+            assertEquals("CUSTOM", ssh.getSshPolicyDetails().single().preset)
+            assertNull(ssh.legacyMismatch)
+        }
+    }
+
+    @Test
+    fun nonDefaultPoliciesAndIncompleteOffersRequireManualReview() = runTest {
+        val failure = legacyFailure(mapOf(AlgorithmCategory.HOST_KEY to listOf("ssh-rsa")))
+        val incomplete = legacyFailure(emptyMap())
+        mockConstruction(SshClient::class.java) { client, context ->
+            runBlocking { `when`(client.connect()).thenReturn(if (context.count == 1) incomplete else failure) }
+        }.use {
+            for (preset in listOf("DEFAULT", "CUSTOM", "FUTURE", "FIPS")) {
+                val host = Host(hostname = "server.example", isTemporary = true, crypto = HostCryptoConfig(preset = preset))
+                val ssh = SSH(host, bridge, manager)
+                ssh.connect(this, dispatchers(), "UTF-8")
+                assertEquals(preset, AbsTransport.LegacyMismatch(host, null), ssh.legacyMismatch)
+            }
+        }
+    }
 
     @Test
     fun selfReferencingJumpHostDisconnectsWithoutOverflow() = runTest {

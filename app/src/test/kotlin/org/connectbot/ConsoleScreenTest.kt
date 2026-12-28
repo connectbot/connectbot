@@ -92,6 +92,7 @@ import org.connectbot.terminal.ProgressState
 import org.connectbot.terminal.TerminalDimensions
 import org.connectbot.terminal.TerminalEmulator
 import org.connectbot.terminal.TerminalEmulatorFactory
+import org.connectbot.transport.AbsTransport
 import org.connectbot.ui.LocalTerminalManager
 import org.connectbot.ui.navigation.navigateToConsole
 import org.connectbot.ui.navigation.safePopBackStack
@@ -158,6 +159,7 @@ class ConsoleScreenTest {
         lifecycleOwner: LifecycleOwner = composeTestRule.activity,
         onAutomaticBack: () -> Unit = {},
         keyboardController: SoftwareKeyboardController? = null,
+        onReviewCryptoPolicy: (UUID, String) -> Unit = { _, _ -> },
     ) {
         composeTestRule.setContent {
             val context = LocalContext.current
@@ -186,6 +188,7 @@ class ConsoleScreenTest {
                                     },
                                     onNavigateToPortForwards = {},
                                     viewModel = mockConsoleViewModel,
+                                    onReviewCryptoPolicy = onReviewCryptoPolicy,
                                 )
                             } else {
                                 ConsoleScreen(
@@ -556,6 +559,46 @@ class ConsoleScreenTest {
             navController.popBackStack()
             assertEquals(firstEntry, navController.currentBackStackEntry!!.id)
         }
+    }
+
+    @Test
+    fun consoleScreen_legacyMismatch_reviewsFailingHop() {
+        val bridge = mockTerminalBridge()
+        `when`(bridge.transportMessages).thenReturn(MutableSharedFlow())
+        `when`(bridge.keyboardErrors).thenReturn(MutableSharedFlow())
+        val host = Host(id = UUID(0, 1), nickname = "test-host")
+        val emulator = TerminalEmulatorFactory.create()
+        `when`(bridge.host).thenReturn(host)
+        `when`(bridge.terminalEmulator).thenReturn(emulator)
+        `when`(bridge.fontSizeFlow).thenReturn(MutableStateFlow(14f))
+        `when`(bridge.fontWeightFlow).thenReturn(MutableStateFlow(TerminalFontWeight.NORMAL))
+        `when`(bridge.delKeyModeFlow).thenReturn(MutableStateFlow(DelKeyMode.Backspace))
+        `when`(bridge.promptManager).thenReturn(PromptManager())
+        val keyHandler = TerminalKeyListener(TerminalEmulatorKeyDispatcher(emulator))
+        `when`(bridge.keyHandler).thenReturn(keyHandler)
+        `when`(bridge.isDisconnected).thenReturn(false)
+        `when`(bridge.isConnecting).thenReturn(false)
+        val states = MutableStateFlow(ConsoleUiState(bridges = listOf(bridge), isLoading = false))
+        val viewModel = mock(ConsoleViewModel::class.java)
+        `when`(viewModel.uiState).thenReturn(states)
+        `when`(viewModel.networkStatusMessages).thenReturn(MutableSharedFlow())
+        val jump = Host(id = UUID(0, 2), nickname = "gateway")
+        val transport = mock(AbsTransport::class.java)
+        `when`(transport.legacyMismatch).thenReturn(AbsTransport.LegacyMismatch(jump, null))
+        `when`(bridge.transport).thenReturn(transport)
+        `when`(bridge.notificationSessionId).thenReturn("attempt")
+        var review: Pair<UUID, String>? = null
+        setContent(mockConsoleViewModel = viewModel, onReviewCryptoPolicy = { id, attempt -> review = id to attempt })
+        navigateToConsoleScreen(host.id)
+        val action = composeTestRule.activity.getString(R.string.crypto_review_host)
+        composeTestRule.onNodeWithText(action).assertDoesNotExist()
+        composeTestRule.runOnUiThread {
+            `when`(bridge.isDisconnected).thenReturn(true)
+            `when`(bridge.disconnectReason).thenReturn(DisconnectReason.IO_ERROR)
+            states.value = states.value.copy(revision = 1)
+        }
+        composeTestRule.onNodeWithText(action).performClick()
+        assertEquals(jump.id to "attempt", review)
     }
 
     @Test

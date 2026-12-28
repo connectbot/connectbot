@@ -800,6 +800,8 @@ class TerminalBridge {
         transport?.let { closeTransportAsync(it) }
         notificationSessionId = java.util.UUID.randomUUID().toString()
         authenticationFailure = null
+        disconnected = false
+        disconnectReason = DisconnectReason.UNKNOWN
         connecting = true
         manager.notifyBridgeStateChanged()
 
@@ -1207,7 +1209,7 @@ class TerminalBridge {
             DisconnectPolicy.decide(
                 reason,
                 host.quickDisconnect,
-                host.stayConnected,
+                host.stayConnected && transport?.legacyMismatch == null,
                 sessionAttention.snapshot().unreadOutput,
             )
         ) {

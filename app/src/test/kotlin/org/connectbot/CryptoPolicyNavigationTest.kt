@@ -18,6 +18,7 @@
 package org.connectbot
 
 import android.content.SharedPreferences
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -31,10 +32,16 @@ import androidx.navigation.compose.rememberNavController
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import org.connectbot.data.HostRepository
 import org.connectbot.data.entity.Host
 import org.connectbot.data.entity.HostCryptoConfig
+import org.connectbot.service.TerminalBridge
+import org.connectbot.service.TerminalManager
+import org.connectbot.transport.AbsTransport
+import org.connectbot.ui.LocalTerminalManager
 import org.connectbot.ui.navigation.ConnectBotNavHost
 import org.connectbot.ui.theme.ConnectBotTheme
 import org.connectbot.util.readGlobalCryptoPolicy
@@ -45,6 +52,8 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.Mockito.mock
+import org.mockito.Mockito.`when`
 import javax.inject.Inject
 
 @HiltAndroidTest
@@ -63,6 +72,71 @@ class CryptoPolicyNavigationTest {
     @Before
     fun inject() {
         hiltRule.inject()
+    }
+
+    private fun openSuggestion(target: Host, custom: HostCryptoConfig): TerminalBridge {
+        val transport = mock(AbsTransport::class.java)
+        `when`(transport.legacyMismatch).thenReturn(AbsTransport.LegacyMismatch(target, custom))
+        val bridge = mock(TerminalBridge::class.java)
+        `when`(bridge.notificationSessionId).thenReturn("session")
+        `when`(bridge.transport).thenReturn(transport)
+        val manager = mock(TerminalManager::class.java)
+        `when`(bridge.host).thenReturn(Host(hostname = "destination.example"))
+        `when`(manager.serviceErrors).thenReturn(MutableSharedFlow())
+        `when`(manager.hostStatusChangedFlow).thenReturn(MutableSharedFlow())
+        `when`(manager.pendingStartupKeyPrompts).thenReturn(MutableStateFlow(emptyList()))
+        `when`(manager.disconnectedFlow).thenReturn(MutableStateFlow(emptyList()))
+        `when`(manager.bridgesFlow).thenReturn(MutableStateFlow(listOf(bridge)))
+        lateinit var navigation: NavHostController
+        rule.setContent {
+            ConnectBotTheme {
+                navigation = rememberNavController()
+                CompositionLocalProvider(LocalTerminalManager provides manager) {
+                    ConnectBotNavHost(navigation, onNavigateToConsole = {})
+                }
+            }
+        }
+        rule.runOnIdle { navigation.navigate("host_editor?hostId=${target.id}&reviewCryptoPolicy=true&attempt=session") }
+        return bridge
+    }
+
+    @Test
+    fun reconnectWhileReviewingInvalidatesTheSuggestion() {
+        val target = runBlocking { hosts.saveHost(Host(nickname = "jump", hostname = "jump.example")) }
+        openSuggestion(target, HostCryptoConfig(preset = "CUSTOM", hostKey = "+ssh-rsa")).let { bridge ->
+            val apply = text(R.string.crypto_apply_suggestion)
+            awaitText(apply)
+            rule.runOnIdle { `when`(bridge.notificationSessionId).thenReturn("new-session") }
+            rule.onNodeWithText(apply).performScrollTo().performClick()
+            rule.onNodeWithText(apply).assertDoesNotExist()
+            rule.onNodeWithText(text(R.string.crypto_policy_custom_summary)).assertDoesNotExist()
+            rule.onNodeWithContentDescription(text(R.string.hostpref_save_host)).assertDoesNotExist()
+        }
+    }
+
+    @Test
+    fun suggestionDoesNotReplaceANewlySelectedGlobalPolicy() {
+        val target = runBlocking { hosts.saveHost(Host(nickname = "jump", hostname = "jump.example")) }
+        preferences.writeGlobalCryptoPolicy(HostCryptoConfig(preset = "FUTURE"))
+        openSuggestion(target, HostCryptoConfig(preset = "CUSTOM", hostKey = "+ssh-rsa"))
+        awaitText(text(R.string.crypto_policy_inherited_summary, text(R.string.crypto_policy_future)))
+        rule.onNodeWithText(text(R.string.crypto_apply_suggestion)).assertDoesNotExist()
+    }
+
+    @Test
+    fun suggestionForJumpHostRequiresApplyAndSave() {
+        val target = runBlocking { hosts.saveHost(Host(nickname = "jump", hostname = "jump.example")) }
+        val custom = HostCryptoConfig(preset = "CUSTOM", kex = "+diffie-hellman-group1-sha1", minimumDhBits = 1024)
+        openSuggestion(target, custom)
+        val apply = text(R.string.crypto_apply_suggestion)
+        awaitText(apply)
+        rule.onNodeWithText(text(R.string.crypto_suggestion_dh, 2048, 1024)).performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText(apply).performScrollTo().performClick()
+        awaitText(text(R.string.crypto_policy_custom_summary))
+        assertEquals(target.crypto, runBlocking { hosts.findHostById(target.id)?.crypto })
+        rule.onNodeWithContentDescription(text(R.string.hostpref_save_host)).performClick()
+        rule.waitUntil(10_000) { runBlocking { hosts.findHostById(target.id)?.crypto == custom } }
+        assertEquals(HostCryptoConfig(), preferences.readGlobalCryptoPolicy())
     }
 
     @Test

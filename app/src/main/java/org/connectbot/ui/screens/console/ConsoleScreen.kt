@@ -494,6 +494,7 @@ private fun ConsoleTerminalPage(
     onPasteRequest: () -> Unit,
     onInterceptKey: (KeyEvent) -> Boolean,
     onReconnect: () -> Unit,
+    onReviewCryptoPolicy: (UUID, String) -> Unit,
     snackbarHostState: SnackbarHostState,
     showImeToggleKey: Boolean,
     isComposeModeActive: Boolean,
@@ -612,7 +613,7 @@ private fun ConsoleTerminalPage(
                 )
             }
 
-            ConsoleAuthenticationOverlay(bridge, disconnected, connecting, termFocusRequester, onDisconnectRequest, onReconnect)
+            ConsoleAuthenticationOverlay(bridge, disconnected, connecting, termFocusRequester, onDisconnectRequest, onReconnect, onReviewCryptoPolicy)
         }
     }
 }
@@ -625,6 +626,7 @@ private fun BoxScope.ConsoleAuthenticationOverlay(
     termFocusRequester: FocusRequester,
     onDisconnectRequest: () -> Unit,
     onReconnect: () -> Unit,
+    onReviewCryptoPolicy: (UUID, String) -> Unit,
 ) {
     val promptState by bridge.promptManager.promptState.collectAsState()
 
@@ -698,12 +700,25 @@ private fun BoxScope.ConsoleAuthenticationOverlay(
                     modifier = Modifier.padding(bottom = 8.dp),
                 )
             }
-            Text(
-                text = authenticationFailure ?: stringResource(bridge.disconnectReason.descriptionResource()),
-                style = MaterialTheme.typography.bodyLarge,
-                color = foreground,
-                modifier = Modifier.padding(bottom = 16.dp),
-            )
+            val target = bridge.transport?.legacyMismatch?.target
+            if (target != null) {
+                Text(
+                    text = stringResource(R.string.crypto_legacy_failed, target.nickname.ifBlank { target.hostname }),
+                    color = foreground,
+                )
+                if (!target.isTemporary) {
+                    TextButton(onClick = { onReviewCryptoPolicy(target.id, bridge.notificationSessionId) }) {
+                        Text(stringResource(R.string.crypto_review_host), color = foreground)
+                    }
+                }
+            } else {
+                Text(
+                    text = authenticationFailure ?: stringResource(bridge.disconnectReason.descriptionResource()),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = foreground,
+                    modifier = Modifier.padding(bottom = 16.dp),
+                )
+            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End,
@@ -732,6 +747,7 @@ fun ConsoleScreen(
     onNavigateToPortForwards: (UUID) -> Unit,
     modifier: Modifier = Modifier,
     onNavigateToSettings: () -> Unit = {},
+    onReviewCryptoPolicy: (UUID, String) -> Unit = { _, _ -> },
     viewModel: ConsoleViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
@@ -1364,6 +1380,7 @@ fun ConsoleScreen(
                                 onPasteRequest = ::pasteClipboardContents,
                                 onInterceptKey = handleShortcut,
                                 onReconnect = { viewModel.reconnect(bridge) },
+                                onReviewCryptoPolicy = onReviewCryptoPolicy,
                                 snackbarHostState = snackbarHostState,
                                 showImeToggleKey = showImeToggleKey,
                                 isComposeModeActive = composeController?.isComposeModeActive == true,
