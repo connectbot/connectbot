@@ -37,6 +37,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenu
@@ -88,7 +89,9 @@ import org.connectbot.data.entity.TelnetNegotiationMode
 import org.connectbot.data.entity.TelnetNewlinePolicy
 import org.connectbot.data.entity.TelnetNonBinaryPolicy
 import org.connectbot.data.keyboard.KeyboardDraft
+import org.connectbot.sshlib.AlgorithmCategory
 import org.connectbot.sshlib.SshCryptoPolicy
+import org.connectbot.ui.LocalTerminalManager
 import org.connectbot.ui.PreviewScreen
 import org.connectbot.ui.common.getIconColors
 import org.connectbot.ui.common.getLocalizedColorSchemeDescription
@@ -103,6 +106,7 @@ import org.connectbot.ui.theme.ConnectBotTheme
 import org.connectbot.util.HostConstants
 import org.connectbot.util.LocalFontProvider
 import org.connectbot.util.TerminalFont
+import org.connectbot.util.titleRes
 import java.util.UUID
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -115,6 +119,7 @@ fun HostEditorScreen(
     viewModel: HostEditorViewModel = hiltViewModel(),
     onNavigateToKnownHosts: (UUID) -> Unit = {},
     reviewCryptoPolicy: Boolean = false,
+    attempt: String = "",
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val keyboardDraft by viewModel.keyboardDraft.collectAsState()
@@ -140,8 +145,19 @@ fun HostEditorScreen(
         onPauseOrDispose { }
     }
 
+    val manager = LocalTerminalManager.current
+    fun currentSuggestion(): HostCryptoConfig? {
+        if (attempt.isEmpty()) return null
+        val bridge = manager?.bridgesFlow?.value?.firstOrNull { it.notificationSessionId == attempt } ?: return null
+        return bridge.transport?.legacyMismatch?.takeIf {
+            it.target.id == uiState.hostId && it.target.hostname == uiState.hostname && it.target.port == uiState.port.toIntOrNull()
+        }?.suggestion
+    }
+
     HostEditorScreenContent(
         hostId = uiState.hostId,
+        suggestion = currentSuggestion(),
+        onApplySuggestion = { currentSuggestion()?.let(viewModel::updateCrypto) },
         reviewCryptoPolicy = reviewCryptoPolicy,
         onCryptoChange = viewModel::updateCrypto,
         onResolveCrypto = viewModel::resolveCrypto,
@@ -242,7 +258,10 @@ fun HostEditorScreenContent(
     onLocaleChange: (String) -> Unit = {},
     onNavigateToKnownHosts: (UUID) -> Unit = {},
     reviewCryptoPolicy: Boolean = false,
+    suggestion: HostCryptoConfig? = null,
+    onApplySuggestion: () -> Unit = {},
 ) {
+    var suggestionDismissed by rememberSaveable(hostId) { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
     LaunchedEffect(uiState.error) {
@@ -252,7 +271,8 @@ fun HostEditorScreenContent(
     var showAdvancedOptions by rememberSaveable(hostId) { mutableStateOf(reviewCryptoPolicy) }
     var reviewedCryptoPosition by rememberSaveable(hostId) { mutableStateOf(false) }
     val cryptoPosition = remember { BringIntoViewRequester() }
-    LaunchedEffect(reviewCryptoPolicy, uiState.isLoading, showAdvancedOptions) {
+    LaunchedEffect(reviewCryptoPolicy, uiState.isLoading, showAdvancedOptions, suggestion, uiState.defaultMinimumDhBits) {
+        if (suggestion != null && uiState.defaultMinimumDhBits == null && uiState.error == null) return@LaunchedEffect
         if (reviewCryptoPolicy && !uiState.isLoading && showAdvancedOptions && !reviewedCryptoPosition) {
             withFrameNanos { }
             cryptoPosition.bringIntoView()
@@ -576,12 +596,39 @@ fun HostEditorScreenContent(
             // SSH policy and host identity follow the authentication key selection.
             if (showAdvancedOptions && usesSsh) {
                 HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
-                Column(Modifier.bringIntoViewRequester(cryptoPosition)) {
+                val showSuggestion = suggestion != null && uiState.defaultMinimumDhBits != null && !suggestionDismissed && uiState.crypto.effectivePolicy(uiState.globalCrypto).preset == "DEFAULT"
+                Column(if (showSuggestion) Modifier else Modifier.bringIntoViewRequester(cryptoPosition)) {
+                    if (showSuggestion && suggestion != null) {
+                        Card(Modifier.fillMaxWidth().bringIntoViewRequester(cryptoPosition)) {
+                            Column(Modifier.padding(16.dp)) {
+                                Text(stringResource(R.string.crypto_suggestion_title), style = MaterialTheme.typography.titleMedium)
+                                Text(stringResource(R.string.crypto_suggestion_summary))
+                                AlgorithmCategory.entries.forEach { category ->
+                                    suggestion.expression(category)?.let { expression ->
+                                        Text(stringResource(R.string.crypto_suggestion_entry, stringResource(category.titleRes()), expression))
+                                    }
+                                }
+                                suggestion.minimumDhBits?.let { bits ->
+                                    Text(
+                                        stringResource(R.string.crypto_suggestion_dh, checkNotNull(uiState.defaultMinimumDhBits), bits),
+                                        color = MaterialTheme.colorScheme.error,
+                                    )
+                                }
+                                TextButton(onClick = {
+                                    suggestionDismissed = true
+                                    onApplySuggestion()
+                                }) { Text(stringResource(R.string.crypto_apply_suggestion)) }
+                            }
+                        }
+                    }
                     CryptoPolicyEditor(
                         uiState.crypto,
                         uiState.algorithmCatalog,
                         uiState.algorithmDefaults,
-                        onCryptoChange,
+                        {
+                            suggestionDismissed = true
+                            onCryptoChange(it)
+                        },
                         onResolveCrypto,
                         uiState.defaultMinimumRsaBits,
                         uiState.defaultMinimumDhBits,

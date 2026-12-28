@@ -2691,4 +2691,18 @@
 	<string name="pref_terminal_accessibility_controls_title">Show terminal accessibility controls</string>
 	<!-- Description of the switch. Output means text printed in a terminal session. -->
 	<string name="pref_terminal_accessibility_controls_summary">Show buttons below the terminal to review output, search, and compose commands.</string>
+    <!-- Disconnected SSH panel. Placeholder is the destination or jump host name. -->
+    <string name="crypto_legacy_failed">%1$s offered older SSH algorithms that your policy excludes. If possible, upgrade the server to support modern cryptography.</string>
+    <!-- Opens the affected host’s cryptographic policy editor. -->
+    <string name="crypto_review_host">Review policy</string>
+    <!-- Host editor preview after an SSH algorithm mismatch. -->
+    <string name="crypto_suggestion_title">Suggested compatibility settings</string>
+    <!-- Explain that the proposal is based on an unauthenticated SSH offer. -->
+    <string name="crypto_suggestion_summary">This host may connect if you allow these older algorithms in addition to Default. Verify the settings with your server administrator before saving.</string>
+    <!-- Algorithm category and additions to Default in the host policy preview. -->
+    <string name="crypto_suggestion_entry">%1$s: %2$s</string>
+    <!-- Separate warning about reducing the minimum Diffie-Hellman group size. -->
+    <string name="crypto_suggestion_dh">Warning: This also lowers the minimum DH group size from %1$d to %2$d bits for this host.</string>
+    <!-- Apply to the editor draft only. The user still needs to save the host. -->
+    <string name="crypto_apply_suggestion">Apply suggestion</string>
 </resources>

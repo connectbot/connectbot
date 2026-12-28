@@ -22,6 +22,7 @@ import android.net.Uri
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.channels.ReceiveChannel
 import org.connectbot.data.entity.Host
+import org.connectbot.data.entity.HostCryptoConfig
 import org.connectbot.data.entity.PortForward
 import org.connectbot.di.CoroutineDispatchers
 import org.connectbot.service.TerminalBridge
@@ -35,6 +36,12 @@ import java.io.IOException
  * @author Kenny Root
  */
 abstract class AbsTransport {
+    data class LegacyMismatch(val target: Host, val suggestion: HostCryptoConfig?)
+
+    @Volatile
+    var legacyMismatch: LegacyMismatch? = null
+        protected set
+
     @JvmField
     var host: Host? = null
 

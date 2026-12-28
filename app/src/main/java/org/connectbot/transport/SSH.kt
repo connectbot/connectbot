@@ -1038,6 +1038,7 @@ open class SSH : AbsTransport {
         policyClients[jumpClient] = jumpHost
         synchronized(jumpClients) { jumpClients.add(jumpClient) }
         val connectResult = jumpClient.connect()
+        checkLegacyOffer(connectResult, jumpHost, crypto, dispatchers)
         if (connectResult !is ConnectResult.Success) {
             Timber.e("Failed to connect to jump host: ${jumpHost.nickname}")
             bridge?.outputLine(
@@ -1208,6 +1209,7 @@ open class SSH : AbsTransport {
 
     override suspend fun connect(scope: CoroutineScope, dispatchers: CoroutineDispatchers, encoding: String) {
         locallyClosed = false
+        legacyMismatch = null
         policyDetails.clear()
         policyClients.clear()
         manager?.let { CryptoProviderState.ensureLoaded(it, dispatchers) }
@@ -1240,7 +1242,8 @@ open class SSH : AbsTransport {
             }
         }
 
-        val crypto = currentHost.crypto.effectivePolicy(globalCrypto)
+        val savedCrypto = if (currentHost.isTemporary) null else manager?.hostRepository?.findHostById(currentHost.id)?.crypto
+        val crypto = (savedCrypto ?: currentHost.crypto).effectivePolicy(globalCrypto)
         val policy = resolveCryptoPolicy(currentHost, dispatchers, crypto) ?: run {
             close()
             onDisconnect()
@@ -1274,6 +1277,7 @@ open class SSH : AbsTransport {
                 }
 
                 else -> {
+                    checkLegacyOffer(connectResult, currentHost, crypto, dispatchers)
                     bridge?.outputLine(describeConnectResult(connectResult))
                     close()
                     onDisconnect()
@@ -1856,6 +1860,20 @@ open class SSH : AbsTransport {
 
     @VisibleForTesting
     internal fun getKeyType(openSshKeyType: String): String? = SshKeyType.fromOpenSshType(openSshKeyType)?.storedName
+
+    private suspend fun checkLegacyOffer(result: ConnectResult?, target: Host, effective: HostCryptoConfig, dispatchers: CoroutineDispatchers) {
+        if (result !is ConnectResult.AlgorithmMismatch) return
+        val offer = withContext(dispatchers.default) { result.legacyOffer() } ?: return
+        var suggestion: HostCryptoConfig? = null
+        if (effective.preset == "DEFAULT" && offer.additions.isNotEmpty()) {
+            var custom = HostCryptoConfig(preset = "CUSTOM", minimumDhBits = offer.minimumDhBits)
+            for ((category, names) in offer.additions) {
+                custom = custom.withExpression(category, names.joinToString(",") { "+$it" })
+            }
+            suggestion = custom
+        }
+        legacyMismatch = LegacyMismatch(target, suggestion)
+    }
 
     private fun describeConnectResult(result: ConnectResult?): String = when (result) {
         is ConnectResult.AlgorithmMismatch -> result.message

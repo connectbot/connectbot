@@ -31,6 +31,7 @@ import org.connectbot.data.entity.Profile
 import org.connectbot.di.CoroutineDispatchers
 import org.connectbot.sshlib.PortForwarder
 import org.connectbot.terminal.TerminalDimensions
+import org.connectbot.transport.AbsTransport
 import org.connectbot.transport.SSH
 import org.connectbot.util.HostConstants
 import org.junit.Assert.assertEquals
@@ -42,6 +43,7 @@ import org.junit.runner.RunWith
 import org.mockito.Mockito.RETURNS_DEEP_STUBS
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.mockConstruction
+import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
 import org.robolectric.RobolectricTestRunner
@@ -55,6 +57,27 @@ import java.net.ServerSocket
 class TerminalBridgePortForwardTest {
     private val io = StandardTestDispatcher()
     private val main = StandardTestDispatcher()
+
+    @Test
+    fun stayConnectedWaitsForManualRetryAfterLegacyMismatch() {
+        val bridge = createBridge()
+        bridge.host = bridge.host.copy(stayConnected = true)
+        val transport = mock(SSH::class.java)
+        `when`(transport.legacyMismatch).thenReturn(AbsTransport.LegacyMismatch(bridge.host, null))
+        bridge.transport = transport
+        bridge.dispatchDisconnect(DisconnectReason.IO_ERROR)
+        verify(bridge.manager, never()).requestReconnect(bridge)
+        assertTrue(bridge.isDisconnected)
+    }
+
+    @Test
+    fun stayConnectedStillRetriesOrdinaryNetworkFailures() {
+        val bridge = createBridge()
+        bridge.host = bridge.host.copy(stayConnected = true)
+        bridge.transport = mock(SSH::class.java)
+        bridge.dispatchDisconnect(DisconnectReason.IO_ERROR)
+        verify(bridge.manager).requestReconnect(bridge)
+    }
 
     @Test
     fun cleanupBeforeCloseStartsReleasesListeningPort() {
