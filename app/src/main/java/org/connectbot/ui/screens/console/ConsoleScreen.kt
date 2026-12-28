@@ -58,6 +58,8 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Info
@@ -124,6 +126,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
@@ -184,6 +187,8 @@ import org.connectbot.ui.components.TerminalKeyboard
 import org.connectbot.ui.components.UrlScanDialog
 import org.connectbot.ui.screens.keyboard.ConsoleKeyboardSettings
 import org.connectbot.ui.screens.keyboard.KeyboardWorkflowDialog
+import org.connectbot.ui.screens.snippets.QuickCreateSnippetDialog
+import org.connectbot.ui.screens.snippets.SnippetsBottomSheet
 import org.connectbot.ui.theme.terminal
 import org.connectbot.util.PreferenceConstants
 import org.connectbot.util.UrlUtils
@@ -735,6 +740,7 @@ fun ConsoleScreen(
     viewModel: ConsoleViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val terminalManager = LocalTerminalManager.current
     val uiState by viewModel.uiState.collectAsState()
     val coroutineScope = rememberCoroutineScope()
@@ -826,6 +832,8 @@ fun ConsoleScreen(
     var showDisconnectDialog by remember { mutableStateOf(false) }
     var showSessionPickerDialog by remember { mutableStateOf(false) }
     var showTextInputDialog by remember { mutableStateOf(false) }
+    var showSnippetsSheet by remember { mutableStateOf(false) }
+    var snippetDraftCommand by remember { mutableStateOf<String?>(null) }
     var showExtraKeyboard by remember { mutableStateOf(true) } // Start visible to show animation
     var hasPlayedKeyboardAnimation by remember { mutableStateOf(false) }
     var showTitleBar by remember { mutableStateOf(!titleBarHide) }
@@ -899,7 +907,7 @@ fun ConsoleScreen(
     // Check if any modal (menu or dialog) is currently active
     val anyModalActive = showKeyboardSettings || showMenu || showUrlScanDialog || showResizeDialog ||
         showDisconnectDialog || showSessionPickerDialog || showTextInputDialog || showConnectionInfoDialog ||
-        isHardwareKeyPromptActive || currentAuthBanner != null
+        showSnippetsSheet || snippetDraftCommand != null || isHardwareKeyPromptActive || currentAuthBanner != null
 
     fun restartTitleBarTimer() {
         autoHideJobRef.titleBarJob?.cancel()
@@ -1497,6 +1505,42 @@ fun ConsoleScreen(
             )
         }
 
+        if (showSnippetsSheet && currentBridge != null) {
+            SnippetsBottomSheet(
+                currentHost = currentBridge.host,
+                onDispatchCommand = { command, execute ->
+                    val payload = if (execute) "$command\r" else command
+                    currentBridge.writeToTransport(payload.toByteArray(Charsets.UTF_8))
+                },
+                onDismiss = {
+                    showSnippetsSheet = false
+                    termFocusRequester.requestFocus()
+                },
+            )
+        }
+
+        snippetDraftCommand?.let { draft ->
+            if (currentBridge != null) {
+                QuickCreateSnippetDialog(
+                    initialCommand = draft,
+                    currentHostname = currentBridge.host.hostname,
+                    onDismiss = {
+                        snippetDraftCommand = null
+                        termFocusRequester.requestFocus()
+                    },
+                    onSave = {
+                        snippetDraftCommand = null
+                        termFocusRequester.requestFocus()
+                        coroutineScope.launch {
+                            snackbarHostState.showSnackbar(
+                                resources.getString(R.string.snippets_saved_snackbar),
+                            )
+                        }
+                    },
+                )
+            }
+        }
+
         // Overlay TopAppBar - always visible when titleBarHide is false,
         // or temporarily visible when titleBarHide is true and showTitleBar is true
         if (!titleBarHide || showTitleBar) {
@@ -1653,6 +1697,36 @@ fun ConsoleScreen(
                                     showConnectionInfoDialog = true
                                 },
                                 leadingIcon = { Icon(Icons.Default.Info, contentDescription = null) },
+                                enabled = currentBridge != null,
+                            )
+
+                            // Create snippet from active terminal selection
+                            if (terminalSelectionActive && currentBridge != null) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.snippets_create_from_selection)) },
+                                    onClick = {
+                                        showMenu = false
+                                        val selected = selectionController?.copySelection()?.trim().orEmpty()
+                                        if (selected.isNotEmpty()) {
+                                            snippetDraftCommand = selected
+                                        }
+                                    },
+                                    leadingIcon = {
+                                        Icon(Icons.Default.Add, contentDescription = null)
+                                    },
+                                )
+                            }
+
+                            // Snippets
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.snippets_title)) },
+                                onClick = {
+                                    showMenu = false
+                                    showSnippetsSheet = true
+                                },
+                                leadingIcon = {
+                                    Icon(Icons.Default.Code, contentDescription = null)
+                                },
                                 enabled = currentBridge != null,
                             )
 
