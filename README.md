@@ -6,6 +6,11 @@ ConnectBot is a [Secure Shell](https://en.wikipedia.org/wiki/Secure_Shell)
 client for Android that lets you connect to remote servers over a
 cryptographically secure link.
 
+### Security key support
+
+Sign in to SSH servers with a FIDO2 security key or YubiKey PIV over USB or
+NFC. Your private key stays on the security key.
+
 ### Post-quantum support
 
 ConnectBot supports hybrid ML-KEM-768/X25519 or SNTRUP761/X25519 key exchange.
