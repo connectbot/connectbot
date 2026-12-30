@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">Buscar hosts</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Buscar chaves públicas</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Última renovación de chaves</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s ofrece algoritmos SSH máis antigos que a súa política exclúe. Se é posible, actualice o servidor para que admita a criptografía moderna.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Revisar a política.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Configuracións de compatibilidade suxeridas</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Este servidor pode conectarse se permite estes algoritmos máis antigos ademais do predeterminado. Verifique a configuración co administrador do seu servidor antes de gardar.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Aviso: Isto tamén reduce o tamaño mínimo do grupo DH de %1$d a %2$d bits para este servidor.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Aplicar suxestión</string>
 </resources>

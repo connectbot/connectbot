@@ -1212,4 +1212,11 @@
   <string name="host_list_search" tools:machine_translated="true">חיפוש מארחים</string>
   <string name="pubkey_list_search" tools:machine_translated="true">חיפוש מפתחות ציבוריים</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">חילופי המפתחות האחרונים</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s מציע אלגוריתמים ישנים יותר של SSH שהמדיניות שלכם אינה מאפשרת. במידת האפשר, שדרגו את השרת כדי לתמוך בהצפנה מודרנית.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">בדוק את המדיניות.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">הגדרות תאימות מומלצות</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">מחשב זה עשוי להתחבר אם תאפשרו את האלגוריתמים הישנים הללו, בנוסף להגדרות ברירת המחדל. ודאו את ההגדרות עם מנהל השרת שלכם לפני שמירת השינויים.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">אזהרה: פעולה זו גם מקטינה את גודל קבוצת DH המינימלי מ-%1$d ל-%2$d ביטים עבור המחשב הנוכחי.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">החל את ההצעה</string>
 </resources>

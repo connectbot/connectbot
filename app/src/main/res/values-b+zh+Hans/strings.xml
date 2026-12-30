@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">搜索主机</string>
   <string name="pubkey_list_search" tools:machine_translated="true">搜索公钥</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">上次重新交换密钥的时间</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s 提供的 SSH 算法版本较旧，而您的策略已将其排除。如果可能，请升级服务器以支持现代加密技术。</string>
+  <string name="crypto_review_host" tools:machine_translated="true">查看策略。</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">建议的兼容性设置</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">如果除了默认设置之外，您还允许使用这些较旧的算法，则此主机可能会连接。在保存设置之前，请与您的服务器管理员确认。</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s：%2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">警告：这还会将此主机的最小 Diffie-Hellman 组大小从 %1$d 位降低到 %2$d 位。</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">应用建议</string>
 </resources>

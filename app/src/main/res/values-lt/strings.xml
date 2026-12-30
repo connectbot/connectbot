@@ -1216,4 +1216,11 @@
   <string name="host_list_search" tools:machine_translated="true">Ieškoti serverių</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Ieškoti viešųjų raktų</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Paskutinis raktų keitimas</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s siūlo senesnius SSH algoritmus, kurių jūsų politika neleidžia naudoti. Jei įmanoma, atnaujinkite serverį, kad jis palaikytų šiuolaikinę kriptografiją.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Peržiūrėti politiką.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Pasiūlytos suderinamumo nuostatos</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Šis serveris gali prisijungti, jei leidžiate naudoti šiuos senesnius algoritmus kartu su numatytuoju. Prieš išsaugodami nustatymus, patikrinkite juos su savo serverio administratoriumi.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Įspėjimas: taip pat sumažinamas minimalus „Diffie-Hellman“ grupės dydis nuo %1$d iki %2$d bitų šiam kompiuteriui.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Pritaikyti pasiūlymą.</string>
 </resources>

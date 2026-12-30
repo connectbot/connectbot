@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">ჰოსტების ძიება</string>
   <string name="pubkey_list_search" tools:machine_translated="true">საჯარო გასაღებების ძიება</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">გასაღებების ბოლო გაცვლა</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s-ში გამოყენებულია უფრო ძველი SSH ალგორითმები, რომლებსაც თქვენი პოლიტიკა არ ითვალისწინებს. თუ შესაძლებელია, განაახლეთ სერვერი, რათა მხარი დაუჭერით თანამედროვე კრიპტოგრაფიას.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">პოლიტიკის განახლება</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">რეკომენდებული თავსებადობის პარამეტრები</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">ეს სერვერი შეიძლება დაუკავშირდეს, თუ დამატებით, სტანდარტულ პარამეტრებთან ერთად, დაუშვებთ ამ ძველი ალგორითმების გამოყენებას. პარამეტრების შენახვამდე გადაამოწმეთ ისინი თქვენი სერვერის ადმინისტრატორთან ერთად.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">გაფრთხილება: ეს ასევე ამცირებს მინიმალურ DH ჯგუფის ზომას %1$d-დან %2$d ბიტამდე ამ ჰოსტისთვის.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">შემოთავაზებული ცვლილების გამოყენება</string>
 </resources>

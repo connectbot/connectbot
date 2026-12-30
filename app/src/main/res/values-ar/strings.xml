@@ -1224,4 +1224,11 @@
   <string name="host_list_search" tools:machine_translated="true">البحث عن المضيفات</string>
   <string name="pubkey_list_search" tools:machine_translated="true">البحث عن المفاتيح العامة</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">آخر تبادل للمفاتيح</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">يقدم %1$s خوارزميات SSH قديمة لا تتوافق مع سياساتك. إذا أمكن، قم بترقية الخادم لدعم تقنيات التشفير الحديثة.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">مراجعة السياسة.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">الإعدادات المقترحة للتوافق</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">قد يتمكن هذا الخادم من الاتصال إذا سمحت باستخدام هذه الخوارزميات القديمة بالإضافة إلى الخوارزميات الافتراضية. تحقق من الإعدادات مع مسؤول الخادم قبل الحفظ.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">تحذير: سيؤدي هذا أيضًا إلى تقليل الحد الأدنى لحجم مجموعة \"ديفي-هيلمان\" من %1$d إلى %2$d بت لهذا الجهاز.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">تطبيق الاقتراح</string>
 </resources>

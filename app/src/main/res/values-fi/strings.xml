@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">Hae palvelimia</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Hae julkisia avaimia</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Viimeisin avaintenvaihto</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s tarjoaa vanhempia SSH-algoritmeja, jotka käytäntösi sulkee pois. Jos mahdollista, päivitä palvelin tukemaan nykyaikaista salausta.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Tarkista käytäntö.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Ehdotetut yhteensopivuusasetukset</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Tämä palvelin voi muodostaa yhteyden, jos sallit näiden vanhempien algoritmien käytön oletusasetusten lisäksi. Tarkista asetukset palvelinylläpitäjän kanssa ennen niiden tallentamista.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Varoitus: Tämä pienentää myös tämän palvelimen vähimmäis-Diffie-Hellman-ryhmän kokoa %1$d bitistä %2$d bittiin.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Ota ehdotus käyttöön.</string>
 </resources>

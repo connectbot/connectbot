@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">Пребарај хостови</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Пребарај јавни клучови</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Последна размена на клучеви</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s нуди постари SSH алгоритми, кои се исклучени во вашата политика. Ако е можно, надоградете го серверот за да поддржува модерна криптографија.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Преглед на политиката.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Предложени поставки за компатибилност</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Овој хост може да се поврзе ако дозволите и овие постари алгоритми, покрај стандардните. Пред да ги зачувате поставките, проверете ги со вашиот администратор на серверот.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Предупредување: Ова исто така го намалува минималниот размер на групата DH од %1$d на %2$d бити за овој хост.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Примени ја предложената промена.</string>
 </resources>

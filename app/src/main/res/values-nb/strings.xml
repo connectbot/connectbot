@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">Søk etter verter</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Søk etter offentlige nøkler</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Siste nøkkelutveksling</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s bruker eldre SSH-algoritmer som policyen din ekskluderer. Oppgrader serveren til å støtte moderne kryptografi hvis det er mulig.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Gjennomgå policyen.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Foreslåtte kompatibilitetsinnstillinger</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Denne serveren kan koble til hvis du tillater disse eldre algoritmene i tillegg til standardinnstillingene. Bekreft innstillingene med systemadministratoren før du lagrer.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Advarsel: Dette reduserer også den minste DH-gruppestørrelsen fra %1$d til %2$d bits for denne serveren.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Bruk forslaget.</string>
 </resources>

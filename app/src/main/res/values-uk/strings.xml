@@ -1216,4 +1216,11 @@
   <string name="host_list_search" tools:machine_translated="true">Пошук хостів</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Пошук відкритих ключів</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Остання зміна ключів</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s використовує застарілі алгоритми SSH, які заборонені вашою політикою. За можливості, оновіть сервер, щоб він підтримував сучасні методи криптографії.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Переглянути правила.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Рекомендовані параметри сумісності</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Цей хост може підключитися, якщо ви дозволите використання цих застарілих алгоритмів на додаток до алгоритмів, встановлених за замовчуванням. Перед збереженням налаштувань перевірте їх зі своїм системним адміністратором.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Увага: це також зменшує мінімальний розмір групи Diffie–Hellman з %1$d до %2$d біт для цього хоста.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Застосувати пропозицію.</string>
 </resources>

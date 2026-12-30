@@ -1216,4 +1216,11 @@
   <string name="host_list_search" tools:machine_translated="true">Vyhľadať hostiteľov</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Vyhľadať verejné kľúče</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Posledná výmena kľúčov</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s ponúka staršie algoritmy SSH, ktoré vaša zásada vylučuje. Ak je to možné, aktualizujte server tak, aby podporoval modernú kryptografiu.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Skontrolujte zásady.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Odporúčané nastavenia kompatibility</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Tento hostiteľ sa môže pripojiť, ak povolíte tieto staršie algoritmy okrem predvolených. Pred uložením nastavení ich overte so správcom servera.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Upozornenie: Tým sa znižuje aj minimálna veľkosť skupiny Diffie-Hellman z %1$d na %2$d bitov pre tento hostiteľ.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Použiť návrh.</string>
 </resources>

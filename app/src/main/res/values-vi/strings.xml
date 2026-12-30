@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">Tìm kiếm máy chủ</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Tìm kiếm khóa công khai</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Lần trao đổi khóa gần nhất</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s sử dụng các thuật toán SSH cũ hơn mà chính sách của bạn không cho phép. Nếu có thể, hãy nâng cấp máy chủ để hỗ trợ các phương pháp mã hóa hiện đại.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Xem lại chính sách.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Các cài đặt tương thích được đề xuất</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Máy chủ này có thể kết nối nếu bạn cho phép sử dụng các thuật toán cũ hơn, bên cạnh các thuật toán mặc định. Hãy xác minh các cài đặt với quản trị viên máy chủ trước khi lưu.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Cảnh báo: Việc này cũng làm giảm kích thước tối thiểu của nhóm Diffie-Hellman từ %1$d xuống %2$d bit cho máy chủ này.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Áp dụng gợi ý</string>
 </resources>

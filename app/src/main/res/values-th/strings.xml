@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">ค้นหาโฮสต์</string>
   <string name="pubkey_list_search" tools:machine_translated="true">ค้นหาคีย์สาธารณะ</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">การเปลี่ยนคีย์ครั้งล่าสุด</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s เสนออัลกอริทึม SSH รุ่นเก่า ซึ่งนโยบายของคุณไม่ได้อนุญาต หากเป็นไปได้ โปรดอัปเกรดเซิร์ฟเวอร์เพื่อรองรับการเข้ารหัสที่ทันสมัย</string>
+  <string name="crypto_review_host" tools:machine_translated="true">ตรวจสอบนโยบาย</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">การตั้งค่าที่แนะนำเพื่อให้ระบบทำงานร่วมกันได้</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">โฮสต์นี้อาจเชื่อมต่อได้ หากคุณอนุญาตให้ใช้ขั้นตอนวิธีรุ่นเก่าเหล่านี้ นอกเหนือจากค่าเริ่มต้น โปรดตรวจสอบการตั้งค่ากับผู้ดูแลระบบเซิร์ฟเวอร์ของคุณก่อนบันทึก</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">คำเตือน: การดำเนินการนี้จะลดขนาดกลุ่ม Diffie-Hellman ขั้นต่ำจาก %1$d เป็น %2$d บิตสำหรับโฮสต์นี้ด้วย</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">นำข้อเสนอแนะไปใช้</string>
 </resources>

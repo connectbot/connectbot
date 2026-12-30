@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">ஹோஸ்ட்களைத் தேடு</string>
   <string name="pubkey_list_search" tools:machine_translated="true">பொது விசைகளைத் தேடு</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">கடைசியாக விசைகள் மாற்றப்பட்ட நேரம்</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s பழைய SSH வழிமுறைகளை வழங்குகிறது, ஆனால் உங்கள் கொள்கை அதை அனுமதிக்கவில்லை. முடிந்தால், நவீன மறையாக்கத்தை ஆதரிக்கும் வகையில் சேவையகத்தை மேம்படுத்தவும்.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">கொள்கையை மதிப்பாய்வு செய்க.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">பரிந்துரைக்கப்பட்ட இணக்கத்தன்மை அமைப்புகள்</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">இந்த ஹோஸ்ட் இணைக்கப்படலாம், அதற்கு நீங்கள் இயல்புநிலை அமைப்புகளுடன் கூடுதலாக இந்த பழைய வழிமுறைகளை அனுமதிக்க வேண்டும். அமைப்புகளைச் சேமிப்பதற்கு முன், உங்கள் சேவையக நிர்வாகியிடம் சரிபார்த்துக் கொள்ளுங்கள்.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">எச்சரிக்கை: இது இந்த ஹோஸ்டுக்கான குறைந்தபட்ச டி.எச் குழு அளவை %1$d இலிருந்து %2$d பிட்களாகக் குறைக்கிறது.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">பரிந்துரையைச் சேர்.</string>
 </resources>

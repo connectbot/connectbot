@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">Soek na gasheere</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Soek na publieke sleutels</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Laaste sleuteluitruiling</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s het ouer SSH-algoritmes aangebied wat jou beleid uitsluit. Indien moontlik, gradeer die bediener op om moderne enkripsie te ondersteun.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Hersien die beleid.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Voorgestelde versoenbaarheidsinstellings</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Hierdie gasheerrekenaar kan verbind as jy hierdie ouer algoritmes, benewens die verstekinstellings, toelaat. Verifieer die instellings by jou bedienersadministrateur voordat jy dit stoor.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Waarskuwing: Dit verlaag ook die minimum DH-groepgrootte van %1$d na %2$d bisse vir hierdie gasheerrekenaar.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Pas die voorstel toe.</string>
 </resources>

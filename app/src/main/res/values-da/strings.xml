@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">Søg efter værter</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Søg efter offentlige nøgler</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Seneste nøgleudveksling</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s tilbyder ældre SSH-algoritmer, som din politik udelukker. Hvis det er muligt, skal du opgradere serveren, så den understøtter moderne kryptografi.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Gennemgå politikken</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Foreslåede kompatibilitetsindstillinger</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Denne vært kan oprette forbindelse, hvis du tillader disse ældre algoritmer ud over standardindstillingerne. Bekræft indstillingerne med din serveradministrator, før du gemmer dem.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Advarsel: Dette reducerer også den mindste Diffie-Hellman-gruppestørrelse fra %1$d til %2$d bit for denne vært.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Anvend forslaget</string>
 </resources>

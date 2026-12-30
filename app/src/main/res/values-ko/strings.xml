@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">호스트 검색</string>
   <string name="pubkey_list_search">공개 키 검색</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">최근 키 재교환 시간</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s에서 구형 SSH 알고리즘을 사용했는데, 귀하의 정책에서는 해당 알고리즘을 허용하지 않습니다. 가능하다면 서버를 업그레이드하여 최신 암호화 기술을 지원하도록 하십시오.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">정책 검토</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">권장 호환성 설정</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">이 호스트는 기본 설정 외에 이러한 구형 알고리즘을 허용하는 경우 연결될 수 있습니다. 설정을 저장하기 전에 서버 관리자에게 확인하십시오.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">경고: 이 설정은 해당 호스트의 최소 DH 그룹 크기를 %1$d비트에서 %2$d비트로 낮춥니다.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">제안 적용</string>
 </resources>

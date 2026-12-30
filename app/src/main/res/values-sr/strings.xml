@@ -1212,4 +1212,11 @@
   <string name="host_list_search" tools:machine_translated="true">Претражи хостове</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Претражи јавне кључеве</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Последња размена кључева</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s nudi starije SSH algoritme koje vaša politika isključuje. Ako je moguće, ažurirajte server kako bi podržavao modernu kriptografiju.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Прегледајте политику.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Предложене подешавања за компатибилност</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Овај сервер може да се повеже ако дозволите коришћење старијих алгоритама, поред подразумеваних. Пре чувања подешавања, проверите их са администратором сервера.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Упозорење: Ово такође смањује минималну величину Дифи-Хелманове групе са %1$d на %2$d бита за овај сервер.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Primeni predlog.</string>
 </resources>

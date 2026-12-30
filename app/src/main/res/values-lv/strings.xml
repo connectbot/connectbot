@@ -1212,4 +1212,11 @@
   <string name="host_list_search" tools:machine_translated="true">Meklēt resursdatorus</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Meklēt publiskās atslēgas</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Pēdējā atslēgu apmaiņa</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s piedāvā vecākus SSH algoritmus, ko jūsu politika nepieļauj. Ja iespējams, atjauniniet serveri, lai tas atbalstītu mūsdienīgu šifrēšanu.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Pārskatīt politiku.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Ieteicamie saderības iestatījumi</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Šī ierīce var izveidot savienojumu, ja papildus noklusējuma iestatījumiem atļausit izmantot šos vecākos algoritmus. Pirms iestatījumu saglabāšanas pārbaudiet tos kopā ar servera administratoru.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Brīdinājums: tas arī samazina minimālo Diffie-Hellman grupas izmēru no %1$d līdz %2$d bitiem šajā serverī.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Pielietot ieteikumu.</string>
 </resources>

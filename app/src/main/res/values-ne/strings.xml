@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">होस्टहरू खोज्नुहोस्</string>
   <string name="pubkey_list_search" tools:machine_translated="true">सार्वजनिक कुञ्जीहरू खोज्नुहोस्</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">पछिल्लो कुञ्जी आदानप्रदान</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s ले पुरानो SSH एल्गोरिदमहरू प्रदान गर्दछ, जुन तपाईंको नीतिले अस्वीकार गर्दछ। यदि सम्भव भए, सर्भरलाई आधुनिक क्रिप्टोग्राफीलाई समर्थन गर्न अपग्रेड गर्नुहोस्।</string>
+  <string name="crypto_review_host" tools:machine_translated="true">नीति समीक्षा गर्नुहोस्।</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">सुझाव गरिएका अनुकूलता सेटिङहरू</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">यो होस्ट जडान हुन सक्छ यदि तपाईंले पूर्वनिर्धारित सेटिङ्सका अतिरिक्त यी पुराना एल्गोरिदमहरूलाई अनुमति दिनुभयो। बचत गर्नु अघि आफ्नो सर्भर प्रशासकसित सेटिङहरू जाँच गर्नुहोस्।</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">चेतावनी: यसले यो होस्टका लागि न्यूनतम डिफी-हेलम समूहको आकारलाई %1$d बाट घटाएर %2$d बिट बनाउँछ।</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">सुझाव लागू गर्नुहोस्।</string>
 </resources>
