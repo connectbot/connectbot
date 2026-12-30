@@ -376,6 +376,45 @@ class HostEditorScreenTest {
     }
 
     @Test
+    fun hostEditorScreen_jumpHostFallbackShowsValidatesAndSavesTimeout() {
+        val (jumpHost, host) = runBlocking {
+            val jump = repository.saveHost(Host(nickname = "Jump", username = "user", hostname = "jump.example"))
+            jump to repository.saveHost(
+                Host(nickname = "Fallback Target", username = "user", hostname = "192.168.1.10", jumpHostId = jump.id),
+            )
+        }
+        navigateToHostEditorScreen(host.id)
+        composeTestRule.waitUntil(timeoutMillis = 5_000) {
+            composeTestRule.onAllNodesWithText("Fallback Target").fetchSemanticsNodes().isNotEmpty()
+        }
+        val fallbackLabel = composeTestRule.activity.getString(R.string.hostpref_jumphost_fallback_title)
+        val timeoutLabel = composeTestRule.activity.getString(R.string.hostpref_jumphost_fallback_timeout_title)
+        val timeoutSummary = composeTestRule.activity.getString(R.string.hostpref_jumphost_fallback_timeout_summary)
+        val timeoutError = composeTestRule.activity.getString(R.string.hostpref_jumphost_fallback_timeout_error)
+        composeTestRule.onNodeWithText("Show advanced options").performScrollTo().performClick()
+
+        composeTestRule.onNodeWithText(timeoutLabel).assertDoesNotExist()
+        composeTestRule.onNodeWithText(fallbackLabel).performScrollTo().performClick()
+        composeTestRule.onNodeWithText(timeoutLabel).performScrollTo()
+            .assert(hasText(HostConstants.DEFAULT_JUMP_HOST_FALLBACK_TIMEOUT.toString()))
+        composeTestRule.onNodeWithText(timeoutSummary).assertIsDisplayed()
+
+        composeTestRule.onNodeWithText(timeoutLabel).performTextReplacement("0")
+        composeTestRule.onNodeWithText(timeoutError).performScrollTo().assertIsDisplayed()
+        composeTestRule.onNodeWithTag("add_host_button").assertIsNotDisplayed()
+
+        composeTestRule.onNodeWithText(timeoutLabel).performTextReplacement("10")
+        composeTestRule.onNodeWithText(timeoutSummary).performScrollTo().assertIsDisplayed()
+        composeTestRule.onNodeWithTag("add_host_button").performClick()
+        composeTestRule.waitUntil(timeoutMillis = 5_000) {
+            runBlocking { repository.findHostById(host.id) }?.jumpHostFallback == true
+        }
+        val saved = runBlocking { repository.findHostById(host.id) }!!
+        assertEquals(10, saved.jumpHostFallbackTimeout)
+        assertEquals(jumpHost.id, saved.jumpHostId)
+    }
+
+    @Test
     fun hostEditorScreen_telnetProtocolShowsHostAndPortWithoutUsernameOrPassword() {
         navigateToHostEditorScreen(EntityIds.NONE)
         composeTestRule.onNodeWithText("ssh").performClick()

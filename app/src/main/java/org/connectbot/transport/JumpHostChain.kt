@@ -18,9 +18,26 @@
 package org.connectbot.transport
 
 import androidx.annotation.StringRes
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.async
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runInterruptible
+import kotlinx.coroutines.withTimeoutOrNull
 import org.connectbot.R
 import org.connectbot.data.entity.Host
+import org.connectbot.util.HostConstants
 import java.io.IOException
+import java.net.Inet4Address
+import java.net.Inet6Address
+import java.net.InetAddress
+import java.net.InetSocketAddress
+import java.nio.channels.SocketChannel
 import java.util.UUID
 
 internal const val MAX_JUMP_HOSTS = 32
@@ -40,4 +57,58 @@ internal fun resolveJumpHostChain(target: Host, findHost: (UUID) -> Host?): List
         nextId = nextHost.jumpHostId
     }
     return chain
+}
+
+/**
+ * Whether the host accepts a direct TCP connection, honoring its IP version preference.
+ * The lookup and all connection attempts share the host's fallback timeout, and any
+ * failure counts as unreachable. [lookup] and [connect] are replaceable for tests.
+ */
+internal suspend fun isDirectlyReachable(
+    host: Host,
+    dispatcher: CoroutineDispatcher,
+    lookup: suspend (String) -> List<InetAddress> = { detachedLookup(it, dispatcher) },
+    connect: suspend (InetAddress, Int) -> Boolean = { address, port -> canConnect(address, port, dispatcher) },
+): Boolean {
+    val timeoutMs = host.jumpHostFallbackTimeout
+        .coerceIn(HostConstants.MIN_JUMP_HOST_FALLBACK_TIMEOUT, HostConstants.MAX_JUMP_HOST_FALLBACK_TIMEOUT) * 1000L
+    val hostname = host.hostname.trim().trim('[', ']')
+    if (hostname.isEmpty()) return false
+    return withTimeoutOrNull(timeoutMs) {
+        val all = attempt { lookup(hostname) } ?: return@withTimeoutOrNull false
+        val addresses = if (HostConstants.isIpAddress(hostname)) {
+            all
+        } else {
+            when (host.ipVersion) {
+                HostConstants.IPVERSION_IPV4_ONLY -> all.filterIsInstance<Inet4Address>()
+                HostConstants.IPVERSION_IPV6_ONLY -> all.filterIsInstance<Inet6Address>()
+                else -> all
+            }
+        }
+        // Race all addresses; the first success wins and cancels the rest.
+        channelFlow {
+            addresses.forEach { address -> launch { send(attempt { connect(address, host.port) } == true) } }
+        }.firstOrNull { it } != null
+    } == true
+}
+
+/** Runs [block], turning any failure other than cancellation into null. */
+private suspend fun <T> attempt(block: suspend () -> T): T? = try {
+    block()
+} catch (e: CancellationException) {
+    throw e
+} catch (e: Exception) {
+    currentCoroutineContext().ensureActive()
+    null
+}
+
+// Android's resolver ignores thread interrupts, so the lookup runs detached:
+// the caller stops waiting once the timeout expires or the connect is cancelled,
+// and the lookup finishes on its own in the background.
+private suspend fun detachedLookup(hostname: String, dispatcher: CoroutineDispatcher): List<InetAddress> = CoroutineScope(dispatcher).async { InetAddress.getAllByName(hostname).toList() }.await()
+
+// A blocking SocketChannel is closed when its thread is interrupted, so
+// cancellation and the shared timeout stop the attempt immediately.
+private suspend fun canConnect(address: InetAddress, port: Int, dispatcher: CoroutineDispatcher): Boolean = runInterruptible(dispatcher) {
+    SocketChannel.open().use { it.connect(InetSocketAddress(address, port)) }
 }
