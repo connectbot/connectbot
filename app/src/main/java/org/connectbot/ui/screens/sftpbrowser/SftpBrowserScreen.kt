@@ -166,83 +166,17 @@ fun SftpBrowserScreen(
     Scaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
-            TopAppBar(
-                title = {
-                    if (selectedEntries.isNotEmpty()) {
-                        Text(stringResource(R.string.sftp_selected_count, selectedEntries.size))
-                    } else {
-                        Column {
-                            Text(
-                                text = stringResource(R.string.sftp_title, uiState.host?.nickname ?: ""),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            if (uiState.isConnected) {
-                                Text(
-                                    text = uiState.currentPath,
-                                    modifier = Modifier.clickable(onClickLabel = stringResource(R.string.sftp_go_to_path)) {
-                                        viewModel.showGoToPathDialog()
-                                    },
-                                    style = MaterialTheme.typography.bodySmall,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            }
-                        }
-                    }
+            SftpBrowserTopBar(
+                uiState = uiState,
+                selectedCount = selectedEntries.size,
+                onNavigateBack = onNavigateBack,
+                onClearSelection = { selectedEntries = emptyMap() },
+                onDownloadSelection = {
+                    pendingDownloadEntries = selectedEntries.values.toList()
+                    downloadDirectoryPicker.launch(null)
                 },
-                navigationIcon = {
-                    IconButton(
-                        onClick = {
-                            if (selectedEntries.isNotEmpty()) {
-                                selectedEntries = emptyMap()
-                            } else {
-                                onNavigateBack()
-                            }
-                        },
-                    ) {
-                        Icon(
-                            imageVector = if (selectedEntries.isNotEmpty()) {
-                                Icons.Default.Close
-                            } else {
-                                Icons.AutoMirrored.Filled.ArrowBack
-                            },
-                            contentDescription = if (selectedEntries.isNotEmpty()) {
-                                stringResource(R.string.button_cancel)
-                            } else {
-                                stringResource(R.string.button_back)
-                            },
-                        )
-                    }
-                },
-                actions = {
-                    if (selectedEntries.isNotEmpty()) {
-                        IconButton(
-                            onClick = {
-                                pendingDownloadEntries = selectedEntries.values.toList()
-                                downloadDirectoryPicker.launch(null)
-                            },
-                        ) {
-                            Icon(
-                                Icons.Default.Download,
-                                contentDescription = stringResource(R.string.sftp_download_selected),
-                            )
-                        }
-                    } else if (uiState.isConnected) {
-                        IconButton(onClick = { viewModel.showGoToPathDialog() }) {
-                            Icon(
-                                Icons.Default.Folder,
-                                contentDescription = stringResource(R.string.sftp_go_to_path),
-                            )
-                        }
-                        IconButton(onClick = { viewModel.refresh() }) {
-                            Icon(
-                                Icons.Default.Refresh,
-                                contentDescription = stringResource(R.string.sftp_refresh),
-                            )
-                        }
-                    }
-                },
+                onGoToPath = viewModel::showGoToPathDialog,
+                onRefresh = viewModel::refresh,
             )
         },
         floatingActionButton = {
@@ -378,6 +312,94 @@ fun SftpBrowserScreen(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+private fun SftpBrowserTopBar(
+    uiState: SftpBrowserUiState,
+    selectedCount: Int,
+    onNavigateBack: () -> Unit,
+    onClearSelection: () -> Unit,
+    onDownloadSelection: () -> Unit,
+    onGoToPath: () -> Unit,
+    onRefresh: () -> Unit,
+) {
+    TopAppBar(
+        title = {
+            if (selectedCount > 0) {
+                Text(stringResource(R.string.sftp_selected_count, selectedCount))
+            } else {
+                Column {
+                    Text(
+                        text = stringResource(R.string.sftp_title, uiState.host?.nickname ?: ""),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    if (uiState.isConnected) {
+                        Text(
+                            text = uiState.currentPath,
+                            modifier = Modifier.clickable(onClickLabel = stringResource(R.string.sftp_go_to_path)) {
+                                onGoToPath()
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+            }
+        },
+        navigationIcon = {
+            IconButton(
+                onClick = {
+                    if (selectedCount > 0) {
+                        onClearSelection()
+                    } else {
+                        onNavigateBack()
+                    }
+                },
+            ) {
+                Icon(
+                    imageVector = if (selectedCount > 0) {
+                        Icons.Default.Close
+                    } else {
+                        Icons.AutoMirrored.Filled.ArrowBack
+                    },
+                    contentDescription = if (selectedCount > 0) {
+                        stringResource(R.string.button_cancel)
+                    } else {
+                        stringResource(R.string.button_back)
+                    },
+                )
+            }
+        },
+        actions = {
+            if (selectedCount > 0) {
+                IconButton(
+                    onClick = onDownloadSelection,
+                ) {
+                    Icon(
+                        Icons.Default.Download,
+                        contentDescription = stringResource(R.string.sftp_download_selected),
+                    )
+                }
+            } else if (uiState.isConnected) {
+                IconButton(onClick = { onGoToPath() }) {
+                    Icon(
+                        Icons.Default.Folder,
+                        contentDescription = stringResource(R.string.sftp_go_to_path),
+                    )
+                }
+                IconButton(onClick = { onRefresh() }) {
+                    Icon(
+                        Icons.Default.Refresh,
+                        contentDescription = stringResource(R.string.sftp_refresh),
+                    )
+                }
+            }
+        },
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
 private fun SftpBrowserContent(
     uiState: SftpBrowserUiState,
     onConnect: () -> Unit,
@@ -419,7 +441,7 @@ private fun SftpBrowserContent(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     Text(
-                        text = stringResource(R.string.sftp_connection_failed, uiState.error ?: ""),
+                        text = stringResource(R.string.sftp_connection_failed, uiState.error),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.error,
                     )
