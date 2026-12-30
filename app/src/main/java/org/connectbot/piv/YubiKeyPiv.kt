@@ -56,6 +56,7 @@ import org.connectbot.sshlib.AuthPublicKey
 import org.connectbot.sshlib.SshSigning
 import org.connectbot.util.PreferenceConstants
 import org.connectbot.util.PubkeyUtils
+import timber.log.Timber
 import java.io.IOException
 import java.security.GeneralSecurityException
 import java.security.MessageDigest
@@ -393,7 +394,10 @@ internal object YubiKeyPiv {
                 ContextCompat.RECEIVER_NOT_EXPORTED,
             )
             synchronized(heldLock) {
-                session.onClose = { runCatching { context.unregisterReceiver(receiver) } }
+                session.onClose = {
+                    runCatching { context.unregisterReceiver(receiver) }
+                        .onFailure { Timber.w(it, "Could not unregister YubiKey PIV USB receiver") }
+                }
             }
         }
 

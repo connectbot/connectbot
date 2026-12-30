@@ -226,11 +226,11 @@ class ZmodemController(
             abortTransfer("Transfer timed out")
             byteArrayOf()
         } catch (e: CancellationException) {
-            runCatching { session?.cancel("Cancelled", notify = false) }
+            cancelSession("Cancelled")
             cleanup(null)
             throw e
         } catch (e: TransportWriteFailure) {
-            runCatching { session?.cancel("Transport failed", notify = false) }
+            cancelSession("Transport failed")
             cleanup(e.message)
             if (bridge.transport === transport) bridge.dispatchDisconnect(DisconnectReason.IO_ERROR)
             byteArrayOf()
@@ -278,8 +278,7 @@ class ZmodemController(
     private suspend fun abortTransfer(error: String?) {
         val target = source
 
-        runCatching { session?.cancel(error ?: "Cancelled", notify = false) }
-            .onFailure { Timber.w(it, "Could not close incomplete Z-Modem download") }
+        cancelSession(error ?: "Cancelled")
 
         var transportFailed = false
 
@@ -359,7 +358,7 @@ class ZmodemController(
 
         scope.launch(dispatchers.io) {
             mutex.withLock {
-                runCatching { session?.cancel("Disconnected", notify = false) }
+                cancelSession("Disconnected")
                 cleanup(state.value.error)
             }
         }
@@ -369,7 +368,7 @@ class ZmodemController(
         if (bridge.transport !== transport) return@withLock byteArrayOf()
 
         if (active) {
-            runCatching { session?.cancel("Remote EOF", notify = false) }
+            cancelSession("Remote EOF")
             cleanup("Remote EOF")
             throw IOException("Remote EOF during Z-Modem transfer")
         }
@@ -377,11 +376,23 @@ class ZmodemController(
         detector.finish()
     }
 
+    private suspend fun cancelSession(reason: String) {
+        runCatching { session?.cancel(reason, notify = false) }
+            .onFailure { Timber.w(it, "Could not cancel Z-Modem session: %s", reason) }
+    }
+
     private fun cleanup(error: String?) {
         bridge.manager.prefs.unregisterOnSharedPreferenceChangeListener(preferenceListener)
         timer?.cancel()
         timer = null
-        incomplete?.let { runCatching { DocumentsContract.deleteDocument(resolver, it) } }
+        incomplete?.let { uri ->
+            runCatching { DocumentsContract.deleteDocument(resolver, uri) }.fold(
+                onSuccess = { deleted ->
+                    if (!deleted) Timber.w("Could not delete incomplete Z-Modem download")
+                },
+                onFailure = { Timber.w(it, "Could not delete incomplete Z-Modem download") },
+            )
+        }
         incomplete = null
         temporary.forEach { file ->
             if (!file.delete()) Timber.w("Could not delete temporary Z-Modem upload %s", file)
