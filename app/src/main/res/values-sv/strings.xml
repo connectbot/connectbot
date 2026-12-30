@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">Sök efter värdar</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Sök efter publika nycklar</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Senaste nyckelutbyte</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s använder äldre SSH-algoritmer som din policy exkluderar. Om möjligt, uppgradera servern för att stödja modern kryptering.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Granska principen.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Föreslagna kompatibilitetsinställningar</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Den här värddatorn kan ansluta om du tillåter dessa äldre algoritmer utöver standardinställningarna. Kontrollera inställningarna med din serveradministratör innan du sparar.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Varning: Detta minskar också den minsta Diffie-Hellman-gruppstorleken från %1$d till %2$d bitar för den här värddatorn.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Använd förslaget.</string>
 </resources>

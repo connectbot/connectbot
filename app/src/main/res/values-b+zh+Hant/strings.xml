@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">搜尋主機</string>
   <string name="pubkey_list_search" tools:machine_translated="true">搜尋公鑰</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">上次重新交換金鑰的時間</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s 提供的 SSH 演算法較舊，而您的原則已將其排除在外。如果可能，請升級伺服器以支援現代加密技術。</string>
+  <string name="crypto_review_host" tools:machine_translated="true">檢閱原則。</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">建議的相容性設定</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">如果除了預設設定之外，您還允許使用這些較舊的演算法，則此主機可能可以連線。在儲存設定之前，請與您的伺服器管理員確認這些設定。</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s：%2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">警告：這也會降低此主機的最小 Diffie-Hellman 群組大小，從 %1$d 位元降至 %2$d 位元。</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">套用建議</string>
 </resources>

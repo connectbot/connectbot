@@ -1216,4 +1216,11 @@
   <string name="host_list_search" tools:machine_translated="true">Wyszukaj hosty</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Wyszukaj klucze publiczne</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Ostatnia wymiana kluczy</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s oferuje starsze algorytmy SSH, które są wykluczone przez obowiązującą politykę. Jeśli to możliwe, zaktualizuj serwer, aby obsługiwał nowoczesną kryptografię.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Przejrzyj zasady.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Zalecane ustawienia kompatybilności</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Ten serwer może się połączyć, jeśli zezwolisz na użycie tych starszych algorytmów, oprócz domyślnych. Przed zapisaniem zmian sprawdź ustawienia z administratorem serwera.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Ostrzeżenie: powoduje to również zmniejszenie minimalnego rozmiaru grupy Diffiego-Hellmana z %1$d do %2$d bitów dla tego hosta.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Zastosuj sugestię.</string>
 </resources>

@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">ຄົ້ນຫາເຄື່ອງແມ່ຂ່າຍ</string>
   <string name="pubkey_list_search" tools:machine_translated="true">ຄົ້ນຫາຄີສາທາລະນະ</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">ການແລກປ່ຽນຄີຄັ້ງຫຼ້າສຸດ</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s ໄດ້ສະເໜີອະນຸສິດຖານ SSH ເກົ່າແກ່ທີ່ນະໂຍບາຍຂອງທ່ານບໍ່ອະນຸຍາດ. ຖ້າເປັນໄປໄດ້, ປັບປຸງເຄື່ອງແມ່ຂ່າຍເພື່ອຮອງຮັບລະບົບການເຂົ້າລະຫັດທີ່ທັນສະໄໝ.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">ກວດສອບນະໂຍບາຍ</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">ການຕັ້ງຄ່າທີ່ແນະນຳເພື່ອຄວາມເຂົ້າກັນໄດ້</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">ເຄື່ອງແມ່ຂ່າຍນີ້ອາດຈະສາມາດເຊື່ອມຕໍ່ໄດ້ ຖ້າທ່ານອະນຸຍາດໃຫ້ໃຊ້ອະນຸສັມບັດເກົ່າເຫຼົ່ານີ້ ນອກເໜືອໄປຈາກຄ່າເລີ່ມຕົ້ນ. ກະລຸນາກວດສອບການຕັ້ງຄ່າກັບຜູ້ບໍລິຫານເຄື່ອງແມ່ຂ່າຍຂອງທ່ານ ກ່ອນທີ່ຈະບັນທຶກ.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">ຄຳເຕືອນ: ນີ້ຍັງຈະເຮັດໃຫ້ຂະໜາດຂອງກຸ່ມ DH ທີ່ນ້ອຍທີ່ສຸດຫຼຸດລົງຈາກ %1$d ເປັນ %2$d ບິດ ສຳລັບເຄື່ອງນີ້.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">ນຳໃຊ້ຄຳແນະນຳ</string>
 </resources>

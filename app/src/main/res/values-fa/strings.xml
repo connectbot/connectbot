@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">جستجوی هاست‌ها</string>
   <string name="pubkey_list_search" tools:machine_translated="true">جستجوی کلیدهای عمومی</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">آخرین تبادل کلیدها</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s از الگوریتم‌های قدیمی‌تر SSH استفاده می‌کند که سیاست شما آن‌ها را مجاز نمی‌داند. در صورت امکان، سرور را به‌روزرسانی کنید تا از رمزنگاری مدرن پشتیبانی کند.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">بررسی سیاست‌ها</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">تنظیمات پیشنهادی برای سازگاری</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">این میزبان ممکن است در صورت فعال‌سازی الگوریتم‌های قدیمی‌تر، علاوه بر تنظیمات پیش‌فرض، به شبکه متصل شود. قبل از ذخیره، تنظیمات را با مدیر سرور خود بررسی کنید.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">هشدار: این کار، حداقل اندازه گروه Diffie-Hellman را نیز برای این میزبان از %1$d به %2$d بیت کاهش می‌دهد.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">پیشنهاد را اعمال کنید.</string>
 </resources>

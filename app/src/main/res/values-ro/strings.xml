@@ -1212,4 +1212,11 @@
   <string name="host_list_search" tools:machine_translated="true">Caută gazde</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Caută chei publice</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Ultima reînnoire a cheilor</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s oferă algoritmi SSH mai vechi, pe care politica dumneavoastră îi exclude. Dacă este posibil, actualizați serverul pentru a suporta criptografia modernă.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Revizuiește politica.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Setări de compatibilitate sugerate</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Acest server se poate conecta dacă permiteți utilizarea acestor algoritmi mai vechi, pe lângă cei utilizați în mod implicit. Verificați setările împreună cu administratorul serverului înainte de a le salva.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Atenție: Aceasta reduce, de asemenea, dimensiunea minimă a grupului DH de la %1$d la %2$d biți pentru acest server.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Aplică sugestia.</string>
 </resources>

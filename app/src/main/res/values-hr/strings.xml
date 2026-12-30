@@ -1212,4 +1212,11 @@
   <string name="host_list_search" tools:machine_translated="true">Pretraži hostove</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Pretraži javne ključeve</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Zadnja razmjena ključeva</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s nudi starije SSH algoritme koje vaša politika isključuje. Ako je moguće, nadogradite poslužitelj kako bi podržavao modernu kriptografiju.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Pregledajte pravila.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Predložene postavke kompatibilnosti</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Ovaj se poslužitelj može povezati ako dopustite korištenje ovih starijih algoritama uz zadane postavke. Prije spremanja provjerite postavke sa administratorom poslužitelja.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Upozorenje: Ovo također smanjuje minimalnu veličinu DH grupe s %1$d na %2$d bitova za ovaj uređaj.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Primijeni prijedlog.</string>
 </resources>

@@ -1208,4 +1208,11 @@
   <string name="host_list_search">Hosts zoeken</string>
   <string name="pubkey_list_search">Publieke sleutels zoeken</string>
   <string name="connection_info_last_rekey">Laatste sleutelwisseling</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s biedt oudere SSH-algoritmen aan die niet zijn toegestaan volgens uw beleid. Indien mogelijk, upgrade de server om moderne cryptografie te ondersteunen.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Bekijk het beleid.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Aanbevolen compatibiliteitsinstellingen</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Deze host kan verbinding maken als u naast de standaardinstellingen ook deze oudere algoritmen toestaat. Controleer de instellingen met uw serverbeheerder voordat u ze opslaat.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Waarschuwing: hierdoor wordt ook de minimale DH-groepgrootte voor deze host verlaagd van %1$d naar %2$d bits.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Suggestie toepassen</string>
 </resources>

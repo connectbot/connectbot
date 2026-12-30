@@ -1212,4 +1212,11 @@
   <string name="host_list_search" tools:machine_translated="true">Cerca amfitrions</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Cerca claus públiques</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Última renovació de claus</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s ofereix algoritmes SSH més antics que la vostra política exclou. Si és possible, actualitzeu el servidor perquè admeti la criptografia moderna.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Revisa la política.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Configuració de compatibilitat recomanada</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Aquest servidor pot connectar-se si permeteu aquests algoritmes més antics, a més dels algoritmes per defecte. Consulteu la configuració amb l’administrador del servidor abans de desar-la.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Avís: això també redueix la mida mínima del grup DH de %1$d a %2$d bits per a aquest servidor.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Aplica el suggeriment.</string>
 </resources>

@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">Ana bilgisayarları ara</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Açık anahtarları ara</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Son anahtar değişimi</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s, politikalarınızda belirtilenlerin dışında, daha eski SSH algoritmaları sunmaktadır. Mümkünse, sunucuyu güncelleyerek modern şifreleme yöntemlerini desteklemesini sağlayın.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Politikayı gözden geçir.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Önerilen uyumluluk ayarları</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Bu sunucu, varsayılan ayarlara ek olarak bu eski algoritmaları etkinleştirirseniz bağlantı kurabilir. Ayarları kaydetmeden önce sunucu yöneticinizle doğrulayın.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Uyarı: Bu, aynı zamanda bu ana bilgisayar için minimum Diffie-Hellman grup boyutunu %1$d\'den %2$d bite düşürür.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Öneriyi uygula</string>
 </resources>

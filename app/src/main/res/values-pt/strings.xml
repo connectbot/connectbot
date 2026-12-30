@@ -1214,4 +1214,11 @@
   <string name="host_list_search" tools:machine_translated="true">Pesquisar hosts</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Pesquisar chaves públicas</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Última troca de chaves</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s oferece algoritmos SSH mais antigos que sua política exclui. Se possível, atualize o servidor para que ele suporte a criptografia moderna.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Rever a política.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Configurações de compatibilidade sugeridas</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Este host poderá conectar-se se você permitir o uso desses algoritmos mais antigos, além das configurações padrão. Verifique as configurações com o administrador do servidor antes de salvar.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Aviso: Isso também reduz o tamanho mínimo do grupo Diffie-Hellman de %1$d para %2$d bits para este host.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Aplicar sugestão</string>
 </resources>

@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">Cari host</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Cari kunci publik</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Pertukaran ulang kunci terakhir</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s menawarkan algoritma SSH yang lebih lama yang dikecualikan oleh kebijakan Anda. Jika memungkinkan, tingkatkan server agar mendukung kriptografi modern.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Tinjau kebijakan.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Pengaturan kompatibilitas yang disarankan</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Host ini mungkin dapat terhubung jika Anda mengizinkan algoritma yang lebih lama ini selain algoritma bawaan. Verifikasi pengaturan dengan administrator server Anda sebelum menyimpan.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Peringatan: Hal ini juga mengurangi ukuran minimum grup DH dari %1$d menjadi %2$d bit untuk host ini.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Terapkan saran.</string>
 </resources>

@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">Bilatu hostak</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Bilatu gako publikoak</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Azken gako-trukea</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s-ek zaharrak ziren SSH algoritmoak eskaini zituen, eta zure politikak horiek baztertu egiten ditu. Ahal bada, eguneratu zerbitzaria, kriptografia modernoari laguntzeko.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Politika berrikusi.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Egonkortasun-ezarpenak</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Baliteke host honek konektatzea, baldin eta algoritmo zahar hauei baimena ematen badiezu, Lehenetsitakoarekin batera. Egiaztatu ezarpenak zure zerbitzariaren administratzailearekin gorde aurretik.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Abisua: Honek, gainera, ostalari honentzat gutxieneko DH taldearen tamaina %1$d bitetik %2$d bitera murrizten du.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Iradokizuna aplikatu</string>
 </resources>

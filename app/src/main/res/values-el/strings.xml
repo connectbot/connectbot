@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">Αναζήτηση κεντρικών υπολογιστών</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Αναζήτηση δημόσιων κλειδιών</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Τελευταία ανανέωση κλειδιών</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">Το %1$s προσφέρει παλαιότερους αλγορίθμους SSH, τους οποίους η πολιτική σας αποκλείει. Εάν είναι δυνατόν, αναβαθμίστε τον διακομιστή ώστε να υποστηρίζει σύγχρονη κρυπτογραφία.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Ελέγξτε την πολιτική.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Προτεινόμενες ρυθμίσεις συμβατότητας</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Αυτός ο διακομιστής μπορεί να συνδεθεί εάν επιτρέψετε τη χρήση αυτών των παλαιότερων αλγορίθμων, εκτός από τις προεπιλεγμένες ρυθμίσεις. Ελέγξτε τις ρυθμίσεις με τον διαχειριστή του διακομιστή σας πριν τις αποθηκεύσετε.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Προειδοποίηση: Αυτό μειώνει επίσης το ελάχιστο μέγεθος της ομάδας Diffie-Hellman από %1$d σε %2$d bit για αυτόν τον διακομιστή.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Εφαρμογή της πρότασης</string>
 </resources>

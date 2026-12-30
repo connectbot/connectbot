@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">Gazdagépek keresése</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Publikus kulcsok keresése</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Legutóbbi kulcscsere</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">A(z) %1$s régebbi SSH-algoritmusokat kínál, amelyeket a rendszerbeállításai kizárnak. Ha lehetséges, frissítse a szervert, hogy támogassa a modern kriptográfiai megoldásokat.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">A szabályzat áttekintése.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Javasolt kompatibilitási beállítások</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Ez a szerver csatlakozhat, ha a „Default” beállításokon felül engedélyezi ezeket a régebbi algoritmusokat. Mielőtt elmenti a beállításokat, ellenőrizze azokat a szerver adminisztrátorával.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Figyelem: Ez az adott szerveren a minimális Diffie-Hellman csoportméretet is csökkenti %1$d-ről %2$d bitre.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">A javaslat alkalmazása.</string>
 </resources>

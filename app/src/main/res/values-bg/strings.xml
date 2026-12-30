@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">Търсене на хостове</string>
   <string name="pubkey_list_search" tools:machine_translated="true">Търсене на публични ключове</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">Последна смяна на ключовете</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s предлага по-стари SSH алгоритми, които са изключени от вашата политика. Ако е възможно, обновете сървъра, за да поддържа съвременна криптография.</string>
+  <string name="crypto_review_host" tools:machine_translated="true">Прегледайте политиката.</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">Предложени настройки за съвместимост</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">Този хост може да се свърже, ако разрешите използването на тези по-стари алгоритми в допълнение към настройките по подразбиране. Преди да запазите промените, проверете настройките със системния администратор.</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">Предупреждение: Това също така намалява минималния размер на групата Diffie-Hellman от %1$d на %2$d бита за този хост.</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">Приложи предложението.</string>
 </resources>

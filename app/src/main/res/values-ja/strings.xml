@@ -1208,4 +1208,11 @@
   <string name="host_list_search" tools:machine_translated="true">ホストを検索</string>
   <string name="pubkey_list_search" tools:machine_translated="true">公開鍵を検索</string>
   <string name="connection_info_last_rekey" tools:machine_translated="true">前回の鍵再交換日時</string>
+  <string name="crypto_legacy_failed" tools:machine_translated="true">%1$s は、お客様のポリシーで除外されている古い SSH アルゴリズムを提供しています。可能な場合は、サーバーをアップグレードして、最新の暗号化方式をサポートするようにしてください。</string>
+  <string name="crypto_review_host" tools:machine_translated="true">ポリシーを確認する</string>
+  <string name="crypto_suggestion_title" tools:machine_translated="true">推奨される互換性設定</string>
+  <string name="crypto_suggestion_summary" tools:machine_translated="true">このホストは、デフォルト設定に加えて、これらの古いアルゴリズムを許可すれば接続できます。設定を保存する前に、サーバー管理者に設定内容を確認してください。</string>
+  <string name="crypto_suggestion_entry" tools:machine_translated="true">%1$s：%2$s</string>
+  <string name="crypto_suggestion_dh" tools:machine_translated="true">警告：この設定により、このホストの最小のDiffie-Hellmanグループサイズが%1$dビットから%2$dビットに縮小されます。</string>
+  <string name="crypto_apply_suggestion" tools:machine_translated="true">提案を適用する</string>
 </resources>
