@@ -312,16 +312,10 @@ class PortForwardListViewModel @Inject constructor(
     private data class ParsedDestination(val address: String?, val port: Int)
 
     private fun parseDestination(destination: String): ParsedDestination {
-        val destSplit = destination.split(":")
-        val destAddr = destSplit.firstOrNull()
+        val (destAddr, destPort) = splitDestination(destination)
+            ?: throw IllegalArgumentException("Destination must include a port (format: host:port or [IPv6]:port)")
 
-        val destPort = if (destSplit.size > 1) {
-            validatePort(destSplit.last(), "destination")
-        } else {
-            throw IllegalArgumentException("Destination must include a port (format: host:port)")
-        }
-
-        return ParsedDestination(destAddr, destPort)
+        return ParsedDestination(destAddr, validatePort(destPort, "destination"))
     }
 
     private suspend fun withActiveBridge(action: suspend (TerminalBridge) -> Unit) {

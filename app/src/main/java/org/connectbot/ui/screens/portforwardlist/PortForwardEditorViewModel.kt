@@ -55,8 +55,8 @@ data class PortForwardEditorUiState(
     val isDestinationValid: Boolean
         get() {
             if (!needsDestination) return true
-            val parts = destination.ifEmpty { "localhost:80" }.split(":")
-            return parts.size == 2 && parts[0].isNotBlank() && parts[1].toIntOrNull()?.let { it in 1..65535 } == true
+            val (host, port) = splitDestination(destination.ifEmpty { "localhost:80" }) ?: return false
+            return host.isNotBlank() && port.toIntOrNull()?.let { it in 1..65535 } == true
         }
 
     val canSave: Boolean
@@ -101,7 +101,7 @@ class PortForwardEditorViewModel @Inject constructor(
                                 sourceAddressOption = sourceOption,
                                 specificAddress = if (sourceOption == SourceAddressOption.SPECIFIC) forward.sourceAddr else "",
                                 destination = if (forward.destAddr != null && forward.destPort > 0) {
-                                    "${forward.destAddr}:${forward.destPort}"
+                                    formatDestination(forward.destAddr, forward.destPort)
                                 } else {
                                     forward.destAddr ?: ""
                                 },
@@ -138,7 +138,7 @@ class PortForwardEditorViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 withContext(dispatchers.io) {
-                    val destination = state.destination.ifEmpty { "localhost:80" }.split(":")
+                    val destination = if (state.needsDestination) splitDestination(state.destination.ifEmpty { "localhost:80" }) else null
                     val sourceAddress = if (state.isRemote) {
                         if (state.sourceAddressOption == SourceAddressOption.SPECIFIC) state.specificAddress else state.sourceAddressOption.sshValue
                     } else {
@@ -151,8 +151,8 @@ class PortForwardEditorViewModel @Inject constructor(
                         type = state.type,
                         sourceAddr = sourceAddress,
                         sourcePort = state.sourcePort.ifEmpty { "8080" }.toInt(),
-                        destAddr = if (state.needsDestination) destination[0] else null,
-                        destPort = if (state.needsDestination) destination[1].toInt() else 0,
+                        destAddr = destination?.first,
+                        destPort = destination?.second?.toInt() ?: 0,
                     )
                     val saved = repository.savePortForward(portForward)
                     val bridge = terminalManager?.bridgesFlow?.value?.find { it.host.id == hostId }

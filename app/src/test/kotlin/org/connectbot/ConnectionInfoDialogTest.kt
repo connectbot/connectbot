@@ -195,6 +195,13 @@ class ConnectionInfoDialogTest {
     }
 
     @Test
+    fun ipv6ForwardDestination_isShownInBrackets() {
+        val forward = PortForwardDetails("SSH over IPv6", HostConstants.PORTFORWARD_LOCAL, "localhost", 2222, "::1", 22, 2222, true)
+        show(details.copy(portForwards = listOf(forward)))
+        scrollTo("[::1]:22")
+    }
+
+    @Test
     fun dynamicForwardWithoutListener_showsInactiveAndNotBound() {
         val forward = PortForwardDetails("SOCKS proxy", HostConstants.PORTFORWARD_DYNAMIC5, "localhost", 1080, null, 0, null, false)
         show(details.copy(portForwards = listOf(forward)))

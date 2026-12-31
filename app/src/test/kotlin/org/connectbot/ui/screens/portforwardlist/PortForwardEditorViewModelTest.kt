@@ -222,4 +222,64 @@ class PortForwardEditorViewModelTest {
         verify(repository).savePortForward(captured.capture() ?: saved)
         assertEquals(saved.copy(id = captured.value.id), captured.value)
     }
+
+    @Test
+    fun destinationAcceptsHostPortAndBracketedIpv6Only() {
+        val state = PortForwardEditorUiState()
+        listOf("", "localhost:80", "db.internal:3306", "192.168.1.10:22", "[::1]:22", "[2001:db8::5]:80").forEach {
+            assertTrue(it, state.copy(destination = it).isDestinationValid)
+        }
+        listOf("localhost", ":80", "localhost:0", "2001:db8::5:80", "::1:22", "[::1]", "[::1]:", "[]:22", "[::1]:70000").forEach {
+            assertFalse(it, state.copy(destination = it).isDestinationValid)
+        }
+    }
+
+    @Test
+    fun bracketedIpv6DestinationSavesAddressWithoutBrackets() = runTest {
+        val saved = PortForward(
+            hostId = UUID(0, 5),
+            nickname = "ssh6",
+            type = HostConstants.PORTFORWARD_LOCAL,
+            sourcePort = 2222,
+            destAddr = "::1",
+            destPort = 22,
+        )
+        `when`(repository.savePortForward(any(PortForward::class.java) ?: saved)).thenAnswer { it.getArgument<PortForward>(0) }
+        val viewModel = PortForwardEditorViewModel(
+            SavedStateHandle(mapOf("hostId" to UUID(0, 5).toString(), "forwardId" to EntityIds.NONE.toString())),
+            repository,
+            dispatchers,
+        )
+        viewModel.updateNickname("ssh6")
+        viewModel.updateSourcePort("2222")
+        viewModel.updateDestination("[::1]:22")
+
+        assertTrue(viewModel.uiState.value.canSave)
+        viewModel.save {}
+        val captured = ArgumentCaptor.forClass(PortForward::class.java)
+        verify(repository).savePortForward(captured.capture() ?: saved)
+        assertEquals(saved.copy(id = captured.value.id), captured.value)
+    }
+
+    @Test
+    fun existingIpv6ForwardShowsBracketedDestination() = runTest {
+        val forward = PortForward(
+            id = UUID(0, 9),
+            hostId = UUID(0, 5),
+            nickname = "web6",
+            type = HostConstants.PORTFORWARD_LOCAL,
+            sourcePort = 8080,
+            destAddr = "2001:db8::5",
+            destPort = 80,
+        )
+        `when`(repository.getPortForwardById(UUID(0, 9))).thenReturn(forward)
+        val viewModel = PortForwardEditorViewModel(
+            SavedStateHandle(mapOf("hostId" to UUID(0, 5).toString(), "forwardId" to UUID(0, 9).toString())),
+            repository,
+            dispatchers,
+        )
+
+        assertEquals("[2001:db8::5]:80", viewModel.uiState.value.destination)
+        assertTrue(viewModel.uiState.value.isDestinationValid)
+    }
 }
