@@ -23,8 +23,6 @@ import android.content.SharedPreferences
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.content.res.Configuration
 import android.content.res.Resources
-import android.media.AudioAttributes
-import android.media.MediaPlayer
 import android.net.Network
 import android.net.Uri
 import android.os.Binder
@@ -69,7 +67,6 @@ import org.connectbot.util.CryptoProviderState
 import org.connectbot.util.PreferenceConstants
 import org.connectbot.util.PubkeyUtils
 import timber.log.Timber
-import java.io.IOException
 import java.lang.ref.WeakReference
 import java.security.KeyPair
 import java.util.UUID
@@ -167,7 +164,7 @@ class TerminalManager :
 
     internal lateinit var connectivityMonitor: ConnectivityMonitor
 
-    private var mediaPlayer: MediaPlayer? = null
+    internal val bellMediaPlayer = BellMediaPlayer()
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -313,7 +310,7 @@ class TerminalManager :
         wantKeyVibration = prefs.getBoolean(PreferenceConstants.BUMPY_ARROWS, true)
 
         wantBellVibration = prefs.getBoolean(PreferenceConstants.BELL_VIBRATE, true)
-        enableMediaPlayer()
+        bellMediaPlayer.enable(res, prefs)
 
         hardKeyboardHidden = (
             res.configuration.hardKeyboardHidden ==
@@ -344,7 +341,7 @@ class TerminalManager :
         connectionNotifier.updateSessions(this, emptyList())
         connectionNotifier.hideRunningNotification(this)
 
-        disableMediaPlayer()
+        bellMediaPlayer.disable()
 
         connectivityMonitor.cleanup()
 
@@ -868,51 +865,8 @@ class TerminalManager :
         }
     }
 
-    private fun enableMediaPlayer() {
-        mediaPlayer = MediaPlayer()
-
-        val volume = prefs.getFloat(
-            PreferenceConstants.BELL_VOLUME,
-            PreferenceConstants.DEFAULT_BELL_VOLUME,
-        )
-
-        val audioAttributes = AudioAttributes.Builder()
-            // Use USAGE_NOTIFICATION for sounds that signal an event
-            .setUsage(AudioAttributes.USAGE_NOTIFICATION)
-            // Use CONTENT_TYPE_SONIFICATION for non-music/non-speech sounds (like notifications or alarms)
-            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-            .build()
-        mediaPlayer?.setAudioAttributes(audioAttributes)
-
-        val file = res.openRawResourceFd(R.raw.bell)
-        try {
-            mediaPlayer!!.isLooping = false
-            mediaPlayer!!.setDataSource(
-                file.fileDescriptor,
-                file
-                    .startOffset,
-                file.length,
-            )
-            file.close()
-            mediaPlayer!!.setVolume(volume, volume)
-            mediaPlayer!!.prepare()
-        } catch (e: IOException) {
-            Timber.e(e, "Error setting up bell media player")
-        }
-    }
-
-    private fun disableMediaPlayer() {
-        if (mediaPlayer != null) {
-            mediaPlayer!!.release()
-            mediaPlayer = null
-        }
-    }
-
     fun playBeep() {
-        if (mediaPlayer != null) {
-            mediaPlayer!!.seekTo(0)
-            mediaPlayer!!.start()
-        }
+        bellMediaPlayer.play()
 
         if (wantBellVibration) {
             vibrate()
@@ -973,19 +927,9 @@ class TerminalManager :
     ) {
         if (PreferenceConstants.BELL == key) {
             val wantAudible = sharedPreferences.getBoolean(PreferenceConstants.BELL, true)
-            if (wantAudible && mediaPlayer == null) {
-                enableMediaPlayer()
-            } else if (!wantAudible && mediaPlayer != null) {
-                disableMediaPlayer()
-            }
+            bellMediaPlayer.setEnabled(wantAudible, res, sharedPreferences)
         } else if (PreferenceConstants.BELL_VOLUME == key) {
-            if (mediaPlayer != null) {
-                val volume = sharedPreferences.getFloat(
-                    PreferenceConstants.BELL_VOLUME,
-                    PreferenceConstants.DEFAULT_BELL_VOLUME,
-                )
-                mediaPlayer!!.setVolume(volume, volume)
-            }
+            bellMediaPlayer.updateVolume(sharedPreferences)
         } else if (PreferenceConstants.BELL_VIBRATE == key) {
             wantBellVibration = sharedPreferences.getBoolean(PreferenceConstants.BELL_VIBRATE, true)
         } else if (PreferenceConstants.BUMPY_ARROWS == key) {
