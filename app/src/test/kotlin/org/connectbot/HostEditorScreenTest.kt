@@ -126,6 +126,12 @@ class HostEditorScreenTest {
         val automation = composeTestRule.onNodeWithText(automationTitle, useUnmergedTree = true).getUnclippedBoundsInRoot()
         val preceding = composeTestRule.onNodeWithText(precedingTitle, useUnmergedTree = true).getUnclippedBoundsInRoot()
         assertEquals(preceding.left.value, automation.left.value, 0.5f)
+        composeTestRule.onNodeWithText(automationTitle).performClick()
+        val addAction = composeTestRule.activity.getString(R.string.automation_add)
+        composeTestRule.waitUntil(5_000) { composeTestRule.onAllNodesWithText(addAction).fetchSemanticsNodes().size == 1 }
+        composeTestRule.onNodeWithText(addAction).performScrollTo().assertIsDisplayed()
+        composeTestRule.runOnUiThread { org.robolectric.shadows.ShadowDialog.getLatestDialog().onBackPressed() }
+        composeTestRule.onNodeWithText("Nickname").performScrollTo().assertIsDisplayed()
     }
 
     @Test
