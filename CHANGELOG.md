@@ -2,6 +2,24 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.12.3][1.12.3]
+
+### Added
+- Review suggested SSH compatibility exceptions for an older server after a failed connection. Changes apply only to that host after you approve and save them.
+- Import and use resident P-384 (ES384) keys from compatible FIDO2 security keys.
+
+### Changed
+- Improve host icon contrast on light backgrounds.
+- Translate SSH compatibility guidance and update Dutch translations.
+
+### Fixed
+- Prevent a crash when adding a host or opening Settings after upgrading from a version that stored numeric profile IDs.
+- Keep USB security keys connected during PIN entry and retry failed USB report descriptor reads.
+- Restore Gboard voice typing in compose mode and keep keyboard input and accessibility focused on the active terminal when switching sessions.
+- Preserve terminal hyperlink targets across lines and panes.
+- Fix bounds checks for terminal scrolling, cursor movement and image placement.
+- Improve RSA authentication with older OpenSSH servers and handle SSH agent requests split across packets.
+
 ## [1.12.2][1.12.2]
 
 ### Changed
@@ -479,6 +497,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Color picker color numbers are now localized
 
 
+[1.12.3]: https://github.com/connectbot/connectbot/compare/v1.12.2...v1.12.3
 [1.12.2]: https://github.com/connectbot/connectbot/compare/v1.12.1...v1.12.2
 [1.12.1]: https://github.com/connectbot/connectbot/compare/v1.12.0...v1.12.1
 [1.12.0]: https://github.com/connectbot/connectbot/compare/v1.11.3...v1.12.0
